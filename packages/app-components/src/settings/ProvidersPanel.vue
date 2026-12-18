@@ -118,8 +118,8 @@ function onManagedRow(): void {
       </div>
 
       <template v-else>
-        <h4 class="pp-group-title">{{ t('providers.groupManaged') }}</h4>
-        <div class="settings-group settings-group-divided">
+        <h4 v-if="false" class="pp-group-title">{{ t('providers.groupManaged') }}</h4>
+        <div v-if="false" class="settings-group settings-group-divided">
           <button type="button" class="pp-row" @click="onManagedRow">
             <ProviderBrandIcon :id="MANAGED_KIMI_CODE_PROVIDER_ID" size="sm" />
             <div class="grow">

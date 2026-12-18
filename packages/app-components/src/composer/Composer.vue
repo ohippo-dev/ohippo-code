@@ -3892,9 +3892,9 @@ watch(() => client.activeSessionId.value, () => { closeDropdown(); closePermDrop
             :aria-label="modelPillCollapsed ? t('login.action') : undefined"
             @click.stop="emit('login')"
           >
-            <Icon v-if="modelPillCollapsed" name="log-in" size="md" />
+            <Icon v-if="modelPillCollapsed" name="plus" size="md" />
             <template v-else>
-              <Icon name="log-in" size="sm" />
+              <Icon name="plus" size="sm" />
               <span ref="mpNameRef" class="mp-name">{{ t('login.action') }}</span>
             </template>
           </button>

@@ -65,7 +65,7 @@ export default {
     sshHostsAllAdded: 'All hosts from ~/.ssh/config have been added',
     openSshConfig: 'Open ~/.ssh/config',
     setupNeeded: 'No models available yet',
-    setupHint: 'Sign in to Kimi or import local custom providers to start chatting',
+    setupHint: 'Add a provider with your API key to start chatting',
     kimiSignOut: 'Sign out of Kimi',
     copyLocal: 'Import local custom providers…',
     copyingStatus: 'Importing custom providers…',
@@ -199,7 +199,7 @@ export default {
   notifyApprovalFallback: 'A tool needs your approval',
   account: 'Account',
   signedIn: 'Signed in',
-  signedOutHint: 'Sign in to view your account and model access',
+  signedOutHint: 'Add a provider to choose your models',
   planUsage: {
     title: 'Plan Usage',
     retry: 'Retry',

@@ -649,7 +649,7 @@ async function onLogout(): Promise<void> {
         <template v-else-if="!signedIn">
           <MenuItem separator />
           <MenuItem class="user-menu-login" @click="onLogin" @mouseenter="scheduleSubmenuClose">
-            <Icon name="log-in" size="sm" />
+            <Icon name="plus" size="sm" />
             <span class="user-menu-item-label user-menu-login-label">{{ t('sidebar.signIn') }}</span>
           </MenuItem>
         </template>
