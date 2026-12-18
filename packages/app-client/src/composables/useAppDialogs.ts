@@ -128,9 +128,12 @@ function openWorktreeSettingsTab(): void {
 
 registerWorktreeSettingsOpener(openWorktreeSettingsTab);
 
-export function openLoginDialog(options?: { onSuccess?: () => void }): void {
-  loginSuccessContinuation = options?.onSuccess ?? null;
-  showLogin.value = true;
+export function openLoginDialog(_options?: { onSuccess?: () => void }): void {
+  // Ohippo: no Moonshot login. Open Settings -> Providers instead.
+  settingsHighlightKey.value = undefined;
+  showMobileSettings.value = false;
+  settingsInitialTab.value = 'providers';
+  showSettings.value = true;
 }
 
 export function openHostSettings(hostId?: string, options?: { addIfEmpty?: boolean }): void {
@@ -201,7 +204,8 @@ export function useAppDialogs(dialogDeps?: AppDialogsDeps) {
   registerModelPickerOpener(openModelPicker);
 
   function openLogin(): void {
-    showLogin.value = true;
+    // Ohippo: no Moonshot login. Open Settings -> Providers instead.
+    openProviderSettings();
   }
 
   function openAddWorkspace(): void {
