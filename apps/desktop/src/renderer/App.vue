@@ -78,7 +78,7 @@ import type { AppConfig, AppConfigPatch, OAuthRegion } from './api/types';
 import { isPurePreviewFile, modelDisplayName, subagentEffortSuffix } from '@ohippo/app-core/lib';
 import { stripSkillPrefix, skillCommandArgs } from '@ohippo/app-core/lib';
 import { TOWER_STATUS_PROMPT, TOWER_TEARDOWN_PROMPT } from '@ohippo/app-core/lib';
-import { useContextInspector, useSessionMentions } from '@ohippo/app-core/composables';
+import { useSessionMentions } from '@ohippo/app-core/composables';
 import { sessionDisplayStatus, type SessionDisplayStatus } from '@ohippo/app-core/lib';
 import { Icon, IconButton, StatusDot } from '@ohippo/app-ui';
 import { hasCustomTitleBar, hasDesktopBridge, isMacosDesktop, isWindowsDesktop } from '@ohippo/app-core/lib';
@@ -1283,10 +1283,6 @@ provide(panelApiKey, {
     closeDockWorkPanel();
     panel.openAgentPanel(id);
   },
-  openContext: () => {
-    closeDockWorkPanel();
-    panel.openTab('context', {});
-  },
   openTurnDiff: (payload) => {
     closeDockWorkPanel();
     panel.openTurnDiff(payload);
@@ -1452,14 +1448,6 @@ const layoutMotion = useLayoutMotion({
 function openSessionInfoTab(type: PanelLauncherType): void {
   void panelTabsRef.value?.openLauncherTab(type);
 }
-
-const { contextInspectorEnabled } = useContextInspector();
-const disabledContextTabIds = computed(() =>
-  contextInspectorEnabled.value
-    ? []
-    : panel.panelTabs.value.filter((tab) => tab.type === 'context').map((tab) => tab.id),
-);
-watch(disabledContextTabIds, reapPanelTabs, { immediate: true });
 
 function armSideChatFocus(): { acted: () => boolean; focusWhenReady: () => void } {
   let userActed = false;
