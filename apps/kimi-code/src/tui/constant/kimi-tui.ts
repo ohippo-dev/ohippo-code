@@ -2,13 +2,13 @@ import { DEFAULT_OAUTH_PROVIDER_NAME } from '#/constant/app';
 
 export { DEFAULT_OAUTH_PROVIDER_NAME, OAUTH_LOGIN_REQUIRED_CODE, PRODUCT_NAME } from '#/constant/app';
 
-export const LLM_NOT_SET_MESSAGE = 'LLM not set, send "/login" to login';
+export const LLM_NOT_SET_MESSAGE = 'LLM not set, send "/provider" to add one';
 export const NO_ACTIVE_SESSION_MESSAGE = 'No active session. Send a message to start one.';
 export const CTRL_D_HINT = 'Press Ctrl+D again to exit';
 export const CTRL_C_HINT = 'Press Ctrl+C again to exit';
 export const SHUTTING_DOWN_HINT = 'Shutting down… (running shutdown hooks)';
 export const MAIN_AGENT_ID = 'main';
-export const OAUTH_LOGIN_REQUIRED_STARTUP_NOTICE = 'OAuth login expired. Send /login to login.';
+export const OAUTH_LOGIN_REQUIRED_STARTUP_NOTICE = 'Your sign-in expired. Use /provider to add your API key.';
 export const ERROR_STATUS_PREFIX = 'Error: ';
 export const TURN_INTERRUPTED_BY_USER_NOTICE = 'Interrupted by user';
 export const PROVIDER_FILTERED_TURN_STOPPED_NOTICE =

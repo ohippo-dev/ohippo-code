@@ -432,7 +432,7 @@ async function confirmMembershipPluginInstall(
   const membership = await probePluginInstallMembership();
   if (membership.kind === 'signed-out') {
     host.restoreEditor();
-    host.showStatus('Kimi Code membership required. Run /login to log in.', 'warning');
+    host.showStatus('This needs an account, which Ohippo does not support yet.', 'warning');
     return 'blocked';
   }
   if (!membership.codeMember) {

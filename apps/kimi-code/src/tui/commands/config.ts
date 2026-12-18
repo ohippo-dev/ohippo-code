@@ -307,7 +307,7 @@ export async function handleSecondaryModelCommand(host: SlashCommandHost, args: 
   if (Object.keys(models).length === 0) {
     host.showNotice(
       'No models configured',
-      'Run /login to sign in to Kimi, or /provider to add another provider from a model catalog.',
+      'Run /provider to add a provider with your API key.',
     );
     return;
   }
@@ -526,7 +526,7 @@ export async function showModelPicker(host: SlashCommandHost, selectedValue: str
   if (entries.length === 0) {
     host.showNotice(
       'No models configured',
-      'Run /login to sign in to Kimi, or /provider to add another provider from a model catalog.',
+      'Run /provider to add a provider with your API key.',
     );
     return;
   }
@@ -938,7 +938,7 @@ export async function showExperimentsPanel(host: SlashCommandHost): Promise<void
 
 const AUTO_REVIEW_FALLBACK_NOTICE_TITLE = 'Tool approval review will use your main model';
 const AUTO_REVIEW_FALLBACK_NOTICE_DETAIL =
-  'Run /login to use the default Kimi Code review setup, or customize `[auto_review]` in config.toml.';
+  'Run /provider to add a model, or customize `[auto_review]` in config.toml.';
 
 async function shouldShowAutoReviewFallbackNotice(
   host: SlashCommandHost,

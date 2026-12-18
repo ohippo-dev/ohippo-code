@@ -16,7 +16,7 @@ import {
 import { formatErrorMessage } from '../utils/event-payload';
 import type { SlashCommandHost } from './dispatch';
 
-const NOT_LOGGED_IN_MESSAGE = 'Not logged in to Kimi Code. Send /login to authenticate.';
+const NOT_LOGGED_IN_MESSAGE = 'This needs an account, which Ohippo does not support yet.';
 const NO_BUSINESS_WORKSPACES_MESSAGE = 'No business workspaces available for this account.';
 const ACTIVE_PROMPT_DEFER_MESSAGE =
   'Finish or dismiss the active prompt before switching workspaces.';
