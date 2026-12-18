@@ -4696,7 +4696,7 @@ describe('KimiTUI startup', () => {
     function unreadableTrust(error: Error) {
       const trustWorkspace = vi.fn(async () => {});
       const harness = makeHarness(makeSession(), {
-        homeDir: '/home/example/.kimi-code',
+        homeDir: '/home/example/.ohippo',
         getWorkspaceTrustInfo: vi.fn(async () => {
           throw error;
         }),
@@ -4721,7 +4721,7 @@ describe('KimiTUI startup', () => {
       const failure = await driver.start().then(() => undefined, (error: unknown) => error as Error);
 
       expect(failure?.message).toContain('Could not check whether this project is trusted: failed to decode workspace-trust/wd_proj-a as json');
-      expect(failure?.message).toContain('The project was not opened. Fix the problem and run kimi again; trust settings are kept in /home/example/.kimi-code.');
+      expect(failure?.message).toContain('The project was not opened. Fix the problem and run kimi again; trust settings are kept in /home/example/.ohippo.');
       expect(mountSpy).not.toHaveBeenCalled();
       expect(migrationSpy).not.toHaveBeenCalled();
       expect(trustWorkspace).not.toHaveBeenCalled();

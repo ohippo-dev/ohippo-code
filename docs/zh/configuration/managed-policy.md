@@ -204,7 +204,7 @@ hook 的完整输入输出协议、退出码 `2` 阻断语义见 [Hooks](../cust
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `allow_managed_only` | `boolean` | `false` | 设为 `true` 时仅加载受管目录 `plugins/` 下的插件，忽略用户 `~/.kimi-code/plugins/installed.json` 中的自装插件以及内置能力（如 `kimi-cu`、`kimi-webbridge`）的自动安装 |
+| `allow_managed_only` | `boolean` | `false` | 设为 `true` 时仅加载受管目录 `plugins/` 下的插件，忽略用户 `~/.ohippo/plugins/installed.json` 中的自装插件以及内置能力（如 `kimi-cu`、`kimi-webbridge`）的自动安装 |
 | `allowed_plugins` | `array<string>` | — | 允许的插件 ID 白名单，对所有来源（含受管插件）生效 |
 | `denied_plugins` | `array<string>` | — | 拒绝的插件 ID 黑名单，对所有来源（含受管插件）生效，优先于 `allowed_plugins` |
 
@@ -241,9 +241,9 @@ MCP 来源优先级从低到高如下（同名 server 由高优先级来源接�
 | 来源 | 优先级 | 说明 |
 | --- | --- | --- |
 | `plugin` | `0` | 插件提供的 MCP server |
-| `user` | `10` | `~/.kimi-code/mcp.json` |
+| `user` | `10` | `~/.ohippo/mcp.json` |
 | `project-root` | `20` | 仓库根目录 `.mcp.json` |
-| `workspace` | `30` | 项目 `.kimi-code/mcp.json` |
+| `workspace` | `30` | 项目 `.ohippo/mcp.json` |
 | `runtime` | `50` | 运行时动态添加的 server |
 | `caller` | `100` | 调用方（如 SDK / ACP 宿主）传入的 server |
 | **`managed-plugin`** | **`150`** | **受管插件 `plugins/<dir>/` 声明的 MCP server，不可被禁用或覆盖** |
@@ -292,7 +292,7 @@ MCP 来源优先级从低到高如下（同名 server 由高优先级来源接�
 
 不含 `transport`、`command`、`url` 的条目被视为**局部覆盖项**，只允许包含 `enabled`、`deferred`、`enabledTools`、`disabledTools` 四个字段（写其他字段会校验失败）。
 
-在受管 `mcp.json` 中将某个名称写为 `{ "enabled": false }`，会在所有更低优先级的来源中**全局否决**该名称的 server——即使员工在 `~/.kimi-code/mcp.json` 或项目 `.mcp.json` 中定义了同名 server，也不会拉起进程。
+在受管 `mcp.json` 中将某个名称写为 `{ "enabled": false }`，会在所有更低优先级的来源中**全局否决**该名称的 server——即使员工在 `~/.ohippo/mcp.json` 或项目 `.mcp.json` 中定义了同名 server，也不会拉起进程。
 
 ```json
 {
@@ -304,7 +304,7 @@ MCP 来源优先级从低到高如下（同名 server 由高优先级来源接�
 
 ## 受管插件：`plugins/`
 
-管理员可以把标准[插件包](../customization/plugins.md)直接放入 `<osManagedRoot>/plugins/<dir>/`，每个直属子目录是一个插件根目录，包含 `kimi.plugin.json` 或 `.kimi-plugin/plugin.json` 清单。Kimi Code 原地只读加载这些插件，不会把它们复制到 `~/.kimi-code`，也不会写入用户的 `plugins/installed.json`。
+管理员可以把标准[插件包](../customization/plugins.md)直接放入 `<osManagedRoot>/plugins/<dir>/`，每个直属子目录是一个插件根目录，包含 `kimi.plugin.json` 或 `.kimi-plugin/plugin.json` 清单。Kimi Code 原地只读加载这些插件，不会把它们复制到 `~/.ohippo`，也不会写入用户的 `plugins/installed.json`。
 
 ### 冲突与只读保护
 

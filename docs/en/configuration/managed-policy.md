@@ -204,7 +204,7 @@ Restricts plugin sources and plugin IDs (normalized to lowercase before glob mat
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `allow_managed_only` | `boolean` | `false` | When `true`, loads only plugins from the managed `plugins/` directory, ignoring user-installed plugins in `~/.kimi-code/plugins/installed.json` and automatic installation of built-in capabilities (such as `kimi-cu` and `kimi-webbridge`) |
+| `allow_managed_only` | `boolean` | `false` | When `true`, loads only plugins from the managed `plugins/` directory, ignoring user-installed plugins in `~/.ohippo/plugins/installed.json` and automatic installation of built-in capabilities (such as `kimi-cu` and `kimi-webbridge`) |
 | `allowed_plugins` | `array<string>` | — | Allowed plugin ID list; applies to all sources, including managed plugins |
 | `denied_plugins` | `array<string>` | — | Denied plugin ID list; applies to all sources, including managed plugins, and takes precedence over `allowed_plugins` |
 
@@ -241,9 +241,9 @@ MCP source priority from lowest to highest (a higher-priority source takes over 
 | Source | Priority | Description |
 | --- | --- | --- |
 | `plugin` | `0` | MCP servers from user-installed plugins |
-| `user` | `10` | `~/.kimi-code/mcp.json` |
+| `user` | `10` | `~/.ohippo/mcp.json` |
 | `project-root` | `20` | Repository root `.mcp.json` |
-| `workspace` | `30` | Project `.kimi-code/mcp.json` |
+| `workspace` | `30` | Project `.ohippo/mcp.json` |
 | `runtime` | `50` | Servers added dynamically at runtime |
 | `caller` | `100` | Servers supplied by the caller (such as an SDK / ACP host) |
 | **`managed-plugin`** | **`150`** | **MCP servers declared by managed `plugins/<dir>/` packages; cannot be disabled or overridden** |
@@ -292,7 +292,7 @@ Common fields (shared by all three transports):
 
 Entries without `transport`, `command`, or `url` are treated as **partial overrides** and may only set `enabled`, `deferred`, `enabledTools`, and `disabledTools` (any other field fails validation).
 
-Setting an entry to `{ "enabled": false }` in managed `mcp.json` **globally vetoes** that server name across all lower-priority sources: even if an employee defines the same server in `~/.kimi-code/mcp.json` or a project `.mcp.json`, its process never starts.
+Setting an entry to `{ "enabled": false }` in managed `mcp.json` **globally vetoes** that server name across all lower-priority sources: even if an employee defines the same server in `~/.ohippo/mcp.json` or a project `.mcp.json`, its process never starts.
 
 ```json
 {
@@ -304,7 +304,7 @@ Setting an entry to `{ "enabled": false }` in managed `mcp.json` **globally veto
 
 ## Managed plugins: `plugins/`
 
-Administrators can place standard [plugin packages](../customization/plugins.md) directly under `<osManagedRoot>/plugins/<dir>/`, where each direct subdirectory is a plugin root containing a `kimi.plugin.json` or `.kimi-plugin/plugin.json` manifest. Kimi Code loads these plugins read-only in place: it never copies them into `~/.kimi-code` and never writes them to the user's `plugins/installed.json`.
+Administrators can place standard [plugin packages](../customization/plugins.md) directly under `<osManagedRoot>/plugins/<dir>/`, where each direct subdirectory is a plugin root containing a `kimi.plugin.json` or `.kimi-plugin/plugin.json` manifest. Kimi Code loads these plugins read-only in place: it never copies them into `~/.ohippo` and never writes them to the user's `plugins/installed.json`.
 
 ### Conflicts and read-only protection
 

@@ -870,9 +870,9 @@ describe('server-v2 /api/v1 fs routes', () => {
       await createGitRepository(other, { files });
       await mkdir(shared, { recursive: true });
       for (const [root, pattern] of [[main, 'Bash(main)'], [worktree, 'Bash(worktree)'], [other, 'Bash(other)']] as const) {
-        await mkdir(join(root, '.kimi-code'), { recursive: true });
+        await mkdir(join(root, '.ohippo'), { recursive: true });
         await writeFile(
-          join(root, '.kimi-code', 'local.toml'),
+          join(root, '.ohippo', 'local.toml'),
           `[permission]\nrules = [{ decision = "deny", pattern = "${pattern}" }]\n`,
         );
       }
@@ -916,8 +916,8 @@ describe('server-v2 /api/v1 fs routes', () => {
 
       await sharedRules.appendRules([{ decision: 'allow', scope: 'project', pattern: 'Read' }]);
       expect(sharedRules.rules.map((rule) => rule.pattern)).toEqual(['Bash(other)', 'Read']);
-      expect(await readFile(join(other, '.kimi-code', 'local.toml'), 'utf8')).toContain('Read');
-      expect(await readFile(join(main, '.kimi-code', 'local.toml'), 'utf8')).not.toContain('Read');
+      expect(await readFile(join(other, '.ohippo', 'local.toml'), 'utf8')).toContain('Read');
+      expect(await readFile(join(main, '.ohippo', 'local.toml'), 'utf8')).not.toContain('Read');
 
       const worktreeProject = await post<{ id: string }>('/workspaces', { root: worktree });
       expect((await post(`/workspaces/${worktreeProject.data.id}/trust`, {})).code).toBe(0);
@@ -1706,9 +1706,9 @@ describe('server-v2 /api/v1 fs routes', () => {
   }
 
   it('workspace fs routes serve a path ref without registering a project or opening a project instance', async () => {
-    await mkdir(join(work!, '.kimi-code'), { recursive: true });
+    await mkdir(join(work!, '.ohippo'), { recursive: true });
     await writeFile(
-      join(work!, '.kimi-code', 'mcp.json'),
+      join(work!, '.ohippo', 'mcp.json'),
       JSON.stringify({ mcpServers: { local: { command: 'node', args: ['-e', ''] } } }),
     );
     await writeFile(join(work!, 'lambda.ts'), '');

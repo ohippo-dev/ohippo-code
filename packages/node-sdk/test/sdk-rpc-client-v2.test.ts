@@ -823,8 +823,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     try {
       const { id } = await harness.createSession({ workDir: worktree, environmentId: 'fake-box' });
       const live = getLiveSessionById(client.engineAccessor, id);
-      await mkdir(join(remoteDir, '.kimi-code'));
-      await writeFile(join(remoteDir, '.kimi-code', 'local.toml'), '[workspace\n', 'utf-8');
+      await mkdir(join(remoteDir, '.ohippo'));
+      await writeFile(join(remoteDir, '.ohippo', 'local.toml'), '[workspace\n', 'utf-8');
 
       await expect(harness.reloadSession({ id })).rejects.toThrow('Invalid TOML');
 
@@ -839,10 +839,10 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-profiles-remote-'));
     tempDirs.push(workDir, remoteDir);
     const agentMd = (name: string): string => `---\nname: ${name}\ndescription: ${name} agent\n---\n\nYou are ${name}.\n`;
-    await mkdir(join(workDir, '.kimi-code', 'agents'), { recursive: true });
-    await writeFile(join(workDir, '.kimi-code', 'agents', 'launch-project.md'), agentMd('launch-project'));
-    await mkdir(join(remoteDir, '.kimi-code', 'agents'), { recursive: true });
-    await writeFile(join(remoteDir, '.kimi-code', 'agents', 'remote-project.md'), agentMd('remote-project'));
+    await mkdir(join(workDir, '.ohippo', 'agents'), { recursive: true });
+    await writeFile(join(workDir, '.ohippo', 'agents', 'launch-project.md'), agentMd('launch-project'));
+    await mkdir(join(remoteDir, '.ohippo', 'agents'), { recursive: true });
+    await writeFile(join(remoteDir, '.ohippo', 'agents', 'remote-project.md'), agentMd('remote-project'));
     const { harness, client, homeDir } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
     await mkdir(join(homeDir, 'agents'), { recursive: true });
     await writeFile(join(homeDir, 'agents', 'personal.md'), agentMd('personal'));
@@ -2348,7 +2348,7 @@ key = "${titleOAuthRef.key}"
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     tempDirs.push(workDir);
     await writeSkill(join(homeDir, 'skills', 'demo-user-skill'), 'demo-user-skill');
-    await writeSkill(join(workDir, '.kimi-code', 'skills', 'demo-project-skill'), 'demo-project-skill');
+    await writeSkill(join(workDir, '.ohippo', 'skills', 'demo-project-skill'), 'demo-project-skill');
     try {
       const skills = await harness.listWorkspaceSkills(workDir);
       const byName = new Map(skills.map((skill) => [skill.name, skill]));
@@ -2371,9 +2371,9 @@ key = "${titleOAuthRef.key}"
       const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
       const extraDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
       tempDirs.push(workDir, extraDir);
-      await mkdir(join(workDir, '.kimi-code'), { recursive: true });
+      await mkdir(join(workDir, '.ohippo'), { recursive: true });
       await writeFile(
-        join(workDir, '.kimi-code', 'local.toml'),
+        join(workDir, '.ohippo', 'local.toml'),
         `[workspace]\nadditional_dir = [${JSON.stringify(extraDir)}]\n`,
       );
       const client = harness['rpc'] as SDKRpcClientV2;
@@ -2657,7 +2657,7 @@ key = "${titleOAuthRef.key}"
     tempDirs.push(explicitBase);
     const explicitDir = join(explicitBase, 'skills');
     await writeSkill(join(homeDir, 'skills', 'demo-user-skill'), 'demo-user-skill');
-    await writeSkill(join(workDir, '.kimi-code', 'skills', 'demo-project-skill'), 'demo-project-skill');
+    await writeSkill(join(workDir, '.ohippo', 'skills', 'demo-project-skill'), 'demo-project-skill');
     await writeSkill(join(explicitDir, 'demo-explicit-skill'), 'demo-explicit-skill');
     const harness = createKimiHarness({
       homeDir,
@@ -3474,7 +3474,7 @@ key = "${titleOAuthRef.key}"
       for (const dir of [main, worktree]) sessions.set(dir, (await harness.createSession({ workDir: dir })).id);
 
       for (const [broken, intact] of [[worktree, main], [main, worktree]] as const) {
-        const localToml = join(broken, '.kimi-code', 'local.toml');
+        const localToml = join(broken, '.ohippo', 'local.toml');
         await mkdir(dirname(localToml));
         await writeFile(localToml, '[workspace\n', 'utf-8');
 
@@ -3491,8 +3491,8 @@ key = "${titleOAuthRef.key}"
   it('opens a worktree while the local.toml of the main checkout is broken, which fails only the sessions started there', async () => {
     const { harness } = await makeHarness();
     const { main, worktree } = await gitWorktreeLayout();
-    await mkdir(join(main, '.kimi-code'));
-    await writeFile(join(main, '.kimi-code', 'local.toml'), '[workspace]\nadditional_dir = ["../gone"]\n', 'utf-8');
+    await mkdir(join(main, '.ohippo'));
+    await writeFile(join(main, '.ohippo', 'local.toml'), '[workspace]\nadditional_dir = ["../gone"]\n', 'utf-8');
     const unhandled = vi.fn();
     process.on('unhandledRejection', unhandled);
     const startInMain = () => harness.createSession({ workDir: main });
@@ -3710,9 +3710,9 @@ describe('SDKRpcClientV2 explicit MCP upserts', () => {
     const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
-    await mkdir(join(workDir, '.kimi-code'), { recursive: true });
+    await mkdir(join(workDir, '.ohippo'), { recursive: true });
     await writeFile(
-      join(workDir, '.kimi-code', 'mcp.json'),
+      join(workDir, '.ohippo', 'mcp.json'),
       JSON.stringify({ mcpServers: { project: { command: 'never-runs', enabled: false } } }),
       'utf-8',
     );
@@ -3780,11 +3780,11 @@ describe('SDKRpcClientV2 explicit MCP upserts', () => {
     const subdir = join(main, 'src');
     const servers = (name: string) =>
       JSON.stringify({ mcpServers: { [name]: { command: 'never-runs', enabled: false } } });
-    await mkdir(join(main, '.kimi-code'));
-    await mkdir(join(subdir, '.kimi-code'), { recursive: true });
+    await mkdir(join(main, '.ohippo'));
+    await mkdir(join(subdir, '.ohippo'), { recursive: true });
     await writeFile(join(main, '.mcp.json'), servers('checkout-server'), 'utf-8');
-    await writeFile(join(main, '.kimi-code', 'mcp.json'), servers('main-server'), 'utf-8');
-    await writeFile(join(subdir, '.kimi-code', 'mcp.json'), servers('subdir-server'), 'utf-8');
+    await writeFile(join(main, '.ohippo', 'mcp.json'), servers('main-server'), 'utf-8');
+    await writeFile(join(subdir, '.ohippo', 'mcp.json'), servers('subdir-server'), 'utf-8');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
       await client.createSession({ id: 'ses_mcp_subdir', workDir: subdir });
@@ -3851,9 +3851,9 @@ describe('SDKRpcClientV2 workspace trust', () => {
       }),
       'utf-8',
     );
-    await mkdir(join(workDir, '.kimi-code'), { recursive: true });
+    await mkdir(join(workDir, '.ohippo'), { recursive: true });
     await writeFile(
-      join(workDir, '.kimi-code', 'mcp.json'),
+      join(workDir, '.ohippo', 'mcp.json'),
       JSON.stringify({ mcpServers: { 'nested-server': { command: 'nested-cmd' } } }),
       'utf-8',
     );
@@ -3871,7 +3871,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
           name: 'nested-server',
           transport: 'stdio',
           command: 'nested-cmd',
-          origin: await realpath(join(workDir, '.kimi-code', 'mcp.json')),
+          origin: await realpath(join(workDir, '.ohippo', 'mcp.json')),
         },
         {
           name: 'root-server',
@@ -3945,8 +3945,8 @@ describe('SDKRpcClientV2 workspace trust', () => {
     tempDirs.push(workDir);
     await writeFile(join(workDir, '.mcp.json'), '{not json', 'utf-8');
     await writeFile(join(workDir, 'AGENTS.md'), '# Project instructions\n', 'utf-8');
-    await mkdir(join(workDir, '.kimi-code'));
-    await symlink(join(workDir, 'missing.md'), join(workDir, '.kimi-code', 'AGENTS.md'));
+    await mkdir(join(workDir, '.ohippo'));
+    await symlink(join(workDir, 'missing.md'), join(workDir, '.ohippo', 'AGENTS.md'));
     try {
       const info = await harness.getWorkspaceTrustInfo(workDir);
       expect(info).toEqual({
@@ -3957,7 +3957,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
         additionalDirSources: [],
         warnings: expect.arrayContaining([
           'Could not inspect MCP configuration.',
-          expect.stringContaining(slashPathOf(join(workDir, '.kimi-code', 'AGENTS.md'))),
+          expect.stringContaining(slashPathOf(join(workDir, '.ohippo', 'AGENTS.md'))),
         ]),
         instructionSources: {
           agentsMdPaths: [await realpath(join(workDir, 'AGENTS.md'))],
@@ -3979,9 +3979,9 @@ describe('SDKRpcClientV2 workspace trust', () => {
     await mkdir(join(workDir, '..cache'));
     await symlink(outsideDir, join(workDir, 'linked-dir'), 'dir');
     await symlink(insideDir, join(workDir, 'inner-link'), 'dir');
-    await mkdir(join(workDir, '.kimi-code'), { recursive: true });
+    await mkdir(join(workDir, '.ohippo'), { recursive: true });
     await writeFile(
-      join(workDir, '.kimi-code', 'local.toml'),
+      join(workDir, '.ohippo', 'local.toml'),
       `[workspace]\nadditional_dir = [${JSON.stringify(outsideDir)}, ".", "sub", "..cache", "linked-dir", "inner-link"]\n`,
       'utf-8',
     );
@@ -3995,15 +3995,15 @@ describe('SDKRpcClientV2 workspace trust', () => {
       '---\nname: demo-skill\ndescription: Demo skill\n---\n\nDo demo things.\n',
       'utf-8',
     );
-    await symlink(outsideSkills, join(workDir, '.kimi-code', 'skills'), 'dir');
-    await mkdir(join(workDir, '.kimi-code', 'agents'), { recursive: true });
+    await symlink(outsideSkills, join(workDir, '.ohippo', 'skills'), 'dir');
+    await mkdir(join(workDir, '.ohippo', 'agents'), { recursive: true });
     await writeFile(
-      join(workDir, '.kimi-code', 'agents', 'demo-agent.md'),
+      join(workDir, '.ohippo', 'agents', 'demo-agent.md'),
       '---\nname: demo-agent\ndescription: Demo agent\n---\n\nYou are demo-agent.\n',
       'utf-8',
     );
     await writeFile(
-      join(workDir, '.kimi-code', 'agents', 'clash-agent.md'),
+      join(workDir, '.ohippo', 'agents', 'clash-agent.md'),
       '---\nname: agent\ndescription: Clashes with the builtin default without override\n---\n\nYou are not loaded.\n',
       'utf-8',
     );
@@ -4018,13 +4018,13 @@ describe('SDKRpcClientV2 workspace trust', () => {
         await realpath(join(outsideDir, 'AGENTS.md')),
       ]);
       expect(info.additionalDirSources).toEqual([
-        await realpath(join(workDir, '.kimi-code', 'local.toml')),
+        await realpath(join(workDir, '.ohippo', 'local.toml')),
         slashPathOf(await realpath(outsideSkills)),
       ]);
       expect(info.instructionSources.paths).toEqual([
         await realpath(join(outsideDir, 'AGENTS.md')),
         `${await realpath(outsideSkills)}/`,
-        `${await realpath(join(workDir, '.kimi-code', 'agents'))}/`,
+        `${await realpath(join(workDir, '.ohippo', 'agents'))}/`,
       ]);
       expect(info.warnings).toEqual([]);
       expect(info.instructionSources.skills).toEqual(['demo-skill']);
@@ -4154,7 +4154,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     const additionalDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-additional-'));
     tempDirs.push(workDir, additionalDir);
-    const skillRoot = join(additionalDir, '.kimi-code', 'skills');
+    const skillRoot = join(additionalDir, '.ohippo', 'skills');
     await mkdir(join(skillRoot, 'startup-only'), { recursive: true });
     await writeFile(
       join(skillRoot, 'startup-only', 'SKILL.md'),
@@ -4183,17 +4183,17 @@ describe('SDKRpcClientV2 workspace trust', () => {
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     const outsideDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-agent-source-'));
     tempDirs.push(workDir, outsideDir);
-    await mkdir(join(workDir, '.kimi-code', 'agents'), { recursive: true });
+    await mkdir(join(workDir, '.ohippo', 'agents'), { recursive: true });
     await writeFile(
       join(outsideDir, 'override-agent.md'),
       '---\nname: agent\noverride: true\ndescription: Replaces the builtin default\n---\n\nYou are the override.\n',
       'utf-8',
     );
-    await symlink(join(outsideDir, 'override-agent.md'), join(workDir, '.kimi-code', 'agents', 'override-agent.md'));
+    await symlink(join(outsideDir, 'override-agent.md'), join(workDir, '.ohippo', 'agents', 'override-agent.md'));
     try {
       const info = await harness.getWorkspaceTrustInfo(workDir);
       expect(info.instructionSources.agentProfiles).toEqual(['agent']);
-      expect(info.instructionSources.paths).toEqual([`${await realpath(join(workDir, '.kimi-code', 'agents'))}/`]);
+      expect(info.instructionSources.paths).toEqual([`${await realpath(join(workDir, '.ohippo', 'agents'))}/`]);
     } finally {
       await harness.close();
     }
@@ -4246,7 +4246,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     const home = await realpath(await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-')));
     tempDirs.push(home);
     const repository = await createGitRepository(join(home, 'app'), {
-      files: { '.kimi-code/local.toml': '[workspace]\nadditional_dir = [".."]\n' },
+      files: { '.ohippo/local.toml': '[workspace]\nadditional_dir = [".."]\n' },
     });
     const { harness } = await makeHarness();
     try {
@@ -4389,13 +4389,13 @@ describe('SDKRpcClientV2 workspace trust', () => {
     const { main, worktree } = await gitWorktreeLayout();
     const subdir = join(main, 'src');
     const servers = (name: string) => JSON.stringify({ mcpServers: { [name]: { command: `${name}-cmd` } } });
-    await mkdir(join(main, '.kimi-code'));
-    await mkdir(join(subdir, '.kimi-code'), { recursive: true });
-    await mkdir(join(worktree, '.kimi-code'));
+    await mkdir(join(main, '.ohippo'));
+    await mkdir(join(subdir, '.ohippo'), { recursive: true });
+    await mkdir(join(worktree, '.ohippo'));
     await writeFile(join(main, '.mcp.json'), servers('main-shared'), 'utf-8');
-    await writeFile(join(main, '.kimi-code', 'mcp.json'), servers('main-server'), 'utf-8');
-    await writeFile(join(subdir, '.kimi-code', 'mcp.json'), servers('subdir-server'), 'utf-8');
-    await writeFile(join(worktree, '.kimi-code', 'mcp.json'), servers('worktree-server'), 'utf-8');
+    await writeFile(join(main, '.ohippo', 'mcp.json'), servers('main-server'), 'utf-8');
+    await writeFile(join(subdir, '.ohippo', 'mcp.json'), servers('subdir-server'), 'utf-8');
+    await writeFile(join(worktree, '.ohippo', 'mcp.json'), servers('worktree-server'), 'utf-8');
     try {
       const gatedNames = async (dir: string) =>
         (await harness.getWorkspaceTrustInfo(dir)).gatedMcpServers.map((server) => server.name);
@@ -4618,8 +4618,8 @@ describe('SDKRpcClientV2 workspace MCP servers', () => {
     {
       session: 'in a project with invalid permission rules',
       open: async (sessions: ISessionManager, workDir: string) => {
-        await mkdir(join(workDir, '.kimi-code'));
-        await writeFile(join(workDir, '.kimi-code', 'local.toml'), '[permission]\nrules = "all"\n', 'utf-8');
+        await mkdir(join(workDir, '.ohippo'));
+        await writeFile(join(workDir, '.ohippo', 'local.toml'), '[permission]\nrules = "all"\n', 'utf-8');
         return sessions.create({ workDir });
       },
     },
@@ -4758,13 +4758,13 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
   ])('lists for a session in %s the servers that start there once the project is trusted', async (_label, start, expected) => {
     const layout = await repository();
     const elsewhere = (await repository()).main;
-    await writeServers(layout.main, { '.mcp.json': 'shared', '.kimi-code/mcp.json': 'home', 'src/.kimi-code/mcp.json': 'own' });
+    await writeServers(layout.main, { '.mcp.json': 'shared', '.ohippo/mcp.json': 'home', 'src/.ohippo/mcp.json': 'own' });
     await writeServers(layout.worktree, {
       '.mcp.json': 'worktree-shared',
-      '.kimi-code/mcp.json': 'worktree',
-      'src/.kimi-code/mcp.json': 'worktree-own',
+      '.ohippo/mcp.json': 'worktree',
+      'src/.ohippo/mcp.json': 'worktree-own',
     });
-    await writeServers(elsewhere, { '.kimi-code/mcp.json': 'elsewhere' });
+    await writeServers(elsewhere, { '.ohippo/mcp.json': 'elsewhere' });
     const { workDir, ...environment } = start(layout, elsewhere);
     const client = await makeClient();
     try {
@@ -4788,8 +4788,8 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
     ['a worktree', 'worktree'],
   ] as const)('discloses for a remote session launched in %s what that directory holds even when its own directory also exists here', async (place, server) => {
     const { main, worktree } = await repository();
-    await writeServers(main, { '.kimi-code/mcp.json': 'home', 'src/.kimi-code/mcp.json': 'own' });
-    await writeServers(worktree, { '.kimi-code/mcp.json': 'worktree' });
+    await writeServers(main, { '.ohippo/mcp.json': 'home', 'src/.ohippo/mcp.json': 'own' });
+    await writeServers(worktree, { '.ohippo/mcp.json': 'worktree' });
     for (const checkout of [main, worktree]) await writeFile(join(checkout, 'AGENTS.md'), '# Instructions\n', 'utf-8');
     const launchDir = place === 'a worktree' ? worktree : main;
     const client = await makeClient('[environments.fake-box]\ntype = "ssh"\nhost = "example.com"\n');
@@ -4815,8 +4815,8 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
   ])('lists the servers of a new session in %s and stops them while the project stays open', async (_label, query, server) => {
     vi.stubEnv('KIMI_CODE_TRUST_WORKSPACE', '1');
     const layout = await repository();
-    await writeServers(layout.main, { '.kimi-code/mcp.json': 'home', 'src/.kimi-code/mcp.json': 'own' });
-    await writeServers(layout.worktree, { '.kimi-code/mcp.json': 'worktree' });
+    await writeServers(layout.main, { '.ohippo/mcp.json': 'home', 'src/.ohippo/mcp.json': 'own' });
+    await writeServers(layout.worktree, { '.ohippo/mcp.json': 'worktree' });
     const { harness } = await makeHarness();
     const spawn = vi.spyOn(HostProcessService.prototype, 'spawn');
     const project = await (harness['rpc'] as SDKRpcClientV2).engineAccessor.get(IProjectInstanceManager).acquire({ cwd: layout.main });

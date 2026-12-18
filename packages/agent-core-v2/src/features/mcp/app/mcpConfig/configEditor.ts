@@ -495,7 +495,7 @@ export class McpConfigEditor extends Disposable implements IMcpConfigEditor {
   }
 
   private localFile(project: McpConfigProject): McpJsonFile {
-    return this.file(join(project.root, '.kimi-code', 'mcp.json'));
+    return this.file(join(project.root, '.ohippo', 'mcp.json'));
   }
 
   private file(path: string): McpJsonFile {

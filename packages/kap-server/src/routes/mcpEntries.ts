@@ -76,7 +76,7 @@ export function registerMcpEntriesRoutes(app: McpEntriesRouteHost, core: Scope):
       success: { data: listMcpEntriesResponseSchema },
       errors: readErrors,
       description:
-        'List MCP server entries as written in configuration files. `source` (custom | plugin | managed) is where an entry comes from; `scope` (global | project) is where it applies: custom + global is the user `mcp.json`, custom + project is a trusted project\'s `.mcp.json` and `.kimi-code/mcp.json` merged as sessions do, plugin and managed entries are global. Both are repeatable filters (OR within a field, AND across fields); omitting both returns everything, including every trusted local project. `project_id` narrows project-scope entries to one project and does not filter global ones. Unlike `/mcp/servers`, same-named servers from different scopes are all listed. Secrets are not included; use `/mcp/entries:read` to edit one entry.',
+        'List MCP server entries as written in configuration files. `source` (custom | plugin | managed) is where an entry comes from; `scope` (global | project) is where it applies: custom + global is the user `mcp.json`, custom + project is a trusted project\'s `.mcp.json` and `.ohippo/mcp.json` merged as sessions do, plugin and managed entries are global. Both are repeatable filters (OR within a field, AND across fields); omitting both returns everything, including every trusted local project. `project_id` narrows project-scope entries to one project and does not filter global ones. Unlike `/mcp/servers`, same-named servers from different scopes are all listed. Secrets are not included; use `/mcp/entries:read` to edit one entry.',
       tags: ['mcp'],
       operationId: 'listMcpEntries',
     },
@@ -230,7 +230,7 @@ export function registerMcpEntriesRoutes(app: McpEntriesRouteHost, core: Scope):
       success: { data: mcpEntrySchema },
       errors: readErrors,
       description:
-        'Enable or disable a global or project MCP server by adding or removing `"enabled": false` in the file that defines it. Enabling a project server also clears a disabling override in `.kimi-code/mcp.json`. Plugin and managed servers return `40945`.',
+        'Enable or disable a global or project MCP server by adding or removing `"enabled": false` in the file that defines it. Enabling a project server also clears a disabling override in `.ohippo/mcp.json`. Plugin and managed servers return `40945`.',
       tags: ['mcp'],
       operationId: 'setMcpEntryEnabled',
     },

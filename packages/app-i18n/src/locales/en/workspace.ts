@@ -91,7 +91,7 @@ export default {
     localDevice: 'This computer',
     manageHosts: 'Manage SSH hosts',
     importProjectConfig: 'Import config from primary directory',
-    importProjectConfigTooltip: "Import existing additional directories from the primary directory's .kimi-code/local.toml",
+    importProjectConfigTooltip: "Import existing additional directories from the primary directory's .ohippo/local.toml",
     importProjectConfigEmpty: 'No importable directories in this project local.toml',
     importProjectConfigFailed: 'Failed to read the project config',
     pickFailed: "Couldn't select the directory. Try again",

@@ -461,7 +461,7 @@ async function step2UseLoadedTool(
 }
 
 async function probeLiveKimiProviders(): Promise<void> {
-  const homeDir = process.env['KIMI_CODE_HOME'] ?? join(homedir(), '.kimi-code');
+  const homeDir = process.env['KIMI_CODE_HOME'] ?? join(homedir(), '.ohippo');
   console.log(`\n=== part B: live select_tools flow on real kimi providers (${homeDir}) ===`);
   const { app } = bootstrap({ homeDir, clientIdentity: EXAMPLE_CLIENT_IDENTITY }, [
     ...logSeed(resolveLoggingConfig({ homeDir, env: process.env })),
@@ -564,7 +564,7 @@ function describeWireBody(raw: Buffer): string[] {
 }
 
 async function probeTappedContext(): Promise<void> {
-  const homeDir = process.env['KIMI_CODE_HOME'] ?? join(homedir(), '.kimi-code');
+  const homeDir = process.env['KIMI_CODE_HOME'] ?? join(homedir(), '.ohippo');
   console.log(`\n=== part C: tapped wire context (${homeDir}) ===`);
   const { app } = bootstrap({ homeDir, clientIdentity: EXAMPLE_CLIENT_IDENTITY }, [
     ...logSeed(resolveLoggingConfig({ homeDir, env: process.env })),

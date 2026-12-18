@@ -7,7 +7,7 @@ import { BROWSER_AGENT_DOWNLOAD_LIMIT_DEFAULT, type BrowserAgentDownloadLocation
 import { formatDownloadBytes } from '../../shared/browser-download-status';
 
 export function agentDownloadFallbackDirectory(env: NodeJS.ProcessEnv = process.env): string {
-  return join(env['KIMI_CODE_HOME'] || join(homedir(), '.kimi-code'), 'browser', 'downloads');
+  return join(env['KIMI_CODE_HOME'] || join(homedir(), '.ohippo'), 'browser', 'downloads');
 }
 
 export function resolveAgentDownloadLocation(options: {

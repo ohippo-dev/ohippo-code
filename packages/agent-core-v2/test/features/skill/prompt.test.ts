@@ -73,17 +73,17 @@ describe('renderSkillLoadedBlock skill directory', () => {
     skillArgs: '',
     skillContent: 'body',
     skillSource: 'user' as const,
-    skillDir: '/home/user/.kimi-code/skills/review',
+    skillDir: '/home/user/.ohippo/skills/review',
   };
 
   it('includes the skill directory for model-tool activations', () => {
     const text = renderModelToolSkillPrompt(base);
-    expect(text).toContain('dir="/home/user/.kimi-code/skills/review"');
+    expect(text).toContain('dir="/home/user/.ohippo/skills/review"');
   });
 
   it('includes the skill directory for user-slash activations', () => {
     const text = renderUserSlashSkillPrompt(base);
-    expect(text).toContain('dir="/home/user/.kimi-code/skills/review"');
+    expect(text).toContain('dir="/home/user/.ohippo/skills/review"');
   });
 
   it('XML-escapes the skill directory', () => {

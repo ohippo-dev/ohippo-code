@@ -166,7 +166,7 @@ describe('rg-unavailable guidance', () => {
             '  Ubuntu:  sudo apt-get install ripgrep\n' +
             '  Other:   https://github.com/BurntSushi/ripgrep#installation\n' +
             '\n' +
-            'Alternatively, drop a static rg binary at /home/remote/.kimi-code/bin/rg on the target',
+            'Alternatively, drop a static rg binary at /home/remote/.ohippo/bin/rg on the target',
         );
       });
 
@@ -204,7 +204,7 @@ describe('rg-unavailable guidance', () => {
             'Fix options (install on the target):\n' +
             '  OpenHarmony: install the HNP package or download rg from https://atomgit.com/OpenHarmonyPCDeveloper/ohos-ripgrep\n' +
             '\n' +
-            'Alternatively, drop a signed OpenHarmony rg binary at /home/remote/.kimi-code/bin/rg on the target (unsigned binaries are only self-signed locally)',
+            'Alternatively, drop a signed OpenHarmony rg binary at /home/remote/.ohippo/bin/rg on the target (unsigned binaries are only self-signed locally)',
         );
       });
     });

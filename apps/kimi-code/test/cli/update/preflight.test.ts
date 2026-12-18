@@ -73,7 +73,7 @@ vi.mock('../../../src/tui/config', () => ({
     readonly fallback: TuiConfig;
 
     constructor(fallback: TuiConfig) {
-      super('Invalid client preferences in ~/.kimi-code/tui.toml; using defaults.');
+      super('Invalid client preferences in ~/.ohippo/tui.toml; using defaults.');
       this.fallback = fallback;
     }
   },

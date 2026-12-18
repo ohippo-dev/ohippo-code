@@ -80,9 +80,9 @@ export async function preparePrint(model: FakeModel, testHome: TestHome) {
   };
   await writeMcpJson(join(testHome.dataDir, 'mcp.json'), 'user');
   await writeMcpJson(join(dirs.main, '.mcp.json'), 'shared');
-  await writeMcpJson(join(dirs.main, '.kimi-code', 'mcp.json'), 'home');
-  await writeMcpJson(join(dirs.worktree, '.kimi-code', 'mcp.json'), 'worktree');
-  for (const subdir of [dirs.src, dirs.worktreeSrc]) await writeMcpJson(join(subdir, '.kimi-code', 'mcp.json'), 'planted');
+  await writeMcpJson(join(dirs.main, '.ohippo', 'mcp.json'), 'home');
+  await writeMcpJson(join(dirs.worktree, '.ohippo', 'mcp.json'), 'worktree');
+  for (const subdir of [dirs.src, dirs.worktreeSrc]) await writeMcpJson(join(subdir, '.ohippo', 'mcp.json'), 'planted');
   return {
     dirs,
     startLog,

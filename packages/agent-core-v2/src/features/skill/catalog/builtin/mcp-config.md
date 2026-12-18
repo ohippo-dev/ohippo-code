@@ -41,19 +41,19 @@ Config lives in three files; on key collision, later entries in this
 precedence order override earlier ones.
 
 The kimi-code runtime resolves the user-global directory as `KIMI_CODE_HOME`
-first, falling back to `~/.kimi-code`. Before touching the user-global file,
+first, falling back to `~/.ohippo`. Before touching the user-global file,
 resolve the actual directory with Bash so you don't read or write the wrong
-one. Check whether `KIMI_CODE_HOME` is set and fall back to `~/.kimi-code`
+one. Check whether `KIMI_CODE_HOME` is set and fall back to `~/.ohippo`
 when it is empty:
 
 ```bash
 echo "$KIMI_CODE_HOME"
-echo "$HOME/.kimi-code"
+echo "$HOME/.ohippo"
 ```
 
 Use the first line when it is non-empty; otherwise use the second line. In the
 rest of this skill, `<KIMI_CODE_HOME>` means that resolved data root —
-**never assume `~/.kimi-code`**.
+**never assume `~/.ohippo`**.
 
 - User-global: `<KIMI_CODE_HOME>/mcp.json`. Use for servers you want
   everywhere.
@@ -61,13 +61,13 @@ rest of this skill, `<KIMI_CODE_HOME>` means that resolved data root —
   by walking up from `<cwd>` to the nearest `.git`, or is `<cwd>` when
   there is none. Use for Claude-compatible, repo-shared, or cross-agent
   servers.
-- Project-local: `<project root>/.kimi-code/mcp.json`. Use for
+- Project-local: `<project root>/.ohippo/mcp.json`. Use for
   Kimi-specific overrides; Kimi does not read this file from
   subdirectories. When `<cwd>` is not the project root, say in the
   announcement before the write that Kimi loads this file for sessions
   anywhere in this git checkout, while a project opened directly at
   `<cwd>` (for example one created for this folder in the desktop app)
-  reads `<cwd>/.kimi-code/mcp.json` instead.
+  reads `<cwd>/.ohippo/mcp.json` instead.
 
 Mention once that project-root and project-local stdio entries spawn
 commands at session start, so they should only live in trusted repos.
@@ -108,7 +108,7 @@ For changes, the flow is:
 1. **Pick a scope.** Infer it from the user's words when you can
    (global / everywhere / all projects → user-global; root / repo /
    shared / cross-agent / Claude / `.mcp.json` → project-root; cwd /
-   current directory / Kimi-specific / `.kimi-code` → project-local). When
+   current directory / Kimi-specific / `.ohippo` → project-local). When
    the request is genuinely scope-less, use one `AskUserQuestion` to ask
    user-global vs project-root vs project-local, defaulting to
    user-global. Use plain text for every other question — `AskUserQuestion`

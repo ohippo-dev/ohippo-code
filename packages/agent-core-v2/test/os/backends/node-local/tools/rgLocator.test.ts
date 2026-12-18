@@ -169,11 +169,11 @@ describe('ensureRgPath remote environment branch', () => {
     const resolution = await ensureRgPath(probe, { environment, allowCachedFallback: true });
 
     expect(resolution).toEqual({
-      path: 'C:\\Users\\remote\\.kimi-code\\bin\\rg.exe',
+      path: 'C:\\Users\\remote\\.ohippo\\bin\\rg.exe',
       source: 'share-bin-cached',
     });
     expect(probe.exec).toHaveBeenCalledTimes(2);
-    expect(probe.exec).toHaveBeenCalledWith(['C:\\Users\\remote\\.kimi-code\\bin\\rg.exe', '--version']);
+    expect(probe.exec).toHaveBeenCalledWith(['C:\\Users\\remote\\.ohippo\\bin\\rg.exe', '--version']);
     expect(environment.fs!.mkdir).not.toHaveBeenCalled();
   });
 
@@ -187,7 +187,7 @@ describe('ensureRgPath remote environment branch', () => {
 
     const arch = osArch === 'x64' ? 'x86_64' : 'aarch64';
     expect(fetchMock.mock.calls[0]?.[0]).toMatch(new RegExp(`ripgrep-15\\.0\\.0-${arch}-pc-windows-msvc\\.zip$`));
-    expect(probe.exec).toHaveBeenCalledWith([String.raw`C:\Users\remote\.kimi-code\bin\rg.exe`, '--version']);
+    expect(probe.exec).toHaveBeenCalledWith([String.raw`C:\Users\remote\.ohippo\bin\rg.exe`, '--version']);
     expect(environment.fs!.writeBytes).not.toHaveBeenCalled();
   });
 
@@ -270,7 +270,7 @@ describe('detectTarget', () => {
 });
 
 describe('markRemoteRgExecutable', () => {
-  const binPath = '/home/remote/.kimi-code/bin/rg';
+  const binPath = '/home/remote/.ohippo/bin/rg';
 
   it('stops after bare chmod succeeds', async () => {
     const probe = probeWith(() => 0);
@@ -975,13 +975,13 @@ describe('ensureRgPath OpenHarmony branch', () => {
     expect(url).toMatch(
       /^https:\/\/code\.kimi\.(?:com|ai)\/kimi-code\/rg\/ripgrep-15\.1\.0-aarch64-unknown-linux-ohos\.tar\.gz$/,
     );
-    expect(probe.exec).toHaveBeenCalledWith(['/home/remote/.kimi-code/bin/rg', '--version']);
+    expect(probe.exec).toHaveBeenCalledWith(['/home/remote/.ohippo/bin/rg', '--version']);
     expect(writeBytes).not.toHaveBeenCalled();
 
     const cachedProbe = probeWith((args) => (args[0] === 'rg' ? -1 : 0));
     const cached = await ensureRgPath(cachedProbe, { environment, allowCachedFallback: true });
     expect(cached).toEqual({
-      path: '/home/remote/.kimi-code/bin/rg',
+      path: '/home/remote/.ohippo/bin/rg',
       source: 'share-bin-cached',
     });
   });

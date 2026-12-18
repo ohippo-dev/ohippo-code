@@ -32,7 +32,7 @@ describe('FileProjectLocalConfigService permissionRules', () => {
     const existing = { decision: 'deny', scope: 'project', pattern: 'Bash(git push *)' };
     const added = { decision: 'allow', scope: 'project', pattern: 'Read(**)' };
     const concurrentAdded = { decision: 'ask', scope: 'project', pattern: 'Edit(**)' };
-    const configPath = '/repo/.kimi-code/local.toml';
+    const configPath = '/repo/.ohippo/local.toml';
     let text = `[workspace]\nadditional_dir = []\n\n[[permission.rules]]\ndecision = "deny"\nscope = "project"\npattern = "Bash(git push *)"\n`;
     const staged = new Map<string, string>();
     const writes: string[] = [];
@@ -49,7 +49,7 @@ describe('FileProjectLocalConfigService permissionRules', () => {
         return value;
       },
       lstat: async (path: string) => {
-        if (['/repo', '/repo/.git', '/repo/.kimi-code', configPath].includes(path)) {
+        if (['/repo', '/repo/.git', '/repo/.ohippo', configPath].includes(path)) {
           return { isSymbolicLink: symlinks.has(path) };
         }
         throw missing();
@@ -98,7 +98,7 @@ describe('FileProjectLocalConfigService permissionRules', () => {
     await expect(service.appendPermissionRules('/repo', [added])).rejects.toThrow();
     expect(text).toBe(validText);
     failRename = false;
-    for (const path of [configPath, '/repo/.kimi-code']) {
+    for (const path of [configPath, '/repo/.ohippo']) {
       symlinks.add(path);
       await expect(service.appendPermissionRules('/repo', [added])).rejects.toThrow('symlink');
       symlinks.clear();

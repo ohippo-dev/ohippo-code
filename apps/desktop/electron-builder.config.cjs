@@ -97,8 +97,8 @@ function injectLinuxMetainfo(context) {
 }
 
 module.exports = {
-  appId: preview ? 'com.kimi.code.desktop.preview' : canary ? 'com.kimi.code.desktop.canary' : 'com.kimi.code.desktop',
-  productName: preview ? 'Kimi Code Preview' : canary ? 'Kimi Code Canary' : 'Kimi Code',
+  appId: preview ? 'dev.ohippo.desktop.preview' : canary ? 'dev.ohippo.desktop.canary' : 'dev.ohippo.desktop',
+  productName: preview ? 'Ohippo Preview' : canary ? 'Ohippo Canary' : 'Ohippo',
   copyright: 'Copyright © Moonshot AI',
 
   afterPack: async (context) => {
@@ -213,7 +213,7 @@ module.exports = {
     target: ['AppImage', 'deb', 'rpm'],
     artifactName,
     maintainer: 'Moonshot AI',
-    executableName: canary ? 'kimi-code-canary' : 'kimi-code',
+    executableName: canary ? 'ohippo-canary' : 'ohippo',
     ...(canary ? { icon: 'build/icon-canary.png' } : {}),
     description: 'Kimi Code Desktop - Everything you love about Kimi Code, now on desktop',
   },

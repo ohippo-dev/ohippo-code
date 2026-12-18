@@ -137,7 +137,7 @@ describe('server-v2 /api/v1 skills', () => {
   }
 
   async function seedProjectSkill(root: string, name: string, type?: string): Promise<void> {
-    const dir = join(root, '.kimi-code', 'skills', name);
+    const dir = join(root, '.ohippo', 'skills', name);
     await mkdir(dir, { recursive: true });
     await writeFile(
       join(dir, 'SKILL.md'),
@@ -241,7 +241,7 @@ describe('server-v2 /api/v1 skills', () => {
 
         const found = listSkillsResponseSchema.parse(body.data).skills.filter((skill) => skill.name === 'e2e-checkout');
         expect(await Promise.all(found.map((skill) => realpath(skill.path)))).toEqual(
-          [join(worktree, '.kimi-code', 'skills', 'e2e-checkout', 'SKILL.md')],
+          [join(worktree, '.ohippo', 'skills', 'e2e-checkout', 'SKILL.md')],
         );
       },
     );
@@ -759,7 +759,7 @@ describe('server-v2 /api/v1 skills', () => {
         await config.set(SKILLS_SECTION, {
           config: [
             { name: 'e2e-disabled-skill', enabled: false },
-            { path: join(workspaceDir, '.kimi-code', 'skills', 'e2e-disabled-skill', 'SKILL.md'), enabled: true },
+            { path: join(workspaceDir, '.ohippo', 'skills', 'e2e-disabled-skill', 'SKILL.md'), enabled: true },
             { name: 'e2e-kept-skill', enabled: false },
           ],
         });

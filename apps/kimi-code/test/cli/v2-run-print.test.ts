@@ -1487,7 +1487,7 @@ describe('runV2Print', () => {
     const stderr = writer();
     const { app } = makeFakeHarness();
     trustInfo.mockResolvedValue(gated(
-      { name: 'api', transport: 'http', url: 'https://example.com/mcp', origin: '/tmp/project/.kimi-code/mcp.json' },
+      { name: 'api', transport: 'http', url: 'https://example.com/mcp', origin: '/tmp/project/.ohippo/mcp.json' },
       { name: 'fs', transport: 'stdio', command: 'node', args: ['server.js'], origin: '/tmp/project/.mcp.json' },
       { name: 'github', transport: 'stdio', command: './project-github', origin: '/tmp/project/.mcp.json' },
     ));

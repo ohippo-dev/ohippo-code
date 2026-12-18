@@ -20,7 +20,7 @@ import {
 const ENTER = '\r';
 const ESC = '\u001B';
 
-const WORKTREE_PATH = '/home/me/.kimi-code/worktrees/wd_repo/fix-login';
+const WORKTREE_PATH = '/home/me/.ohippo/worktrees/wd_repo/fix-login';
 const HEAD = 'abcdef1234567890';
 
 function createdWorktree(overrides: Partial<CreatedWorktree> = {}): CreatedWorktree {
@@ -291,7 +291,7 @@ describe('WorktreeCreationController', () => {
     const running = controller.run({ name: 'fix-login' });
     await choose("Couldn't create the worktree", []);
     expect(text()).toContain(
-      `✗ Couldn't create ~/.kimi-code/worktrees/wd_repo/fix-login\n    fatal: disk full`,
+      `✗ Couldn't create ~/.ohippo/worktrees/wd_repo/fix-login\n    fatal: disk full`,
     );
     expect(controller.busy).toBe(true);
     await choose("Couldn't create the worktree", [ENTER]);

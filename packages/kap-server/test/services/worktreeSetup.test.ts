@@ -66,9 +66,9 @@ describe('worktree setup engine', () => {
 
   it('abbreviates the home directory and quotes only what needs quoting', () => {
     const home = join(scratch, 'dev');
-    const worktree = join(home, '.kimi-code', 'worktrees', 'app', '1109-a3f2');
+    const worktree = join(home, '.ohippo', 'worktrees', 'app', '1109-a3f2');
     const other = join(scratch, 'developer', 'x');
-    expect(abbreviateHome(worktree, home)).toBe(`~${sep}${join('.kimi-code', 'worktrees', 'app', '1109-a3f2')}`);
+    expect(abbreviateHome(worktree, home)).toBe(`~${sep}${join('.ohippo', 'worktrees', 'app', '1109-a3f2')}`);
     expect(abbreviateHome(home, home)).toBe('~');
     expect(abbreviateHome(other, home)).toBe(other);
     expect(

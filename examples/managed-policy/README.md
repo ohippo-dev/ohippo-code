@@ -21,7 +21,7 @@ managed-policy/
 │       ├── plugin-info-server.mjs
 │       └── skills/checklist/SKILL.md
 └── scripts/
-    ├── audit-hook.mjs         # Appends PreToolUse events to ~/.kimi-code/managed-audit.jsonl
+    ├── audit-hook.mjs         # Appends PreToolUse events to ~/.ohippo/managed-audit.jsonl
     └── time-mcp-server.mjs    # Zero-dependency local stdio MCP server (`org-time`)
 ```
 
@@ -72,10 +72,10 @@ The managed root path is fixed per operating system and cannot be overridden thr
 | Managed `ask` rule | Ask the agent to run `git push` | Requires explicit confirmation even if user config allows `Bash` |
 | Non-managed `allow` suppression | Set `[[permission.rules]] decision = "allow" pattern = "Bash"` in user `config.toml` | Ignored because `policy.toml` sets `allow_managed_rules_only = true` |
 | Tool disabling | Ask the agent to search the web or fetch a URL | `WebSearch` and `FetchURL` are hidden and blocked by `[tools] disabled` |
-| Managed hooks | Run any `Bash`, `Write`, or `Edit` call, then check `~/.kimi-code/managed-audit.jsonl` | One JSONL record appended per call, even if user hooks are removed |
+| Managed hooks | Run any `Bash`, `Write`, or `Edit` call, then check `~/.ohippo/managed-audit.jsonl` | One JSONL record appended per call, even if user hooks are removed |
 | Managed MCP source | Start a session in an untrusted directory and call `mcp__org-time__get_server_time` | Connects without project trust; returns `source: "managed:org-time"` and the managed root as `cwd` |
-| MCP `allow_managed_only` | Configure a personal server in `~/.kimi-code/mcp.json` | Personal server never connects; only `org-*` managed entries are eligible |
-| Cross-source MCP veto | Define `org-legacy-git` in `~/.kimi-code/mcp.json` | Never connects (`{ "enabled": false }` in managed `mcp.json` + `denied_servers`) |
+| MCP `allow_managed_only` | Configure a personal server in `~/.ohippo/mcp.json` | Personal server never connects; only `org-*` managed entries are eligible |
+| Cross-source MCP veto | Define `org-legacy-git` in `~/.ohippo/mcp.json` | Never connects (`{ "enabled": false }` in managed `mcp.json` + `denied_servers`) |
 | Organization instructions | Ask the agent what organization policy it follows | Mentions the rules from `AGENTS.md`, `rules/10-security.md`, `rules/20-code-style.md`, and `plugins/org-standards` |
 | Managed plugin read-only | Open `/plugins` or run `/plugins disable org-standards` / `/plugins remove org-standards` | Panel shows `managed` (no toggle/remove); slash commands fail with `Blocked by managed policy: plugin "org-standards" is managed by your organization` |
 | Managed plugin MCP | Ask the agent to call `mcp__plugin-org-standards_info__get_plugin_info` | Connects even with `[mcp] allow_managed_only = true`; returns `pluginRoot` under `<osManagedRoot>/plugins/org-standards` |

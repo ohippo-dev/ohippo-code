@@ -27,7 +27,7 @@ const mocks = vi.hoisted(() => {
     readonly fallback: TuiConfigFallback;
 
     constructor(fallback: TuiConfigFallback) {
-      super('Invalid TUI config in ~/.kimi-code/tui.toml; using defaults.');
+      super('Invalid TUI config in ~/.ohippo/tui.toml; using defaults.');
       this.fallback = fallback;
     }
   }
@@ -386,7 +386,7 @@ describe('runShell', () => {
   it('passes resolved worktree location metadata to the TUI when launched inside a Kimi worktree', async () => {
     stubTuiStartup();
     const worktree = {
-      root: '/home/me/.kimi-code/worktrees/wd_repo/fix-login',
+      root: '/home/me/.ohippo/worktrees/wd_repo/fix-login',
       name: 'fix-login',
       repoRoot: '/home/me/repo',
     };
@@ -494,7 +494,7 @@ describe('runShell', () => {
         tui.worktreeExit.outcome = {
           kind: 'kept',
           name: 'fix-login',
-          path: '/home/user/.kimi-code/worktrees/wd_repo_abc/fix-login',
+          path: '/home/user/.ohippo/worktrees/wd_repo_abc/fix-login',
           branch: undefined,
           uniqueCommits: 2,
           uncommittedFiles: 0,
@@ -510,9 +510,9 @@ describe('runShell', () => {
         await expect(tui.onExit()).rejects.toBeInstanceOf(ExitCalled);
       });
       expect(output).toEqual([
-        'stderr: Kept worktree fix-login at ~/.kimi-code/worktrees/wd_repo_abc/fix-login (detached HEAD).\n' +
+        'stderr: Kept worktree fix-login at ~/.ohippo/worktrees/wd_repo_abc/fix-login (detached HEAD).\n' +
           ' 2 commits exist only in this worktree. To keep them on a branch:\n' +
-          `   git -C ${quoteShellArg('/home/user/.kimi-code/worktrees/wd_repo_abc/fix-login')} switch -c <branch-name>\n`,
+          `   git -C ${quoteShellArg('/home/user/.ohippo/worktrees/wd_repo_abc/fix-login')} switch -c <branch-name>\n`,
         'stdout: Bye!\n',
         'stderr:\n To resume this session: kimi -r ses-1\n',
       ]);
@@ -885,7 +885,7 @@ describe('runShell', () => {
     expect(mocks.detectTerminalTheme).toHaveBeenCalledOnce();
     const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
-      startupNotice: 'Invalid TUI config in ~/.kimi-code/tui.toml; using defaults.',
+      startupNotice: 'Invalid TUI config in ~/.ohippo/tui.toml; using defaults.',
       tuiConfig: {
         theme: 'auto',
         editorCommand: 'vim',
@@ -981,7 +981,7 @@ describe('runShell', () => {
     const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
       animationFrameRate: undefined,
-      startupNotice: 'Invalid TUI config in ~/.kimi-code/tui.toml; using defaults.\n' +
+      startupNotice: 'Invalid TUI config in ~/.ohippo/tui.toml; using defaults.\n' +
         'Ignored KIMI_CODE_TUI_ANIMATION_FPS="fast": expected a whole number from 1 to 60.',
     });
   });
@@ -1276,7 +1276,7 @@ describe('runShell', () => {
     });
     mocks.detectPendingMigration.mockResolvedValue({ totalSessions: 1 });
     mocks.harnessGetConfig.mockRejectedValue(
-      new Error('Invalid configuration in ~/.kimi-code/config.toml'),
+      new Error('Invalid configuration in ~/.ohippo/config.toml'),
     );
 
     await expect(

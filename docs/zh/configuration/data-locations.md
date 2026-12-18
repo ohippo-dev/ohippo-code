@@ -1,14 +1,14 @@
 # 数据路径
 
-Kimi Code CLI 把配置文件、会话历史、登录凭据、诊断日志等运行时数据集中存放在 `~/.kimi-code/` 下。本页帮你搞清楚每类数据在哪里、用来做什么，以及需要时怎么清理或搬迁。
+Kimi Code CLI 把配置文件、会话历史、登录凭据、诊断日志等运行时数据集中存放在 `~/.ohippo/` 下。本页帮你搞清楚每类数据在哪里、用来做什么，以及需要时怎么清理或搬迁。
 
 ## 数据根目录
 
-默认数据根是 `~/.kimi-code/`，在不同平台的实际路径：
+默认数据根是 `~/.ohippo/`，在不同平台的实际路径：
 
-- macOS：`/Users/<name>/.kimi-code`
-- Linux：`/home/<name>/.kimi-code`
-- Windows：`C:\Users\<name>\.kimi-code`
+- macOS：`/Users/<name>/.ohippo`
+- Linux：`/home/<name>/.ohippo`
+- Windows：`C:\Users\<name>\.ohippo`
 
 如果你需要把数据目录挪到别处（比如用多个独立环境隔离不同项目的配置），设置 `KIMI_CODE_HOME` 即可：
 
@@ -26,7 +26,7 @@ export KIMI_CODE_HOME="$HOME/.config/kimi-code"
 ## 目录结构
 
 ```
-$KIMI_CODE_HOME  （默认 ~/.kimi-code）
+$KIMI_CODE_HOME  （默认 ~/.ohippo）
 ├── config.toml             # 用户配置
 ├── tui.toml                # 终端界面偏好（含自动更新开关）
 ├── AGENTS.md               # 全局 Kimi 专属 Agent 指令（可选）
@@ -68,7 +68,7 @@ $KIMI_CODE_HOME  （默认 ~/.kimi-code）
 - **`config.toml`**：主运行时配置，存放供应商、模型、循环控制等用户级设置。详见[配置文件](./config-files.md)。
 - **`tui.toml`**：终端界面客户端偏好，包括自动更新开关 `[upgrade].auto_install`（默认开启）。可在 `/settings` 关闭，或手动设为 `auto_install = false`。
 - **`AGENTS.md`**：全局 Kimi 专属 Agent 指令。该文件会随 `KIMI_CODE_HOME` 移动；跨工具通用指令仍可放在 `~/.agents/AGENTS.md`。
-- **`mcp.json`**：用户级 MCP server 声明，启动时与项目内的 `.kimi-code/mcp.json` 合并加载。详见 [MCP](../customization/mcp.md)。
+- **`mcp.json`**：用户级 MCP server 声明，启动时与项目内的 `.ohippo/mcp.json` 合并加载。详见 [MCP](../customization/mcp.md)。
 - **`skills/`**：Kimi 专属用户级 Skills。该目录会随 `KIMI_CODE_HOME` 移动；跨工具通用 Skills 仍可放在 `~/.agents/skills/`。详见 [Agent Skills](../customization/skills.md)。
 - **`plugins/installed.json`**：记录已安装的 plugin、每个 plugin 的启用状态，以及通过 `/plugins` 或 `/plugins mcp disable|enable` 修改的 MCP server 能力状态。本地路径和 zip URL 安装的文件会复制到 `plugins/managed/<id>/`。详见 [Plugins](../customization/plugins.md)。
 - **`credentials/`**：OAuth 凭据目录，权限 `0o700`（目录）/ `0o600`（文件），仅当前用户可读写。托管供应商凭据存为 `credentials/<name>.json`，MCP server 凭据存在 `credentials/mcp/` 子目录下。凭据写入使用原子流程（tmp → fsync → rename）防止写损。
@@ -110,23 +110,23 @@ $KIMI_CODE_HOME  （默认 ~/.kimi-code）
 
 ## 清理数据
 
-删除数据根目录（`~/.kimi-code/` 或 `KIMI_CODE_HOME` 指定路径）可清除所有运行时数据。只需清理部分内容时：
+删除数据根目录（`~/.ohippo/` 或 `KIMI_CODE_HOME` 指定路径）可清除所有运行时数据。只需清理部分内容时：
 
 | 需求 | 操作 |
 | --- | --- |
-| 重置配置 | 删除 `~/.kimi-code/config.toml` |
-| 重置终端界面偏好 | 删除 `~/.kimi-code/tui.toml` |
-| 清理所有会话 | 删除 `~/.kimi-code/sessions/`、`session_index.jsonl` 和 `database/` |
-| 清理诊断日志 | 删除 `~/.kimi-code/logs/` |
-| 清理输入历史 | 删除 `~/.kimi-code/user-history/` |
-| 重置更新状态 | 删除 `~/.kimi-code/updates/latest.json` |
-| 强制重新下载托管 `rg` 和 `fd` | 删除 `~/.kimi-code/bin/` |
+| 重置配置 | 删除 `~/.ohippo/config.toml` |
+| 重置终端界面偏好 | 删除 `~/.ohippo/tui.toml` |
+| 清理所有会话 | 删除 `~/.ohippo/sessions/`、`session_index.jsonl` 和 `database/` |
+| 清理诊断日志 | 删除 `~/.ohippo/logs/` |
+| 清理输入历史 | 删除 `~/.ohippo/user-history/` |
+| 重置更新状态 | 删除 `~/.ohippo/updates/latest.json` |
+| 强制重新下载托管 `rg` 和 `fd` | 删除 `~/.ohippo/bin/` |
 | 清除供应商 OAuth 登录态 | 运行 `/logout`，或删除对应的 `credentials/<name>.json` |
 | 清除 MCP server OAuth 登录态 | 删除 `credentials/mcp/`（`/logout` 不会清理 MCP 凭据） |
-| 移除用户级 MCP 声明 | 删除 `$KIMI_CODE_HOME/mcp.json`（默认为 `~/.kimi-code/mcp.json`） |
-| 清理全局 Kimi 专属 Agent 指令 | 删除 `$KIMI_CODE_HOME/AGENTS.md`（默认为 `~/.kimi-code/AGENTS.md`） |
+| 移除用户级 MCP 声明 | 删除 `$KIMI_CODE_HOME/mcp.json`（默认为 `~/.ohippo/mcp.json`） |
+| 清理全局 Kimi 专属 Agent 指令 | 删除 `$KIMI_CODE_HOME/AGENTS.md`（默认为 `~/.ohippo/AGENTS.md`） |
 | 清理 plugin 安装记录 | 删除 `$KIMI_CODE_HOME/plugins/`（本地 plugin 源码不受影响） |
-| 清空 Kimi 专属用户级 Skills | 删除 `$KIMI_CODE_HOME/skills/`（默认为 `~/.kimi-code/skills/`） |
+| 清空 Kimi 专属用户级 Skills | 删除 `$KIMI_CODE_HOME/skills/`（默认为 `~/.ohippo/skills/`） |
 
 ## 下一步
 

@@ -508,7 +508,7 @@ describe('server-v2 session worktrees', () => {
     const { root, workspaceId } = await project(`held-${source}-skill`);
     const skillDir =
       source === 'project'
-        ? join(root, '.kimi-code', 'skills', 'held-skill')
+        ? join(root, '.ohippo', 'skills', 'held-skill')
         : join(root, 'custom-skills', 'held-skill');
     await mkdir(skillDir, { recursive: true });
     await writeFile(join(skillDir, 'SKILL.md'), '---\nname: held-skill\ndescription: held skill\n---\n\nSay hi.\n');
@@ -542,7 +542,7 @@ describe('server-v2 session worktrees', () => {
 
   it('finds a repository skill named by its path in the main checkout once the session runs in the worktree', async () => {
     const { root, workspaceId } = await project('repo-skill-after-setup');
-    const skillDir = join(root, '.kimi-code', 'skills', 'late-skill');
+    const skillDir = join(root, '.ohippo', 'skills', 'late-skill');
     await mkdir(skillDir, { recursive: true });
     await writeFile(join(skillDir, 'SKILL.md'), '---\nname: late-skill\ndescription: late skill\n---\n\nSay hi.\n');
     gitOutput(root, 'add', '.');

@@ -6,7 +6,7 @@
 kimi acp
 ```
 
-启动后命令不会打印任何 banner，立刻等待 ACP 客户端在 stdin 上发出 `initialize` 请求。日志会写到标准错误（以及 `~/.kimi-code/logs/` 下的诊断日志），所以 ACP 通道本身保持干净。
+启动后命令不会打印任何 banner，立刻等待 ACP 客户端在 stdin 上发出 `initialize` 请求。日志会写到标准错误（以及 `~/.ohippo/logs/` 下的诊断日志），所以 ACP 通道本身保持干净。
 
 客户端关闭 stdin 时命令退出。收到 `SIGINT`、`SIGTERM` 或 `SIGHUP` 时，命令会关闭会话以及它拉起的 MCP 服务和命令，然后以 `128` 加信号编号的退出码退出（例如 `SIGTERM` 为 `143`），最多等 8 秒。再收到一次信号会立即退出，这些进程同样会被结束。
 

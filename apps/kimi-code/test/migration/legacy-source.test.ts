@@ -50,7 +50,7 @@ describe('sameLegacyPath', () => {
     const platform = Object.getOwnPropertyDescriptor(process, 'platform')!;
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
     try {
-      expect(sameLegacyPath('C:\\Users\\Example\\.kimi-code', 'c:\\users\\example\\.kimi-code')).toBe(true);
+      expect(sameLegacyPath('C:\\Users\\Example\\.ohippo', 'c:\\users\\example\\.ohippo')).toBe(true);
     } finally {
       Object.defineProperty(process, 'platform', platform);
     }

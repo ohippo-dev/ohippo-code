@@ -34,7 +34,7 @@ For richer session workflows -- such as bidirectional session handoff (`HandOff`
 
 1. **Resolve the local KAP server `ORIGIN` and `TOKEN`**:
    - **Attach to a running Desktop or `kimi web` instance first** (so new or updated sessions appear live in the user's open window without manual refresh):
-     - Set `KIMI_HOME="${KIMI_CODE_HOME:-$HOME/.kimi-code}"` and `TOKEN="$(tr -d '[:space:]' < "$KIMI_HOME/server.token")"`.
+     - Set `KIMI_HOME="${KIMI_CODE_HOME:-$HOME/.ohippo}"` and `TOKEN="$(tr -d '[:space:]' < "$KIMI_HOME/server.token")"`.
      - Sort `"$KIMI_HOME"/server/instances/*.json` deterministically -- `product == "kimi-code-desktop"` first, then newest `started_at` (do **not** iterate `*.json` in raw ULID filename order, which picks the oldest instance first):
        ```sh
        jq -rs 'map(select((.port // 0) > 0)) | sort_by((if .product == "kimi-code-desktop" then 0 else 1 end), -(.started_at // 0)) | .[] | "\(.pid)\t\(.host)\t\(.port)"' "$KIMI_HOME"/server/instances/*.json

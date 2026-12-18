@@ -2255,7 +2255,7 @@ describe('WorkspaceFsService.suggest', () => {
       const fetchMock = vi.fn().mockResolvedValue(archiveResponse(archive));
       vi.stubGlobal('fetch', fetchMock);
 
-      const remoteBin = '/home/target/.kimi-code/bin/fd';
+      const remoteBin = '/home/target/.ohippo/bin/fd';
       let installed = false;
       let fdSearches = 0;
       const writeBytes = vi.fn(async (_path: string, _data: Uint8Array) => {});
@@ -2399,7 +2399,7 @@ describe('WorkspaceFsService.suggest', () => {
       });
       vi.stubGlobal('fetch', fetchMock);
 
-      const remoteBin = '/home/target/.kimi-code/bin/fd';
+      const remoteBin = '/home/target/.ohippo/bin/fd';
       let installed = false;
       let chmodCalls = 0;
       let versionProbes = 0;
@@ -2522,7 +2522,7 @@ describe('WorkspaceFsService.suggest', () => {
       });
       vi.stubGlobal('fetch', fetchMock);
 
-      const remoteBin = '/home/target/.kimi-code/bin/fd';
+      const remoteBin = '/home/target/.ohippo/bin/fd';
       let installed = false;
       const runner = fakeRunner((args) => {
         if (args[0] === 'chmod' || args[0] === '/system/bin/chmod') return { stdout: '', exitCode: 0 };

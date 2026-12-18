@@ -30,7 +30,7 @@ import { sessionsStore } from '../src/stores/sessions';
 
 const APP_WORKSPACE = 'wd_app_0123456789ab';
 const API_WORKSPACE = 'wd_api_0123456789ab';
-const HOME = '/home/me/.kimi-code';
+const HOME = '/home/me/.ohippo';
 
 function session(id: string, overrides: Partial<AppSession> = {}): AppSession {
   return {
@@ -148,7 +148,7 @@ describe('session mentions lab switch', () => {
       ],
       backend: 'v2' as const,
       webTitle: 'Kimi',
-      homeDir: '/home/me/.kimi-code',
+      homeDir: '/home/me/.ohippo',
     }));
     initClientApi(createFakeKimiWebApi({ listSessions, setConfig, getMeta } as never));
     setKimiClientDeps({ t: (key) => key });
@@ -183,8 +183,8 @@ describe('session mentions lab switch', () => {
 
 describe('sessionLogPath', () => {
   it('points at the main agent event log under the Kimi Code home', () => {
-    expect(sessionLogPath('/home/me/.kimi-code/', APP_WORKSPACE, 'session_1')).toBe(logPath(APP_WORKSPACE, 'session_1'));
-    expect(sessionLogPath('C:\\Users\\me\\.kimi-code', APP_WORKSPACE, 'session_1')).toBe(`C:/Users/me/.kimi-code/sessions/${APP_WORKSPACE}/session_1/agents/main/wire.jsonl`);
+    expect(sessionLogPath('/home/me/.ohippo/', APP_WORKSPACE, 'session_1')).toBe(logPath(APP_WORKSPACE, 'session_1'));
+    expect(sessionLogPath('C:\\Users\\me\\.ohippo', APP_WORKSPACE, 'session_1')).toBe(`C:/Users/me/.ohippo/sessions/${APP_WORKSPACE}/session_1/agents/main/wire.jsonl`);
   });
 });
 

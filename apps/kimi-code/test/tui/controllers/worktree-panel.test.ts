@@ -11,7 +11,7 @@ const CTRL_X = '';
 
 function worktree(overrides: Partial<KimiWorktree> = {}): KimiWorktree {
   return {
-    path: '/home/me/.kimi-code/worktrees/wd_repo/feat-secret',
+    path: '/home/me/.ohippo/worktrees/wd_repo/feat-secret',
     name: 'feat-secret',
     head: 'abcdef1234567890',
     branch: 'kimi/feat-secret',
@@ -33,7 +33,7 @@ function listing(wt: KimiWorktree): WorktreeListing {
 
 function check(overrides: Partial<WorktreeRemovalCheck> = {}): WorktreeRemovalCheck {
   return {
-    path: '/home/me/.kimi-code/worktrees/wd_repo/feat-secret',
+    path: '/home/me/.ohippo/worktrees/wd_repo/feat-secret',
     missing: false,
     branch: 'kimi/feat-secret',
     uncommittedFiles: 2,

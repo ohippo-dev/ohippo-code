@@ -25,7 +25,7 @@ describe('connectWithGuidance', () => {
     const message = (error as Error).message;
     expect(message).toContain('was not found on ssh:dev-box');
     expect(message).toContain('Kimi Code release CDN');
-    expect(message).toContain('executor path (~/.kimi-code/bin/kimi)');
+    expect(message).toContain('executor path (~/.ohippo/bin/kimi)');
     expect(message).toContain('Then reconnect the environment.');
     expect(message).not.toContain('curl -fL');
     expect(message).not.toContain('/tmp/kimi-install');
@@ -70,11 +70,11 @@ describe('connectWithGuidance', () => {
       async () => {
         throw missingExecutorError();
       },
-      { launcher: { type: 'command', program: 'kubectl', args: ['exec', '-i', 'dev-pod', '--'], remoteBin: '/root/.kimi-code/bin/kimi' } },
+      { launcher: { type: 'command', program: 'kubectl', args: ['exec', '-i', 'dev-pod', '--'], remoteBin: '/root/.ohippo/bin/kimi' } },
     ).catch((error: unknown) => error);
     const message = (error as Error).message;
-    expect(message).toContain('was not found on command:kubectl (expected at /root/.kimi-code/bin/kimi)');
-    expect(message).toContain('executor path (/root/.kimi-code/bin/kimi)');
+    expect(message).toContain('was not found on command:kubectl (expected at /root/.ohippo/bin/kimi)');
+    expect(message).toContain('executor path (/root/.ohippo/bin/kimi)');
   });
 
   it('points a command launcher that invokes exec-server itself at its own command', async () => {

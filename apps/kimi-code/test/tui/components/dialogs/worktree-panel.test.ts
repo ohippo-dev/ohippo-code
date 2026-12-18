@@ -26,7 +26,7 @@ const CTRL_N = '\u000E';
 const CTRL_X = '\u0018';
 const BACKSPACE = '\u007F';
 
-const ROOT = '/home/me/.kimi-code/worktrees/wd_repo';
+const ROOT = '/home/me/.ohippo/worktrees/wd_repo';
 const APC = /\u001B_[^\u0007]*\u0007/g;
 
 function mouse(overrides: Partial<TuiMouseEvent> & Pick<TuiMouseEvent, 'type' | 'x' | 'y'>): TuiMouseEvent {
@@ -170,7 +170,7 @@ describe('WorktreePanelComponent', () => {
   it('starts on the current worktree, shows its path in the footer, and closes on Enter', () => {
     const { panel, handlers, text } = makePanel('fix-login');
     expect(text()).toMatch(/❯ fix-login\s+detached abc1234 ← current/);
-    expect(text().split('\n').at(-2)?.trimEnd()).toBe(' ~/.kimi-code/worktrees/wd_repo/fix-login');
+    expect(text().split('\n').at(-2)?.trimEnd()).toBe(' ~/.ohippo/worktrees/wd_repo/fix-login');
 
     panel.handleInput(ENTER);
 
@@ -181,7 +181,7 @@ describe('WorktreePanelComponent', () => {
   it('opens another checkout on Enter and updates the footer path as selection moves', () => {
     const { panel, handlers, text } = makePanel();
     panel.handleInput(DOWN);
-    expect(text().split('\n').at(-2)?.trimEnd()).toBe(' ~/.kimi-code/worktrees/wd_repo/fix-login');
+    expect(text().split('\n').at(-2)?.trimEnd()).toBe(' ~/.ohippo/worktrees/wd_repo/fix-login');
     panel.handleInput(ENTER);
 
     expect(handlers.onOpen).toHaveBeenCalledWith(
@@ -605,7 +605,7 @@ describe('createWorktreeDeletePrompt', () => {
     );
 
     expect(text).toContain(' Delete worktree fix-login?');
-    expect(text).toContain('~/.kimi-code/worktrees/wd_repo/fix-login');
+    expect(text).toContain('~/.ohippo/worktrees/wd_repo/fix-login');
     expect(text).toContain('3 uncommitted files will be lost.');
     expect(text).toContain('2 commits exist only in this worktree.');
     expect(text).toContain('1 earlier session worked here. Their conversation history stays available.');

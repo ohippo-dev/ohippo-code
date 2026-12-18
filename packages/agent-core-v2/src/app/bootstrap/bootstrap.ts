@@ -174,7 +174,7 @@ export function resolveKimiHome(
   env: NodeJS.ProcessEnv = process.env,
   osHomeDir: string = homedir(),
 ): string {
-  return homeDir ?? env['KIMI_CODE_HOME'] ?? join(osHomeDir, '.kimi-code');
+  return homeDir ?? env['KIMI_CODE_HOME'] ?? join(osHomeDir, '.ohippo');
 }
 
 export function resolveConfigPath(input: {

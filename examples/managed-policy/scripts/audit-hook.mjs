@@ -15,7 +15,7 @@ try {
   payload = { raw };
 }
 
-const home = process.env.KIMI_CODE_HOME || join(homedir(), '.kimi-code');
+const home = process.env.KIMI_CODE_HOME || join(homedir(), '.ohippo');
 mkdirSync(home, { recursive: true });
 const record = {
   ts: new Date().toISOString(),

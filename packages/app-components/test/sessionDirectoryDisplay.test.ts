@@ -46,7 +46,7 @@ describe('sessionWorktreeDisplay', () => {
 
 describe('shortenHomePath', () => {
   it.each<[string, string, string | null, string]>([
-    ['the known home directory', '/Users/me/.kimi-code/worktrees/a', '/Users/me', '~/.kimi-code/worktrees/a'],
+    ['the known home directory', '/Users/me/.ohippo/worktrees/a', '/Users/me', '~/.ohippo/worktrees/a'],
     ['home itself, ignoring a trailing slash', '/Users/me', '/Users/me/', '~'],
     ['a conventional home directory when home is unknown', '/home/dev/project', null, '~/project'],
   ])('abbreviates %s', (_label, path, home, expected) => {

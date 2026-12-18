@@ -63,7 +63,7 @@ describe('resolveBootstrapOptions', () => {
     ).toBe('/c');
     expect(
       resolveBootstrapOptions({ osHomeDir: '/b', env: {}, clientIdentity: stubClientIdentity }).homeDir,
-    ).toBe('/b/.kimi-code');
+    ).toBe('/b/.ohippo');
   });
 
   it('passes through an explicit clientIdentity', () => {

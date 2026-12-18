@@ -126,7 +126,7 @@ describe('ProgramMcpSets', () => {
 
   const userFile = () => join(homeDir, 'mcp.json');
   const checkoutFile = (dir: string) => join(dir, '.mcp.json');
-  const workDirFile = (dir: string) => join(dir, '.kimi-code', 'mcp.json');
+  const workDirFile = (dir: string) => join(dir, '.ohippo', 'mcp.json');
 
   function createSets(overrides: Partial<ProgramDependencies> = {}): ProgramMcpSets {
     const environment = Object.assign(

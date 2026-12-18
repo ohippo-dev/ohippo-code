@@ -124,7 +124,7 @@ describe('ProgramMcp', () => {
   }
 
   async function writeServers(servers: Record<string, McpServerConfig>): Promise<void> {
-    const file = join(primary, '.kimi-code', 'mcp.json');
+    const file = join(primary, '.ohippo', 'mcp.json');
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, JSON.stringify({ mcpServers: servers }), 'utf8');
   }

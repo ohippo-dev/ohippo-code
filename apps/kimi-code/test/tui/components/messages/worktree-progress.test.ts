@@ -8,7 +8,7 @@ import {
 } from '#/tui/components/messages/worktree-progress';
 import { BRAILLE_SPINNER_FRAMES } from '#/tui/constant/rendering';
 
-const PATH = '/home/me/.kimi-code/worktrees/wd_repo/fix-login';
+const PATH = '/home/me/.ohippo/worktrees/wd_repo/fix-login';
 const HEAD = 'abcdef1234567890';
 
 function rendered(progress: WorktreeProgress, width = 120): string {
@@ -53,7 +53,7 @@ describe('WorktreeProgressComponent', () => {
         '',
         '● Creating worktree fix-login',
         '  ✓ Checked ~/code/repo',
-        '  ✓ Created ~/.kimi-code/worktrees/wd_repo/fix-login  detached at abcdef1',
+        '  ✓ Created ~/.ohippo/worktrees/wd_repo/fix-login  detached at abcdef1',
         `  ${BRAILLE_SPINNER_FRAMES[0]!} Copying files from .worktreeinclude`,
       ].join('\n'),
     );
@@ -72,7 +72,7 @@ describe('WorktreeProgressComponent', () => {
         '',
         '● Creating worktree fix-login',
         '  ✓ Checked ~/code/repo',
-        '  ✓ Created ~/.kimi-code/worktrees/wd_repo/fix-login  detached at abcdef1',
+        '  ✓ Created ~/.ohippo/worktrees/wd_repo/fix-login  detached at abcdef1',
         '  ✓ Copied 5 files from .worktreeinclude  .env, apps/web/.env.local, b +2 more',
       ].join('\n'),
     );
@@ -108,7 +108,7 @@ describe('WorktreeProgressComponent', () => {
       [
         '',
         '● Creating worktree fix-login',
-        "  ✗ Couldn't create ~/.kimi-code/worktrees/wd_repo/fix-login",
+        "  ✗ Couldn't create ~/.ohippo/worktrees/wd_repo/fix-login",
         ...output.slice(2).map((line) => `    ${line}`),
       ].join('\n'),
     );

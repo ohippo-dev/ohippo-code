@@ -87,16 +87,16 @@ Positional arguments support single and double quoting, so in `/skill:commit "fi
 Kimi Code CLI scans four tiers by scope; more specific scopes take higher priority: **Project > User > Extra > Built-in**
 
 **User level** (applies to all projects):
-- `$KIMI_CODE_HOME/skills/` (default: `~/.kimi-code/skills/`)
+- `$KIMI_CODE_HOME/skills/` (default: `~/.ohippo/skills/`)
 - `~/.agents/skills/`
 
 The Kimi-specific user Skill directory moves with `KIMI_CODE_HOME`, so isolated data roots also get isolated Kimi-specific Skills. The generic `~/.agents/skills/` directory stays under the real OS home so it can be shared across tools.
 
 **Project level** (project root = the nearest directory containing `.git`, searching upward from the working directory):
-- `.kimi-code/skills/`
+- `.ohippo/skills/`
 - `.agents/skills/`
 
-For a workspace with multiple configured source directories, Kimi Code CLI discovers project-level Skills for every source directory using the project-root rules above and merges them into one Skill catalog. A source directory inside a Git repository also resolves to that repository's root, so the subdirectory's own `.kimi-code/skills/` or `.agents/skills/` is not read. Same-name Skills remain available as separate variants. An unqualified Skill name still resolves to the primary directory first, then to additional directories in workspace order; menus label each project Skill with only the final path segment of its source directory, even when the workspace has a single source directory, so you can select a specific variant. Skills without a workspace directory show a global source label, while built-in Skills show a built-in label at the right edge. In slash completion, ordinary commands appear first, followed by all Skills under a single "Skills" heading. Before you type a name, the Skills are grouped by source (project, then global, plugin, and built-in) and sorted alphabetically within each group; project Skills from several source directories list the directory containing the current working directory first, then the other directories by name. Once you type, results are ranked by match instead. Skill changes in any source directory automatically reload the catalog. Session-only additional directories are excluded; remember a directory in the workspace to include its Skills.
+For a workspace with multiple configured source directories, Kimi Code CLI discovers project-level Skills for every source directory using the project-root rules above and merges them into one Skill catalog. A source directory inside a Git repository also resolves to that repository's root, so the subdirectory's own `.ohippo/skills/` or `.agents/skills/` is not read. Same-name Skills remain available as separate variants. An unqualified Skill name still resolves to the primary directory first, then to additional directories in workspace order; menus label each project Skill with only the final path segment of its source directory, even when the workspace has a single source directory, so you can select a specific variant. Skills without a workspace directory show a global source label, while built-in Skills show a built-in label at the right edge. In slash completion, ordinary commands appear first, followed by all Skills under a single "Skills" heading. Before you type a name, the Skills are grouped by source (project, then global, plugin, and built-in) and sorted alphabetically within each group; project Skills from several source directories list the directory containing the current working directory first, then the other directories by name. Once you type, results are ranked by match instead. Skill changes in any source directory automatically reload the catalog. Session-only additional directories are excluded; remember a directory in the workspace to include its Skills.
 
 **Extra directories**: Declared via `extra_skill_dirs` at the top level of `config.toml`:
 
@@ -126,7 +126,7 @@ The model can also invoke a Skill automatically based on `description` and `when
 Choose between two approaches depending on whether you want to keep manual invocation:
 
 - **Block automatic model invocation only**: set `disableModelInvocation: true` in the `SKILL.md` frontmatter. The model will no longer invoke the Skill on its own, but you can still invoke it manually with `/skill:<name>`.
-- **Disable completely**: add an entry under [`[[skills.config]]`](../configuration/config-files.md#skills) in `~/.kimi-code/config.toml` with `enabled = false`, matching by name or absolute path. Disabled Skills are hidden from the model context, slash completion, and client Skill lists, and both manual and API invocations fail with `Skill "<name>" is disabled`. This leaves `SKILL.md` untouched, which is useful for turning off a built-in Skill or a Skill from a shared repository; set `enabled = true` or remove the entry to re-enable it.
+- **Disable completely**: add an entry under [`[[skills.config]]`](../configuration/config-files.md#skills) in `~/.ohippo/config.toml` with `enabled = false`, matching by name or absolute path. Disabled Skills are hidden from the model context, slash completion, and client Skill lists, and both manual and API invocations fail with `Skill "<name>" is disabled`. This leaves `SKILL.md` untouched, which is useful for turning off a built-in Skill or a Skill from a shared repository; set `enabled = true` or remove the entry to re-enable it.
 
 ## Complete Example
 
@@ -156,7 +156,7 @@ Please review the PR the user specified: $pr_ref
    - Noteworthy positives
 ```
 
-Save this as `$KIMI_CODE_HOME/skills/review-pr/SKILL.md` (or `~/.kimi-code/skills/review-pr/SKILL.md` when `KIMI_CODE_HOME` is unset), place the checklist at `references/checklist.md` in the same directory, and after starting a new session you can invoke it with `/skill:review-pr #1234`, where `#1234` is expanded into `$pr_ref`.
+Save this as `$KIMI_CODE_HOME/skills/review-pr/SKILL.md` (or `~/.ohippo/skills/review-pr/SKILL.md` when `KIMI_CODE_HOME` is unset), place the checklist at `references/checklist.md` in the same directory, and after starting a new session you can invoke it with `/skill:review-pr #1234`, where `#1234` is expanded into `$pr_ref`.
 
 ## Next steps
 

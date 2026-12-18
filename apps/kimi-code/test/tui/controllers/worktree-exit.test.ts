@@ -17,7 +17,7 @@ const ESC = '\u001B';
 const CTRL_C = '\u0003';
 const CTRL_D = '\u0004';
 
-const WORKTREE = '/home/me/.kimi-code/worktrees/wd_repo/fix-login';
+const WORKTREE = '/home/me/.ohippo/worktrees/wd_repo/fix-login';
 
 function check(overrides: Partial<WorktreeRemovalCheck> = {}): WorktreeRemovalCheck {
   return {
@@ -194,7 +194,7 @@ describe('WorktreeExitController', () => {
     expect(host.harness.removeWorktree).not.toHaveBeenCalled();
     expect(host.stop).toHaveBeenCalledOnce();
     expect(formatWorktreeExit(controller.outcome!)).toEqual([
-      'Kept worktree fix-login at ~/.kimi-code/worktrees/wd_repo/fix-login (detached HEAD).',
+      'Kept worktree fix-login at ~/.ohippo/worktrees/wd_repo/fix-login (detached HEAD).',
       '2 commits exist only in this worktree. To keep them on a branch:',
       `  git -C ${quoteShellArg(WORKTREE)} switch -c <branch-name>`,
     ]);
@@ -213,7 +213,7 @@ describe('WorktreeExitController', () => {
   it('shell-quotes the full path in the retained-worktree git command when home has spaces or quotes', () => {
     vi.stubEnv('HOME', "/Users/Example User's");
     vi.stubEnv('USERPROFILE', "/Users/Example User's");
-    const spacedPath = "/Users/Example User's/.kimi-code/worktrees/wd_repo/fix-login";
+    const spacedPath = "/Users/Example User's/.ohippo/worktrees/wd_repo/fix-login";
     expect(
       formatWorktreeExit({
         kind: 'kept',
@@ -224,7 +224,7 @@ describe('WorktreeExitController', () => {
         uncommittedFiles: 0,
       }),
     ).toEqual([
-      'Kept worktree fix-login at ~/.kimi-code/worktrees/wd_repo/fix-login (detached HEAD).',
+      'Kept worktree fix-login at ~/.ohippo/worktrees/wd_repo/fix-login (detached HEAD).',
       '1 commit exists only in this worktree. To keep it on a branch:',
       `  git -C ${quoteShellArg(spacedPath)} switch -c <branch-name>`,
     ]);
@@ -349,7 +349,7 @@ describe('WorktreeExitController', () => {
     expect(events).toEqual(['closeSession', 'harnessClose']);
     expect(controller.outcome?.kind).toBe('delete-failed');
     expect(formatWorktreeExit(controller.outcome!)).toEqual([
-      "Couldn't delete worktree fix-login and branch feat (~/.kimi-code/worktrees/wd_repo/fix-login): Could not delete branch feat.",
+      "Couldn't delete worktree fix-login and branch feat (~/.ohippo/worktrees/wd_repo/fix-login): Could not delete branch feat.",
     ]);
     expect(host.track).toHaveBeenCalledWith('worktree_remove_finished', {
       trigger: 'cli_exit',

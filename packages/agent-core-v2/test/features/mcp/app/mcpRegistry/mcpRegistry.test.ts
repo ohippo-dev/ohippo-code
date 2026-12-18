@@ -193,7 +193,7 @@ describe('McpRegistryService', () => {
           repoOnly: { command: 'repo-only' },
         },
       });
-      await writeJson(join(sub, '.kimi-code', 'mcp.json'), {
+      await writeJson(join(sub, '.ohippo', 'mcp.json'), {
         mcpServers: { localOnly: { command: 'local-only' } },
       });
 
@@ -226,7 +226,7 @@ describe('McpRegistryService', () => {
       });
       expect(byName.get('localOnly')).toMatchObject({
         mutable: false,
-        origin: join(sub, '.kimi-code', 'mcp.json'),
+        origin: join(sub, '.ohippo', 'mcp.json'),
       });
     });
 
@@ -239,7 +239,7 @@ describe('McpRegistryService', () => {
       await writeJson(join(project, '.mcp.json'), {
         mcpServers: { repoOnly: { command: 'repo-only' } },
       });
-      await writeJson(join(sub, '.kimi-code', 'mcp.json'), {
+      await writeJson(join(sub, '.ohippo', 'mcp.json'), {
         mcpServers: { localOnly: { command: 'local-only' } },
       });
       pluginEntries = [
@@ -273,7 +273,7 @@ describe('McpRegistryService', () => {
       await writeJson(join(project, '.mcp.json'), {
         mcpServers: { repoOnly: { command: 'repo-only' } },
       });
-      await writeJson(join(sub, '.kimi-code', 'mcp.json'), {
+      await writeJson(join(sub, '.ohippo', 'mcp.json'), {
         mcpServers: { localOnly: { command: 'local-only' } },
       });
       trusted = false;
@@ -306,7 +306,7 @@ describe('McpRegistryService', () => {
       await writeJson(join(project, '.mcp.json'), {
         mcpServers: { projectOnly: { command: 'project-only' } },
       });
-      await writeJson(join(sub, '.kimi-code', 'mcp.json'), {
+      await writeJson(join(sub, '.ohippo', 'mcp.json'), {
         mcpServers: { localOnly: { command: 'local-only' } },
       });
       trustedKey = sub;
@@ -327,10 +327,10 @@ describe('McpRegistryService', () => {
         const sub = join(main, 'pkg');
         const worktreeSub = join(worktree, 'pkg');
         await writeJson(join(main, '.mcp.json'), { mcpServers: { mainOnly: { command: 'main-only' } } });
-        await writeJson(join(main, '.kimi-code', 'mcp.json'), { mcpServers: { homeOnly: { command: 'home-only' } } });
-        await writeJson(join(sub, '.kimi-code', 'mcp.json'), { mcpServers: { subOnly: { command: 'sub-only' } } });
+        await writeJson(join(main, '.ohippo', 'mcp.json'), { mcpServers: { homeOnly: { command: 'home-only' } } });
+        await writeJson(join(sub, '.ohippo', 'mcp.json'), { mcpServers: { subOnly: { command: 'sub-only' } } });
         await writeJson(join(worktree, '.mcp.json'), { mcpServers: { worktreeOnly: { command: 'worktree-only' } } });
-        await writeJson(join(worktreeSub, '.kimi-code', 'mcp.json'), { mcpServers: { worktreeSubOnly: { command: 'sub-only' } } });
+        await writeJson(join(worktreeSub, '.ohippo', 'mcp.json'), { mcpServers: { worktreeSubOnly: { command: 'sub-only' } } });
         return { main, sub, worktree, worktreeSub };
       }
 

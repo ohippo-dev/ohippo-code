@@ -21,7 +21,7 @@ describe('paths', () => {
   });
 
   it('skipMarker is under target', () => {
-    expect(paths.skipMarker('/y/.kimi-code')).toBe(join('/y/.kimi-code', '.skip-migration-from-kimi-cli'));
+    expect(paths.skipMarker('/y/.ohippo')).toBe(join('/y/.ohippo', '.skip-migration-from-kimi-cli'));
   });
 
   it('migrationReportFile is under target', () => {

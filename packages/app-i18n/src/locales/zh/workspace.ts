@@ -90,7 +90,7 @@ export default {
     localDevice: '本机',
     manageHosts: '管理 SSH 主机',
     importProjectConfig: '从主目录导入配置',
-    importProjectConfigTooltip: '从主目录的 .kimi-code/local.toml 导入已有额外目录',
+    importProjectConfigTooltip: '从主目录的 .ohippo/local.toml 导入已有额外目录',
     importProjectConfigEmpty: '该项目 local.toml 中没有可导入的目录',
     importProjectConfigFailed: '读取项目配置失败',
     pickFailed: '目录选择失败，请重试',

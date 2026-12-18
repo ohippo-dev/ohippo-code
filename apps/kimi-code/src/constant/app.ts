@@ -2,9 +2,9 @@ import { ErrorCodes, type ClientKind, type HostUiCapability } from '@moonshot-ai
 
 import { currentKimiManagedRuntimeAuth, currentKimiProfile } from '#/utils/region';
 
-export const PRODUCT_NAME = 'Kimi Code';
-export const CLI_COMMAND_NAME = 'kimi';
-export const PROCESS_NAME = 'kimi-code';
+export const PRODUCT_NAME = 'Ohippo';
+export const CLI_COMMAND_NAME = 'ohippo';
+export const PROCESS_NAME = 'ohippo';
 
 export const CLI_USER_AGENT_PRODUCT = 'kimi-code-cli';
 export const CLI_MSH_PLATFORM = 'kimi_code_cli';
@@ -25,7 +25,7 @@ export const HEADLESS_STDIO_DRAIN_TIMEOUT_MS = 10000;
 export const NPM_PACKAGE_NAME = '@moonshot-ai/kimi-code';
 
 export const KIMI_CODE_HOME_ENV = 'KIMI_CODE_HOME';
-export const KIMI_CODE_DATA_DIR_NAME = '.kimi-code';
+export const KIMI_CODE_DATA_DIR_NAME = '.ohippo';
 export const KIMI_CODE_CACHE_DIR_NAME = 'cache';
 export const KIMI_CODE_UPDATE_DIR_NAME = 'updates';
 export const KIMI_CODE_BIN_DIR_NAME = 'bin';

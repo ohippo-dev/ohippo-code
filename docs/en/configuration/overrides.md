@@ -21,7 +21,7 @@ Environment variables fall into three categories by function and cannot be colla
 For ordinary runtime parameters such as model alias, Plan mode, permission mode, and Skills directories, priority from highest to lowest is:
 
 1. **Command-line options** (`-m`, `--plan`, `--yolo`, etc.): apply only to the current startup
-2. **User config file** (`~/.kimi-code/config.toml`): stores long-term preferences
+2. **User config file** (`~/.ohippo/config.toml`): stores long-term preferences
 
 When an IT administrator deploys [organization-managed policy](./config-files.md#organization-managed-policy), values in the managed `config.toml` and constraints in `policy.toml` take precedence over both command-line options and the user config file.
 

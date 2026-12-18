@@ -195,9 +195,9 @@ describe('WorkspaceDirsService (registry source)', () => {
     await workspaces.update(implicit.id, { additionalDirs: [dirB] });
     const managedDir = mkdtempSync(join(tmpdir(), 'ws-dirs-managed-'));
     await workspaces.create({ root: dirA, additionalDirs: [managedDir], name: 'proj' });
-    await mkdir(join(dirA, '.kimi-code'), { recursive: true });
+    await mkdir(join(dirA, '.ohippo'), { recursive: true });
     await writeFile(
-      join(dirA, '.kimi-code', 'local.toml'),
+      join(dirA, '.ohippo', 'local.toml'),
       `[workspace]\nadditional_dir = ["${dirC.replaceAll('\\', '\\\\')}"]\n`,
       'utf8',
     );
@@ -219,9 +219,9 @@ describe('WorkspaceDirsService (registry source)', () => {
     await workspaces.update(project.id, { additionalDirs: [dirB] });
     const dirD = mkdtempSync(join(tmpdir(), 'ws-dirs-d-'));
     const writeLocalConfig = async (root: string, additionalDirs: readonly string[]) => {
-      await mkdir(join(root, '.kimi-code'), { recursive: true });
+      await mkdir(join(root, '.ohippo'), { recursive: true });
       const entries = additionalDirs.map((dir) => `"${dir.replaceAll('\\', '\\\\')}"`).join(', ');
-      await writeFile(join(root, '.kimi-code', 'local.toml'), `[workspace]\nadditional_dir = [${entries}]\n`, 'utf8');
+      await writeFile(join(root, '.ohippo', 'local.toml'), `[workspace]\nadditional_dir = [${entries}]\n`, 'utf8');
     };
     try {
       await writeLocalConfig(dirA, [dirC]);
@@ -258,9 +258,9 @@ describe('WorkspaceDirsService (registry source)', () => {
 
   it('ignores local.toml entirely for managed workspaces', async () => {
     const project = await workspaces.create({ root: dirA, additionalDirs: [dirB], name: 'proj' });
-    await mkdir(join(dirA, '.kimi-code'), { recursive: true });
+    await mkdir(join(dirA, '.ohippo'), { recursive: true });
     await writeFile(
-      join(dirA, '.kimi-code', 'local.toml'),
+      join(dirA, '.ohippo', 'local.toml'),
       `[workspace]\nadditional_dir = ["${dirC.replaceAll('\\', '\\\\')}"]\n`,
       'utf8',
     );
@@ -274,7 +274,7 @@ describe('WorkspaceDirsService (registry source)', () => {
       fired += 1;
     });
     await writeFile(
-      join(dirA, '.kimi-code', 'local.toml'),
+      join(dirA, '.ohippo', 'local.toml'),
       `[workspace]\nadditional_dir = ["${dirA.replaceAll('\\', '\\\\')}", "${dirC.replaceAll('\\', '\\\\')}"]\n`,
       'utf8',
     );
@@ -312,12 +312,12 @@ describe('WorkspaceDirsService (registry source)', () => {
     const result = await dirs.addDir({ path: dirB, persist: true });
     expect(result.persisted).toBe(true);
     expect(result.projectRoot).toBe(dirA);
-    expect(result.configPath).toBe(join(dirA, '.kimi-code', 'local.toml'));
+    expect(result.configPath).toBe(join(dirA, '.ohippo', 'local.toml'));
     expect(result.additionalDirs).toEqual([dirB]);
 
     const entry = await workspaces.get(project.id);
     expect(entry?.additionalDirs).toEqual([dirB]);
-    await expect(stat(join(dirA, '.kimi-code', 'local.toml'))).rejects.toThrow();
+    await expect(stat(join(dirA, '.ohippo', 'local.toml'))).rejects.toThrow();
 
     const again = await dirs.addDir({ path: dirB, persist: true });
     expect(again.additionalDirs).toEqual([dirB]);
@@ -421,7 +421,7 @@ describe('WorkspaceDirsService (registry source)', () => {
 
     expect(result.persisted).toBe(false);
     expect(result.projectRoot).toBe(dirA);
-    expect(result.configPath).toBe(join(dirA, '.kimi-code', 'local.toml'));
+    expect(result.configPath).toBe(join(dirA, '.ohippo', 'local.toml'));
     expect(result.additionalDirs).toEqual([dirB]);
     expect((await workspaces.get(project.id))?.additionalDirs).toEqual([]);
     expect(fired).toBe(1);
@@ -617,9 +617,9 @@ describe('WorkspaceDirsService (registry source)', () => {
     const project = await workspaces.resolveImplicit(dirA);
     const dirs = createDirs(dirA, encodeWorkDirKey(dirA));
     await dirs.ready;
-    await mkdir(join(dirA, '.kimi-code'), { recursive: true });
+    await mkdir(join(dirA, '.ohippo'), { recursive: true });
     await writeFile(
-      join(dirA, '.kimi-code', 'local.toml'),
+      join(dirA, '.ohippo', 'local.toml'),
       `[workspace]\nadditional_dir = ["${dirC.replaceAll('\\', '\\\\')}"]\n`,
       'utf8',
     );
@@ -696,9 +696,9 @@ describe('WorkspaceDirsService (registry source)', () => {
   });
 
   it('keeps an initial local config failure on ready without an unhandled watcher rejection', async () => {
-    await mkdir(join(dirA, '.kimi-code'), { recursive: true });
+    await mkdir(join(dirA, '.ohippo'), { recursive: true });
     await writeFile(
-      join(dirA, '.kimi-code', 'local.toml'),
+      join(dirA, '.ohippo', 'local.toml'),
       '[workspace]\nadditional_dir = ["missing"]\n',
       'utf8',
     );

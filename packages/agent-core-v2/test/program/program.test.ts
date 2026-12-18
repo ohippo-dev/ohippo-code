@@ -380,7 +380,7 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
   const remoteCwd = 'remoteCwd' in options ? options.remoteCwd : remoteRoot;
   const homeDir = join(base, 'home');
   const remoteHomeDir = join(base, 'remote-home');
-  const kimiHome = join(homeDir, '.kimi-code');
+  const kimiHome = join(homeDir, '.ohippo');
   await mkdir(localRoot, { recursive: true });
   await mkdir(remoteRoot, { recursive: true });
   await mkdir(remoteAltRoot, { recursive: true });
@@ -397,28 +397,28 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
     await mkdir(join(root, 'skills', name), { recursive: true });
     await writeFile(join(root, 'skills', name, 'SKILL.md'), `---\nname: ${name}\ndescription: ${name}\n---\nbody`);
   };
-  await writeSkill(join(localRoot, '.kimi-code'), 'local-skill');
-  await writeSkill(join(remoteRoot, '.kimi-code'), 'target-skill');
+  await writeSkill(join(localRoot, '.ohippo'), 'local-skill');
+  await writeSkill(join(remoteRoot, '.ohippo'), 'target-skill');
   await writeSkill(kimiHome, 'user-skill');
 
   const writeAgent = async (dir: string, name: string): Promise<void> => {
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, `${name}.md`), `---\nname: ${name}\ndescription: ${name}\n---\n\nYou are ${name}.\n`);
   };
-  await writeAgent(join(localRoot, '.kimi-code', 'agents'), 'local-agent');
-  await writeAgent(join(remoteRoot, '.kimi-code', 'agents'), 'target-agent');
-  await writeAgent(join(remoteAltRoot, '.kimi-code', 'agents'), 'alt-agent');
+  await writeAgent(join(localRoot, '.ohippo', 'agents'), 'local-agent');
+  await writeAgent(join(remoteRoot, '.ohippo', 'agents'), 'target-agent');
+  await writeAgent(join(remoteAltRoot, '.ohippo', 'agents'), 'alt-agent');
   await writeAgent(join(kimiHome, 'agents'), 'user-agent');
 
   await mkdir(join(localRoot, 'localextra'), { recursive: true });
   await mkdir(join(remoteRoot, 'targetextra'), { recursive: true });
   await mkdir(join(remoteAltRoot, 'altextra'), { recursive: true });
-  await mkdir(join(localRoot, '.kimi-code'), { recursive: true });
-  await mkdir(join(remoteRoot, '.kimi-code'), { recursive: true });
-  await mkdir(join(remoteAltRoot, '.kimi-code'), { recursive: true });
-  await writeFile(join(localRoot, '.kimi-code', 'local.toml'), '[workspace]\nadditional_dir = ["localextra"]\n');
-  await writeFile(join(remoteRoot, '.kimi-code', 'local.toml'), '[workspace]\nadditional_dir = ["targetextra"]\n');
-  await writeFile(join(remoteAltRoot, '.kimi-code', 'local.toml'), '[workspace]\nadditional_dir = ["altextra"]\n');
+  await mkdir(join(localRoot, '.ohippo'), { recursive: true });
+  await mkdir(join(remoteRoot, '.ohippo'), { recursive: true });
+  await mkdir(join(remoteAltRoot, '.ohippo'), { recursive: true });
+  await writeFile(join(localRoot, '.ohippo', 'local.toml'), '[workspace]\nadditional_dir = ["localextra"]\n');
+  await writeFile(join(remoteRoot, '.ohippo', 'local.toml'), '[workspace]\nadditional_dir = ["targetextra"]\n');
+  await writeFile(join(remoteAltRoot, '.ohippo', 'local.toml'), '[workspace]\nadditional_dir = ["altextra"]\n');
 
   const mcpJson = (name: string): string => JSON.stringify({ mcpServers: { [name]: { command: 'echo' } } });
   await writeFile(join(localRoot, '.mcp.json'), mcpJson('local-project-server'));
@@ -755,7 +755,7 @@ describe('Program local generation and remote workdirs', () => {
       await mkdir(join(fixture.remoteHomeDir, 'shared'), { recursive: true });
       await mkdir(join(fixture.homeDir, 'shared'), { recursive: true });
       await writeFile(
-        join(fixture.remoteRoot, '.kimi-code', 'local.toml'),
+        join(fixture.remoteRoot, '.ohippo', 'local.toml'),
         '[workspace]\nadditional_dir = ["~/shared"]\n',
       );
       const remote = await fixture.workdir(fixture.remoteRoot);
@@ -888,11 +888,11 @@ describe('Program local generation and remote workdirs', () => {
     const fixture = await localityFixture();
     try {
       const checkout = join(fixture.localRoot, 'worktrees', 'feature');
-      await mkdir(join(checkout, '.kimi-code'), { recursive: true });
+      await mkdir(join(checkout, '.ohippo'), { recursive: true });
       await writeFile(join(checkout, '.git'), `gitdir: ${join(fixture.localRoot, '.git', 'worktrees', 'feature')}\n`);
       await writeFile(join(checkout, 'AGENTS.md'), 'checkout instructions');
       await writeFile(
-        join(checkout, '.kimi-code', 'mcp.json'),
+        join(checkout, '.ohippo', 'mcp.json'),
         JSON.stringify({ mcpServers: { 'checkout-server': { command: 'echo' } } }),
       );
       await fixture.program.trust.untrust();
@@ -915,7 +915,7 @@ describe('Program local generation and remote workdirs', () => {
     const fixture = await localityFixture();
     try {
       const checkout = await linkedCheckout(fixture);
-      const agents = join(checkout, '.kimi-code', 'agents');
+      const agents = join(checkout, '.ohippo', 'agents');
       await mkdir(agents, { recursive: true });
       await writeFile(join(agents, 'checkout-agent.md'), '---\nname: checkout-agent\ndescription: checkout\n---\n\nbody\n');
       await fixture.program.trust.untrust();
@@ -929,7 +929,7 @@ describe('Program local generation and remote workdirs', () => {
       expect(fromPinned.agentProfiles).toEqual(['checkout-agent']);
       expect(fromPinned.paths).toContain(`${await realpath(agents)}/`);
       expect(fromRoot.agentProfiles).toEqual(['local-agent']);
-      expect(fromRoot.paths).toContain(`${await realpath(join(fixture.localRoot, '.kimi-code', 'agents'))}/`);
+      expect(fromRoot.paths).toContain(`${await realpath(join(fixture.localRoot, '.ohippo', 'agents'))}/`);
       expect(fromRoot.paths).not.toContain(`${await realpath(agents)}/`);
     } finally {
       await fixture.cleanup();

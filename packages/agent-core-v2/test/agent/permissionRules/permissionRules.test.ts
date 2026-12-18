@@ -257,12 +257,12 @@ describe('AgentPermissionRulesService (wire-backed)', () => {
     const localConfig = {
       readPermissionRules: async (dir: string) => {
         reads.push(dir);
-        return { projectRoot: dir, configPath: `${dir}/.kimi-code/local.toml`, rules: files.get(dir) ?? [] };
+        return { projectRoot: dir, configPath: `${dir}/.ohippo/local.toml`, rules: files.get(dir) ?? [] };
       },
       appendPermissionRules: async (dir: string, rules: readonly unknown[]) => {
         const next = [...(files.get(dir) ?? []), ...rules];
         files.set(dir, next);
-        return { projectRoot: dir, configPath: `${dir}/.kimi-code/local.toml`, rules: next };
+        return { projectRoot: dir, configPath: `${dir}/.ohippo/local.toml`, rules: next };
       },
     } as never;
     const service = new ProjectPermissionRulesService(
@@ -293,13 +293,13 @@ describe('AgentPermissionRulesService (wire-backed)', () => {
     const localConfig = {
       readPermissionRules: async (cwd: string) => {
         calls.push(cwd);
-        return { projectRoot: cwd, configPath: `${cwd}/.kimi-code/local.toml`, rules: rawRules };
+        return { projectRoot: cwd, configPath: `${cwd}/.ohippo/local.toml`, rules: rawRules };
       },
       appendPermissionRules: async (cwd: string, rules: readonly unknown[]) => {
         calls.push(cwd);
         if (failAppend) throw new Error('append failed');
         rawRules = [...rawRules, ...rules];
-        return { projectRoot: cwd, configPath: `${cwd}/.kimi-code/local.toml`, rules: rawRules };
+        return { projectRoot: cwd, configPath: `${cwd}/.ohippo/local.toml`, rules: rawRules };
       },
     } as never;
     const trust = { get: async () => trusted } as never;

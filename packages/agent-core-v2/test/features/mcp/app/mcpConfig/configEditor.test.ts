@@ -164,7 +164,7 @@ describe('McpConfigEditor.list', () => {
       JSON.stringify({ mcpServers: { github: { command: 'npx', args: ['-y', '@example/gh'] }, pg: { command: 'pg-mcp' } } }),
     );
     await writeText(
-      join(project.root, '.kimi-code', 'mcp.json'),
+      join(project.root, '.ohippo', 'mcp.json'),
       JSON.stringify({ mcpServers: { github: { url: 'https://example.com/mcp?token=abc123&team=core' }, pg: { enabled: false } } }),
     );
 
@@ -178,7 +178,7 @@ describe('McpConfigEditor.list', () => {
         scope: 'project',
         projectId: 'repo',
         projectDir: project.root,
-        configPath: join(project.root, '.kimi-code', 'mcp.json'),
+        configPath: join(project.root, '.ohippo', 'mcp.json'),
         transport: 'http',
         summary: 'https://example.com/mcp?token=***&team=core',
       }),
@@ -358,7 +358,7 @@ describe('McpConfigEditor.setEnabled', () => {
   it('only toggles the enabled key of a project server and clears a local disable on enable', async () => {
     const project = await makeProject('repo');
     const rootFile = join(project.root, '.mcp.json');
-    const localFile = join(project.root, '.kimi-code', 'mcp.json');
+    const localFile = join(project.root, '.ohippo', 'mcp.json');
     const original = '{\n  "mcpServers": {\n    "pg": {\n      "command": "pg"\n    }\n  }\n}\n';
     await writeText(rootFile, original);
     const editor = createEditor();

@@ -36,7 +36,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     const out = render(c);
@@ -51,7 +51,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     const out = render(c);
@@ -64,7 +64,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: (r) => {
         result = r;
       },
@@ -79,7 +79,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       runMigration: async (input) => {
         captured = input;
         return makeReport();
@@ -97,7 +97,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       runMigration: async (input) => {
         captured = input;
         return makeReport();
@@ -115,7 +115,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan({ totalSessions: 1365 }),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c.handleInput('\r');
@@ -130,7 +130,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan({ totalSessions: 0 }),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c.handleInput('\r');
@@ -143,7 +143,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       skipDecisionStep: true,
       onComplete: () => {},
     });
@@ -158,7 +158,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       skipDecisionStep: true,
       runMigration: async (input) => {
         captured = input;
@@ -177,7 +177,7 @@ describe('MigrationScreenComponent — progress phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testEnterProgress();
@@ -195,7 +195,7 @@ describe('MigrationScreenComponent — progress phase', () => {
       const c = new MigrationScreenComponent({
         plan: makePlan(),
         sourceHome: '/x/.kimi',
-        targetHome: '/y/.kimi-code',
+        targetHome: '/y/.ohippo',
         skipDecisionStep: true,
         runMigration: () => new Promise<MigrationReport>(() => {}),
         onComplete: () => {},
@@ -215,7 +215,7 @@ describe('MigrationScreenComponent — progress phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testEnterProgress();
@@ -236,7 +236,7 @@ function makeReport(
     completedAt: 'e',
     migratorVersion: '0.1.1',
     source: '/x/.kimi',
-    target: '/y/.kimi-code',
+    target: '/y/.ohippo',
     summary: {
       config: {
         migrated: true,
@@ -291,7 +291,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(makeReport());
@@ -305,7 +305,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(
@@ -339,7 +339,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(
@@ -374,7 +374,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: (r) => {
         result = r;
       },
@@ -389,7 +389,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(
@@ -423,7 +423,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(
@@ -459,7 +459,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(
@@ -500,7 +500,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(makeReport({ sessionsSkippedEmpty: 3 }));
@@ -513,7 +513,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(
@@ -547,7 +547,7 @@ describe('MigrationScreenComponent — result phase', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
     });
     c._testShowResult(makeReport({}, {}, { mcpOauthServersRequiringReauth: ['srv-a', 'srv-b'] }));
@@ -563,7 +563,7 @@ describe('MigrationScreenComponent — execution wiring', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: (r) => {
         onCompleteResult = r;
       },
@@ -582,7 +582,7 @@ describe('MigrationScreenComponent — execution wiring', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
       sourceHome: '/x/.kimi',
-      targetHome: '/y/.kimi-code',
+      targetHome: '/y/.ohippo',
       onComplete: () => {},
       runMigration: async () => {
         throw new Error('boom');

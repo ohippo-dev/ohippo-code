@@ -986,7 +986,7 @@ describe('useSlashMenu — skills refresh', () => {
 
 describe('useSlashMenu — skill order', () => {
   const SERVER_ORDER: AppSkill[] = [
-    { name: 'agent-browser', description: 'Browse', path: '/home/.kimi-code/skills/agent-browser/SKILL.md', source: 'user' },
+    { name: 'agent-browser', description: 'Browse', path: '/home/.ohippo/skills/agent-browser/SKILL.md', source: 'user' },
     { name: 'check-docs', description: 'Docs', path: 'builtin://check-docs', source: 'builtin' },
     { name: 'deploy', description: 'Deploy', path: '/plugins/ship/skills/deploy/SKILL.md', source: 'plugin' },
     { name: 'gen-changesets', description: 'Changesets', path: '/work/main/.agents/skills/gen-changesets/SKILL.md', source: 'project', workspaceDir: '/work/main' },
@@ -994,7 +994,7 @@ describe('useSlashMenu — skill order', () => {
     { name: 'review', description: 'Review', path: '/work/zeta/.agents/skills/review/SKILL.md', source: 'project', workspaceDir: '/work/zeta' },
     { name: 'review', description: 'Review', path: '/work/alpha/.agents/skills/review/SKILL.md', source: 'project', workspaceDir: '/work/alpha' },
     { name: 'write-goal', description: 'Goal', path: 'builtin://write-goal', source: 'builtin' },
-    { name: 'brainstorm', description: 'Brainstorm', path: '/home/.kimi-code/skills/brainstorm/SKILL.md', source: 'user' },
+    { name: 'brainstorm', description: 'Brainstorm', path: '/home/.ohippo/skills/brainstorm/SKILL.md', source: 'user' },
   ];
 
   const EMPTY_QUERY_ORDER = [
@@ -1002,8 +1002,8 @@ describe('useSlashMenu — skill order', () => {
     '/work/alpha/.agents/skills/lint/SKILL.md',
     '/work/alpha/.agents/skills/review/SKILL.md',
     '/work/zeta/.agents/skills/review/SKILL.md',
-    '/home/.kimi-code/skills/agent-browser/SKILL.md',
-    '/home/.kimi-code/skills/brainstorm/SKILL.md',
+    '/home/.ohippo/skills/agent-browser/SKILL.md',
+    '/home/.ohippo/skills/brainstorm/SKILL.md',
     '/plugins/ship/skills/deploy/SKILL.md',
     'builtin://check-docs',
     'builtin://write-goal',

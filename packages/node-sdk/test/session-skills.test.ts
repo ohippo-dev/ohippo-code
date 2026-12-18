@@ -107,7 +107,7 @@ describe('Session skills', () => {
       'Review with secondary rules.',
     ]);
     await writeFile(
-      join(workDir, '.kimi-code', 'local.toml'),
+      join(workDir, '.ohippo', 'local.toml'),
       `[workspace]\nadditional_dir = [${JSON.stringify(additionalDir)}]\n`,
     );
     const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
@@ -204,7 +204,7 @@ describe('Session skills', () => {
         source: 'project',
         disableModelInvocation: true,
       });
-      expect(listed?.path.endsWith('/.kimi-code/skills/review/SKILL.md')).toBe(true);
+      expect(listed?.path.endsWith('/.ohippo/skills/review/SKILL.md')).toBe(true);
       expect(JSON.stringify(skills)).not.toContain('Review the requested file.');
     } finally {
       await harness.close();
@@ -470,7 +470,7 @@ describe('KimiHarness workspace skills', () => {
 });
 
 async function writeSkill(workDir: string, name: string, lines: readonly string[]): Promise<void> {
-  const dir = join(workDir, '.kimi-code', 'skills', name);
+  const dir = join(workDir, '.ohippo', 'skills', name);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'SKILL.md'), lines.join('\n'));
 }
@@ -480,7 +480,7 @@ async function writeLegacyUserSkill(
   name: string,
   description: string,
 ): Promise<void> {
-  await writeSkillFile(join(userHomeDir, '.kimi-code', 'skills', name), name, description);
+  await writeSkillFile(join(userHomeDir, '.ohippo', 'skills', name), name, description);
 }
 
 async function writeBrandUserSkill(

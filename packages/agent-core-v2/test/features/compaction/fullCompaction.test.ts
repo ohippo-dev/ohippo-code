@@ -4086,7 +4086,7 @@ describe('FullCompaction', () => {
 
 describe('FullCompaction context recovery pointer', () => {
   const newModel = useTestkitModels();
-  const JOURNAL_HOME = '/home/user/.kimi-code';
+  const JOURNAL_HOME = '/home/user/.ohippo';
 
   interface ApplyCompactionArgs {
     readonly summary?: string;

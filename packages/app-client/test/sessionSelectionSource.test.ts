@@ -123,7 +123,7 @@ describe('session selection source', () => {
     const worktreeSession: AppSession = {
       ...session('wt-session'),
       worktree: {
-        path: '/home/me/.kimi-code/worktrees/wd/wt-session',
+        path: '/home/me/.ohippo/worktrees/wd/wt-session',
         branch: 'kimi/wt-session',
         setup: {
           status: 'ready',

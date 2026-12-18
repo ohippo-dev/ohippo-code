@@ -17,7 +17,7 @@ export function isOpenHarmonyEnvironment(environment?: Environment): boolean {
 export function getShareBinRgPath(): string {
   const override = process.env['KIMI_CODE_HOME'];
   if (override !== undefined && override !== '') return join(override, 'bin', rgBinaryName());
-  return join(homedir(), '.kimi-code', 'bin', rgBinaryName());
+  return join(homedir(), '.ohippo', 'bin', rgBinaryName());
 }
 
 export function shareBinRgPath(environment: Environment | undefined): string {
@@ -25,7 +25,7 @@ export function shareBinRgPath(environment: Environment | undefined): string {
     const homeDir = environment.host?.homeDir;
     if (homeDir !== undefined) {
       const binary = environment.host?.pathClass === 'win32' ? 'rg.exe' : 'rg';
-      return environment.path?.join(homeDir, '.kimi-code', 'bin', binary) ?? `${homeDir}/.kimi-code/bin/${binary}`;
+      return environment.path?.join(homeDir, '.ohippo', 'bin', binary) ?? `${homeDir}/.ohippo/bin/${binary}`;
     }
   }
   return getShareBinRgPath();

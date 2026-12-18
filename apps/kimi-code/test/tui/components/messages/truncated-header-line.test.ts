@@ -41,7 +41,7 @@ describe('renderHeaderContent', () => {
 
   it('keeps the end of a path-like middle behind a leading ellipsis', () => {
     const path =
-      '/Users/someone/.kimi-code/sessions/session_5b2c/agents/main/tasks/bash-4g77gs5f/output.log';
+      '/Users/someone/.ohippo/sessions/session_5b2c/agents/main/tasks/bash-4g77gs5f/output.log';
     const line = strip(
       renderHeaderContent(
         { head: '● Used Read (', flex: { text: path, keep: 'tail' }, tail: ') · 8 lines' },

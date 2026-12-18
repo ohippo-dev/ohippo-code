@@ -502,9 +502,9 @@ describe('WorktreeService', () => {
       expect(existsSync(join(created.worktree.path, 'new.txt'))).toBe(false);
     });
 
-    it('does not execute .kimi-code/worktree-setup.sh while still copying .worktreeinclude files', async () => {
+    it('does not execute .ohippo/worktree-setup.sh while still copying .worktreeinclude files', async () => {
       commitFile(repo, '.gitignore', '.env\n');
-      commitFile(repo, '.kimi-code/worktree-setup.sh', 'touch ran-committed\n');
+      commitFile(repo, '.ohippo/worktree-setup.sh', 'touch ran-committed\n');
       writeFileSync(join(repo, '.worktreeinclude'), '.env\n');
       writeFileSync(join(repo, '.env'), 'SECRET=1\n');
 
@@ -514,7 +514,7 @@ describe('WorktreeService', () => {
       expect(existsSync(join(fromCommitted.worktree.path, 'ran-committed'))).toBe(false);
 
       const beforeScript = git(repo, 'rev-parse', 'HEAD~1');
-      writeFileSync(join(repo, '.kimi-code', 'worktree-setup.sh'), 'touch ran-uncommitted\n');
+      writeFileSync(join(repo, '.ohippo', 'worktree-setup.sh'), 'touch ran-uncommitted\n');
       const fromUncommitted = await create({ name: 'ignores-uncommitted-script', base: beforeScript });
       expect(fromUncommitted.copiedFiles).toEqual(['.env']);
       expect(readFileSync(join(fromUncommitted.worktree.path, '.env'), 'utf8')).toBe('SECRET=1\n');

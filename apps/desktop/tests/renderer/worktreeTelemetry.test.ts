@@ -207,7 +207,7 @@ describe('worktree renderer telemetry schema', () => {
         batch_count: Number.MAX_SAFE_INTEGER,
         delete_branch: false,
         duration_ms: Number.MAX_SAFE_INTEGER,
-        path: '/home/me/.kimi-code/worktrees/wd/secret',
+        path: '/home/me/.ohippo/worktrees/wd/secret',
         branch: 'feat-secret',
       },
     });

@@ -1,7 +1,7 @@
 {
   "name": "@moonshot-ai/migration-legacy",
   "version": "0.1.22",
-  "description": "Migrate kimi-cli (~/.kimi/) data into kimi-code (~/.kimi-code/).",
+  "description": "Migrate kimi-cli (~/.kimi/) data into kimi-code (~/.ohippo/).",
   "license": "MIT",
   "type": "module",
   "private": true,

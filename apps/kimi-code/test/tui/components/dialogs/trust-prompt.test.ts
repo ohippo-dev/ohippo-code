@@ -49,19 +49,19 @@ function mixedInfo(): WorkspaceTrustInfo {
         name: 'docs',
         transport: 'http',
         url: 'https://example.test/private',
-        origin: `${projectRoot}/.kimi-code/mcp.json`,
+        origin: `${projectRoot}/.ohippo/mcp.json`,
       },
     ],
     gatedAdditionalDirs: ['/tmp/shared-assets', '/Users/example/Documents'],
-    additionalDirSources: [`${projectRoot}/.kimi-code/local.toml`],
+    additionalDirSources: [`${projectRoot}/.ohippo/local.toml`],
     instructionSources: {
       agentsMdPaths: [`${projectRoot}/AGENTS.md`],
       skills: ['lint-fix', 'deploy'],
       agentProfiles: ['reviewer'],
       paths: [
         `${projectRoot}/AGENTS.md`,
-        `${projectRoot}/.kimi-code/skills/`,
-        `${projectRoot}/.kimi-code/agents/`,
+        `${projectRoot}/.ohippo/skills/`,
+        `${projectRoot}/.ohippo/agents/`,
       ],
     },
   });
@@ -86,14 +86,14 @@ describe('TrustPromptComponent', () => {
       info: info({
         projectRoot: '/work/app',
         gatedMcpServers: [
-          { name: 'checkout', transport: 'stdio', origin: '/work/app-fix/.kimi-code/mcp.json' },
+          { name: 'checkout', transport: 'stdio', origin: '/work/app-fix/.ohippo/mcp.json' },
           { name: 'root', transport: 'stdio', origin: '/work/app/.mcp.json' },
         ],
       }),
       getAvailableRows: () => 23,
       onSelect: vi.fn(),
     });
-    expect(render(prompt).join('\n')).toContain('Config: /work/app-fix/.kimi-code/mcp.json, .mcp.json');
+    expect(render(prompt).join('\n')).toContain('Config: /work/app-fix/.ohippo/mcp.json, .mcp.json');
   });
   it('fits typical consequences and actual source paths on an 80x24 terminal', () => {
     const prompt = new TrustPromptComponent({
@@ -106,12 +106,12 @@ describe('TrustPromptComponent', () => {
     expect(lines.length).toBeLessThanOrEqual(23);
     for (const label of [
       'Start 2 MCP servers automatically',
-      'Config: .mcp.json, .kimi-code/mcp.json',
+      'Config: .mcp.json, .ohippo/mcp.json',
       'Access 2 folders outside this project',
-      'Config: .kimi-code/local.toml',
+      'Config: .ohippo/local.toml',
       'AGENTS.md',
-      '.kimi-code/skills',
-      '.kimi-code/agents/',
+      '.ohippo/skills',
+      '.ohippo/agents/',
       'Check:',
       'future project config changes',
       'Trust and continue',
@@ -153,7 +153,7 @@ describe('TrustPromptComponent', () => {
           origin,
         })),
         gatedAdditionalDirs: paths,
-        additionalDirSources: [`${projectRoot}/.kimi-code/local.toml`],
+        additionalDirSources: [`${projectRoot}/.ohippo/local.toml`],
       }),
       getAvailableRows: () => rows,
       onSelect: vi.fn(),

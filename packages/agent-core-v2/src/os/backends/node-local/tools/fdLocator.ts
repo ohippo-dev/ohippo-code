@@ -83,7 +83,7 @@ interface FdArchive {
 function getShareDir(): string {
   const override = process.env['KIMI_CODE_HOME'];
   if (override !== undefined && override !== '') return override;
-  return join(homedir(), '.kimi-code');
+  return join(homedir(), '.ohippo');
 }
 
 function fdBinaryName(isWindows: boolean): string {
@@ -99,7 +99,7 @@ function cachedFdPath(shareDir: string, environment?: Environment): string {
     const homeDir = environment.host?.homeDir;
     if (homeDir !== undefined) {
       const binary = fdBinaryName(environment.host?.pathClass === 'win32');
-      return environment.path?.join(homeDir, '.kimi-code', 'bin', binary) ?? `${homeDir}/.kimi-code/bin/${binary}`;
+      return environment.path?.join(homeDir, '.ohippo', 'bin', binary) ?? `${homeDir}/.ohippo/bin/${binary}`;
     }
   }
   return join(shareDir, 'bin', localFdBinaryName());

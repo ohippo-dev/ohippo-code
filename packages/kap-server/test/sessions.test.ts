@@ -1030,8 +1030,8 @@ describe('server-v2 /api/v1/sessions', () => {
     try {
       const subdir = join(worktree, 'src');
       for (const [dir, name] of [[main, 'main'], [worktree, 'worktree'], [subdir, 'subdir']] as const) {
-        await mkdir(join(dir, '.kimi-code'), { recursive: true });
-        for (const [file, layer] of [['.mcp.json', 'shared'], ['.kimi-code/mcp.json', 'local']] as const) {
+        await mkdir(join(dir, '.ohippo'), { recursive: true });
+        for (const [file, layer] of [['.mcp.json', 'shared'], ['.ohippo/mcp.json', 'local']] as const) {
           await writeFile(
             join(dir, file),
             JSON.stringify({ mcpServers: { [`${name}-${layer}`]: { command: 'never-runs', enabled: false } } }),
@@ -2128,9 +2128,9 @@ describe('server-v2 /api/v1/sessions', () => {
     });
     try {
       vi.stubEnv('KIMI_CODE_TRUST_WORKSPACE', '1');
-      await mkdir(join(cwd, '.kimi-code'), { recursive: true });
+      await mkdir(join(cwd, '.ohippo'), { recursive: true });
       await writeFile(
-        join(cwd, '.kimi-code', 'mcp.json'),
+        join(cwd, '.ohippo', 'mcp.json'),
         JSON.stringify({
           mcpServers: {
             fixture: fakeMcpServer('fixture', { tools: [{ name: 'echo', description: 'Echoes input text', inputSchema: { properties: { text: { type: 'string' } }, required: ['text'] }, reply: { text: { argument: 'text' } } }], ignoreSigterm: true }),
@@ -2229,9 +2229,9 @@ describe('server-v2 /api/v1/sessions', () => {
     let spawned: IHostProcess[];
 
     async function writeServer(dir: string, name: string): Promise<void> {
-      await mkdir(join(dir, '.kimi-code'), { recursive: true });
+      await mkdir(join(dir, '.ohippo'), { recursive: true });
       await writeFile(
-        join(dir, '.kimi-code', 'mcp.json'),
+        join(dir, '.ohippo', 'mcp.json'),
         JSON.stringify({ mcpServers: { [name]: fixture } }),
       );
     }
@@ -2676,7 +2676,7 @@ describe('server-v2 /api/v1/sessions', () => {
       }
 
       for (const broken of [worktree, main]) {
-        const localToml = join(broken, '.kimi-code', 'local.toml');
+        const localToml = join(broken, '.ohippo', 'local.toml');
         await mkdir(dirname(localToml));
         await writeFile(localToml, '[workspace\n');
         for (const { id, dir, live } of sessions) {

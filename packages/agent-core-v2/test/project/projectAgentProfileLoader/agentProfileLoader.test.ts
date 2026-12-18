@@ -416,7 +416,7 @@ describe('agent profile loaders + session catalog', () => {
       await writeAgent(join(fixture.homeDir, 'agents'), 'shared.md', agentMd('shared', 'from user'));
       await writeAgent(join(fixture.homeDir, 'agents'), 'user-only.md', agentMd('user-only', 'user agent'));
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'shared.md',
         agentMd('shared', 'from project'),
       );
@@ -443,7 +443,7 @@ describe('agent profile loaders + session catalog', () => {
       await writeAgent(fixture.extraDir, 'shared.md', agentMd('shared', 'from extra'));
       await writeAgent(fixture.extraDir, 'user-extra.md', agentMd('user-extra', 'from extra'));
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'shared.md',
         agentMd('shared', 'from project'),
       );
@@ -473,7 +473,7 @@ describe('agent profile loaders + session catalog', () => {
       await writeAgent(pluginDir, 'shared.md', agentMd('shared', 'from plugin'));
       await writeAgent(join(fixture.homeDir, 'agents'), 'shared.md', agentMd('shared', 'from user'));
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'shared.md',
         agentMd('shared', 'from project'),
       );
@@ -723,11 +723,11 @@ describe('agent profile loaders + session catalog', () => {
   it('skips invalid workspace files and still loads valid ones', async () => {
     await withFixture(async (fixture) => {
       const badPath = await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'bad.md',
         '---\nname: bad\n---\n\nbody\n',
       );
-      await writeAgent(join(fixture.workDir, '.kimi-code', 'agents'), 'good.md', agentMd('good', 'valid'));
+      await writeAgent(join(fixture.workDir, '.ohippo', 'agents'), 'good.md', agentMd('good', 'valid'));
       await withStack(fixture, undefined, async (stack) => {
         await stack.ready();
 
@@ -743,7 +743,7 @@ describe('agent profile loaders + session catalog', () => {
   it('keeps the builtin default when a same-name file does not opt in to override', async () => {
     await withFixture(async (fixture) => {
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'agent.md',
         agentMd('agent', 'project default override'),
       );
@@ -766,7 +766,7 @@ describe('agent profile loaders + session catalog', () => {
   it('lets a file profile explicitly override the builtin default', async () => {
     await withFixture(async (fixture) => {
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'agent.md',
         agentMd('agent', 'project default override', true),
       );
@@ -787,7 +787,7 @@ describe('agent profile loaders + session catalog', () => {
         agentMd('agent', 'user default override', true),
       );
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'agent.md',
         agentMd('agent', 'project default without override'),
       );
@@ -908,7 +908,7 @@ describe('agent profile loaders + session catalog', () => {
     await withFixture(async (fixture) => {
       await writeFile(join(fixture.homeDir, 'SYSTEM.md'), 'system md prompt');
       await writeAgent(
-        join(fixture.workDir, '.kimi-code', 'agents'),
+        join(fixture.workDir, '.ohippo', 'agents'),
         'agent.md',
         agentMd('agent', 'project default override', true),
       );
@@ -941,7 +941,7 @@ describe('agent profile loaders + session catalog', () => {
   it('rescans the workspace source when a project agent file changes on disk', async () => {
     watchMockState.mode = 'real';
     await withFixture(async (fixture) => {
-      await mkdir(join(fixture.workDir, '.kimi-code', 'agents'), { recursive: true });
+      await mkdir(join(fixture.workDir, '.ohippo', 'agents'), { recursive: true });
       await withStack(fixture, undefined, async (stack) => {
         await stack.ready();
         expect(stack.catalog.get('watched-agent')).toBeUndefined();
@@ -960,7 +960,7 @@ describe('agent profile loaders + session catalog', () => {
         });
         await new Promise((resolve) => setTimeout(resolve, 300));
         await writeAgent(
-          join(fixture.workDir, '.kimi-code', 'agents'),
+          join(fixture.workDir, '.ohippo', 'agents'),
           'watched-agent.md',
           agentMd('watched-agent', 'from watch'),
         );
@@ -1072,9 +1072,9 @@ describe('workspace primary changes', () => {
 
   it('reloads workspace profiles and moves the project watcher when primary changes', async () => {
     await withFixture(async (fixture) => {
-      await mkdir(join(fixture.workDir, '.kimi-code', 'agents'), { recursive: true });
+      await mkdir(join(fixture.workDir, '.ohippo', 'agents'), { recursive: true });
       await writeFile(
-        join(fixture.workDir, '.kimi-code', 'agents', 'first.md'),
+        join(fixture.workDir, '.ohippo', 'agents', 'first.md'),
         agentMd('first', 'first'),
       );
       const stack = makeStack(fixture);
@@ -1082,8 +1082,8 @@ describe('workspace primary changes', () => {
         await stack.ready();
         expect(stack.catalog.list().map((profile) => profile.name)).toContain('first');
         const next = join(fixture.workDir, 'next');
-        await mkdir(join(next, '.kimi-code', 'agents'), { recursive: true });
-        await writeFile(join(next, '.kimi-code', 'agents', 'next.md'), agentMd('next', 'next'));
+        await mkdir(join(next, '.ohippo', 'agents'), { recursive: true });
+        await writeFile(join(next, '.ohippo', 'agents', 'next.md'), agentMd('next', 'next'));
 
         watchMockState.calls = [];
         Object.defineProperty(stack.workspaceContext, 'cwd', { get: () => next });

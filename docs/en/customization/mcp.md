@@ -16,8 +16,8 @@ Choose a connection method based on how the server runs; prefer HTTP or stdio fo
 
 Configuration has two levels, and a project-level entry overrides a user-level entry with the same name:
 
-- **User level**: `~/.kimi-code/mcp.json`, shared across projects, or `$KIMI_CODE_HOME/mcp.json` when `KIMI_CODE_HOME` is set.
-- **Project level**: `.kimi-code/mcp.json` at the repository root, effective only for that repository. Starting in a subdirectory still reads the repository-root file, and each worktree reads its own.
+- **User level**: `~/.ohippo/mcp.json`, shared across projects, or `$KIMI_CODE_HOME/mcp.json` when `KIMI_CODE_HOME` is set.
+- **Project level**: `.ohippo/mcp.json` at the repository root, effective only for that repository. Starting in a subdirectory still reads the repository-root file, and each worktree reads its own.
 
 Run `/mcp-config` in the TUI to add, edit, or remove servers interactively, and `/mcp` to check connection status. Merging and lifecycle rules:
 
@@ -66,7 +66,7 @@ Optional fields:
 Plugins can also declare MCP servers in their manifest, enabled by default. See [Plugins](./plugins.md#mcp-servers-in-plugins).
 
 ::: warning Note
-stdio entries in a project-level `.kimi-code/mcp.json` execute commands when a session starts. Only enable them in repositories you trust.
+stdio entries in a project-level `.ohippo/mcp.json` execute commands when a session starts. Only enable them in repositories you trust.
 :::
 
 ### Authentication and OAuth

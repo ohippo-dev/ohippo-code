@@ -556,7 +556,7 @@ describe('ensureFdPath OpenHarmony branch', () => {
     ).mockResolvedValue();
     const fetchMock = vi.fn().mockResolvedValue(okResponse(tarBuf));
     globalThis.fetch = fetchMock as unknown as typeof fetch;
-    const remoteBin = '/home/remote/.kimi-code/bin/fd';
+    const remoteBin = '/home/remote/.ohippo/bin/fd';
     const probe = probeWith((args) => {
       if (args[0] === 'chmod') return 1;
       if (args[0] === '/system/bin/chmod' && args[2] === remoteBin) return 0;

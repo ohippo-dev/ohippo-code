@@ -120,7 +120,7 @@ into runtime code or packaging scripts.
 The SDK resolves the home directory using the normal Kimi Code rules:
 
 1. system-level `KIMI_CODE_HOME`, when set;
-2. otherwise `~/.kimi-code`.
+2. otherwise `~/.ohippo`.
 
 The extension does not add a separate `kimi.homeDir` setting and does not pass
 its own default home to the SDK. VS Code and the TUI share the following data

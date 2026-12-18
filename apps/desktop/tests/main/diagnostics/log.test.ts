@@ -287,7 +287,7 @@ describe('redactUrlForLog', () => {
 
 describe('tildify', () => {
   it('shortens paths under the home directory only', () => {
-    expect(tildify(join(homedir(), '.kimi-code', 'logs'))).toBe(join('~', '.kimi-code', 'logs'));
+    expect(tildify(join(homedir(), '.ohippo', 'logs'))).toBe(join('~', '.ohippo', 'logs'));
     expect(tildify(homedir())).toBe('~');
     expect(tildify(`${homedir()}-other/logs`)).toBe(`${homedir()}-other/logs`);
     expect(tildify('/var/log/system.log')).toBe('/var/log/system.log');

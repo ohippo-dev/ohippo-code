@@ -28,9 +28,9 @@ beforeEach(() => {
 
 describe('startup failure screens', () => {
   it('lists every logs folder, escaped, below the error', () => {
-    const html = errorHtml('listen <EADDRINUSE>', ['/home/example/.kimi-code/logs', '/tmp/a&b/logs']);
+    const html = errorHtml('listen <EADDRINUSE>', ['/home/example/.ohippo/logs', '/tmp/a&b/logs']);
     expect(html).toContain('<p>listen &lt;EADDRINUSE&gt;</p>');
-    expect(html).toContain('<p>日志目录：<code>/home/example/.kimi-code/logs</code><br><code>/tmp/a&amp;b/logs</code></p>');
+    expect(html).toContain('<p>日志目录：<code>/home/example/.ohippo/logs</code><br><code>/tmp/a&amp;b/logs</code></p>');
   });
 
   it('offers retry, export, logs folder and restart as buttons instead of menu paths', () => {

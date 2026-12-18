@@ -188,7 +188,7 @@ describe('host configuration', () => {
 
 describe('ssh bootstrap', () => {
   it('quotes the remote binary while keeping home expansion', () => {
-    expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.kimi-code/bin/kimi'`);
+    expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.ohippo/bin/kimi'`);
     expect(remoteBinCommand('kimi')).toBe('kimi');
     expect(remoteBinCommand('/opt/my kimi')).toBe(`'/opt/my kimi'`);
     expect(remoteKimiCommand('kimi', 'server ensure-daemon')).toBe('kimi --version; kimi server ensure-daemon');
@@ -272,18 +272,18 @@ process.exitCode = 1;
 
   it('shows stdout when the SSH server merges stderr into stdout and exits 0 without a marker', () =>
     withFakeSsh(`
-console.log('bash: /home/user/.kimi-code/bin/kimi: No such file or directory');
+console.log('bash: /home/user/.ohippo/bin/kimi: No such file or directory');
 `, async (ssh) => {
       const probeBridge = new SshKapBridge({ host: 'dev' }, { sshProgram: ssh });
       const probeError = await probeBridge.probe().catch((error: unknown) => error);
       expect(probeError).toBeInstanceOf(HostConnectError);
-      expect((probeError as HostConnectError).message).toBe('bash: /home/user/.kimi-code/bin/kimi: No such file or directory');
+      expect((probeError as HostConnectError).message).toBe('bash: /home/user/.ohippo/bin/kimi: No such file or directory');
 
       const connectBridge = new SshKapBridge({ host: 'dev' }, { sshProgram: ssh });
       try {
         const connectError = await connectBridge.connect().catch((error: unknown) => error);
         expect(connectError).toBeInstanceOf(HostConnectError);
-        expect((connectError as HostConnectError).message).toBe('bash: /home/user/.kimi-code/bin/kimi: No such file or directory');
+        expect((connectError as HostConnectError).message).toBe('bash: /home/user/.ohippo/bin/kimi: No such file or directory');
       } finally {
         connectBridge.dispose();
       }

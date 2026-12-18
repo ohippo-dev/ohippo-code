@@ -21,7 +21,7 @@ Kimi Code CLI 有三个地方可以影响运行参数：配置文件、命令行
 对模型别名、[Plan 模式](../guides/interaction.md#plan-模式)、[yolo 模式](../guides/interaction.md#三种权限模式)、Skills 目录等普通运行参数，优先级从高到低：
 
 1. **命令行选项**（`-m`、`--plan`、`--yolo` 等）：仅对本次启动生效
-2. **用户配置文件**（`~/.kimi-code/config.toml`）：保存长期偏好
+2. **用户配置文件**（`~/.ohippo/config.toml`）：保存长期偏好
 
 当企业 IT 管理员部署了[组织受管策略](./config-files.md#组织受管策略)时，受管 `config.toml` 中的配置值和 `policy.toml` 中的约束优先于命令行选项和用户配置文件。
 

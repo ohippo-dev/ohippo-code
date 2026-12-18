@@ -179,14 +179,14 @@ describe('marker', () => {
   it('suppresses migration when Windows drive letters differ only by case', async () => {
     await writeFile(
       join(dir, '.migrated-to-kimi-code'),
-      JSON.stringify({ target_path: 'C:\\Users\\Example\\.kimi-code' }),
+      JSON.stringify({ target_path: 'C:\\Users\\Example\\.ohippo' }),
       'utf-8',
     );
 
     expect(
       shouldSuppressMigration({
         sourceHome: dir,
-        targetHome: 'c:\\Users\\Example\\.kimi-code',
+        targetHome: 'c:\\Users\\Example\\.ohippo',
       }),
     ).toBe(true);
   });

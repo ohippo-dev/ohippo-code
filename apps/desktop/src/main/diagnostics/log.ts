@@ -50,7 +50,7 @@ export function recentLogLines(): string[] {
 }
 
 function kimiHome(): string {
-  return process.env['KIMI_CODE_HOME'] ?? join(homedir(), '.kimi-code');
+  return process.env['KIMI_CODE_HOME'] ?? join(homedir(), '.ohippo');
 }
 
 export function logsDir(): string {

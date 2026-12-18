@@ -192,9 +192,9 @@ async function writeProjectMcpJson(
   cwd: string,
   servers: Record<string, unknown>,
 ): Promise<void> {
-  await mkdir(join(cwd, '.kimi-code'), { recursive: true });
+  await mkdir(join(cwd, '.ohippo'), { recursive: true });
   await writeFile(
-    join(cwd, '.kimi-code', 'mcp.json'),
+    join(cwd, '.ohippo', 'mcp.json'),
     JSON.stringify({ mcpServers: servers }),
     'utf8',
   );

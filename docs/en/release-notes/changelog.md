@@ -174,7 +174,7 @@ We recommend switching to fullscreen mode via `/settings -> TUI mode -> Fullscre
 - Include hidden and `.gitignore`-ignored paths by default in `@` file path completion, ranking non-ignored files first at equal match quality.
 - Keep same-name workspace skills selectable in a dedicated TUI Skills group, with directory, global, or built-in labels distinguishing their sources.
 - Support copying selected text with `Ctrl-C` or `Cmd-C` in fullscreen mode, and add a Copy on select toggle in `/settings`.
-- Persist user and local-project permission rules (in `config.toml` and trusted `.kimi-code/local.toml`) and apply them when sessions start, with `deny` taking precedence over `ask` and `allow`.
+- Persist user and local-project permission rules (in `config.toml` and trusted `.ohippo/local.toml`) and apply them when sessions start, with `deny` taking precedence over `ask` and `allow`.
 - Add artifact missions in Tower with key-deliverable review and human acceptance, and show mission kinds in status and mission views.
 
 ### Polish
@@ -337,7 +337,7 @@ We recommend switching to fullscreen mode via `/settings -> TUI mode -> Fullscre
 
 - Add an opt-in NotifyUser progress update feature (off by default): new sessions can show the agent's mid-turn progress updates. Enable it in the TUI `/experiments` panel.
 - Add `kimi app [path]` to open a new desktop chat in the current or specified directory.
-- Add sticky user message summaries in fullscreen mode: when a user message scrolls out of view, a one-line summary stays on screen, and clicking it jumps back to the original message. Fullscreen mode is enabled via the TUI mode setting in `/settings`, or `tui_mode = "fullscreen"` in `~/.kimi-code/tui.toml`.
+- Add sticky user message summaries in fullscreen mode: when a user message scrolls out of view, a one-line summary stays on screen, and clicking it jumps back to the original message. Fullscreen mode is enabled via the TUI mode setting in `/settings`, or `tui_mode = "fullscreen"` in `~/.ohippo/tui.toml`.
 
 ### Polish
 
@@ -366,7 +366,7 @@ We recommend switching to fullscreen mode via `/settings -> TUI mode -> Fullscre
 
 ### Features
 
-- Add an experimental fullscreen mode toggle for the TUI. Enable it via the TUI mode setting in `/settings`, or set `tui_mode = "fullscreen"` in `~/.kimi-code/tui.toml`; it takes effect after restarting Kimi Code.
+- Add an experimental fullscreen mode toggle for the TUI. Enable it via the TUI mode setting in `/settings`, or set `tui_mode = "fullscreen"` in `~/.ohippo/tui.toml`; it takes effect after restarting Kimi Code.
 - In fullscreen, click a folded block to open or close it.
 - Add a clickable "Jump to bottom" indicator to the fullscreen TUI.
 
@@ -1553,7 +1553,7 @@ We recommend switching to fullscreen mode via `/settings -> TUI mode -> Fullscre
 - Added the ability to add extra workspace directories:
   - Use the `/add-dir <path>` command to add extra working directories to the current session, or remember them for the project.
   - Use `kimi --add-dir <path>` to add them on startup.
-  - Project-level local config is now managed in `.kimi-code/local.toml`; we recommend adding it to your `.gitignore`.
+  - Project-level local config is now managed in `.ohippo/local.toml`; we recommend adding it to your `.gitignore`.
 - Allow long-running foreground commands and subagents to be moved into background tasks with `Ctrl+B`, and inspect them via the `/tasks` panel.
 
 ### Bug Fixes
@@ -1757,7 +1757,7 @@ We recommend switching to fullscreen mode via `/settings -> TUI mode -> Fullscre
 
 ### Features
 
-- Add custom color themes. Define your own palette as a JSON file in `~/.kimi-code/themes/`, or generate one with the built-in `/custom-theme` skill command.
+- Add custom color themes. Define your own palette as a JSON file in `~/.ohippo/themes/`, or generate one with the built-in `/custom-theme` skill command.
 - Add `/import-from-cc-codex` to import selected Claude Code and Codex instructions, Skills, and MCP settings.
 - Show available plugin updates in the marketplace.
 
@@ -2102,7 +2102,7 @@ We recommend switching to fullscreen mode via `/settings -> TUI mode -> Fullscre
 - The `/connect` provider and model pickers now support type-to-search filtering, and long lists are paginated. The `/model` picker is also paginated when many models are configured.
 - Add `Ctrl-J` as an additional shortcut for inserting new lines in the TUI prompt.
 - Add wire record migration handling during session replay.
-- Migrate user skills from `~/.kimi/skills/` to `~/.kimi-code/skills/` during the first-launch migration; existing target skills are kept.
+- Migrate user skills from `~/.kimi/skills/` to `~/.ohippo/skills/` during the first-launch migration; existing target skills are kept.
 - Emit session resume hint as a structured meta message in stream-json output format.
 
 ### Bug Fixes

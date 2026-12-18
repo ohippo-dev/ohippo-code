@@ -116,7 +116,7 @@ describe('DaemonKimiWebApi.getMeta experimental_flags', () => {
     server_version: '1.0.0',
     server_id: 'srv_t',
     started_at: '2026-01-01T00:00:00Z',
-    home_dir: '/home/me/.kimi-code',
+    home_dir: '/home/me/.ohippo',
     capabilities: { websocket: true },
     backend: 'v2',
   };
@@ -126,7 +126,7 @@ describe('DaemonKimiWebApi.getMeta experimental_flags', () => {
 
     const meta = await makeApi().getMeta();
 
-    expect(meta.homeDir).toBe('/home/me/.kimi-code');
+    expect(meta.homeDir).toBe('/home/me/.ohippo');
   });
 
   it('maps experimental_flags when the server reports it', async () => {

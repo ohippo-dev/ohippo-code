@@ -6,7 +6,7 @@ export function resolveKimiCodeHome(): string {
   if (envHome !== undefined && envHome.length > 0) {
     return envHome;
   }
-  return join(homedir(), '.kimi-code');
+  return join(homedir(), '.ohippo');
 }
 
 export function resolvePort(): number {

@@ -14,7 +14,7 @@ For background, see [Config overrides: provider credentials](./overrides.md#prov
 
 ### `KIMI_CODE_HOME`
 
-Overrides the data root directory; the default is `~/.kimi-code`. Once set, the config file, sessions, logs, OAuth credentials, and all other data land under the new path:
+Overrides the data root directory; the default is `~/.ohippo`. Once set, the config file, sessions, logs, OAuth credentials, and all other data land under the new path:
 
 ```sh
 export KIMI_CODE_HOME="/path/to/custom/kimi-code"

@@ -23,7 +23,7 @@
     "tui"
   ],
   "bin": {
-    "kimi": "dist/main.mjs"
+    "ohippo": "dist/main.mjs"
   },
   "files": [
     "dist",

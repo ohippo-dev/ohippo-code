@@ -14,7 +14,7 @@ Kimi Code CLI 通过环境变量控制少数运行时行为：迁移数据目录
 
 ### `KIMI_CODE_HOME`
 
-覆盖数据根目录，默认 `~/.kimi-code`。设置后，配置文件、会话、日志、OAuth 凭据等全部数据都落到新路径下：
+覆盖数据根目录，默认 `~/.ohippo`。设置后，配置文件、会话、日志、OAuth 凭据等全部数据都落到新路径下：
 
 ```sh
 export KIMI_CODE_HOME="/path/to/custom/kimi-code"

@@ -13,7 +13,7 @@ const fakes = vi.hoisted(() => ({
 
 vi.mock('@moonshot-ai/app-client/client', () => ({
   useKimiWebClient: () => ({
-    loadServerHome: async () => '/home/.kimi-code',
+    loadServerHome: async () => '/home/.ohippo',
     readHostTextFile: fakes.readHostTextFile,
     writeHostTextFile: fakes.writeHostTextFile,
   }),
@@ -39,7 +39,7 @@ beforeEach(() => {
   fakes.toast.mockReset();
   fakes.confirm.mockReset();
   fakes.readHostTextFile.mockResolvedValue({
-    path: '/home/.kimi-code/AGENTS.md',
+    path: '/home/.ohippo/AGENTS.md',
     content: '# Existing instructions\n',
     revision: 'original',
   });
@@ -99,7 +99,7 @@ describe('global AGENTS.md setting', () => {
     await openEditor(context);
 
     expect(fakes.readHostTextFile).toHaveBeenCalledOnce();
-    expect(fakes.readHostTextFile).toHaveBeenCalledWith('/home/.kimi-code/AGENTS.md');
+    expect(fakes.readHostTextFile).toHaveBeenCalledWith('/home/.ohippo/AGENTS.md');
     expect(context.editor()?.value).toBe('# Existing instructions\n');
     expect(context.save().disabled).toBe(true);
 
@@ -109,7 +109,7 @@ describe('global AGENTS.md setting', () => {
     context.save().click();
     await flush();
 
-    expect(fakes.writeHostTextFile).toHaveBeenCalledWith('/home/.kimi-code/AGENTS.md', '  Updated instructions\n\n', 'original');
+    expect(fakes.writeHostTextFile).toHaveBeenCalledWith('/home/.ohippo/AGENTS.md', '  Updated instructions\n\n', 'original');
     expect(context.editor()?.value).toBe('  Updated instructions\n\n');
     expect(context.save().disabled).toBe(true);
     expect(fakes.toast).toHaveBeenCalledWith({ layout: 'bar', mode: 'replace', variant: 'success', title: 'Saved' });
@@ -117,7 +117,7 @@ describe('global AGENTS.md setting', () => {
   });
 
   it('preserves CRLF through textarea edits, undo and consecutive saves', async () => {
-    const path = '/home/.kimi-code/AGENTS.md';
+    const path = '/home/.ohippo/AGENTS.md';
     fakes.readHostTextFile.mockResolvedValueOnce({ path, content: '\uFEFFone\r\n\r\ntwo\r\n', revision: 'original' });
     const context = await mountSetting();
     await openEditor(context);
@@ -145,7 +145,7 @@ describe('global AGENTS.md setting', () => {
 
   it('offers to create a missing file on first save', async () => {
     fakes.readHostTextFile.mockResolvedValue({
-      path: '/home/.kimi-code/AGENTS.md',
+      path: '/home/.ohippo/AGENTS.md',
       content: '',
       revision: null,
     });
@@ -160,7 +160,7 @@ describe('global AGENTS.md setting', () => {
     context.save().click();
     await flush();
 
-    expect(fakes.writeHostTextFile).toHaveBeenCalledWith('/home/.kimi-code/AGENTS.md', '# New file\n', null);
+    expect(fakes.writeHostTextFile).toHaveBeenCalledWith('/home/.ohippo/AGENTS.md', '# New file\n', null);
     expect(fakes.toast).toHaveBeenCalledWith({ layout: 'bar', mode: 'replace', variant: 'success', title: 'Saved' });
     expect(context.page()?.textContent).not.toContain('Saved');
   });

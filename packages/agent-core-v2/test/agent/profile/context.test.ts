@@ -37,8 +37,8 @@ afterEach(async () => {
 
 describe('loadAgentsMdDetailed user-level discovery', () => {
   it('loads user-level branded and generic files before project-level', async () => {
-    await mkdir(join(homeDir, '.kimi-code'), { recursive: true });
-    await writeFile(join(homeDir, '.kimi-code', 'AGENTS.md'), 'user branded', 'utf-8');
+    await mkdir(join(homeDir, '.ohippo'), { recursive: true });
+    await writeFile(join(homeDir, '.ohippo', 'AGENTS.md'), 'user branded', 'utf-8');
     await mkdir(join(homeDir, '.agents'), { recursive: true });
     await writeFile(join(homeDir, '.agents', 'AGENTS.md'), 'user generic', 'utf-8');
     await writeFile(join(workDir, 'AGENTS.md'), 'project instructions', 'utf-8');
@@ -71,8 +71,8 @@ describe('loadAgentsMdDetailed user-level discovery', () => {
   });
 
   it('does not load the same file twice when the work dir is the home dir', async () => {
-    await mkdir(join(homeDir, '.kimi-code'), { recursive: true });
-    await writeFile(join(homeDir, '.kimi-code', 'AGENTS.md'), 'home branded', 'utf-8');
+    await mkdir(join(homeDir, '.ohippo'), { recursive: true });
+    await writeFile(join(homeDir, '.ohippo', 'AGENTS.md'), 'home branded', 'utf-8');
 
     const result = (await loadAgentsMdDetailed({ fs, homeDir }, homeDir)).content;
 
@@ -89,8 +89,8 @@ describe('loadAgentsMdDetailed symlinked files', () => {
     await writeFile(brandTarget, 'brand via symlink', 'utf-8');
     await writeFile(projectTarget, 'project via symlink', 'utf-8');
 
-    await mkdir(join(homeDir, '.kimi-code'), { recursive: true });
-    await symlink(brandTarget, join(homeDir, '.kimi-code', 'AGENTS.md'));
+    await mkdir(join(homeDir, '.ohippo'), { recursive: true });
+    await symlink(brandTarget, join(homeDir, '.ohippo', 'AGENTS.md'));
     await symlink(projectTarget, join(workDir, 'AGENTS.md'));
 
     const result = (await loadAgentsMdDetailed({ fs, homeDir }, workDir)).content;
@@ -136,10 +136,10 @@ describe('loadAgentsMdDetailed brand home (KIMI_CODE_HOME)', () => {
     expect(result).toContain('real home generic');
   });
 
-  it('ignores the real-home .kimi-code/AGENTS.md when the brand home is elsewhere', async () => {
+  it('ignores the real-home .ohippo/AGENTS.md when the brand home is elsewhere', async () => {
     await writeFile(join(brandHome, 'AGENTS.md'), 'brand wins', 'utf-8');
-    await mkdir(join(homeDir, '.kimi-code'), { recursive: true });
-    await writeFile(join(homeDir, '.kimi-code', 'AGENTS.md'), 'stale real-home brand', 'utf-8');
+    await mkdir(join(homeDir, '.ohippo'), { recursive: true });
+    await writeFile(join(homeDir, '.ohippo', 'AGENTS.md'), 'stale real-home brand', 'utf-8');
 
     const result = (await loadAgentsMdDetailed({ fs, homeDir }, workDir, brandHome)).content;
 
@@ -147,9 +147,9 @@ describe('loadAgentsMdDetailed brand home (KIMI_CODE_HOME)', () => {
     expect(result).not.toContain('stale real-home brand');
   });
 
-  it('falls back to the real-home .kimi-code/AGENTS.md when no brand home is given', async () => {
-    await mkdir(join(homeDir, '.kimi-code'), { recursive: true });
-    await writeFile(join(homeDir, '.kimi-code', 'AGENTS.md'), 'fallback branded', 'utf-8');
+  it('falls back to the real-home .ohippo/AGENTS.md when no brand home is given', async () => {
+    await mkdir(join(homeDir, '.ohippo'), { recursive: true });
+    await writeFile(join(homeDir, '.ohippo', 'AGENTS.md'), 'fallback branded', 'utf-8');
 
     const result = (await loadAgentsMdDetailed({ fs, homeDir }, workDir)).content;
 
@@ -276,17 +276,17 @@ describe('loadAgentsMdDetailed discovered paths', () => {
   });
 
   it('returns the normalized paths of every injected file in collection order', async () => {
-    await mkdir(join(homeDir, '.kimi-code'), { recursive: true });
-    await writeFile(join(homeDir, '.kimi-code', 'AGENTS.md'), 'user branded', 'utf-8');
-    await mkdir(join(workDir, '.kimi-code'), { recursive: true });
-    await writeFile(join(workDir, '.kimi-code', 'AGENTS.md'), 'dot kimi', 'utf-8');
+    await mkdir(join(homeDir, '.ohippo'), { recursive: true });
+    await writeFile(join(homeDir, '.ohippo', 'AGENTS.md'), 'user branded', 'utf-8');
+    await mkdir(join(workDir, '.ohippo'), { recursive: true });
+    await writeFile(join(workDir, '.ohippo', 'AGENTS.md'), 'dot kimi', 'utf-8');
     await writeFile(join(workDir, 'AGENTS.md'), 'project instructions', 'utf-8');
 
     const result = await loadAgentsMdDetailed({ fs, homeDir }, workDir);
 
     expect(result.paths).toEqual([
-      normalize(join(homeDir, '.kimi-code', 'AGENTS.md')),
-      normalize(join(workDir, '.kimi-code', 'AGENTS.md')),
+      normalize(join(homeDir, '.ohippo', 'AGENTS.md')),
+      normalize(join(workDir, '.ohippo', 'AGENTS.md')),
       normalize(join(workDir, 'AGENTS.md')),
     ]);
   });

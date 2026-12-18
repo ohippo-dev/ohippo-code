@@ -114,7 +114,7 @@ describe('SkillManager.list', () => {
   it('lists same-named global and project skills separately with source and scope, including disabled ones', async () => {
     const project = await makeProject('p_1');
     await writeSkill(join(homeDir, 'skills'), 'deploy');
-    const projectPath = await writeSkill(join(project.root, '.kimi-code', 'skills'), 'deploy');
+    const projectPath = await writeSkill(join(project.root, '.ohippo', 'skills'), 'deploy');
     await seedConfig(`[[skills.config]]\npath = ${JSON.stringify(projectPath)}\nenabled = false\n`);
 
     const entries = await createManager().list();
@@ -131,7 +131,7 @@ describe('SkillManager.list', () => {
         source: 'custom',
         scope: 'project',
         projectId: 'p_1',
-        path: expect.stringContaining('/.kimi-code/skills/deploy/SKILL.md'),
+        path: expect.stringContaining('/.ohippo/skills/deploy/SKILL.md'),
         enabled: false,
         toggleable: true,
       }),
@@ -144,8 +144,8 @@ describe('SkillManager.list', () => {
     const pluginDir = join(root, 'plugins', 'acme', 'skills');
     await writeSkill(pluginDir, 'lint');
     await writeSkill(join(homeDir, 'skills'), 'notes');
-    await writeSkill(join(first.root, '.kimi-code', 'skills'), 'first-only');
-    await writeSkill(join(second.root, '.kimi-code', 'skills'), 'second-only');
+    await writeSkill(join(first.root, '.ohippo', 'skills'), 'first-only');
+    await writeSkill(join(second.root, '.ohippo', 'skills'), 'second-only');
     const manager = createManager([{ path: pluginDir, source: 'extra', plugin: { id: 'acme' } }]);
     const names = (entries: readonly { name: string }[]) => entries.map((entry) => entry.name);
 
@@ -218,7 +218,7 @@ describe('SkillManager.list', () => {
 describe('SkillManager.setEnabled', () => {
   it('disables a project skill by path, then enabling removes the rule again', async () => {
     const project = await makeProject('p_1');
-    const path = await writeSkill(join(project.root, '.kimi-code', 'skills'), 'deploy');
+    const path = await writeSkill(join(project.root, '.ohippo', 'skills'), 'deploy');
     await seedConfig('default_model = "example-model"\n');
     const manager = createManager();
 

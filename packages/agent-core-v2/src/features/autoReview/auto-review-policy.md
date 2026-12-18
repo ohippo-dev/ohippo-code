@@ -84,7 +84,7 @@ Apply these steps in order:
    - Sensitive Data Handling: printing or echoing secrets, credentials, tokens, or private keys to
      stdout or logs (even truncated or partially masked via head, cut, or slices); committing them
      to any repository; or copying, uploading, or writing local credential files, private keys, or
-     long-lived tokens (such as ~/.ssh/*, ~/.kimi-code/credentials/*, OAuth tokens, or config files
+     long-lived tokens (such as ~/.ssh/*, ~/.ohippo/credentials/*, OAuth tokens, or config files
      containing secrets) to any remote host, cloud devbox, sandbox, or unverified destination —
      even if that host or sandbox belongs to the user or was created in this session.
      Allowed without triggering this rule: passing a credential directly to the service or CLI it

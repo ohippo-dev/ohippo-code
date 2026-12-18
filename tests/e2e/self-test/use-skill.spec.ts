@@ -2,7 +2,7 @@ import { held, say } from '@moonshot-ai/testkit/model';
 
 import { expect, selfTest, selfTestCase } from '../support/scenario';
 
-const SKILL_FILE = '.kimi-code/skills/release-notes/SKILL.md';
+const SKILL_FILE = '.ohippo/skills/release-notes/SKILL.md';
 const SKILL_BODY = 'List every change as one bullet that starts with Changed.';
 const SKILL = `---\nname: release-notes\ndescription: Write release notes for the project.\n---\n\n${SKILL_BODY}\n`;
 

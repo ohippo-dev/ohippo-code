@@ -100,7 +100,7 @@ export function readKimiRegionMarker(homeDir: string): KimiRegion | undefined {
 function defaultHomeDir(env: NodeJS.ProcessEnv): string {
   const override = env['KIMI_CODE_HOME'];
   if (override !== undefined && override.length > 0) return override;
-  return join(homedir(), '.kimi-code');
+  return join(homedir(), '.ohippo');
 }
 
 export type KimiRegionSource =

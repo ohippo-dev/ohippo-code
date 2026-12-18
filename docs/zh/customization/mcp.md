@@ -16,8 +16,8 @@
 
 配置分用户级和项目级两层，同名 server 以项目级为准：
 
-- **用户级**：`~/.kimi-code/mcp.json`，跨项目共享；设置 `KIMI_CODE_HOME` 时位于 `$KIMI_CODE_HOME/mcp.json`。
-- **项目级**：仓库根目录下的 `.kimi-code/mcp.json`，只对当前仓库生效。在仓库子目录启动时同样读取根目录配置，每个 worktree 读取各自的文件。
+- **用户级**：`~/.ohippo/mcp.json`，跨项目共享；设置 `KIMI_CODE_HOME` 时位于 `$KIMI_CODE_HOME/mcp.json`。
+- **项目级**：仓库根目录下的 `.ohippo/mcp.json`，只对当前仓库生效。在仓库子目录启动时同样读取根目录配置，每个 worktree 读取各自的文件。
 
 在 TUI 中运行 `/mcp-config` 可交互式增删改 server，运行 `/mcp` 查看连接状态。合并与生效规则如下：
 
@@ -66,7 +66,7 @@
 Plugins 也可以在 manifest 中声明 MCP servers，默认启用，详见 [Plugins](./plugins.md#plugin-中的-mcp-servers)。
 
 ::: warning 注意
-项目级 `.kimi-code/mcp.json` 中的 stdio 条目会在会话启动时执行命令，只在你信任的仓库里启用。
+项目级 `.ohippo/mcp.json` 中的 stdio 条目会在会话启动时执行命令，只在你信任的仓库里启用。
 :::
 
 ### 认证与 OAuth 授权

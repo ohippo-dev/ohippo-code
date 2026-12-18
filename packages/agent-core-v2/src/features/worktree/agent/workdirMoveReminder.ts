@@ -45,7 +45,7 @@ function resolveProjectAgentsMdPath(
 
 export function globalAgentsMdPaths(homeDir: string, brandHome?: string): Set<string> {
   const realHome = normalize(homeDir);
-  const brandDir = normalize(brandHome ?? join(realHome, '.kimi-code'));
+  const brandDir = normalize(brandHome ?? join(realHome, '.ohippo'));
   return new Set<string>([
     canonicalPathKey(join(brandDir, 'AGENTS.md')),
     ...AGENTS_MD_PLAIN_NAMES.map((name) => canonicalPathKey(join(realHome, '.agents', name))),

@@ -121,7 +121,7 @@ describe('WelcomeComponent', () => {
       new WelcomeComponent(state)
         .render(120)
         .map((line) => stripVTControlCharacters(line).replaceAll(/^│\s*|\s*│$/g, ''));
-    const worktreeRoot = '/Users/me/.kimi-code/worktrees/wd_project/fix-login';
+    const worktreeRoot = '/Users/me/.ohippo/worktrees/wd_project/fix-login';
     const inside = text({
       ...appState,
       workDir: worktreeRoot,

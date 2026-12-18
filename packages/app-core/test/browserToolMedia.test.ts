@@ -6,7 +6,7 @@ const AT = '2026-01-01T00:00:00.000Z';
 const FILE_ID = 'f_mcp_5e11109c55f64a836d922354d0be8f936a9300ac4f6fd0ecc8871acded2c6f1d';
 const RESULT = '{"ok":true,"operation":"page.visual.snapshot","visual":{"snapshotId":"visual-1","mimeType":"image/png","width":1166,"height":2000}}';
 const NOTICE = [
-  `Original attachment saved at: "/Users/me/.kimi-code/sessions/wd/session-1/media/${FILE_ID}.png"`,
+  `Original attachment saved at: "/Users/me/.ohippo/sessions/wd/session-1/media/${FILE_ID}.png"`,
   `Attachment reference: "kimi-file://${FILE_ID}"`,
   `Session-relative attachment: "media/${FILE_ID}.png"`,
   'MIME: "image/png"; size: 152616 bytes. Pass the attachment reference to Read or ReadMediaFile in the current session.',
@@ -39,7 +39,7 @@ describe('browser tool screenshots', () => {
       sessionId: 'session-1',
       mimeType: 'image/png',
       bytes: 152616,
-      path: `/Users/me/.kimi-code/sessions/wd/session-1/media/${FILE_ID}.png`,
+      path: `/Users/me/.ohippo/sessions/wd/session-1/media/${FILE_ID}.png`,
     });
   });
 
