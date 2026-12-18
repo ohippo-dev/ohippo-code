@@ -26,8 +26,9 @@ const props = defineProps<{
 
 const emit = defineEmits<{ complete: []; loginSuccess: []; addProvider: [] }>();
 
-const STEPS = ['preferences', 'login'] as const;
-type WizardStep = (typeof STEPS)[number];
+// Ohippo: the Moonshot login step is removed; the wizard has a single step.
+const STEPS = ['preferences'] as const;
+type WizardStep = 'preferences' | 'login';
 const stepIndex = ref(0);
 const step = computed<WizardStep>(() => STEPS[stepIndex.value] ?? 'preferences');
 
@@ -198,7 +199,7 @@ function onLoginSuccess(): void {
           variant="primary"
           size="lg"
           class="wiz-primary"
-          @click="next"
+          @click="onAddProvider"
         >
           {{ t('onboarding.continue') }}
         </Button>
