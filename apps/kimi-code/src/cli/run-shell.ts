@@ -164,7 +164,7 @@ export async function runShell(
     startupNotice: combineStartupNotice(configWarning, animationFrameRateResolution.warning),
     migrationPlan,
     migrateOnly: runOptions.migrateOnly,
-    telemetryDisabled: config.telemetry === false,
+    telemetryDisabled: config.telemetry !== true,
     ...(runOptions.programResumeToken === undefined
       ? {}
       : { programResumeToken: runOptions.programResumeToken }),

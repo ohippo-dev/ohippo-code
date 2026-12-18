@@ -65,7 +65,7 @@ export async function runLoginFlow(options: { region?: KimiRegion } = {}): Promi
   initializeTelemetry({
     homeDir: bootstrap.homeDir,
     deviceId: bootstrap.deviceId,
-    enabled: config.telemetry !== false,
+    enabled: config.telemetry === true,
     appName: CLI_USER_AGENT_PRODUCT,
     version: identity.version,
     uiMode: 'cli',
