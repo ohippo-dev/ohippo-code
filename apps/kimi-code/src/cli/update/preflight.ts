@@ -505,7 +505,10 @@ async function showPendingBackgroundInstallNotice(
 export function isAutoUpdateDisabledByEnv(env: NodeJS.ProcessEnv = process.env): boolean {
   const truthy = (value?: string): boolean =>
     ['1', 'true', 'yes', 'on'].includes((value ?? '').trim().toLowerCase());
-  return truthy(env['KIMI_CODE_NO_AUTO_UPDATE']) || truthy(env['KIMI_CLI_NO_AUTO_UPDATE']);
+  void truthy;
+  void env;
+  // Ohippo: updates stay off until we run our own update source.
+  return true;
 }
 
 export async function shouldAutoInstallUpdates(): Promise<boolean> {

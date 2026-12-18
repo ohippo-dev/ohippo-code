@@ -129,15 +129,8 @@ module.exports = {
 
   files: ['out/**', 'package.json'],
 
-  publish: preview
-    ? null
-    : [
-        {
-          provider: 'generic',
-          url: 'https://code.kimi.com/kimi-code/desktop/',
-          channel: canary ? 'canary' : 'latest',
-        },
-      ],
+  // Ohippo: no update feed yet. Add our own here when we have one.
+  publish: null,
 
   extraResources: [
     { from: 'desktop-dist', to: 'desktop-dist' },

@@ -319,7 +319,8 @@ export function main(): void {
         },
       });
     }
-    if (!isPreviewVersion(app.getVersion())) {
+    // Ohippo: auto-update disabled until we have our own update source.
+    if (false as boolean) {
       initAutoUpdater({
         confirmRestart: () => confirmUpdateRestart(getMainWindow()),
         prepareSessionContinue,
