@@ -85,5 +85,6 @@
   "engines": {
     "node": ">=24.16.0"
   },
-  "packageManager": "pnpm@10.33.0"
+  "packageManager": "pnpm@10.33.0",
+  "description": "Ohippo, an AI coding agent for the terminal and desktop"
 }

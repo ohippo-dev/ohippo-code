@@ -1,33 +1,9 @@
 # Security Policy
 
-## Supported Versions
+Only the latest released version of Ohippo receives security fixes.
 
-Currently, Kimi Code only provides security support for the latest released version.
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please do not open a public issue. Use the "Report a vulnerability" button under the Security tab of this repository.
 
-We take security seriously. **Please do not open a public issue for security vulnerabilities.**
-
-Preferred channel:
-
-- GitHub Security Advisories — https://github.com/MoonshotAI/kimi-code/security/advisories/new
-  (private disclosure, tracked with the codebase)
-
-Alternative channel:
-
-- Email: code@moonshot.ai (please include "[security]" in the subject)
-
-## What to Include
-
-- Affected version (output of `kimi --version`)
-- Reproduction steps
-- Impact assessment
-- Any suggested mitigation
-
-## Our Response
-
-We will acknowledge your report and provide an initial assessment as soon as we can.
-
-## Public Disclosure
-
-We will coordinate with you on disclosure timing once a fix is ready.
+Include the affected version (output of `ohippo --version`), steps to reproduce, and the impact.
