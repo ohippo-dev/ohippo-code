@@ -142,7 +142,7 @@ function buildManagedUsageSection(
     if (breakdown !== undefined) {
       const kimi = Math.round(safeUsageRatio(breakdown.kimiRatio) * 100);
       const code = Math.round(safeUsageRatio(breakdown.codeRatio) * 100);
-      out.push(`  ${' '.repeat(labelWidth)}  ${muted(`kimi ${String(kimi)}% · code ${String(code)}%`)}`);
+      out.push(`  ${' '.repeat(labelWidth)}  ${muted(`ohippo ${String(kimi)}% · code ${String(code)}%`)}`);
     }
   }
   return out;

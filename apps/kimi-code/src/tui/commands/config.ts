@@ -1023,7 +1023,7 @@ export async function applyExperimentalFeatureChanges(
         if (noticedIds.has(feature.id)) continue;
         if (feature.effectTiming === 'restart' && feature.enabled && !feature.active) {
           noticedIds.add(feature.id);
-          host.showNotice(`${feature.title} takes effect after restarting Kimi Code.`);
+          host.showNotice(`${feature.title} takes effect after restarting Ohippo.`);
         } else if (
           host.session !== undefined &&
           feature.effectTiming === 'next-session' &&

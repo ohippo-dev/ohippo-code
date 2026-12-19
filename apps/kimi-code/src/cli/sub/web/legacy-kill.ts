@@ -15,7 +15,7 @@ const POLL_INTERVAL_MS = 100;
 export const LEGACY_SERVER_MAX_VERSION = '0.28.0';
 
 export const DEPRECATED_KILL_NOTICE =
-  '`kimi server kill` is deprecated: it only stops servers started by a version before 0.28.0. Servers started by `kimi web` run in the foreground — stop them with Ctrl+C.\n';
+  '`ohippo server kill` is deprecated: it only stops servers started by a version before 0.28.0. Servers started by `ohippo web` run in the foreground — stop them with Ctrl+C.\n';
 
 export interface LegacyServerLock {
   pid: number;
@@ -40,7 +40,7 @@ export function registerLegacyKillCommand(server: Command): void {
   server
     .command('kill')
     .description(
-      'Deprecated — stop a server started by a version before 0.28.0 (recorded in the legacy server lock). Servers started by `kimi web` run in the foreground — stop them with Ctrl+C.',
+      'Deprecated — stop a server started by a version before 0.28.0 (recorded in the legacy server lock). Servers started by `ohippo web` run in the foreground — stop them with Ctrl+C.',
     )
     .allowUnknownOption(true)
     .allowExcessArguments(true)
@@ -59,19 +59,19 @@ export async function handleLegacyKillCommand(deps: LegacyKillDeps): Promise<voi
 
   const lock = await deps.readLock();
   if (lock === undefined) {
-    deps.stdout.write('No running legacy Kimi server.\n');
+    deps.stdout.write('No running legacy Ohippo server.\n');
     return;
   }
 
   if (!deps.pidAlive(lock.pid)) {
     await deps.removeLock().catch(() => {});
-    deps.stdout.write('No running legacy Kimi server.\n');
+    deps.stdout.write('No running legacy Ohippo server.\n');
     return;
   }
 
   const outcome = await killLegacyServer(lock, deps);
   await deps.removeLock().catch(() => {});
-  deps.stdout.write(`Legacy Kimi server (pid ${String(lock.pid)}) ${outcome}.\n`);
+  deps.stdout.write(`Legacy Ohippo server (pid ${String(lock.pid)}) ${outcome}.\n`);
 }
 
 async function killLegacyServer(
@@ -98,7 +98,7 @@ async function killLegacyServer(
   }
 
   throw new Error(
-    `Failed to stop legacy Kimi server (pid ${String(pid)}); insufficient permissions?`,
+    `Failed to stop legacy Ohippo server (pid ${String(pid)}); insufficient permissions?`,
   );
 }
 

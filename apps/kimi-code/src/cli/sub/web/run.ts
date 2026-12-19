@@ -137,7 +137,7 @@ export function buildWebCommand(
     )
     .option(
       '--web-title <title>',
-      'Set a custom browser tab title for this web UI instance (default: "<workspace dir> | Kimi Code").',
+      'Set a custom browser tab title for this web UI instance (default: "<workspace dir> | Ohippo").',
     );
   withServerOptions.addOption(new Option('--socket <path>').hideHelp());
   withServerOptions.addOption(new Option('--managed-by <owner>').hideHelp());
@@ -337,7 +337,7 @@ function formatReadyLine(
   const notice = dangerousBypassAuth
     ? `${formatDangerNoticeLines().join('\n')}\n`
     : '';
-  return `${notice}Kimi server: ${buildOpenableUrl(origin, token)}\n`;
+  return `${notice}Ohippo server: ${buildOpenableUrl(origin, token)}\n`;
 }
 
 function formatDangerNoticeLines(): string[] {
@@ -382,7 +382,7 @@ async function runServerInProcess(
       } catch (error) {
         const err = error instanceof Error ? error : new Error(String(error));
         running?.logger.error({ err }, `${stage} error`);
-        failures.push(`Kimi web: ${stage} failed: ${err.message}\n`);
+        failures.push(`Ohippo web: ${stage} failed: ${err.message}\n`);
       }
     }
     await shutdownTelemetry({ timeoutMs: CLI_SHUTDOWN_TIMEOUT_MS });

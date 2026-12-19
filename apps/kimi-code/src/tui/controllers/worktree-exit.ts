@@ -281,7 +281,7 @@ export function formatWorktreeExit(outcome: WorktreeExitOutcome): string[] {
       return lines;
     }
     case 'in-use':
-      return [`Kept worktree ${outcome.name}: it is open in another Kimi Code window.`];
+      return [`Kept worktree ${outcome.name}: it is open in another Ohippo window.`];
     case 'deleted':
       return [
         outcome.branch === undefined

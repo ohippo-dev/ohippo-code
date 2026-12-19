@@ -74,11 +74,11 @@ export async function runUpdateDownloadCommand(
     const holderVersion = await readUpdateInstallLockVersion();
     if (holderVersion === version) {
       out.write(
-        `A download of Kimi Code ${version} is already in progress; waiting for it to finish…\n`,
+        `A download of Ohippo ${version} is already in progress; waiting for it to finish…\n`,
       );
       const wait = await waitForStagedUpdate(version, process.execPath, manual, intent, channel);
       if (wait.status === 'staged') {
-        out.write(`Kimi Code ${version} is downloaded; it applies on the next start.\n`);
+        out.write(`Ohippo ${version} is downloaded; it applies on the next start.\n`);
         return 0;
       }
       lock = wait.lock;
@@ -92,7 +92,7 @@ export async function runUpdateDownloadCommand(
       return 1;
     }
   }
-  const label = `Downloading Kimi Code ${version} (${process.platform}-${process.arch})…`;
+  const label = `Downloading Ohippo ${version} (${process.platform}-${process.arch})…`;
   const onProgress = createDownloadProgress(out, label);
   try {
     const result = await stageNativeUpdate({
@@ -105,7 +105,7 @@ export async function runUpdateDownloadCommand(
     });
     if (out.isTTY) out.write('\n');
     if (result.status === 'already-staged') {
-      out.write(`Kimi Code ${version} is already downloaded; it applies on the next start.\n`);
+      out.write(`Ohippo ${version} is already downloaded; it applies on the next start.\n`);
     }
     return 0;
   } catch (error) {

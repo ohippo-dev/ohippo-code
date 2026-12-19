@@ -695,7 +695,7 @@ export class StreamingUIController {
     this.host.setAppState({ streamingPhase: 'idle' });
     this.host.resetLivePane();
     notifyTerminalOnce(state, `turn-complete:${completedTurnKey}`, {
-      title: 'Kimi Code task complete',
+      title: 'Ohippo task complete',
       body: state.appState.sessionTitle ?? undefined,
     });
   }
@@ -761,11 +761,11 @@ export class StreamingUIController {
       `turn-complete:${completedTurnKey}`,
       continuation === 'background'
         ? {
-            title: 'Kimi Code background tasks still running',
+            title: 'Ohippo background tasks still running',
             body: state.appState.sessionTitle ?? undefined,
           }
         : {
-            title: 'Kimi Code task complete',
+            title: 'Ohippo task complete',
             body: state.appState.sessionTitle ?? undefined,
           },
     );

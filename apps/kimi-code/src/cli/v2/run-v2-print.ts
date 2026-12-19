@@ -463,7 +463,7 @@ async function resolveNativeSession(
     if ((await agent.accessor.get(IAgentPlanService).status()) === null) return;
     stderr.write(
       `Session "${sessionId}" is in Plan mode, and its plan cannot be approved in print mode; ` +
-        `review it with \`kimi -r ${sessionId}\`.\n`,
+        `review it with \`ohippo -r ${sessionId}\`.\n`,
     );
   };
 

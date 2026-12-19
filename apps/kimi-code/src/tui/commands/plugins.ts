@@ -439,7 +439,7 @@ async function confirmMembershipPluginInstall(
     const url = pluginMembershipUpgradeUrl();
     host.restoreEditor();
     host.showStatus(
-      `Kimi Code membership required. Upgrade: ${toTerminalHyperlink(url, url)}`,
+      `Ohippo membership required. Upgrade: ${toTerminalHyperlink(url, url)}`,
       'warning',
     );
     return 'blocked';
@@ -798,7 +798,7 @@ async function removePlugin(host: SlashCommandHost, id: string): Promise<void> {
   host.showStatus(`Removed ${id}.`);
   if (isCapabilityPluginId(id)) {
     host.showStatus(
-      'Note: the runtime binaries were left untouched, but Kimi Code plugin wiring is disabled for new sessions. Restart Kimi Code before reinstalling from the Official tab.',
+      'Note: the runtime binaries were left untouched, but Ohippo plugin wiring is disabled for new sessions. Restart Ohippo before reinstalling from the Official tab.',
     );
     return;
   }

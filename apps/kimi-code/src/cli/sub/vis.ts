@@ -68,7 +68,7 @@ export async function handleVis(deps: VisDeps, opts: VisOptions): Promise<void> 
       ? server.url
       : `${server.url}sessions/${encodeURIComponent(opts.sessionId)}`;
 
-  deps.stdout.write(`kimi vis is running at ${server.url}\n`);
+  deps.stdout.write(`ohippo vis is running at ${server.url}\n`);
   deps.stdout.write('Press Ctrl-C to stop.\n');
 
   if (opts.open) {

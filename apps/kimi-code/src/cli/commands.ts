@@ -40,14 +40,14 @@ export function createProgram(
   onExecServer: ExecServerCommandHandler = () => {},
 ): Command {
   const program = new Command(CLI_COMMAND_NAME)
-    .description('The Starting Point for Next-Gen Agents')
+    .description('AI coding agent for your terminal')
     .version(version, '-V, --version')
     .allowUnknownOption(false)
     .enablePositionalOptions()
     .configureHelp({ helpWidth: 100 })
     .helpOption('-h, --help', 'Show help.')
     .usage('[options] [command]')
-    .addHelpText('after', '\nDocumentation:        https://moonshotai.github.io/kimi-code/\n');
+    .addHelpText('after', '\nDocumentation:        https://ohippo.dev\n');
 
   program
     .addOption(
@@ -167,7 +167,7 @@ export function createProgram(
   program
     .command('upgrade')
     .alias('update')
-    .description('Upgrade Kimi Code to the latest version.')
+    .description('Upgrade Ohippo to the latest version.')
     .option('-y, --yes', 'Skip the confirmation prompt and install the update directly.', false)
     .action(async (options: { yes?: boolean }) => {
       await onUpgrade(options.yes === true);

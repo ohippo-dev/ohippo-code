@@ -48,7 +48,7 @@ interface HandledFieldPress {
   readonly y: number;
 }
 
-const TITLE = 'Send feedback to Kimi Code';
+const TITLE = 'Send feedback to Ohippo';
 const SUBTITLE_DEFAULT = "Tell us what's working or what's not.";
 const SUBTITLE_EMPTY = 'Feedback cannot be empty.';
 const CONTACT_LABEL = 'Contact (optional)';

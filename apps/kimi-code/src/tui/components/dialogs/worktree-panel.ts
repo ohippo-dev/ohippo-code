@@ -59,7 +59,7 @@ export interface WorktreePanelOptions {
 const HINT = '↑↓ navigate · Enter open · Ctrl+N new · Ctrl+X delete · Esc cancel';
 const MISSING_NOTICE = "This worktree's directory is missing. Press Ctrl+X to remove the git record.";
 const SOURCE_DELETE_NOTICE = "You can't delete the source checkout.";
-const CURRENT_DELETE_NOTICE = "You're in this worktree. Leave it first, or exit Kimi Code to clean it up.";
+const CURRENT_DELETE_NOTICE = "You're in this worktree. Leave it first, or exit Ohippo to clean it up.";
 const CURRENT_EXTERNAL_DELETE_NOTICE = "You're in this worktree. Switch to another checkout first.";
 const MIN_NAME_WIDTH = 8;
 const MAX_SUGGESTED_WORKTREE_NAME = 64;

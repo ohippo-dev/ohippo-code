@@ -514,7 +514,7 @@ function missingSubdirNotice(subdir: string, target: WorktreePanelRow['kind']): 
 }
 
 function inUseNotice(name: string): string {
-  return `${name} is open in another Kimi Code window.`;
+  return `${name} is open in another Ohippo window.`;
 }
 
 function fieldAtFault(error: unknown): WorktreeFormField | undefined {

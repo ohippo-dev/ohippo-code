@@ -9,13 +9,13 @@ export function registerWebCommand(program: Command): void {
   const web = buildWebCommand(
     program
       .command('web')
-      .description('Run the local Kimi server and open the web UI.'),
+      .description('Run the local Ohippo server and open the web UI.'),
   );
   registerRotateTokenCommand(web);
   const server = buildWebCommand(
     program
       .command('server', { hidden: true })
-      .description('Run the local Kimi server without opening a browser.'),
+      .description('Run the local Ohippo server without opening a browser.'),
     { defaultOpen: false },
   );
   registerRotateTokenCommand(server);
@@ -25,7 +25,7 @@ export function registerWebCommand(program: Command): void {
     program
       .command('rc')
       .alias('remote')
-      .description('Run the local Kimi server and open the web UI through Remote Control.'),
+      .description('Run the local Ohippo server and open the web UI through Remote Control.'),
     { forceRemoteControl: true },
   );
 }
