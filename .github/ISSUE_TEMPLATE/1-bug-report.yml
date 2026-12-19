@@ -33,7 +33,7 @@ body:
     id: model
     attributes:
       label: Which model were you using?
-      description: The one you can see on the bottom status line, like `kimi-k2.6`, `kimi-for-coding`, etc.
+      description: The model shown on the bottom status line.
   - type: input
     id: platform
     attributes:
