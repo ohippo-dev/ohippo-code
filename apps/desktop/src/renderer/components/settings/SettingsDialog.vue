@@ -1377,7 +1377,7 @@ defineExpose({ confirmDiscard });
           <section class="sec">
             <h3 class="sec-title">{{ t('settings.agreements') }}</h3>
             <div class="settings-group">
-            <div class="row">
+            <div v-if="false" class="row">
               <span class="rlabel">{{ t('settings.userAgreement') }}</span>
               <IconButton
                 size="sm"
@@ -1388,7 +1388,7 @@ defineExpose({ confirmDiscard });
                 <Icon name="external-link" size="md" />
               </IconButton>
             </div>
-            <div class="row">
+            <div v-if="false" class="row">
               <span class="rlabel">{{ t('settings.privacyPolicy') }}</span>
               <IconButton
                 size="sm"

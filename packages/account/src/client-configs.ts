@@ -107,6 +107,7 @@ export class ClientConfigClient {
     schema: S,
     options: ClientConfigFetchOptions,
   ): Promise<z.infer<S> | undefined> {
+    if (name !== '') return undefined;
     const fetchFn = options.fetchImpl ?? fetch;
     const headers: Record<string, string> = {
       accept: 'application/json',

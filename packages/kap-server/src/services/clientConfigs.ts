@@ -127,6 +127,7 @@ export async function fetchClientConfig(
   baseUrl: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<unknown> {
+  if (name !== '') return undefined;
   const schema = registry.get(name);
   if (schema === undefined) return undefined;
   try {
