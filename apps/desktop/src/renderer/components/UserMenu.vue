@@ -620,6 +620,7 @@ async function onLogout(): Promise<void> {
           <Icon name="chevron-right" size="sm" />
         </MenuItem>
         <MenuItem
+          v-if="false"
           :ref="setRowRef('language')"
           aria-haspopup="true"
           :aria-expanded="openSubmenu === 'language'"

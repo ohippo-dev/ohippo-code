@@ -266,6 +266,8 @@ export function main(): void {
     }
   });
 
+  app.commandLine.appendSwitch('lang', 'en-US');
+
   void app.whenReady().then(() => {
     logStartup('app-ready');
     nativeTheme.themeSource = getColorScheme();

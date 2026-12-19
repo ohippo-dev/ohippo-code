@@ -13,8 +13,8 @@ export function detect(): 'en' | 'zh' {
   } catch {
     stored = null;
   }
-  if (stored === 'en' || stored === 'zh') return stored;
-  return globalThis.navigator?.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  void stored;
+  return 'en';
 }
 
 export type KimiI18n = I18n<typeof messages, {}, {}, string, false>;

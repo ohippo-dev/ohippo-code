@@ -337,9 +337,9 @@ function onLogout(): void {
             <span class="pref-line-val">{{ themeLabel }}</span>
             <Icon class="pref-chev" name="chevron-right" size="sm" aria-hidden="true" />
           </button>
-          <div class="pref-inset-sep" />
+          <div v-if="false" class="pref-inset-sep" />
 
-          <div class="pref-line pref-lang-line">
+          <div v-if="false" class="pref-line pref-lang-line">
             <span class="pref-line-label">{{ t('sidebar.language') }}</span>
             <LanguageSwitcher size="sm" panel="mobile_settings" />
           </div>

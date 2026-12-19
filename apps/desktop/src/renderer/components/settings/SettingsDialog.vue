@@ -893,7 +893,7 @@ defineExpose({ confirmDiscard });
                 @update:model-value="onColorScheme($event as ColorScheme)"
               />
             </div>
-            <div class="row language-row">
+            <div v-if="false" class="row language-row">
               <span class="rlabel">
                 {{ t('sidebar.language') }}
                 <span class="hint">{{ t('settings.languageHint') }}</span>
