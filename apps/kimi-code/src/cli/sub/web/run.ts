@@ -14,6 +14,7 @@ import chalk from 'chalk';
 import { type Command, Option } from 'commander';
 
 import { drainStdio } from '#/cli/headless-exit';
+import { ohippoLogo } from '#/tui/components/chrome/ohippo-logo';
 import { signalExitCode } from '#/cli/run-prompt';
 import { CLI_CLIENT_KIND, CLI_MSH_PLATFORM, CLI_SHUTDOWN_TIMEOUT_MS, CLI_USER_AGENT_PRODUCT, WEB_USER_AGENT_SUFFIX } from '#/constant/app';
 import { getNativeWebAssetsDir } from '#/native/web-assets';
@@ -503,11 +504,12 @@ export function formatReadyBanner(
   };
 
   const port = Number(origin.slice(origin.lastIndexOf(':') + 1));
-  const logo = ['▐█▛█▛█▌', '▐█████▌'] as const;
   const lines: string[] = [
     '',
-    `  ${primary(logo[0])}  ${title('Kimi server ready')}  ${dim(getVersion())}`,
-    `  ${primary(logo[1])}  ${dim('Local web UI is available from this machine.')}`,
+    ...ohippoLogo.narrow.map((row) => `  ${primary(row)}`),
+    '',
+    `  ${title('Ohippo server ready')}  ${dim(getVersion())}`,
+    `  ${dim('Local web UI is available from this machine.')}`,
     '',
   ];
 

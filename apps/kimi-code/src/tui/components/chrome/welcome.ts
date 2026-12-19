@@ -7,8 +7,17 @@ import { effectiveModelAlias } from '@moonshot-ai/kimi-code-sdk/lite';
 import { isRainbowDancing, renderDanceWelcomeHeader } from '#/tui/easter-eggs/dance';
 import type { AppState } from '#/tui/types';
 import { currentTheme } from '#/tui/theme';
+import { ohippoLogo } from './ohippo-logo';
 import { sessionWorkDir, sessionWorktree } from '#/tui/utils/session-work-dir';
 import { abbreviateHome } from '#/utils/paths';
+
+function pickArt(maxWidth: number): readonly string[] | undefined {
+  for (const art of [ohippoLogo.wide, ohippoLogo.narrow, ohippoLogo.tiny]) {
+    const width = Math.max(...art.map((row) => visibleWidth(row)));
+    if (width <= maxWidth) return art;
+  }
+  return undefined;
+}
 
 export class WelcomeComponent implements Component {
   private state: AppState;
@@ -27,7 +36,7 @@ export class WelcomeComponent implements Component {
     const effectiveActiveModel = activeModel === undefined ? undefined : effectiveModelAlias(activeModel);
 
     if (safeWidth < 24) {
-      const title = chalk.bold.hex(currentTheme.palette.primary)('Welcome to Kimi Code!');
+      const title = chalk.bold.hex(currentTheme.palette.primary)('Welcome to Ohippo!');
       const prompt = isLoggedOut
         ? chalk.hex(currentTheme.palette.warning)('Run /provider to get started.')
         : chalk.hex(currentTheme.palette.textDim)('Send /help for help information.');
@@ -42,30 +51,19 @@ export class WelcomeComponent implements Component {
     const innerWidth = Math.max(1, safeWidth - 4);
     const pad = '  ';
 
-    const logo = ['▐█▛█▛█▌', '▐█████▌'] as const;
-    const logoWidth = Math.max(...logo.map((row) => visibleWidth(row)));
-    const gap = '  ';
-    const textWidth = Math.max(4, innerWidth - logoWidth - gap.length);
-
-    const rightRow0 = truncateToWidth(
-      chalk.bold.hex(currentTheme.palette.primary)('Welcome to Kimi Code!'),
-      textWidth,
-      '…',
-    );
     const dim = chalk.hex(currentTheme.palette.textDim);
     const labelStyle = chalk.bold.hex(currentTheme.palette.textDim);
-    const rightRow1 = truncateToWidth(
+    const art = pickArt(innerWidth);
+    const title = truncateToWidth(chalk.bold.hex(currentTheme.palette.primary)('Welcome to Ohippo!'), innerWidth, '…');
+    const hint = truncateToWidth(
       dim(isLoggedOut ? 'Run /provider to get started.' : 'Send /help for help information.'),
-      textWidth,
+      innerWidth,
       '…',
     );
 
-    let renderedHeaderLines = [
-      primary(logo[0].padEnd(logoWidth)) + gap + rightRow0,
-      primary(logo[1].padEnd(logoWidth)) + gap + rightRow1,
-    ];
+    let renderedHeaderLines = art === undefined ? [title, hint] : [...art.map((row) => primary(row)), '', hint];
     if (isRainbowDancing()) {
-      renderedHeaderLines = renderDanceWelcomeHeader(logo, textWidth, rightRow1);
+      renderedHeaderLines = renderDanceWelcomeHeader(['▐█▛█▛█▌', '▐█████▌'] as const, Math.max(4, innerWidth - 9), hint);
     }
 
     const modelValue = isLoggedOut
