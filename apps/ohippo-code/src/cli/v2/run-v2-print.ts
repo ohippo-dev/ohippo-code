@@ -32,7 +32,6 @@ import {
   reloadOnStale,
   ErrorCodes,
   isError2,
-  lastUserMessage,
   resumeSessionById,
   parseAgentFileText,
   resolveAgentPath,
@@ -631,7 +630,6 @@ async function runNativeTurn(
   const loop = agent.accessor.get(IAgentLoopService);
   const projectedSubscription = subscribeLegacyTurnEvents(bus, {
     agentId: agent.id,
-    fallbackMessage: () => lastUserMessage(loop.rawHistory()),
     isTurnEnding: () => loop.snapshot().turn?.ending === true,
     snapshot: () => loop.snapshot(),
     onEvent: (event) => {

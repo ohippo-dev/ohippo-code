@@ -7,7 +7,6 @@ import { createLoopHookRegistry } from '@ohippo/core/hook/loop/registry';
 import { runStepStarting } from '@ohippo/core/hook/loop/run';
 import type { HookImplementerRegistration, HookRegistration } from '@ohippo/core/hook/registry';
 import type { LoopHooks } from '@ohippo/core/loop/contract/hook';
-import { PromptSubmitHookSlot } from '#/agent/loop/promptSubmitHooks';
 import { IEventBus } from '#/app/event/eventBus';
 import type { Event2, Event2Class } from '#/app/event/event2';
 import type { LlmRequest, ModelCapability } from '@ohippo/core/llm/request';
@@ -327,9 +326,6 @@ class FakeLoopService extends StubEffectiveProfileReader implements IAgentLoopSe
 
   async initializeHistory(_entries: readonly Message[]): Promise<void> {}
 
-  readonly hooks: IAgentLoopService['hooks'] = {
-    onBeforeSubmitPrompt: new PromptSubmitHookSlot(),
-  };
   readonly loopHooks = createLoopHookRegistry();
 
   submit(): never {

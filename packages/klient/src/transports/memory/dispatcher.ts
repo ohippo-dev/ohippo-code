@@ -19,7 +19,7 @@ import {
 } from '@ohippo/agent-core-v2/human/interaction/interaction';
 import { interactions } from '@ohippo/agent-core-v2/human/interaction/facade';
 import { IAgentLoopService, type LoopNotifyMessage, type PromptPayload } from '@ohippo/agent-core-v2/agent/loop/loop';
-import { CoreLoopEvent, lastUserMessage } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
+import { CoreLoopEvent } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
 import { subscribeLegacyTurnEvents } from '@ohippo/agent-core-v2/agent/loop/legacyTurnEventProjector';
 import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@ohippo/core/llm/request';
 import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
@@ -396,7 +396,6 @@ export function createMemoryDispatcher(root: ScopeLike): MemoryDispatcher {
       const loop = agent.accessor.get(IAgentLoopService) as IAgentLoopService | undefined;
       const legacy = subscribeLegacyTurnEvents(bus, {
         agentId: agent.id,
-        fallbackMessage: () => (loop === undefined ? undefined : lastUserMessage(loop.rawHistory())),
         isTurnEnding: () => loop?.snapshot().turn?.ending === true,
         snapshot: () => loop?.snapshot(),
         onEvent: (event) => {
