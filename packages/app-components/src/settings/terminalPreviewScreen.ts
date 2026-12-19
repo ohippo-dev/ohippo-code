@@ -14,8 +14,8 @@ export function terminalPreviewScreen(columns: number, rows: number): TerminalPr
   const heading = paint(pair('Ohippo', '/help'), '1;34');
   const directory = paint(fit(width >= 36 ? 'Directory: /Users/moon/moon-landing' : '~/moon-landing'), '90');
   const status = paint(width >= 46
-    ? pair('Kimi K3.1 Pro thinking: max', 'context: 0% (0/1M)')
-    : pair('Kimi K3.1 Pro · max', '0%'), '90');
+    ? pair('Model thinking: max', 'context: 0% (0/1M)')
+    : pair('Model · max', '0%'), '90');
   const prompt = fit('> ');
   if (height === 1) return { lines: [heading], cursorRow: 1, cursorColumn: width };
   if (height === 2) return { lines: [heading, prompt], cursorRow: 2, cursorColumn: Math.min(3, width) };

@@ -45,6 +45,7 @@ export function visibleSettingsTabs(
     (tab) =>
       tab.id !== 'account' &&
       tab.id !== 'remoteControl' &&
+      tab.id !== 'hosts' &&
       (tab.id !== 'plugins' || !pluginsUnsupported) &&
       (desktopBridge ||
         (tab.id !== 'browser' && tab.id !== 'shortcuts' && tab.id !== 'remoteControl')),

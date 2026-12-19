@@ -27,9 +27,9 @@ export interface HelpPanelCommand {
 }
 
 const SUBMIT_DESCRIPTIONS: Readonly<Record<FollowUpDelivery, string>> = {
-  default: 'Submit; queues while Kimi is working',
+  default: 'Submit; queues while Ohippo is working',
   'steer-draft': 'Submit; steers into the running turn',
-  queue: 'Submit; queues while Kimi is working',
+  queue: 'Submit; queues while Ohippo is working',
 };
 
 export function keyboardShortcuts(

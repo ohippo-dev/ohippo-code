@@ -160,16 +160,23 @@ export function createProgram(
   // registerLoginCommand(program);
   registerDoctorCommand(program);
   registerVisCommand(program);
-  registerInstallDesktopCommand(program);
   registerAppCommand(program);
-  registerMigrateCommand(program, onMigrate);
   registerImportSessionsCommand(program);
+  const moonshotCommands = process.env['OHIPPO_MOONSHOT_COMMANDS'] === '1';
+  if (moonshotCommands) {
+    registerInstallDesktopCommand(program);
+    registerMigrateCommand(program, onMigrate);
+  }
   program
-    .command('upgrade')
+    .command('upgrade', { hidden: !moonshotCommands })
     .alias('update')
     .description('Upgrade Ohippo to the latest version.')
     .option('-y, --yes', 'Skip the confirmation prompt and install the update directly.', false)
     .action(async (options: { yes?: boolean }) => {
+      if (!moonshotCommands) {
+        process.stderr.write('Self-update is not available yet.\n');
+        return;
+      }
       await onUpgrade(options.yes === true);
     });
 

@@ -23,7 +23,7 @@ export function registerWebCommand(program: Command): void {
   registerLegacyKillCommand(server);
   buildWebCommand(
     program
-      .command('rc')
+      .command('rc', { hidden: true })
       .alias('remote')
       .description('Run the local Ohippo server and open the web UI through Remote Control.'),
     { forceRemoteControl: true },

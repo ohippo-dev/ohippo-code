@@ -91,7 +91,7 @@ function onClick(): void {
   <div
     class="mascot-host"
     role="img"
-    aria-label="Kimi mascot"
+    aria-label="Ohippo mascot"
     @pointerenter="onHover(true)"
     @pointerleave="onHover(false)"
     @click="onClick"

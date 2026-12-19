@@ -136,7 +136,7 @@ async function findOrStart(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> 
     if (!stopped) {
       throw new EnsureDaemonError(
         'version_mismatch_busy',
-        `a kimi server of version ${existing.version} is still running work on this host; retry after it finishes`,
+        `an ohippo server of version ${existing.version} is still running work on this host; retry after it finishes`,
       );
     }
     let closed = false;
@@ -152,7 +152,7 @@ async function findOrStart(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> 
     if (!closed) {
       throw new EnsureDaemonError(
         'start_timeout',
-        'the previous kimi server did not shut down in time',
+        'the previous ohippo server did not shut down in time',
       );
     }
   }
