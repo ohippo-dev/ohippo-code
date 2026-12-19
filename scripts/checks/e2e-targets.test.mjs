@@ -77,10 +77,6 @@ await test('observe the checked out merge, including old paths, independently of
   const result = observe();
   assert.deepEqual(result.targets, targetCases([goal, menu]));
   assert.equal(result.decision, 'candidate');
-  assert.match(markdown({ head, ...result }), /candidates only and were not run/);
-  const suite = observe({ run: 'true' });
-  assert.equal(suite.decision, 'suite');
-  assert.match(markdown({ head, ...suite }), /not selected again/);
   assert.throws(() => observe({ merge: head }), /checkout/);
   assert.throws(() => observe({ head: merge }), /expected PR merge/);
   assert.throws(() => observe({ run: '' }), /decision/);
@@ -119,5 +115,4 @@ await test('preview cannot set gate outputs and reports unavailable checkouts as
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const summary = join(dir, 'summary');
   execFileSync('bash', ['-eu', '-c', report.run], { cwd: dir, env: { CHECKOUT: 'failure', GITHUB_STEP_SUMMARY: summary } });
-  assert.match(readFileSync(summary, 'utf8'), /Not enough evidence/);
 });

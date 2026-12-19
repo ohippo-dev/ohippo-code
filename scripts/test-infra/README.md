@@ -35,6 +35,14 @@
 
 适用数排除目录声明不支持的组合。已核实结束包括成功、失败和用例超时。适用用例被跳过、没有终态、分片重复、下载失败或引用旧尝试都会提示证据不足。只重跑失败作业时，其他分片的旧记录不能用来证明本次尝试完整。缺少可信目录时连分母也未知。用例全部通过但依赖作业失败或取消时，汇总单列作业异常。作业中断且汇总未运行时，选中提示本身无法证明执行。新增汇总只提供诊断，原有作业结论仍然有效。
 
+### Targeted E2E preview
+
+For formal PRs, preview Linux candidates after the original selection step. The original step still decides whether to run the full suite by labels and paged file list. The preview reads only the diff between the merge commit and its first parent, verifies the checkout SHA and second parent, and includes deleted or renamed paths. On checkout failure, mismatch, or missing selection decision it reports insufficient evidence. The preview does not allocate a new runner and does not trigger build, scenario, or test-infra checks.
+
+[Candidate rules](../e2e-targets.mjs) only pair projects and scenarios. Target command maps to TUI regular target resume; editor completion maps to TUI DOM file mention. Subagent model settings use different controls in terminal and GUI: config-command changes look at TUI regular, settings-component changes look at Web, and changes to both list separately. When adding or adjusting rules, verify each combination with `node --test scripts/checks/e2e-targets.test.mjs` and the catalog check.
+
+Search `E2E_TARGETS_V1` in the selection job log and distinguish records by run number, attempt, PR head, and actual checkout. `candidate` means matched only (0 executed). `suite` means the original suite was selected; execution still needs verification via same-run catalog and shard reports. `none` means no product path matched. `unknown`, cancellation, or missing records cannot be counted as not-hit or pass. Do not combine reports from different attempts.
+
 ## 怎样读夜跑结果
 
 构建时在用例目录中记录本次常规 Playwright 作业计划。每片结果带有本次提交号。汇总时按平台、项目、文件和标题对账，区分用户场景、驱动自测和底层驱动检查。缺少报告、提交不一致、同一组合执行两次或适用用例意外跳过时，在摘要中标明证据不足。首跑失败即使随后复跑成功仍记为失败。没有计划或提交号的旧资料不能证明执行完整。

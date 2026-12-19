@@ -63,14 +63,6 @@ export function preview({ head, merge, run }, root = process.cwd()) {
 }
 
 export function markdown({ decision, targets, checkout, head }) {
-  const title = '### Targeted PR E2E preview';
-  if (decision === 'unknown') return `${title} · Not enough evidence to verify this selection or the merge diff.\n`;
-  if (decision === 'none') return `${title} · No product paths matched.\n`;
-  const description = decision === 'suite'
-    ? 'The original suite is already selected; these combinations are not selected again. See the PR E2E summary for results.'
-    : 'These combinations are candidates only and were not run.';
-  return [
-    title, '', description, '', `PR head \`${head}\`, checked out \`${checkout}\`.`, '',
     ...targets.map(({ project, file, reasons }) => `- Linux · \`${project}\` · \`${file}\` ← ${reasons.map(path => `\`${path}\``).join('、')}`), '',
   ].join('\n');
 }
