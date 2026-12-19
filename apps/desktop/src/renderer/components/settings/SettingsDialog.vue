@@ -1059,7 +1059,7 @@ defineExpose({ confirmDiscard });
           <section v-if="config" class="sec">
             <h3 class="sec-title">{{ t('settings.privacy') }}</h3>
             <div class="settings-group">
-            <label class="row">
+            <label v-if="false" class="row">
               <span class="rlabel">
                 {{ t('settings.telemetry') }}
                 <span class="hint">{{ t('settings.telemetryHint') }}</span>

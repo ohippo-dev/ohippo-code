@@ -43,6 +43,8 @@ export function visibleSettingsTabs(
 ): SettingsTabDef[] {
   return SETTINGS_TABS.filter(
     (tab) =>
+      tab.id !== 'account' &&
+      tab.id !== 'remoteControl' &&
       (tab.id !== 'plugins' || !pluginsUnsupported) &&
       (desktopBridge ||
         (tab.id !== 'browser' && tab.id !== 'shortcuts' && tab.id !== 'remoteControl')),

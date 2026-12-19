@@ -137,7 +137,7 @@ export async function writeDiagnosticsZip(
 export function diagnosticsFileName(now: Date = new Date()): string {
   const pad = (value: number): string => String(value).padStart(2, '0');
   const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-  return `kimi-code-diagnostics-${stamp}.zip`;
+  return `ohippo-diagnostics-${stamp}.zip`;
 }
 
 async function copyFeedbackLog(source: string, dest: string): Promise<void> {
@@ -175,7 +175,7 @@ async function isRealFileUnder(root: string, target: string): Promise<boolean> {
 }
 
 export async function collectFeedbackDiagnosticsArchive(): Promise<FeedbackDiagnosticsArchive> {
-  const scratch = await mkdtemp(join(app.getPath('temp'), 'kimi-feedback-diagnostics-'));
+  const scratch = await mkdtemp(join(app.getPath('temp'), 'ohippo-feedback-diagnostics-'));
   const fileName = diagnosticsFileName();
   const target = join(scratch, fileName);
   try {
@@ -226,7 +226,7 @@ async function buildDiagnosticsArchive(): Promise<ExportOutcome> {
       collectDiagnosticsEntries(diagnosticRoots()),
       collectDiagnosticsSnapshot(),
     ]);
-    scratch = await mkdtemp(join(app.getPath('temp'), 'kimi-code-diagnostics-'));
+    scratch = await mkdtemp(join(app.getPath('temp'), 'ohippo-diagnostics-'));
     const result = await writeDiagnosticsZip(target, entries, snapshot, scratch);
     log.info(
       `[diag] exported ${tildify(target)} files=${result.files} bytes=${result.bytes} took=${Date.now() - startedAt}ms`,

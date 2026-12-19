@@ -16,7 +16,7 @@ const REPEAT_WINDOW_MS = 60_000;
 const RECENT_LINES = 200;
 const MAX_TIMELINE_STEPS = 100;
 
-export const MAIN_LOG_FILE = 'kimi-code-desktop.log';
+export const MAIN_LOG_FILE = 'ohippo-desktop.log';
 export const INCIDENTS_DIR = 'desktop-incidents';
 export const CRASH_DUMPS_DIR = 'desktop-crashes';
 
