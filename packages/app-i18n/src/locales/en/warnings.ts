@@ -38,9 +38,9 @@ export default {
     timestamp: 'Time',
   },
   daemonApiTitle: 'Request failed',
-  daemonNetworkMessage: 'No response from the Kimi Code service. Check that it is still running, or refresh the page.',
+  daemonNetworkMessage: 'No response from the Ohippo service. Check that it is still running, or refresh the page.',
   daemonNetworkTitle: 'Cannot connect',
-  daemonTimeoutMessage: 'The Kimi Code service did not respond within the wait limit. The operation may still complete in the background — refresh later to check, or try again.',
+  daemonTimeoutMessage: 'The Ohippo service did not respond within the wait limit. The operation may still complete in the background — refresh later to check, or try again.',
   daemonTimeoutTitle: 'Response timed out',
   diagnostics: 'Diagnostics',
   hideDetails: 'Hide details',
@@ -59,22 +59,22 @@ export default {
   sessionOccupied: {
     title: 'Session in use',
     message:
-      'This session is in use by another Kimi Code process. Stop the session in that process or exit it, then try again.',
+      'This session is in use by another Ohippo process. Stop the session in that process or exit it, then try again.',
     messageWithClient:
       'This session is in use by another {client} instance. Stop the session in that instance or exit it, then try again.',
     retry: 'Retry',
     stillTitle: 'Session still in use',
     takeoverMessage:
-      'If another Kimi Code process is still running, taking over may mix up the history.',
+      'If another Ohippo process is still running, taking over may mix up the history.',
     takeover: 'Take over',
   },
   sessionStale: {
     title: 'Session updated',
-    message: 'This session was updated by another Kimi Code process.',
+    message: 'This session was updated by another Ohippo process.',
     retryMessage:
-      'This session was updated by another Kimi Code process. Review the updates, then try again.',
+      'This session was updated by another Ohippo process. Review the updates, then try again.',
   },
-  sessionSnapshotMessage: 'Could not load the current conversation. Check that the Kimi Code service is still running, or refresh the page.',
+  sessionSnapshotMessage: 'Could not load the current conversation. Check that the Ohippo service is still running, or refresh the page.',
   sessionSnapshotTitle: 'Cannot load current conversation',
   showDetails: 'Show details',
   copyDetails: 'Copy diagnostics',

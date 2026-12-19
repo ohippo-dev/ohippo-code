@@ -33,7 +33,7 @@ const EXPORT_STRINGS: Record<TrayLocale, ExportStrings> = {
   zh: {
     exportedTitle: '诊断信息已导出',
     exportedDetail: (path) =>
-      `已保存到：\n${path}\n\n其中包含应用日志、崩溃报告和运行环境信息。日志里可能有文件路径，崩溃报告可能带有少量内存数据，请只发送给 Kimi Code 团队。`,
+      `已保存到：\n${path}\n\n其中包含应用日志、崩溃报告和运行环境信息。日志里可能有文件路径，崩溃报告可能带有少量内存数据，请只发送给 Ohippo 团队。`,
     showInFolder: '在文件夹中显示',
     ok: '好',
     failedTitle: '诊断信息导出失败',
@@ -43,7 +43,7 @@ const EXPORT_STRINGS: Record<TrayLocale, ExportStrings> = {
   en: {
     exportedTitle: 'Diagnostics exported',
     exportedDetail: (path) =>
-      `Saved to:\n${path}\n\nIt contains app logs, crash reports and environment details. Logs may include file paths and crash reports may carry small amounts of memory data, so only share it with the Kimi Code team.`,
+      `Saved to:\n${path}\n\nIt contains app logs, crash reports and environment details. Logs may include file paths and crash reports may carry small amounts of memory data, so only share it with the Ohippo team.`,
     showInFolder: 'Show in Folder',
     ok: 'OK',
     failedTitle: 'Could not export diagnostics',

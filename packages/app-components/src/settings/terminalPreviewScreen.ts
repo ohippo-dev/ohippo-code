@@ -11,7 +11,7 @@ export function terminalPreviewScreen(columns: number, rows: number): TerminalPr
   const paint = (text: string, style: string) => `\x1b[${style}m${text}\x1b[0m`;
   const pair = (left: string, right: string) => left.length + right.length + 1 <= width
     ? left.padEnd(width - right.length) + right : fit(left);
-  const heading = paint(pair('Kimi Code', '/help'), '1;34');
+  const heading = paint(pair('Ohippo', '/help'), '1;34');
   const directory = paint(fit(width >= 36 ? 'Directory: /Users/moon/moon-landing' : '~/moon-landing'), '90');
   const status = paint(width >= 46
     ? pair('Kimi K3.1 Pro thinking: max', 'context: 0% (0/1M)')

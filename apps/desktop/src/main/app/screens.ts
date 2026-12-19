@@ -51,7 +51,7 @@ const WAITING_STRINGS: Record<ScreenLocale, { title: string; body: string }> = {
   },
   en: {
     title: 'Finishing the update…',
-    body: 'Kimi Code is installing the new version. This usually takes a few minutes — the app will start automatically when it is done.',
+    body: 'Ohippo is installing the new version. This usually takes a few minutes — the app will start automatically when it is done.',
   },
 };
 
@@ -73,7 +73,7 @@ const STARTUP_STRINGS: Record<
   { title: string; stages: Record<StartupStage, string>; slowTitle: string; slowBody: string }
 > = {
   zh: {
-    title: '正在启动 Kimi Code…',
+    title: '正在启动 Ohippo…',
     stages: {
       preparing: '正在准备运行环境',
       server: '正在启动本地服务',
@@ -83,7 +83,7 @@ const STARTUP_STRINGS: Record<
     slowBody: '可以继续等待，或导出诊断信息发给我们',
   },
   en: {
-    title: 'Starting Kimi Code…',
+    title: 'Starting Ohippo…',
     stages: {
       preparing: 'Preparing the environment',
       server: 'Starting the local server',

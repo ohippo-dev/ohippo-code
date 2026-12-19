@@ -28,9 +28,9 @@ if (!app.isPackaged && process.env['KIMI_DESKTOP_DEV_SUPERVISOR'] === '1') {
 }
 
 if (isCanaryVersion(app.getVersion())) {
-  app.setName('Kimi Code Canary');
+  app.setName('Ohippo Canary');
 } else if (isPreviewVersion(app.getVersion())) {
-  app.setName('Kimi Code Preview');
+  app.setName('Ohippo Preview');
 }
 
 if (e2eWindowMode() === 'quiet' && process.platform === 'darwin') app.setActivationPolicy('prohibited');

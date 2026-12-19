@@ -1,6 +1,6 @@
 export default {
   browserDetails: 'Action parameters',
-  allowOp: 'Allow Kimi Code to {verb} {name}',
+  allowOp: 'Allow Ohippo to {verb} {name}',
   opVerb: {
     read: 'read',
     grep: 'search',

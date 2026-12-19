@@ -15,10 +15,10 @@ if (canary && preview) throw new Error('Canary and Preview builds are mutually e
 const iconChannel = preview ? 'preview' : canary ? 'canary' : null;
 
 const artifactName = preview
-  ? 'KimiCodePreview-${version}-${os}-${arch}.${ext}'
+  ? 'OhippoPreview-${version}-${os}-${arch}.${ext}'
   : canary
-  ? 'KimiCodeCanary-${version}-${os}-${arch}.${ext}'
-  : 'KimiCode-${version}-${os}-${arch}.${ext}';
+  ? 'OhippoCanary-${version}-${os}-${arch}.${ext}'
+  : 'Ohippo-${version}-${os}-${arch}.${ext}';
 
 async function embedTahoeIconCatalog(context) {
   if (context.electronPlatformName !== 'darwin') return;
@@ -99,7 +99,7 @@ function injectLinuxMetainfo(context) {
 module.exports = {
   appId: preview ? 'dev.ohippo.desktop.preview' : canary ? 'dev.ohippo.desktop.canary' : 'dev.ohippo.desktop',
   productName: preview ? 'Ohippo Preview' : canary ? 'Ohippo Canary' : 'Ohippo',
-  copyright: 'Copyright © Moonshot AI',
+  copyright: 'Copyright © Ohippo',
 
   afterPack: async (context) => {
     await embedTahoeIconCatalog(context);
@@ -162,19 +162,19 @@ module.exports = {
     notarize,
     extendInfo: {
       NSDesktopFolderUsageDescription:
-        'Kimi Code only accesses files in your Desktop folder when you open a project located there.',
+        'Ohippo only accesses files in your Desktop folder when you open a project located there.',
       NSDocumentsFolderUsageDescription:
-        'Kimi Code only accesses files in your Documents folder when you open a project located there.',
+        'Ohippo only accesses files in your Documents folder when you open a project located there.',
       NSDownloadsFolderUsageDescription:
-        'Kimi Code only accesses files in your Downloads folder when you open a project located there.',
+        'Ohippo only accesses files in your Downloads folder when you open a project located there.',
       NSCameraUsageDescription:
-        'Kimi Code only accesses your camera when you allow a website in the built-in browser to use it.',
+        'Ohippo only accesses your camera when you allow a website in the built-in browser to use it.',
       NSMicrophoneUsageDescription:
-        'Kimi Code only accesses your microphone when you allow a website in the built-in browser to use it.',
+        'Ohippo only accesses your microphone when you allow a website in the built-in browser to use it.',
       NSLocationUsageDescription:
-        'Kimi Code only accesses your location when you allow a website in the built-in browser to use it.',
+        'Ohippo only accesses your location when you allow a website in the built-in browser to use it.',
       NSLocalNetworkUsageDescription:
-        'Kimi Code only accesses your local network when agents use Bash or the terminal to connect to devices such as a NAS, server, or development board, or when the built-in browser opens webpages on your local network.',
+        'Ohippo only accesses your local network when agents use Bash or the terminal to connect to devices such as a NAS, server, or development board, or when the built-in browser opens webpages on your local network.',
     },
   },
 
@@ -212,10 +212,10 @@ module.exports = {
     category: 'Development',
     target: ['AppImage', 'deb', 'rpm'],
     artifactName,
-    maintainer: 'Moonshot AI',
+    maintainer: 'Ohippo',
     executableName: canary ? 'ohippo-canary' : 'ohippo',
     ...(canary ? { icon: 'build/icon-canary.png' } : {}),
-    description: 'Kimi Code Desktop - Everything you love about Kimi Code, now on desktop',
+    description: 'Ohippo Desktop',
   },
 
   deb: {

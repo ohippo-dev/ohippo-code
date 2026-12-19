@@ -44,7 +44,7 @@ export default {
   turnFailedMaxSteps: 'Step limit reached — this turn was interrupted',
   turnFailedResume: 'Continue',
   turnFailedResumeText: 'Continue',
-  sessionRatingQuestion: 'How’s Kimi doing in this session?',
+  sessionRatingQuestion: 'How’s Ohippo doing in this session?',
   sessionRatingBad: 'Bad',
   sessionRatingFine: 'Fine',
   sessionRatingGood: 'Good',

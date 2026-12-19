@@ -94,7 +94,7 @@ function prerenderFaviconFrames(): ReadonlyMap<FaviconKeyframe['id'], string> | 
   }
 }
 
-export function usePageTitle({ title = 'Kimi Code' }: UsePageTitleOptions = {}): void {
+export function usePageTitle({ title = 'Ohippo' }: UsePageTitleOptions = {}): void {
   watchEffect(() => {
     if (typeof document !== 'undefined') document.title = toValue(title);
   });

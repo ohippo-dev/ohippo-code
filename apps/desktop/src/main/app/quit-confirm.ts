@@ -51,15 +51,15 @@ interface QuitConfirmStrings {
 
 const QUIT_CONFIRM_STRINGS: Record<TrayLocale, QuitConfirmStrings> = {
   zh: {
-    title: '退出 Kimi Code？',
+    title: '退出 Ohippo？',
     detail: '还有会话在进行，退出会中断它们。',
     detailRemoteControl: '远程控制正在运行，退出客户端会停止远程控制',
     detailBoth: '还有会话在进行，退出会中断它们；远程控制正在运行，退出客户端会停止远程控制',
     cancel: '取消',
     quit: '退出',
-    restartTitle: '重启 Kimi Code？',
+    restartTitle: '重启 Ohippo？',
     restartConfirm: '重启',
-    updateTitle: '重启并更新 Kimi Code？',
+    updateTitle: '重启并更新 Ohippo？',
     updateDetail: '还有会话在进行，重启会中断它们。',
     updateDetailSessions: '以下会话正在进行，重启会中断它们：',
     updateMoreSessions: '以及其他 {count} 个会话',
@@ -68,16 +68,16 @@ const QUIT_CONFIRM_STRINGS: Record<TrayLocale, QuitConfirmStrings> = {
     updateConfirm: '重启并更新',
   },
   en: {
-    title: 'Quit Kimi Code?',
+    title: 'Quit Ohippo?',
     detail: 'Sessions are still in progress on this machine and will be interrupted if you quit.',
     detailRemoteControl: 'Remote Control is running. Quitting the app will stop it',
     detailBoth:
       'Sessions are still in progress and will be interrupted. Remote Control is also running — quitting the app will stop it',
     cancel: 'Cancel',
     quit: 'Quit',
-    restartTitle: 'Restart Kimi Code?',
+    restartTitle: 'Restart Ohippo?',
     restartConfirm: 'Restart',
-    updateTitle: 'Restart and update Kimi Code?',
+    updateTitle: 'Restart and update Ohippo?',
     updateDetail: 'Sessions are still in progress on this machine and will be interrupted by the restart.',
     updateDetailSessions: 'These sessions are still in progress and will be interrupted by the restart:',
     updateMoreSessions: 'and {count} more',

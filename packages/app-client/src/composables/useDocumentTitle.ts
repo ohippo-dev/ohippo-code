@@ -43,7 +43,7 @@ export function formatDocumentTitle(
     const value = seg.id === 'workspace' ? wsLabel : sessLabel;
     if (value !== '') parts.push(value);
   }
-  return parts.length > 0 ? parts.join(' · ') : 'Kimi Code';
+  return parts.length > 0 ? parts.join(' · ') : 'Ohippo';
 }
 
 export function useDocumentTitle(options: DocumentTitleOptions): ComputedRef<string> {

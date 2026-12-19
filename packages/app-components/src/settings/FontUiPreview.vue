@@ -64,7 +64,7 @@ onBeforeUnmount(() => observer?.disconnect());
       <header v-if="titleBar" class="fup-titlebar">
         <span class="fup-titlebar-brand">
           <component :is="brand" v-if="brand" :size="24" variant="theme" />
-          <span>Kimi Code</span>
+          <span>Ohippo</span>
         </span>
         <IconButton class="fup-titlebar-toggle" size="sm"><Icon name="panel-collapse" /></IconButton>
         <span class="fup-menubar">
@@ -101,7 +101,7 @@ onBeforeUnmount(() => observer?.disconnect());
           <div v-else-if="chrome === 'plain'" class="fup-ch">
             <span class="fup-ch-brand">
               <component :is="brand" v-if="brand" :size="22" variant="theme" />
-              <span class="fup-ch-name">Kimi Code</span>
+              <span class="fup-ch-name">Ohippo</span>
             </span>
             <IconButton size="sm"><Icon name="panel-collapse" /></IconButton>
           </div>

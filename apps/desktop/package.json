@@ -2,9 +2,9 @@
   "name": "kimi-code-app",
   "version": "1.7.1",
   "private": true,
-  "description": "Kimi Code Desktop — Everything you love about Kimi Code, now on desktop",
-  "author": "Moonshot AI",
-  "homepage": "https://kimi.com/code",
+  "description": "Ohippo Desktop",
+  "author": "Ohippo",
+  "homepage": "https://ohippo.dev",
   "type": "module",
   "main": "out/main.cjs",
   "scripts": {

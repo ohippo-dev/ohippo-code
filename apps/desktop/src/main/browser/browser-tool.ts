@@ -14,7 +14,7 @@ import { DESKTOP_BROWSER_SUBAGENT_RUN_REASON, type DesktopBrowserSubagentRun } f
 
 export const DESKTOP_BROWSER_TOOL_NAME = 'mcp__desktop_browser__run';
 
-const TOOL_DESCRIPTION = `Browse and interact with web pages in Kimi Code Desktop, using screenshots or element references.
+const TOOL_DESCRIPTION = `Browse and interact with web pages in Ohippo Desktop, using screenshots or element references.
 
 Getting started:
 - Send protocol="${BROWSER_AUTOMATION_PROTOCOL}" and an operation. The schema lists every parameter as optional; each parameter description names the operations that require it, and calls with missing or conflicting parameters are rejected with the exact requirements.
@@ -108,7 +108,7 @@ export function describeRejectedDesktopBrowserApproval(reason: string): string {
   return `${reason} ${guidance}`;
 }
 
-export const DESKTOP_BROWSER_CONTROL_OFF_REASON = 'Agent control of the built-in browser is turned off in Kimi Code Settings > Browser, so `mcp__desktop_browser__run` is unavailable. The user can turn it back on there.';
+export const DESKTOP_BROWSER_CONTROL_OFF_REASON = 'Agent control of the built-in browser is turned off in Ohippo Settings > Browser, so `mcp__desktop_browser__run` is unavailable. The user can turn it back on there.';
 
 export const DESKTOP_BROWSER_DISABLED_ERROR = describeBlockedDesktopBrowser(DESKTOP_BROWSER_CONTROL_OFF_REASON);
 export const DESKTOP_BROWSER_SUBAGENT_RUN_ERROR = describeRestrictedDesktopBrowser(DESKTOP_BROWSER_SUBAGENT_RUN_REASON);

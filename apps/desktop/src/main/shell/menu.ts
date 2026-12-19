@@ -116,12 +116,12 @@ const MENU_STRINGS: Record<TrayLocale, MenuStrings> = {
     openFolder: '打开文件夹…',
     toggleTerminal: '切换终端',
     newTerminalTab: '新建终端',
-    aboutApp: '关于 Kimi Code',
+    aboutApp: '关于 Ohippo',
     services: '服务',
-    hideApp: '隐藏 Kimi Code',
+    hideApp: '隐藏 Ohippo',
     hideOthers: '隐藏其他',
     showAll: '全部显示',
-    quitApp: '退出 Kimi Code',
+    quitApp: '退出 Ohippo',
     settings: '设置…',
     checkForUpdates: '检查更新…',
     retryConnection: '重试连接',
@@ -173,12 +173,12 @@ const MENU_STRINGS: Record<TrayLocale, MenuStrings> = {
     openFolder: 'Open Folder…',
     toggleTerminal: 'Toggle Terminal',
     newTerminalTab: 'New Terminal Tab',
-    aboutApp: 'About Kimi Code',
+    aboutApp: 'About Ohippo',
     services: 'Services',
-    hideApp: 'Hide Kimi Code',
+    hideApp: 'Hide Ohippo',
     hideOthers: 'Hide Others',
     showAll: 'Show All',
-    quitApp: 'Quit Kimi Code',
+    quitApp: 'Quit Ohippo',
     settings: 'Settings…',
     checkForUpdates: 'Check for Updates…',
     retryConnection: 'Retry Connection',
@@ -370,7 +370,7 @@ export function menuTemplate(
 ): MenuItemConstructorOptions[] {
   const strings = MENU_STRINGS[locale];
   const appMenu: MenuItemConstructorOptions = {
-    label: 'Kimi Code',
+    label: 'Ohippo',
     submenu: [
       ...(isMac
         ? [

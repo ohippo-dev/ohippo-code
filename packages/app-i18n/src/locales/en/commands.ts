@@ -23,7 +23,7 @@ export default {
     noSession: 'Open a session before exporting it.',
     started: 'Exporting session…',
     done: 'Session exported.',
-    tooLarge: 'Session data exceeds the export size limit. Export it from a terminal instead: kimi export {sessionId} -o session.zip',
+    tooLarge: 'Session data exceeds the export size limit. Export it from a terminal instead: ohippo export {sessionId} -o session.zip',
   },
   undo: { desc: 'Undo the last message' },
 } as const;

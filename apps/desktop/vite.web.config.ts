@@ -102,7 +102,7 @@ export default defineConfig({
     {
       name: 'kimi-web-html-variant',
       transformIndexHtml(html) {
-        return html.replace('<title>Kimi Code</title>', '<title>Kimi Code Web</title>');
+        return html.replace('<title>Ohippo</title>', '<title>Ohippo Web</title>');
       },
     },
   ],

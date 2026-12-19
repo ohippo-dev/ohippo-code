@@ -210,7 +210,7 @@ const TRAY_STRINGS: Record<TrayLocale, TrayStrings> = {
     pending: '未读 / 待处理',
     recent: '最近会话',
     newChat: '新建会话',
-    openApp: '打开 Kimi Code',
+    openApp: '打开 Ohippo',
     reloadWindow: '重新加载界面',
     exportDiagnostics: '导出诊断信息…',
     openLogsFolder: '打开日志文件夹',
@@ -229,7 +229,7 @@ const TRAY_STRINGS: Record<TrayLocale, TrayStrings> = {
     pending: 'Unread / Pending',
     recent: 'Recent Sessions',
     newChat: 'New Session',
-    openApp: 'Open Kimi Code',
+    openApp: 'Open Ohippo',
     reloadWindow: 'Reload Window',
     exportDiagnostics: 'Export Diagnostics…',
     openLogsFolder: 'Open Logs Folder',
@@ -462,7 +462,7 @@ function renderTray(): void {
   }
   app.dock?.setBadge(dockBadgeText(lastAttention));
   const summary = trayAttentionSummary(lastAttention, locale);
-  tray.setToolTip(summary === '' ? 'Kimi Code' : `Kimi Code — ${summary}`);
+  tray.setToolTip(summary === '' ? 'Ohippo' : `Ohippo — ${summary}`);
   tray.setContextMenu(buildTrayMenu(trayActions, lastAttention, locale));
   if (process.platform === 'darwin' && app.dock !== undefined && getPrPreviewRuntimeContext() === null) {
     app.dock.setMenu(buildDockMenu(trayActions, lastAttention, locale));
