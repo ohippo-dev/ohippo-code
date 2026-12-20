@@ -8,7 +8,7 @@ Requires Node 24.16 or newer and pnpm 10.
 
 ```bash
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm --filter "@moonshot-ai/kimi-code" build
+pnpm --filter "ohippo" build
 node apps/kimi-code/dist/main.mjs
 ```
 

@@ -22,7 +22,7 @@ export const HEADLESS_FORCE_EXIT_GRACE_MS = 2000;
 
 export const HEADLESS_STDIO_DRAIN_TIMEOUT_MS = 10000;
 
-export const NPM_PACKAGE_NAME = '@moonshot-ai/kimi-code';
+export const NPM_PACKAGE_NAME = 'ohippo';
 
 export const KIMI_CODE_HOME_ENV = 'KIMI_CODE_HOME';
 export const KIMI_CODE_DATA_DIR_NAME = '.ohippo';
