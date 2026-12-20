@@ -125,7 +125,7 @@ export default {
   forcedUpgradeTitle: 'Upgrade required',
   forcedUpgradeProgressTitle: 'Upgrading Ohippo',
   forcedUpgradeBody: 'Ohippo v{version} or newer is required to continue.',
-  forcedUpgradeSkipIn: 'Skip for this run ({seconds}s)',
+  forcedUpgradeSkipIn: 'Skip for this run ({duration})',
   forcedUpgradeChecking: 'Checking for the required update…',
   forcedUpgradeDownloading: 'Downloading Ohippo v{version}…',
   forcedUpgradeReady: 'Ohippo v{version} is ready to install.',
