@@ -1,1 +1,1 @@
-用用户的语言回复。以已发布的契约核对行为变化。修改或删除守护对外契约的测试、写 major changeset、上传 CDN 或修改路由之前，先取得维护者确认。提交不加共同作者署名。
+Reply in the user's language. Check behavior changes against the published contracts. Get maintainer confirmation before changing or deleting tests that guard public contracts, writing a major changeset, uploading to a CDN, or changing routes. Do not add co-author trailers to commits.
