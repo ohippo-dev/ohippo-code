@@ -232,7 +232,7 @@ export function buildExportMarkdown(input: BuildExportMarkdownInput): string {
     `token_count: ${String(tokenCount)}`,
     '---',
     '',
-    '# Kimi Session Export',
+    '# Ohippo Session Export',
     '',
   ];
 

@@ -119,7 +119,7 @@ export async function runShell(
       `  KIMI_SHARE_DIR (${legacySource.sourceHome}) points at the Ohippo home; legacy migration is disabled. Unset it or point it at the kimi-cli data directory to migrate.\n`,
     );
   }
-  const migrationPlan = sourceIsTarget
+  const migrationPlan = sourceIsTarget || process.env['OHIPPO_LEGACY_MIGRATION'] !== '1'
     ? null
     : await detectPendingMigration({
         sourceHome: legacySource.sourceHome,

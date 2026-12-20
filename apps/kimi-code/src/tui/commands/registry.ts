@@ -386,6 +386,7 @@ export const BUILTIN_SLASH_COMMANDS = [
     aliases: [],
     description: 'Switch to a business or personal workspace',
     priority: 60,
+    visible: () => false,
   },
   {
     name: 'feedback',
@@ -393,6 +394,7 @@ export const BUILTIN_SLASH_COMMANDS = [
     description: 'Send feedback to make Ohippo better',
     priority: 60,
     availability: 'always',
+    visible: () => false,
   },
   {
     name: 'undo',
@@ -467,6 +469,7 @@ export const BUILTIN_SLASH_COMMANDS = [
     description: 'Open the Ohippo desktop app page in your browser',
     priority: 40,
     availability: 'always',
+    visible: () => false,
   },
   {
     name: 'remote-control',
@@ -474,6 +477,7 @@ export const BUILTIN_SLASH_COMMANDS = [
     description: 'Open the current session through Kimi Remote Control',
     priority: 40,
     availability: 'always',
+    visible: () => false,
   },
   {
     name: 'exit',

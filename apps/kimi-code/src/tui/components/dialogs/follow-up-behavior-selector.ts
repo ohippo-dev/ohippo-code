@@ -6,7 +6,7 @@ function followUpBehaviorOptions(ctrlEnterRecognized: boolean): readonly (Choice
     {
       value: 'queue',
       label: 'Queue',
-      description: `Enter queues follow-ups until Kimi finishes.${ctrlEnterRecognized ? ' Ctrl-Enter steers one.' : ''}`,
+      description: `Enter queues follow-ups until Ohippo finishes.${ctrlEnterRecognized ? ' Ctrl-Enter steers one.' : ''}`,
     },
     {
       value: 'steer',

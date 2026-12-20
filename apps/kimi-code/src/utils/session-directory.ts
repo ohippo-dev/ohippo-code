@@ -26,7 +26,7 @@ export function resumeElsewhereHint(sessionId: string, sessionDir: string): Resu
   return isDirectory(sessionDir)
     ? {
         summary: `Session "${sessionId}" was created under a different directory.`,
-        detail: `  cd "${sessionDir}" && kimi -r ${sessionId}`,
+        detail: `  cd "${sessionDir}" && ohippo -r ${sessionId}`,
       }
     : {
         summary: `Session "${sessionId}" was created in a directory that no longer exists.`,

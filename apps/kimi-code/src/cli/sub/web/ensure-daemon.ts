@@ -165,7 +165,7 @@ async function findOrStart(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> 
     }
     await deps.wait(POLL_INTERVAL_MS);
   }
-  throw new EnsureDaemonError('start_timeout', `the kimi server did not start; see ${logPath}`);
+  throw new EnsureDaemonError('start_timeout', `the ohippo server did not start; see ${logPath}`);
 }
 
 export async function ensureDaemon(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> {
@@ -206,7 +206,7 @@ function spawnDetachedServer(socketPath: string, logPath: string, agentSocket: s
     child.on('error', () => {});
     child.unref();
     if (child.pid === undefined) {
-      throw new EnsureDaemonError('start_timeout', `unable to start the kimi server; see ${logPath}`);
+      throw new EnsureDaemonError('start_timeout', `unable to start the ohippo server; see ${logPath}`);
     }
   } finally {
     closeSync(log);

@@ -24,7 +24,7 @@ export function registerImportSessionsCommand(
 
 export async function runImportSessionsCommand(): Promise<number> {
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
-    process.stderr.write('kimi import-sessions needs an interactive terminal.\n');
+    process.stderr.write('ohippo import-sessions needs an interactive terminal.\n');
     return 1;
   }
   const telemetry: TelemetryClient = { track, withContext: withTelemetryContext, setContext: setTelemetryContext };

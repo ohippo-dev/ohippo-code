@@ -86,7 +86,7 @@ export async function handleForkCommand(host: SlashCommandHost, _args: string): 
 function forkResumeCommand(workDir: string, forkId: string): string {
   const dir = quoteShellArg(workDir);
   const changeDir = process.platform === 'win32' ? `pushd ${dir}` : `cd ${dir}`;
-  return `${changeDir} && kimi --resume ${quoteShellArg(forkId)}`;
+  return `${changeDir} && ohippo --resume ${quoteShellArg(forkId)}`;
 }
 
 export async function handleExportMdCommand(host: SlashCommandHost, args: string): Promise<void> {
@@ -107,7 +107,7 @@ export async function handleExportMdCommand(host: SlashCommandHost, args: string
     const now = new Date();
     const shortId = session.id.slice(0, 8);
     const timestamp = now.toISOString().replaceAll(/[-:]/g, '').replace(/T/, '-').slice(0, 15);
-    const defaultName = `kimi-export-${shortId}-${timestamp}.md`;
+    const defaultName = `ohippo-export-${shortId}-${timestamp}.md`;
 
     const trimmedArgs = args.trim();
     const outputPath = trimmedArgs.length > 0
