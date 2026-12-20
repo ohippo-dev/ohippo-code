@@ -31,9 +31,9 @@ type ClaimOutcome =
   | { readonly claimed: false; readonly holder: SessionLockHolder | undefined };
 
 const CLIENT_DISPLAY_NAMES: Record<string, string> = {
-  kimi_code_cli: 'Kimi Code CLI',
-  kimi_code_desktop: 'Kimi Code Desktop',
-  kimi_code_vscode: 'Kimi Code for VS Code',
+  kimi_code_cli: 'Ohippo CLI',
+  kimi_code_desktop: 'Ohippo Desktop',
+  kimi_code_vscode: 'Ohippo for VS Code',
 };
 
 export class SessionLockService extends SessionLockHolds {
