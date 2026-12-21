@@ -8,7 +8,7 @@ const props = defineProps<{ iconOnly?: boolean; urls?: FeedbackForm['learn_more_
 const { locale, t } = useI18n();
 const href = computed(() => {
   const language = locale.value.startsWith('zh') ? 'zh' : 'en';
-  return props.urls?.[language] ?? `https://www.kimi.com/code/docs/${language === 'zh' ? '' : 'en/'}kimi-code/feedback.html`;
+  return props.urls?.[language] ?? 'https://ohippo.dev/docs';
 });
 </script>
 

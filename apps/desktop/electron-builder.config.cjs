@@ -202,6 +202,8 @@ module.exports = {
     oneClick: false,
     perMachine: false,
     allowToChangeInstallationDirectory: true,
+    multiLanguageInstaller: false,
+    language: '1033',
   },
 
   extraMetadata: { desktopName: canary ? 'ohippo-canary.desktop' : 'ohippo.desktop' },

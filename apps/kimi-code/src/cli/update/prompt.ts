@@ -14,7 +14,7 @@ import {
 
 import { type ActionableUpdatePlan, type InstallSource } from './types';
 
-export const CHANGELOG_URL = 'https://moonshotai.github.io/kimi-code/en/release-notes/changelog.html';
+export const CHANGELOG_URL = 'https://ohippo.dev/docs';
 
 export type InstallPromptChoiceValue = 'install' | 'skip';
 

@@ -1,6 +1,6 @@
 export default {
   connecting: 'Connecting…',
-  connectingStageAuth: 'Checking sign-in…',
+  connectingStageAuth: 'Starting up…',
   connectingStageServer: 'Connecting to the Ohippo service…',
   connectingStageConfig: 'Loading configuration…',
   connectingStageSessions: 'Loading sessions…',

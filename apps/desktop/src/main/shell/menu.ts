@@ -204,8 +204,8 @@ const MENU_STRINGS: Record<TrayLocale, MenuStrings> = {
 function helpLinks(): { docs: string; console: string } {
   const { siteBase } = serverRegionProfile();
   return {
-    docs: `${siteBase}/code/docs/`,
-    console: `${siteBase}/code/console?from=kimi_code_desktop`,
+    docs: 'https://ohippo.dev/docs',
+    console: 'https://ohippo.dev',
   };
 }
 
@@ -599,6 +599,7 @@ export function menuTemplate(
       },
       {
         id: 'open-feedback',
+        visible: false,
         label: strings.feedback,
         click: () => {
           showMainWindow();
@@ -607,6 +608,7 @@ export function menuTemplate(
       },
       {
         id: 'help-console',
+        visible: false,
         label: strings.console,
         click: () => {
           trackDesktopEvent('menu_action', { action: 'help-console' });
