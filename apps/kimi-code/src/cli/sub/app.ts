@@ -9,7 +9,7 @@ export function registerAppCommand(program: Command): void {
     .description('Open a new chat in the Ohippo desktop app for this directory.')
     .action((path?: string) => {
       const root = resolve(path ?? process.cwd());
-      openUrl(`kimi-code://open?root=${encodeURIComponent(root)}&new=1`, () => {
+      openUrl(`ohippo://open?root=${encodeURIComponent(root)}&new=1`, () => {
         process.stderr.write('Could not open Ohippo desktop. Run `ohippo install-desktop` to install it.\n');
         process.exitCode = 1;
       });

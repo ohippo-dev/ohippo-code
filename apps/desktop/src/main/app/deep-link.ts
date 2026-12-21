@@ -11,8 +11,8 @@ import {
   isPreviewVersion,
 } from '../release/release-channel';
 
-export const DEEP_LINK_SCHEME = 'kimi-code';
-export const CANARY_DEEP_LINK_SCHEME = 'kimi-code-canary';
+export const DEEP_LINK_SCHEME = 'ohippo';
+export const CANARY_DEEP_LINK_SCHEME = 'ohippo-canary';
 
 const SESSION_PATH = /^\/([A-Za-z0-9_-]{1,128})$/;
 const PR_PATH = /^\/([1-9]\d{0,8})$/;

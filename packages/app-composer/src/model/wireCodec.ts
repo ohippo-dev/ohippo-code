@@ -14,9 +14,9 @@ export interface MentionAttrs {
   rawDest?: string;
 }
 
-export const SKILL_LINK_BASE = 'kimi-code://skill/';
+export const SKILL_LINK_BASE = 'ohippo://skill/';
 
-const LEGACY_SESSION_LINK_BASE = 'kimi-code://session/';
+const LEGACY_SESSION_LINK_BASE = 'ohippo://session/';
 
 export function mayContainSessionLink(text: string): boolean {
   return text.includes(SESSION_LINK_PREFIX) || text.includes(LEGACY_SESSION_LINK_BASE);

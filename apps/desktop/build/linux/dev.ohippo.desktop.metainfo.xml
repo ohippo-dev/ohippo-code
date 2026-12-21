@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.ohippo.desktop</id>
+  <name>Ohippo</name>
+  <summary>An AI coding agent for your terminal and desktop</summary>
+  <developer id="dev.ohippo">
+    <name>Ohippo</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <launchable type="desktop-id">ohippo.desktop</launchable>
+  <url type="homepage">https://ohippo.dev</url>
+  <icon type="stock">ohippo</icon>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <keywords>
+    <keyword>ohippo</keyword>
+    <keyword>code</keyword>
+    <keyword>coding</keyword>
+    <keyword>agent</keyword>
+  </keywords>
+  <description>
+    <p>Ohippo Desktop, an AI coding agent that works with the model provider of your choice.</p>
+  </description>
+  <releases>
+    <release version="@APP_VERSION@" date="@RELEASE_DATE@"/>
+  </releases>
+</component>

@@ -270,7 +270,7 @@ function collectInlineLinkMatches(text: string, attachmentKindFor?: AttachmentKi
   return matches;
 }
 
-const BARE_SESSION_LINK = /(?<!\w)kimi-code:\/\/sessions\/([A-Za-z0-9_-]+)(?![\w/%?#-])/g;
+const BARE_SESSION_LINK = /(?<!\w)ohippo:\/\/sessions\/([A-Za-z0-9_-]+)(?![\w/%?#-])/g;
 
 export function linkBareSessionUrls(text: string, sessionTitle: (sessionId: string) => string): string {
   if (!text.includes(SESSION_LINK_PREFIX)) return text;

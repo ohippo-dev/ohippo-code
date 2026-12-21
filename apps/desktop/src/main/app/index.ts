@@ -31,6 +31,8 @@ if (isCanaryVersion(app.getVersion())) {
   app.setName('Ohippo Canary');
 } else if (isPreviewVersion(app.getVersion())) {
   app.setName('Ohippo Preview');
+} else {
+  app.setName('Ohippo');
 }
 
 if (e2eWindowMode() === 'quiet' && process.platform === 'darwin') app.setActivationPolicy('prohibited');

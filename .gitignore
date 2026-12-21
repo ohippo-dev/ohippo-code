@@ -45,7 +45,7 @@ handover.md
 *-demo.html
 *-demos.html
 
-# desktop (kimi-code-app) local signing & test outputs
+# desktop (ohippo-desktop) local signing & test outputs
 .env
 .ci-signing/
 mac_keys
