@@ -13,7 +13,7 @@ const execName = executableName();
 const sourceBinary = nativeBinPath(target);
 const artifactsDir = nativeArtifactsDir();
 
-const artifactName = `kimi-code-${target}.zip`;
+const artifactName = `ohippo-${target}.zip`;
 const artifactPath = resolve(artifactsDir, artifactName);
 const checksumPath = `${artifactPath}.sha256`;
 

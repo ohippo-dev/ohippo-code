@@ -1,4 +1,4 @@
-name: release-cli
+name: release-cli-binaries
 
 on:
   push:
@@ -6,11 +6,27 @@ on:
       - 'cli-v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-x64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+          - os: macos-15-intel
+            target: darwin-x64
+          - os: macos-15
+            target: darwin-arm64
+          - os: windows-2025
+            target: win32-x64
+          - os: windows-11-arm
+            target: win32-arm64
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -19,23 +35,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Check that the tag matches the package version
-        run: |
-          PKG=$(node -p "require('./apps/kimi-code/package.json').version")
-          TAG="${GITHUB_REF_NAME#cli-v}"
-          if [ "$PKG" != "$TAG" ]; then
-            echo "Tag $TAG does not match apps/kimi-code/package.json version $PKG"
-            exit 1
-          fi
 
       - run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - run: pnpm --filter ohippo build
+      - run: node apps/kimi-code/scripts/sync-web-dist.mjs
 
-      - name: Publish to npm
-        working-directory: apps/kimi-code
-        run: npm publish --access public
+      - run: pnpm --filter ohippo run build:native:sea
+
+      - run: pnpm --filter ohippo run test:native:smoke
+
+      - run: pnpm --filter ohippo run package:native
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.target }}
+          if-no-files-found: error
+          path: apps/kimi-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
+
+  release:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cli-*
+          merge-multiple: true
+          path: dist
+
+      - name: Create the GitHub release
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Ohippo CLI ${GITHUB_REF_NAME#cli-v}" \
+            --notes "Standalone ohippo command for Linux, macOS and Windows. No Node.js needed: unzip, then run ohippo. You can also install with npm: npm install -g ohippo"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

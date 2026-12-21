@@ -9,8 +9,20 @@ permissions:
   contents: write
 
 jobs:
-  windows:
-    runs-on: windows-latest
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            name: mac-arm64
+          - os: macos-15-intel
+            name: mac-x64
+          - os: windows-2025
+            name: windows-x64
+          - os: ubuntu-24.04
+            name: linux-x64
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,6 +42,12 @@ jobs:
             exit 1
           fi
 
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm cpio
+
       - run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Build the installer
@@ -38,12 +56,34 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            apps/desktop/dist-app/*.dmg
+            apps/desktop/dist-app/*.zip
+            apps/desktop/dist-app/Ohippo-*-win-x64.exe
+            apps/desktop/dist-app/*.AppImage
+            apps/desktop/dist-app/*.deb
+            apps/desktop/dist-app/*.rpm
+
+  release:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: dist
+
       - name: Create the GitHub release
-        shell: bash
-        working-directory: apps/desktop
         run: |
-          gh release create "$GITHUB_REF_NAME" dist-app/Ohippo-*-win-x64.exe \
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
             --title "Ohippo Desktop ${GITHUB_REF_NAME#desktop-v}" \
-            --notes "Windows installer. The installer is not code-signed yet, so Windows may show 'Windows protected your PC'. Click More info, then Run anyway."
+            --notes "Installers for Windows, macOS (Apple Silicon and Intel) and Linux (AppImage, deb, rpm). The apps are not code-signed yet. Windows: click More info, then Run anyway. macOS: after copying Ohippo to Applications, run xattr -cr /Applications/Ohippo.app once, then open it."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
