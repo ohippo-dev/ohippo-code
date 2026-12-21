@@ -114,6 +114,7 @@ export { referencedSession } from './session-reference';
 export { feedbackArchive } from './feedback-archive';
 export { occupyImportedSession } from './imported-session';
 export { expect };
+export { expectCompactionChain, expectSummary, expectTrailingStub } from './compaction-cache';
 export type { SecondTerminal };
 
 export { solidPng } from '@ohippo/testkit/fixtures';
@@ -302,8 +303,8 @@ function stepOptions(params: Readonly<Record<string, unknown>>, location: Source
 type OtherClient = { readonly kind: 'tab'; readonly driver: SecondClientDriver } | { readonly kind: 'terminal'; readonly driver: SurfaceDriver<'tui'>; conversation: Conversation };
 
 const OTHER_CLIENTS = {
-  tab: { prefix: SECOND_CLIENT_PREFIX, action: 'secondClient', name: '另一个标签页', attachment: 'second-tab' },
-  terminal: { prefix: SECOND_TERMINAL_PREFIX, action: 'secondTerminal', name: '另一个终端', attachment: 'second-terminal' },
+  tab: { prefix: SECOND_CLIENT_PREFIX, action: 'secondClient', name: 'zh', attachment: 'second-tab' },
+  terminal: { prefix: SECOND_TERMINAL_PREFIX, action: 'secondTerminal', name: 'zh', attachment: 'second-terminal' },
 } as const;
 
 function startSurface(surface: Surface, launch: SurfaceLaunch, diagnostics: Diagnostics): Promise<SurfaceDriver<Surface>> {
@@ -836,12 +837,12 @@ class ScenarioSession {
     }
     const startupStep =
       options.kimiCliSession !== undefined
-        ? '启动产品，选择把 kimi-cli 的配置和会话都迁移过来'
+        ? 'zh，zh kimi-cli zh'
         : options.serverFolderTaken !== undefined
-          ? '启动产品，数据目录里本地服务登记用的 server/instances 文件夹被一个同名文件占着'
+          ? 'zh，zh server/instances zh'
           : this.workspaceTrust === undefined
-          ? '启动产品，等到可以输入'
-          : '启动产品，处理工作区信任提示';
+          ? 'zh，zh'
+          : 'zh，zh';
     await base.step(
       startupStep,
       async () => {
@@ -858,7 +859,7 @@ class ScenarioSession {
         });
         this.startupMs = performance.now() - launched;
         this.baseline = await this.workTreeSnapshot(home.workspace);
-        if (frames === 'every-step') await this.show('00 启动完成');
+        if (frames === 'every-step') await this.show('00 zh');
       },
       { params: { action: 'launch' } },
     );
@@ -899,7 +900,7 @@ class ScenarioSession {
         ),
       expectGlobalInstructions: (content) =>
         base.step(
-          '检查 Kimi 用户目录中的全局 AGENTS.md',
+          'zh Kimi zh AGENTS.md',
           async () => {
             expect(await readIfPresent(join(home.dataDir, 'AGENTS.md')), 'global AGENTS.md').toBe(content);
           },
@@ -940,7 +941,7 @@ class ScenarioSession {
     }
     const client: OtherClient = { kind: 'tab', driver: await driver.openSecondClient() };
     this.secondClients.push(client);
-    if (this.frames === 'every-step') await this.show(`${SECOND_CLIENT_TITLE}之后`, client);
+    if (this.frames === 'every-step') await this.show(`${SECOND_CLIENT_TITLE}zh`, client);
     return Object.fromEntries(SECOND_CLIENT_VERBS.map((verb) => [verb, (...args: readonly unknown[]) => this.perform(verb, args, client)])) as unknown as SecondClient;
   }
 
@@ -961,7 +962,7 @@ class ScenarioSession {
     const client: OtherClient = { kind: 'terminal', driver, conversation: {} };
     this.conversations.push(client.conversation);
     this.secondClients.push(client);
-    if (this.frames === 'every-step') await this.show(`${SECOND_TERMINAL_TITLE}之后`, client);
+    if (this.frames === 'every-step') await this.show(`${SECOND_TERMINAL_TITLE}zh`, client);
     return Object.fromEntries(SECOND_TERMINAL_VERBS.map((verb) => [verb, (...args: readonly unknown[]) => this.perform(verb, args, client)])) as unknown as SecondTerminal;
   }
 
@@ -1066,9 +1067,9 @@ class ScenarioSession {
       const passed = testInfo.status === testInfo.expectedStatus;
       if (!passed) {
         const step = this.failedStep ?? this.nextStep();
-        await this.show(this.failedStep === undefined ? `${step} 失败时的画面` : `${step}：失败时的画面`);
+        await this.show(this.failedStep === undefined ? `${step} zh` : `${step}：zh`);
         for (const [index, client] of this.secondClients.entries()) {
-          if (!this.closedClients.has(client)) await this.show(`${step}：失败时${OTHER_CLIENTS[client.kind].name} ${index + 1} 的画面`, client);
+          if (!this.closedClients.has(client)) await this.show(`${step}：zh${OTHER_CLIENTS[client.kind].name} ${index + 1} zh`, client);
         }
       }
       const closingFailure = passed ? await this.closingChecks() : undefined;
@@ -1171,7 +1172,7 @@ class ScenarioSession {
         if (rebuildsHistory(verb, args)) this.rebuilds.push({ step: `${number} ${title}`, before, after: this.requestCount() });
         const checksAbsence = verb === 'expectTranscript' && args[1] === 0;
         if (verbSpec(verb).checksInterface && !checksAbsence) this.interfaceChecks += 1;
-        if (this.frames === 'every-step') await this.show(`${number} ${title}之后`, client);
+        if (this.frames === 'every-step') await this.show(`${number} ${title}zh`, client);
       },
       stepOptions({ action: call.action, step: number, args: plainValue(args) }, location),
     );
@@ -1498,7 +1499,7 @@ class ScenarioSession {
     try {
       frame = await target.frame();
     } catch (error) {
-      frame = { kind: 'text', text: `取不到这一刻的画面：${problemOf(error)}` };
+      frame = { kind: 'text', text: `zh：${problemOf(error)}` };
     }
     if (frame.kind === 'image') await this.diagnostics.attach(testInfo, `${name}.png`, { body: frame.png, contentType: 'image/png' });
     else await this.diagnostics.attach(testInfo, `${name}.txt`, { body: frame.text, contentType: 'text/plain' });
@@ -1564,7 +1565,7 @@ class ScenarioSession {
             return {
               path,
               expectMissing: (file) => base.step(
-                `检查工作树 ${path} 中没有 ${file}`,
+                `zh ${path} zh ${file}`,
                 async () => {
                   expect(await readIfPresent(join(path, workspaceKey(file))), `worktree file ${file} should not exist`).toBeUndefined();
                 },
