@@ -2,7 +2,7 @@ import { clearLine, cursorTo, emitKeypressEvents, moveCursor } from 'node:readli
 
 import chalk from 'chalk';
 
-import { PRODUCT_NAME } from '#/constant/app';
+import { ohippoUpdatesBaseUrl, PRODUCT_NAME } from '#/constant/app';
 import { HIDE_CURSOR, SHOW_CURSOR } from '#/constant/terminal';
 import {
   UPDATE_PROMPT_MUTED,
@@ -14,7 +14,7 @@ import {
 
 import { type ActionableUpdatePlan, type InstallSource } from './types';
 
-export const CHANGELOG_URL = 'https://ohippo.dev/docs';
+export const CHANGELOG_URL = `${ohippoUpdatesBaseUrl()}/changelog`;
 
 export type InstallPromptChoiceValue = 'install' | 'skip';
 

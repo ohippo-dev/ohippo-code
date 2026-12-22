@@ -6,6 +6,18 @@ outline: 2
 
 This page documents the changes in each Kimi Code CLI release.
 
+## 1.0.1 (2026-12-22)
+
+### Bug Fixes
+
+- Point CLI and desktop update and telemetry defaults to the Loophole AI servers.
+- Enable update checks and telemetry by default; config and environment opt-outs remain supported.
+- Fix CLI native update artifacts, installer scripts, and desktop updater metadata.
+
+## 1.0.0 (2026-12-22)
+
+- Switch CLI and desktop updates, banner announcements, and release notes to the Ohippo updates server.
+
 ## 2.10.1 (2026-12-15)
 
 ### Polish

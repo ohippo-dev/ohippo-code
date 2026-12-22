@@ -52,7 +52,7 @@ describe('install prompt helpers', () => {
 
 describe('promptForInstallChoice', () => {
   it('renders the changelog, source channel, target channel, and versions', async () => {
-    const CHANGELOG_URL = 'https://moonshotai.github.io/kimi-code/en/release-notes/changelog.html';
+    const CHANGELOG_URL = 'https://updates.loophole-ai.com/changelog';
 
     const input = Object.assign(new EventEmitter(), {
       isRaw: false,
