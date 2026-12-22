@@ -587,7 +587,9 @@ export function initAutoUpdater(restart: UpdateRestartDeps): void {
             channelResolved = true;
             return channel;
           } catch {
-            return channelResolved ? channel : null;
+            // No KAP server/config endpoint: default to latest so standalone updates still work.
+            channelResolved = true;
+            return channel;
           }
         }
       : undefined,

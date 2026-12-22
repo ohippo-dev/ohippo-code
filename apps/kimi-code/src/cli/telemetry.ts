@@ -22,11 +22,9 @@ import {
   withTelemetryContext,
 } from '@moonshot-ai/kimi-telemetry';
 
-import { CLI_USER_AGENT_PRODUCT, WEB_UI_MODE } from '#/constant/app';
+import { CLI_USER_AGENT_PRODUCT, WEB_UI_MODE, ohippoTelemetryEndpoint } from '#/constant/app';
 import {
-  currentKimiProfile,
   currentKimiRegionResolution,
-  freshKimiProfile,
   resolveKimiRegionFresh,
 } from '#/utils/region';
 
@@ -64,7 +62,7 @@ export function initializeCliTelemetry(options: InitializeCliTelemetryOptions): 
   initializeTelemetry({
     homeDir: options.harness.homeDir,
     deviceId: options.bootstrap.deviceId,
-    enabled: options.config.telemetry === true,
+    enabled: options.config.telemetry !== false,
     appName: CLI_USER_AGENT_PRODUCT,
     version: options.version,
     uiMode: options.uiMode,
@@ -73,7 +71,7 @@ export function initializeCliTelemetry(options: InitializeCliTelemetryOptions): 
     region: resolution.region,
     regionSource: resolution.source,
     resolveRegion: () => currentKimiRegionResolution(),
-    endpoint: () => currentKimiProfile().telemetryEndpoint,
+    endpoint: () => ohippoTelemetryEndpoint(),
     getAccessToken: async () =>
       (await options.harness.auth.getCachedAccessToken(KIMI_CODE_PROVIDER_NAME)) ?? null,
     getIdentity: () => options.harness.auth.getTelemetryIdentity(KIMI_CODE_PROVIDER_NAME),
@@ -104,7 +102,7 @@ export function initializeServerTelemetry(
   initializeTelemetry({
     homeDir: bootstrap.homeDir,
     deviceId: bootstrap.deviceId,
-    enabled: config.telemetry === true,
+    enabled: config.telemetry !== false,
     appName: CLI_USER_AGENT_PRODUCT,
     version: options.version,
     uiMode: WEB_UI_MODE,
@@ -112,7 +110,7 @@ export function initializeServerTelemetry(
     region: resolution.region,
     regionSource: resolution.source,
     resolveRegion: () => currentKimiRegionResolution(),
-    endpoint: () => freshKimiProfile().telemetryEndpoint,
+    endpoint: () => ohippoTelemetryEndpoint(),
     getAccessToken: async () => (await auth.getCachedAccessToken(KIMI_CODE_PROVIDER_NAME)) ?? null,
     getIdentity: () => auth.getTelemetryIdentity(KIMI_CODE_PROVIDER_NAME),
     onUnexpectedError: (error) => log.warn('telemetry property dropped', { error: String(error) }),

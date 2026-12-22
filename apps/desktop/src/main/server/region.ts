@@ -6,8 +6,8 @@ import { log } from '../diagnostics/log';
 export type ServerRegion = 'mainland-cn' | 'global';
 
 export const SERVER_REGION_PROFILES: Record<ServerRegion, { cdnBase: string; siteBase: string }> = {
-  'mainland-cn': { cdnBase: 'https://code.kimi.com/kimi-code', siteBase: 'https://www.kimi.com' },
-  global: { cdnBase: 'https://code.kimi.ai/kimi-code', siteBase: 'https://www.kimi.ai' },
+  'mainland-cn': { cdnBase: 'https://updates.loophole-ai.com', siteBase: 'https://ohippo.dev' },
+  global: { cdnBase: 'https://updates.loophole-ai.com', siteBase: 'https://ohippo.dev' },
 };
 
 let cachedRegion: ServerRegion = 'mainland-cn';
@@ -27,7 +27,10 @@ export function getServerRegion(): ServerRegion {
 }
 
 export function serverRegionProfile(region: ServerRegion = cachedRegion): { cdnBase: string; siteBase: string } {
-  return SERVER_REGION_PROFILES[region];
+  const profile = SERVER_REGION_PROFILES[region];
+  const override = process.env['OHIPPO_UPDATES_URL']?.trim().replace(/\/+$/, '');
+  if (override) return { ...profile, cdnBase: override };
+  return profile;
 }
 
 export function setServerRegionSource(origin: string, token?: string): void {

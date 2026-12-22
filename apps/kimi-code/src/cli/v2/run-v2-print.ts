@@ -82,7 +82,8 @@ import {
   PROMPT_CLEANUP_TIMEOUT_MS,
 } from '#/constant/app';
 import { WORKTREE_LISTED_FILES, WORKTREE_SHORT_SHA_LENGTH } from '#/constant/worktree';
-import { currentKimiProfile, currentKimiRegionResolution } from '#/utils/region';
+import { currentKimiRegionResolution } from '#/utils/region';
+import { ohippoTelemetryEndpoint } from '#/constant/app';
 import { isDirectory, resumeElsewhereHint } from '#/utils/session-directory';
 
 import {
@@ -228,7 +229,7 @@ export async function runV2Print(
         region: regionResolution.region,
         regionSource: regionResolution.source,
         resolveRegion: () => currentKimiRegionResolution(),
-        endpoint: () => currentKimiProfile().telemetryEndpoint,
+        endpoint: () => ohippoTelemetryEndpoint(),
         getAccessToken: async () =>
           (await auth.getCachedAccessToken(KIMI_CODE_PROVIDER_NAME)) ?? null,
         getIdentity,

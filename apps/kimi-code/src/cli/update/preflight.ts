@@ -505,10 +505,7 @@ async function showPendingBackgroundInstallNotice(
 export function isAutoUpdateDisabledByEnv(env: NodeJS.ProcessEnv = process.env): boolean {
   const truthy = (value?: string): boolean =>
     ['1', 'true', 'yes', 'on'].includes((value ?? '').trim().toLowerCase());
-  void truthy;
-  void env;
-  // Ohippo: updates stay off until we run our own update source.
-  return true;
+  return truthy(env['OHIPPO_NO_UPDATE']) || truthy(env['OHIPPO_NO_AUTO_UPDATE']);
 }
 
 export async function shouldAutoInstallUpdates(): Promise<boolean> {

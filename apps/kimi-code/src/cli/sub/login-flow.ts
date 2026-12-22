@@ -4,7 +4,6 @@ import {
   type ManagedAccountProfile,
 } from '@moonshot-ai/kimi-code-sdk';
 import {
-  KIMI_REGION_PROFILES,
   OAuthAccessDeniedError,
   type KimiRegion,
 } from '@moonshot-ai/kimi-code-account';
@@ -24,6 +23,7 @@ import {
   CLI_CLIENT_KIND,
   CLI_SHUTDOWN_TIMEOUT_MS,
   CLI_USER_AGENT_PRODUCT,
+  ohippoTelemetryEndpoint,
 } from '#/constant/app';
 import { formatManagedLoginSuccessLabel } from '#/utils/login-workspace-label';
 import { openUrl } from '#/utils/open-url';
@@ -65,14 +65,14 @@ export async function runLoginFlow(options: { region?: KimiRegion } = {}): Promi
   initializeTelemetry({
     homeDir: bootstrap.homeDir,
     deviceId: bootstrap.deviceId,
-    enabled: config.telemetry === true,
+    enabled: config.telemetry !== false,
     appName: CLI_USER_AGENT_PRODUCT,
     version: identity.version,
     uiMode: 'cli',
     region: telemetryRegion,
     regionSource: telemetryRegionSource,
     resolveRegion: () => ({ region: telemetryRegion, source: telemetryRegionSource }),
-    endpoint: () => KIMI_REGION_PROFILES[telemetryRegion].telemetryEndpoint,
+    endpoint: () => ohippoTelemetryEndpoint(),
     getAccessToken: async () => (await harness.auth.getCachedAccessToken()) ?? null,
     getIdentity: () => harness.auth.getTelemetryIdentity(),
   });

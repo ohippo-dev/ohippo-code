@@ -57,8 +57,20 @@ export const FEEDBACK_VERSION_PREFIX = 'kimi-code-';
 
 export const FEEDBACK_TELEMETRY_EVENT = 'feedback_submitted';
 
+export function ohippoUpdatesBaseUrl(): string {
+  const override = process.env['OHIPPO_UPDATES_URL']?.trim();
+  if (override) return override.replace(/\/+$/, '');
+  return 'https://updates.loophole-ai.com';
+}
+
+export function ohippoTelemetryEndpoint(): string {
+  const override = process.env['OHIPPO_TELEMETRY_URL']?.trim();
+  if (override) return override;
+  return 'https://telemetry.loophole-ai.com/v1/event';
+}
+
 export function kimiCodeCdnBase(): string {
-  return currentKimiProfile().cdnBase;
+  return ohippoUpdatesBaseUrl();
 }
 export function kimiCodeCdnLatestUrl(): string {
   return `${kimiCodeCdnBase()}/latest`;
