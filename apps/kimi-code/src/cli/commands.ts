@@ -168,15 +168,11 @@ export function createProgram(
     registerMigrateCommand(program, onMigrate);
   }
   program
-    .command('upgrade', { hidden: !moonshotCommands })
+    .command('upgrade')
     .alias('update')
     .description('Upgrade Ohippo to the latest version.')
     .option('-y, --yes', 'Skip the confirmation prompt and install the update directly.', false)
     .action(async (options: { yes?: boolean }) => {
-      if (!moonshotCommands) {
-        process.stderr.write('Self-update is not available yet.\n');
-        return;
-      }
       await onUpgrade(options.yes === true);
     });
 
