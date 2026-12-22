@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   build:
@@ -80,11 +81,33 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - name: Create the GitHub release
+      # Hosted macOS arm64 runners are frequently unavailable, which cancels
+      # that build without running a single step. Do not publish a release that
+      # silently misses a platform: fail here so retry-failed-release.yml can
+      # re-run only the jobs that never got a runner.
+      - name: Check that every platform was built
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Ohippo Desktop ${GITHUB_REF_NAME#desktop-v}" \
-            --notes "Installers for Windows, macOS (Apple Silicon and Intel) and Linux (AppImage, deb, rpm). The apps are not code-signed yet. Windows: click More info, then Run anyway. macOS: after copying Ohippo to Applications, run xattr -cr /Applications/Ohippo.app once, then open it."
+          names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate --jq '.artifacts[].name')
+          missing=0
+          for expected in installer-mac-arm64 installer-mac-x64 installer-windows-x64 installer-linux-x64; do
+            if ! printf '%s\n' "$names" | grep -qx "$expected"; then
+              echo "::error::Missing installer artifact $expected"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Publish the GitHub release
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Ohippo Desktop ${GITHUB_REF_NAME#desktop-v}" \
+              --notes "Installers for Windows, macOS (Apple Silicon and Intel) and Linux (AppImage, deb, rpm). The apps are not code-signed yet. Windows: click More info, then Run anyway. macOS: after copying Ohippo to Applications, run xattr -cr /Applications/Ohippo.app once, then open it."
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

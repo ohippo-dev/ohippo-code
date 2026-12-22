@@ -64,11 +64,30 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - name: Create the GitHub release
+      # Hosted macOS arm64 runners are frequently unavailable, which cancels
+      # that build without running a single step. Do not publish a release that
+      # silently misses a platform: fail here so retry-failed-release.yml can
+      # re-run only the jobs that never got a runner.
+      - name: Check that every platform was built
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Ohippo CLI ${GITHUB_REF_NAME#cli-v}" \
-            --notes "Standalone ohippo command for Linux, macOS and Windows. No Node.js needed: unzip, then run ohippo. You can also install with npm: npm install -g ohippo"
+          missing=0
+          for target in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64 win32-arm64; do
+            if [ ! -f "dist/ohippo-$target.zip" ]; then
+              echo "::error::Missing build for $target"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Publish the GitHub release
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Ohippo CLI ${GITHUB_REF_NAME#cli-v}" \
+              --notes "Standalone ohippo command for Linux, macOS and Windows. No Node.js needed: unzip, then run ohippo. You can also install with npm: npm install -g ohippo"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
