@@ -47,9 +47,9 @@ function approvalCheck(expectation: ApprovalExpectation): string {
 }
 
 function toolCheck(expectation: ToolExpectation): string {
-  if (expectation.name === 'WaitFor') {
+  if (expectation.name === 'TaskOutput') {
     const outcome = waitOutcome(expectation);
-    return `检查工具卡：WaitFor ${outcome === undefined ? '正在等后台任务' : `等待结束，${WAIT_OUTCOME_WORDS[outcome]}`}`;
+    return `Check tool card: TaskOutput ${outcome === undefined ? 'waiting for background task' : `wait finished, ${WAIT_OUTCOME_WORDS[outcome]}`}`;
   }
   const output = wantedOutput(expectation);
   const printed = output === undefined ? '' : `，输出里有${quote(output)}`;
