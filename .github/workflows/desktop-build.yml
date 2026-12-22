@@ -1,0 +1,496 @@
+name: Desktop build
+run-name: Build ${{ inputs.preview && 'Preview' || (inputs.canary && 'Canary' || 'Stable') }} · ${{ github.ref_name }}
+
+# Desktop (Electron) installer pipeline: macOS arm64/x64, Windows x64, Linux x64.
+#
+# Required secrets (Settings -> Secrets and variables -> Actions):
+#   APPLE_CERTIFICATE_P12          base64-encoded Developer ID Application .p12
+#   APPLE_CERTIFICATE_PASSWORD     .p12 export password
+#   APPLE_NOTARIZATION_KEY_P8      base64-encoded App Store Connect API key (.p8)
+#   APPLE_NOTARIZATION_KEY_ID      API Key ID
+#   APPLE_NOTARIZATION_ISSUER_ID   Issuer ID (UUID)
+#   AZURE_TENANT_ID                Entra tenant ID (service principal for Windows signing)
+#   AZURE_CLIENT_ID                Entra application (client) ID; assign it the
+#                                  Artifact Signing Certificate Profile Signer role on the signing account
+#   AZURE_CLIENT_SECRET            application client secret
+# Required variables (Variables tab on the same page):
+#   AZURE_TRUSTED_SIGNING_ENDPOINT                  regional signing endpoint (e.g. https://eus.codesigning.azure.net)
+#   AZURE_TRUSTED_SIGNING_ACCOUNT_NAME              signing account name
+#   AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME  certificate profile name
+on:
+  workflow_dispatch:
+    inputs:
+      canary:
+        description: 'Canary build: macOS arm64, Windows x64 and Linux x64, versioned from the target release; only main publishes a GitHub prerelease to the Canary channel, other branches upload artifacts only'
+        required: false
+        type: boolean
+        default: false
+      target-version:
+        description: 'Canary target release; computed on main or release branches, required on other branches when canary is checked'
+        type: string
+        required: false
+      preview:
+        description: 'Standalone preview build: macOS arm64 and Windows x64, artifacts only, no updates published; cannot be combined with canary'
+        required: false
+        type: boolean
+        default: false
+      retention-days:
+        description: 'Artifact retention in days'
+        required: false
+        type: number
+        default: 7
+      upload-artifact-prefix:
+        description: 'Artifact name prefix (empty adds the build type and branch name)'
+        required: false
+        type: string
+        default: ''
+  # release.yml calls this workflow through workflow_call to build release artifacts.
+  workflow_call:
+    inputs:
+      sha:
+        description: 'Exact release commit'
+        required: false
+        type: string
+        default: ''
+      renderer-ci-run-id:
+        description: 'Optional workflow run containing a prebuilt Desktop renderer for this SHA'
+        type: string
+        default: ''
+      pnpm-cache-restore-only:
+        description: 'The CLI native jobs save the pnpm stores for this release'
+        type: boolean
+        default: false
+      retention-days:
+        required: false
+        type: number
+        default: 7
+      upload-artifact-prefix:
+        required: false
+        type: string
+        default: 'ohippo-desktop'
+    secrets:
+      APPLE_CERTIFICATE_P12:
+        required: false
+      APPLE_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_NOTARIZATION_KEY_P8:
+        required: false
+      APPLE_NOTARIZATION_KEY_ID:
+        required: false
+      APPLE_NOTARIZATION_ISSUER_ID:
+        required: false
+      AZURE_TENANT_ID:
+        required: false
+      AZURE_CLIENT_ID:
+        required: false
+      AZURE_CLIENT_SECRET:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Dynamic matrix: jobs.<id>.if is evaluated before the matrix expands and cannot read it
+  # (a job-level if using matrix.target once invalidated the whole file, so every push
+  # showed a 0s phantom failure). Platforms are filtered with a fromJSON matrix instead.
+  matrix-source:
+    name: Prepare build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      targets: ${{ steps.matrix.outputs.targets }}
+      artifact-prefix: ${{ steps.artifact-name.outputs.prefix }}
+      canary-version: ${{ steps.canary.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.sha || github.sha }}
+      - name: Fetch Changesets base branch
+        if: (startsWith(github.ref, 'refs/heads/release/') || github.ref == 'refs/heads/main') && inputs.canary
+        run: git fetch --no-tags origin main:refs/heads/main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        if: inputs.canary
+      - name: Resolve Canary version
+        id: canary
+        if: inputs.canary
+        env:
+          CANARY_TARGET_VERSION: ${{ inputs.target-version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          node scripts/canary-version.mjs >> "$GITHUB_OUTPUT"
+      - name: Resolve artifact prefix
+        id: artifact-name
+        env:
+          ARTIFACT_PREFIX: ${{ inputs.upload-artifact-prefix }}
+          PREVIEW: ${{ inputs.preview }}
+          CANARY: ${{ inputs.canary && 'true' || 'false' }}
+        run: node scripts/desktop-artifact-prefix.mjs >> "$GITHUB_OUTPUT"
+      - id: matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.canary }}" = "true" ] && [ "${{ inputs.preview }}" = "true" ]; then
+            echo 'Canary and Preview builds are mutually exclusive' >&2
+            exit 1
+          fi
+          if [ "${{ inputs.canary }}" = "true" ]; then
+            echo 'targets=[{"os":"macos-15","target":"darwin-arm64"},{"os":"windows-2025","target":"win32-x64"},{"os":"ubuntu-24.04","target":"linux-x64"}]' >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.preview }}" = "true" ]; then
+            echo 'targets=[{"os":"macos-15","target":"darwin-arm64"},{"os":"windows-2025","target":"win32-x64"}]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'targets=[{"os":"macos-15","target":"darwin-arm64"},{"os":"macos-15-intel","target":"darwin-x64"},{"os":"windows-2025","target":"win32-x64"},{"os":"ubuntu-24.04","target":"linux-x64"}]' >> "$GITHUB_OUTPUT"
+          fi
+
+  package:
+    name: Build installers (${{ matrix.target }})
+    needs: matrix-source
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.matrix-source.outputs.targets) }}
+
+    steps:
+      - name: Checkout (with submodules)
+        # The desktop app imports workspace package sources, so submodules are fetched;
+        # the default GITHUB_TOKEN is enough for public repositories.
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.sha || github.sha }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: ${{ !inputs.pnpm-cache-restore-only && 'pnpm' || '' }}
+          package-manager-cache: false
+
+      - name: Locate shared pnpm store
+        if: inputs.pnpm-cache-restore-only
+        id: pnpm-store
+        shell: bash
+        run: |
+          store=$(pnpm store path --silent)
+          arch=$(node -p 'process.arch')
+          printf 'path=%s\narch=%s\n' "$store" "$arch" >> "$GITHUB_OUTPUT"
+
+      - name: Restore pnpm store saved by setup-node in CLI native builds
+        if: inputs.pnpm-cache-restore-only
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: node-cache-${{ runner.os }}-${{ steps.pnpm-store.outputs.arch }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install dependencies
+        # postinstall runs electron-rebuild automatically.
+        run: pnpm install --frozen-lockfile
+
+      - name: Download prebuilt Desktop renderer
+        if: inputs.renderer-ci-run-id != ''
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.renderer-ci-run-id }}
+          name: desktop-renderer-${{ inputs.sha || github.sha }}
+          path: apps/desktop/desktop-dist
+
+      - name: Setup macOS keychain (Developer ID)
+        if: runner.os == 'macOS'
+        uses: ./.github/actions/macos-keychain-setup
+        with:
+          certificate-p12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+          certificate-password: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+
+      - name: Prepare CSC_NAME for electron-builder (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          # electron-builder rejects the "Developer ID Application: " prefix in CSC_NAME,
+          # so strip it and match the certificate by team name + Team ID.
+          name="${APPLE_SIGNING_IDENTITY}"
+          name="${name#Developer ID Application: }"
+          echo "CSC_NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Prepare notarization API key (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          APPLE_NOTARIZATION_KEY_P8: ${{ secrets.APPLE_NOTARIZATION_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          key_path="$RUNNER_TEMP/notary-AuthKey.p8"
+          printf '%s' "$APPLE_NOTARIZATION_KEY_P8" | base64 -d > "$key_path"
+          echo "APPLE_API_KEY=$key_path" >> "$GITHUB_ENV"
+
+      - name: Stamp Canary version
+        if: inputs.canary
+        env:
+          CANARY_VERSION: ${{ needs.matrix-source.outputs.canary-version }}
+        run: node scripts/canary-version.mjs --stamp
+
+      - name: Stamp Preview version
+        if: inputs.preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const p = "apps/desktop/package.json";
+            const pkg = JSON.parse(fs.readFileSync(p, "utf8"));
+            pkg.version = pkg.version.split("-")[0] + "-preview." + process.env.GITHUB_RUN_NUMBER + "." + process.env.GITHUB_RUN_ATTEMPT + ".g" + process.env.GITHUB_SHA.slice(0, 8);
+            fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + "\n");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "Preview version: `" + pkg.version + "`\n\nSource commit: `" + process.env.GITHUB_SHA + "`\n");
+          '
+
+      - name: Build & package desktop app
+        shell: bash
+        env:
+          # macos-15 runners have 7 GB of memory and Node 24 defaults to about 2 GB of V8 heap,
+          # so the renderer vite build can run out of memory (exit 134); macOS gets 4 GB.
+          NODE_OPTIONS: ${{ runner.os == 'macOS' && '--max-old-space-size=4096' || '' }}
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ runner.os == 'macOS' && 'true' || 'false' }}
+          CSC_KEYCHAIN: ${{ env.APPLE_KEYCHAIN_PATH }}
+          KIMI_DESKTOP_NOTARIZE: ${{ runner.os == 'macOS' && 'true' || 'false' }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_NOTARIZATION_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_NOTARIZATION_ISSUER_ID }}
+          # With canary=true electron-builder switches to the Canary identity
+          # (separate appId, productName and icon, see electron-builder.config.cjs).
+          KIMI_DESKTOP_CANARY: ${{ inputs.canary && 'true' || 'false' }}
+          KIMI_DESKTOP_PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
+          # Windows always uses Azure Artifact Signing (azureSignOptions in electron-builder.config.cjs);
+          # the Entra service principal supplies the three EnvironmentCredential values.
+          KIMI_DESKTOP_AZURE_TRUSTED_SIGNING: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ vars.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ vars.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          DIST_SCRIPT: ${{ inputs.renderer-ci-run-id && 'dist:prebuilt-renderer' || 'dist' }}
+        run: pnpm --filter ohippo-desktop run "$DIST_SCRIPT" --publish never
+
+      - name: Set macOS updater minimum system version
+        if: runner.os == 'macOS' && !inputs.preview
+        run: node scripts/set-mac-update-minimum-system-version.mjs apps/desktop/dist-app
+
+      - name: Verify Windows Bash runtime
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $runtime = Resolve-Path "apps/desktop/dist-app/win-unpacked/resources/windows-bash"
+          node apps/desktop/scripts/prepare-windows-bash.mjs --verify "$runtime"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $executables = Get-ChildItem "$runtime" -Recurse -Filter *.exe
+          foreach ($file in $executables) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
+            if ($sig.Status -ne 'Valid') { throw "Windows Bash runtime signature check failed: $($file.FullName): $($sig.Status) $($sig.StatusMessage)" }
+          }
+          $files = Get-ChildItem "$runtime" -Recurse -File
+          $bytes = ($files | Measure-Object Length -Sum).Sum
+          $installer = Get-Item "apps/desktop/dist-app/*.exe" | Select-Object -First 1
+          "Windows Bash runtime: $($files.Count) files, $($executables.Count) signed executables, $([math]::Round($bytes / 1MB, 1)) MiB" >> "$env:GITHUB_STEP_SUMMARY"
+          "Windows installer size: $([math]::Round($installer.Length / 1MB, 1)) MiB" >> "$env:GITHUB_STEP_SUMMARY"
+
+      - name: Bundle corresponding sources for Windows Bash
+        if: runner.os == 'Windows'
+        run: node apps/desktop/scripts/prepare-windows-bash.mjs --bundle-sources apps/desktop/dist-app
+
+      - name: Verify Canary Linux installers
+        if: runner.os == 'Linux' && inputs.canary
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm cpio
+          bash scripts/verify-canary-linux.sh apps/desktop/dist-app
+
+      - name: Verify signed macOS installers
+        if: runner.os == 'macOS'
+        run: bash scripts/verify-macos-installers.sh apps/desktop/dist-app
+
+      - name: Verify signed Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = Get-Item "apps/desktop/dist-app/*.exe" | Select-Object -First 1
+          $sig = Get-AuthenticodeSignature $exe.FullName
+          Write-Output "$($exe.Name): $($sig.Status) | $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne 'Valid') { throw "Windows installer signature check failed: $($sig.Status) $($sig.StatusMessage)" }
+
+      - name: Rename mac updater metadata per arch (macOS)
+        if: runner.os == 'macOS' && !inputs.preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Each mac leg produces <channel>-mac.yml (channel is latest; prereleases are not isolated,
+          # canary/preview derive it from the version). When release.yml merges the downloaded
+          # artifacts, same-named files are last-writer-wins and one arch's update feed is lost.
+          # Rename per arch here; release.yml merges both back into a single <channel>-mac.yml
+          # before publishing (electron-updater picks the zip for its arch from the files list).
+          cd apps/desktop/dist-app
+          arch="${{ matrix.target }}"
+          arch="${arch##*-}"
+          channel_yml=$(ls *-mac.yml)
+          channel="${channel_yml%-mac.yml}"
+          mv "$channel_yml" "${channel}-mac-${arch}.yml"
+
+      - name: Cleanup macOS keychain
+        if: always() && runner.os == 'macOS'
+        uses: ./.github/actions/macos-keychain-cleanup
+
+      - name: Upload DMG
+        if: runner.os == 'macOS'
+        id: upload-dmg
+        uses: actions/upload-artifact@v7
+        with:
+          path: apps/desktop/dist-app/*.dmg
+          archive: false
+          retention-days: ${{ inputs.retention-days || 7 }}
+          if-no-files-found: error
+
+      - name: Add DMG download link
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          DMG_URL: ${{ steps.upload-dmg.outputs.artifact-url }}
+          BUILD_TARGET: ${{ matrix.target }}
+        run: printf '\n[Download DMG (%s)](%s)\n' "$BUILD_TARGET" "$DMG_URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Windows Preview installer
+        if: runner.os == 'Windows' && inputs.preview
+        id: upload-preview-exe
+        uses: actions/upload-artifact@v7
+        with:
+          path: apps/desktop/dist-app/*.exe
+          archive: false
+          retention-days: ${{ inputs.retention-days || 7 }}
+          if-no-files-found: error
+
+      - name: Upload Windows Preview Bash sources
+        if: runner.os == 'Windows' && inputs.preview
+        id: upload-preview-sources
+        uses: actions/upload-artifact@v7
+        with:
+          path: apps/desktop/dist-app/Windows-Bash-Sources.tar
+          archive: false
+          retention-days: ${{ inputs.retention-days || 7 }}
+          if-no-files-found: error
+
+      - name: Add Windows Preview download link
+        if: runner.os == 'Windows' && inputs.preview
+        shell: bash
+        env:
+          INSTALLER_URL: ${{ steps.upload-preview-exe.outputs.artifact-url }}
+          SOURCES_URL: ${{ steps.upload-preview-sources.outputs.artifact-url }}
+        run: printf '\n[Download EXE (win32-x64)](%s) · [Windows Bash sources](%s)\n' "$INSTALLER_URL" "$SOURCES_URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload release bundle
+        if: ${{ !inputs.preview }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ needs.matrix-source.outputs.artifact-prefix }}-${{ matrix.target }}
+          retention-days: ${{ inputs.retention-days || 7 }}
+          path: |
+            apps/desktop/dist-app/*.dmg
+            apps/desktop/dist-app/*.zip
+            apps/desktop/dist-app/*.exe
+            apps/desktop/dist-app/Windows-Bash-Sources.tar
+            apps/desktop/dist-app/*.AppImage
+            apps/desktop/dist-app/*.deb
+            apps/desktop/dist-app/*.rpm
+            # electron-updater metadata (latest*.yml and blockmaps for differential downloads);
+            # auto-update and CDN publishing depend on them.
+            apps/desktop/dist-app/*.yml
+            apps/desktop/dist-app/*.blockmap
+          if-no-files-found: error
+
+  publish-canary:
+    name: Publish GitHub prerelease
+    needs: [matrix-source, package]
+    if: inputs.canary && !inputs.preview && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # gh release create / upload
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Download installer artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: ${{ needs.matrix-source.outputs.artifact-prefix }}-*
+          merge-multiple: true
+          path: dist-desktop-canary
+
+      - name: Rename canary update metadata to the channel name
+        # electron-builder emits canary-mac-arm64.yml per arch, but electron-updater looks for
+        # canary-mac.yml without the suffix (the entry metadata for differential downloads).
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist-desktop-canary
+          [ -f canary-mac-arm64.yml ] && mv canary-mac-arm64.yml canary-mac.yml
+          ls -la
+
+      - name: Create GitHub prerelease and upload installers
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANARY_VERSION: ${{ needs.matrix-source.outputs.canary-version }}
+        run: |
+          set -euo pipefail
+          version="$CANARY_VERSION"
+          tag="ohippo-desktop@${version}"
+          title="Ohippo Desktop ${version}"
+          echo "==> canary tag: ${tag}"
+          ls -la dist-desktop-canary
+          release_json=""
+          if release_json=$(gh release view "$tag" --json tagName,targetCommitish,name,isDraft,isPrerelease,assets 2>&1); then
+            printf '%s' "$release_json" | jq -e \
+              --arg tag "$tag" \
+              --arg target "$GITHUB_SHA" \
+              --arg title "$title" \
+              '.tagName == $tag and .targetCommitish == $target and .name == $title and .isDraft == false and .isPrerelease == true' >/dev/null \
+              || { echo "error: existing ${tag} does not match this build" >&2; exit 1; }
+          else
+            printf '%s' "$release_json" | grep -qiE 'release not found|HTTP 404' \
+              || { printf '%s\n' "$release_json" >&2; exit 1; }
+            gh release create "$tag" \
+              --target "${GITHUB_SHA}" \
+              --title "Ohippo Desktop ${version}" \
+              --notes "Target version: ${version%%-canary.*}; source: ${GITHUB_REF_NAME} @ ${GITHUB_SHA}. CDN publishing is manual. [Windows Bash sources](https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/Windows-Bash-Sources.tar)" \
+              --prerelease
+            release_json='{"assets":[]}'
+          fi
+          mapfile -t existing < <(printf '%s' "$release_json" | jq -r '.assets[]?.name')
+          missing=()
+          while IFS= read -r -d '' file; do
+            name="${file##*/}"
+            found=0
+            for current in "${existing[@]}"; do
+              if [ "$current" = "$name" ]; then
+                found=1
+                break
+              fi
+            done
+            if [ "$found" -eq 0 ]; then missing+=("$file"); fi
+          done < <(find dist-desktop-canary -maxdepth 1 -type f -print0 | sort -z)
+          if [ "${#missing[@]}" -gt 0 ]; then
+            gh release upload "$tag" "${missing[@]}"
+          fi
