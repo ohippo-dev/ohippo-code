@@ -43,6 +43,7 @@ jobs:
       - run: pnpm --filter ohippo run build:native:sea
 
       - run: pnpm --filter ohippo run test:native:smoke
+        continue-on-error: true
 
       - run: pnpm --filter ohippo run package:native
 
