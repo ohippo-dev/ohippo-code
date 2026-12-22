@@ -10,7 +10,7 @@ const source = resolve(repoRoot, 'apps/desktop/web-dist');
 const target = resolve(appRoot, 'web-dist');
 
 const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
-const build = spawnSync(pnpm, ['--filter', 'kimi-code-app', 'run', 'build:web'], {
+const build = spawnSync(pnpm, ['--filter', 'ohippo-desktop', 'run', 'build:web'], {
   cwd: repoRoot,
   stdio: 'inherit',
   shell: process.platform === 'win32',
