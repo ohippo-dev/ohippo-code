@@ -1,0 +1,70 @@
+name: Unit test coverage
+
+# Runs the full Vitest suite once on one Linux runner with v8 coverage; the nightly E2E run calls it.
+# Not sharded: Vitest 4.1.4 crashes merging shard blobs across projects (deserializeEnvironmentModuleGraph),
+# and with --project it omits files that were never loaded, so the suite runs in one piece.
+# Coverage shows gaps and trends only: no target, no PR blocking. Test results here do not count
+# (CI decides pass or fail), but failures are recorded. The job fails only if no summary is written.
+# Uploads nightly-metrics-unit-coverage (metrics for the nightly scorecard) and
+# unit-coverage-report (json-summary report and never-executed files, kept 30 days).
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    name: Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The reconnect tests need the CLI built first; ci.yml runs them in its build job.
+      - name: Run every unit test once with coverage
+        id: instrumented
+        continue-on-error: true
+        run: >-
+          pnpm exec vitest run --exclude='**/test/reconnect/**'
+          --coverage --coverage.reportOnFailure --coverage.reporter=json-summary --coverage.reportsDirectory=.tmp/unit-coverage
+          --reporter=default --reporter=json --outputFile.json=.tmp/unit-tests/vitest.json
+      - name: Summarize coverage per package and list the files where no line ran
+        run: >-
+          node scripts/unit-coverage-summary.mjs
+          --summary .tmp/unit-coverage/coverage-summary.json --tests .tmp/unit-tests/vitest.json
+          --metrics-out .tmp/nightly-metrics/metrics.json --list-out .tmp/unit-coverage/never-executed.tsv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nightly-metrics-unit-coverage
+          path: .tmp/nightly-metrics/metrics.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: unit-coverage-report
+          path: |
+            .tmp/unit-coverage/coverage-summary.json
+            .tmp/unit-coverage/never-executed.tsv
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Compare failing files on the same runner without instrumentation
+        if: ${{ !cancelled() && steps.instrumented.outcome == 'failure' }}
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          UNIT_COVERAGE_CONTROL_METRICS: ${{ runner.temp }}/control-metrics.json
+        run: node scripts/unit-coverage-control.mjs
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.instrumented.outcome == 'failure' }}
+        with:
+          name: nightly-metrics-unit-coverage-control
+          path: ${{ runner.temp }}/control-metrics.json
+          if-no-files-found: warn
+          retention-days: 7
