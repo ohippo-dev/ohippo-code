@@ -15,6 +15,11 @@ export type {
   FetchProviderModelsInput,
   FetchProviderModelsResult,
 } from '@ohippo/kimi-code-product/provider-models';
+export type {
+  DesktopAnnouncement,
+  DesktopAnnouncementButton,
+  DesktopAnnouncementText,
+} from '@ohippo/kimi-code-product/resource-configs';
 
 export interface AppUiPreferences {
   readonly revision: number;
