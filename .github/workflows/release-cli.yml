@@ -35,6 +35,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: pnpm
+
+      - name: Check that the tag matches the CLI version
+        shell: bash
+        run: |
+          PKG=$(node -p "require('./apps/kimi-code/package.json').version")
+          if [ "cli-v$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match CLI version $PKG"
+            exit 1
+          fi
 
       - run: pnpm install --frozen-lockfile --ignore-scripts
 
