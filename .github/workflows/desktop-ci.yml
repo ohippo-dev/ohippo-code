@@ -1,0 +1,73 @@
+name: desktop-ci
+
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: Test files or directories to run, separated by spaces. Empty runs the whole suite.
+        type: string
+        default: ''
+      shards:
+        description: Runners that split the whole suite. Ignored when tests are given.
+        type: choice
+        options: ['1', '2', '4', '6', '8']
+        default: '6'
+      system:
+        description: The system the tests run on
+        type: choice
+        options: [windows, macos]
+        default: windows
+  pull_request:
+    paths:
+      - '.github/workflows/desktop-ci.yml'
+      - '.github/actions/setup-windows-test-bash/**'
+      - 'apps/desktop/**'
+      - 'packages/app-*/**'
+      - 'patches/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  windows:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-windows-test-bash
+        timeout-minutes: 5
+      - run: pnpm --filter ohippo-desktop run build:native:screenshot
+      - run: pnpm --filter ohippo-desktop exec electron tests/main/fixtures/screenshot-windows-native.cjs
+      # Pull requests run only the Windows-specific tests. Windows runners are slower, so the 5s test timeout is raised to 30s.
+      - run: >-
+          pnpm test apps/desktop/tests/main/screenshot apps/desktop/tests/main/app/lifecycle.test.ts
+          apps/desktop/tests/main/window/main-window.test.ts apps/desktop/tests/main/shell/shortcuts.test.ts
+          apps/desktop/tests/main/release/preview-release.test.ts apps/desktop/tests/renderer/screenshot
+          apps/desktop/tests/main/server/embedded-server.test.ts apps/desktop/tests/main/server/windows-bash-runtime.test.ts
+          apps/desktop/tests/main/terminal/manager.test.ts --testTimeout=30000
+
+  # Manual run: unit tests on Windows or macOS; with no tests given, the full suite is sharded. The nightly E2E run calls the same workflow.
+  # macOS runners are limited to 5 at once per organization and shared with releases, so use at most 2 shards there.
+  unit-suite:
+    name: ${{ inputs.system == 'macos' && 'macOS' || 'Windows' }} unit tests
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/unit-tests.yml
+    with:
+      os: ${{ inputs.system == 'macos' && 'macos-15' || 'windows-latest' }}
+      label: ${{ inputs.system }}
+      tests: ${{ inputs.tests }}
+      shards: ${{ inputs.shards }}
