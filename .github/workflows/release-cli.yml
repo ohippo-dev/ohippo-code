@@ -58,6 +58,12 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
       - uses: actions/download-artifact@v4
         with:
           pattern: cli-*
@@ -78,6 +84,9 @@ jobs:
             fi
           done
           exit "$missing"
+
+      - name: Generate CLI update manifest and zstd artifacts
+        run: node apps/kimi-code/scripts/native/produce-update-manifest.mjs dist "$GITHUB_REF_NAME"
 
       - name: Publish the GitHub release
         run: |

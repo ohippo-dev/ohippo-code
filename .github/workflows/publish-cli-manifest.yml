@@ -1,0 +1,46 @@
+name: publish-cli-manifest
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: CLI release tag (for example cli-v1.0.1)
+        required: true
+        default: cli-v1.0.1
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Download CLI release zips
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          gh release download "${{ inputs.tag }}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'ohippo-*.zip' \
+            --dir dist \
+            --clobber
+
+      - name: Generate CLI update manifest and zstd artifacts
+        run: node apps/kimi-code/scripts/native/produce-update-manifest.mjs dist "${{ inputs.tag }}"
+
+      - name: Upload CLI update manifest and zstd artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            dist/manifest.json \
+            dist/ohippo-*.zst \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
