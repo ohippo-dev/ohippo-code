@@ -685,7 +685,7 @@ function updateSecondaryModel(patch: SecondaryModelConfigPatch | null): void {
 }
 
 function toggleTelemetry(): void {
-  const enabled = props.config?.telemetry === true;
+  const enabled = props.config?.telemetry !== false;
   track('telemetry_consent_changed', { enabled: !enabled });
   emit('updateConfig', { telemetry: !enabled } as Partial<AppConfig>);
 }
@@ -1059,13 +1059,13 @@ defineExpose({ confirmDiscard });
           <section v-if="config" class="sec">
             <h3 class="sec-title">{{ t('settings.privacy') }}</h3>
             <div class="settings-group">
-            <label v-if="false" class="row">
+            <label class="row">
               <span class="rlabel">
                 {{ t('settings.telemetry') }}
                 <span class="hint">{{ t('settings.telemetryHint') }}</span>
               </span>
               <Switch
-                :model-value="config.telemetry === true"
+                :model-value="config.telemetry !== false"
                 :disabled="configSaving"
                 :label="t('settings.telemetry')"
                 @update:model-value="toggleTelemetry()"

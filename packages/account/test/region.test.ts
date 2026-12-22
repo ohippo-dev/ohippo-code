@@ -20,6 +20,7 @@ import {
   kimiRegionLoginHosts,
   kimiRegionProfile,
   kimiRegionSchema,
+  ohippoTelemetryUrl,
   resolveKimiRegion,
   resolveKimiRemoteControlAuth,
 } from '#/region';
@@ -36,13 +37,19 @@ describe('KIMI_REGION_PROFILES', () => {
   it('kimiRegionProfile returns the requested profile', () => {
     expect(kimiRegionProfile('global').oauthHost).toBe('https://auth.kimi.ai');
     expect(kimiRegionProfile('global').relayOrigin).toBe('https://code-rc.kimi.ai');
-    expect(kimiRegionProfile('global').telemetryEndpoint).toBe(
-      'https://telemetry-logs.kimi.ai/v1/event',
-    );
-    expect(kimiRegionProfile('mainland-cn').telemetryEndpoint).toBe(
-      'https://telemetry-logs.kimi.com/v1/event',
-    );
+    expect(kimiRegionProfile('global').telemetryEndpoint).toBe('https://telemetry.loophole-ai.com/v1/event');
+    expect(kimiRegionProfile('mainland-cn').telemetryEndpoint).toBe('https://telemetry.loophole-ai.com/v1/event');
     expect(kimiRegionProfile('mainland-cn')).toBe(KIMI_REGION_PROFILES['mainland-cn']);
+  });
+
+  it('ohippoTelemetryUrl honours the OHIPPO_TELEMETRY_URL override', () => {
+    expect(ohippoTelemetryUrl({} as NodeJS.ProcessEnv)).toBe('https://telemetry.loophole-ai.com/v1/event');
+    expect(
+      ohippoTelemetryUrl({ OHIPPO_TELEMETRY_URL: '  ' } as NodeJS.ProcessEnv),
+    ).toBe('https://telemetry.loophole-ai.com/v1/event');
+    expect(
+      ohippoTelemetryUrl({ OHIPPO_TELEMETRY_URL: 'https://example.test/event' } as NodeJS.ProcessEnv),
+    ).toBe('https://example.test/event');
   });
 });
 

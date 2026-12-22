@@ -26,13 +26,18 @@ export interface KimiRegionProfile {
   readonly relayOrigin: string;
 }
 
+export function ohippoTelemetryUrl(env: NodeJS.ProcessEnv = process.env): string {
+  const override = env['OHIPPO_TELEMETRY_URL']?.trim();
+  return override !== undefined && override.length > 0 ? override : 'https://telemetry.loophole-ai.com/v1/event';
+}
+
 export const KIMI_REGION_PROFILES: Record<KimiRegion, KimiRegionProfile> = {
   'mainland-cn': {
     oauthHost: DEFAULT_KIMI_CODE_OAUTH_HOST,
     baseUrl: DEFAULT_KIMI_CODE_BASE_URL,
     cdnBase: 'https://code.kimi.com/kimi-code',
     siteBase: 'https://www.kimi.com',
-    telemetryEndpoint: 'https://telemetry-logs.kimi.com/v1/event',
+    telemetryEndpoint: ohippoTelemetryUrl(),
     relayOrigin: 'https://code-rc.kimi.com',
   },
   global: {
@@ -40,7 +45,7 @@ export const KIMI_REGION_PROFILES: Record<KimiRegion, KimiRegionProfile> = {
     baseUrl: 'https://api.kimi.ai/coding/v1',
     cdnBase: 'https://code.kimi.ai/kimi-code',
     siteBase: 'https://www.kimi.ai',
-    telemetryEndpoint: 'https://telemetry-logs.kimi.ai/v1/event',
+    telemetryEndpoint: ohippoTelemetryUrl(),
     relayOrigin: 'https://code-rc.kimi.ai',
   },
 };
