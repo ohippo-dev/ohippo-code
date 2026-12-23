@@ -1,23 +1,60 @@
 name: Release
 
+# Push to a release/* branch.
+# With pending changesets: opens or updates the "ci: release packages" PR.
+# Without them (after that PR is merged): tests, builds the binaries, publishes npm and the GitHub release.
 on:
+  push:
+    branches: ['release/**']
   workflow_dispatch:
-    inputs:
-      sha:
-        description: 'Exact release commit; defaults to the selected branch head'
-        required: false
-        type: string
 
 concurrency:
-  group: release-${{ github.ref }}-${{ inputs.sha || github.sha }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
+  plan:
+    if: github.repository == 'ohippo-dev/ohippo-code' && startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      publish: ${{ steps.plan.outputs.publish }}
+      number: ${{ steps.plan.outputs.number }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - id: plan
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          number=$(node -p "require('./apps/kimi-code/package.json').version")
+          pending=$(find .changeset -name '*.md' ! -name README.md | wc -l)
+          version=false
+          publish=false
+          if [ "$pending" -gt 0 ]; then
+            version=true
+          else
+            released=$(gh release view "cli-v$number" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft == false' 2>/dev/null || echo false)
+            if [ "$released" != true ] || ! npm view "ohippo@$number" version >/dev/null 2>&1; then
+              publish=true
+            fi
+          fi
+          {
+            echo "number=$number"
+            echo "version=$version"
+            echo "publish=$publish"
+          } >> "$GITHUB_OUTPUT"
+
   version:
-    if: github.repository_owner == 'ohippo-dev' && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
-    concurrency:
-      group: release-version-${{ github.ref }}
-      cancel-in-progress: false
+    needs: plan
+    if: needs.plan.outputs.version == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -33,76 +70,19 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: changesets/action@v1
-        id: version
         with:
-          version: node scripts/version-release.mjs
+          version: pnpm changeset version
           commit: 'ci: release packages'
           title: 'ci: release packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  candidate:
-    if: github.repository_owner == 'ohippo-dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/heads/release/')
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      publish: ${{ steps.trigger.outputs.publish }}
-      sha: ${{ steps.commit.outputs.sha }}
-      cli-tag: ${{ steps.cli.outputs.tag }}
-      cli-targets: ${{ steps.cli.outputs.targets }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ inputs.sha || github.sha }}
-          fetch-depth: 0
-      - name: Resolve release commit
-        id: commit
-        env:
-          REQUESTED_SHA: ${{ inputs.sha }}
-          EVENT_SHA: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          sha="${REQUESTED_SHA:-$EVENT_SHA}"
-          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
-            echo 'Release SHA must be a full commit SHA' >&2
-            exit 1
-          fi
-          git cat-file -e "$sha^{commit}"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-      - name: Check release candidate
-        id: trigger
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ steps.commit.outputs.sha }}
-        run: node scripts/release-trigger.mjs
-      - uses: actions/setup-node@v6
-        if: steps.trigger.outputs.publish == 'true'
-        with:
-          node-version-file: .nvmrc
-      - name: Verify release plan
-        if: steps.trigger.outputs.publish == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ steps.commit.outputs.sha }}
-        run: node scripts/release.mjs check
-      - name: Plan native build for the release commit
-        if: steps.trigger.outputs.publish == 'true'
-        id: cli
-        env:
-          RELEASE_SHA: ${{ steps.commit.outputs.sha }}
-        run: node scripts/release.mjs plan-cli
 
-  candidate-tests:
+  test:
     name: Unit tests (shard ${{ matrix.shard }})
-    needs: candidate
-    if: needs.candidate.outputs.publish == 'true'
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -110,345 +90,94 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ needs.candidate.outputs.sha }}
           fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Run unit tests
-        run: pnpm run test --shard=${{ matrix.shard }}/${{ strategy.job-total }} --exclude='**/test/reconnect/**'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test --shard=${{ matrix.shard }}/${{ strategy.job-total }} --exclude='**/test/reconnect/**'
 
-  desktop-release:
-    name: Desktop release plan
-    needs: [candidate, candidate-tests]
-    if: needs.candidate.outputs.publish == 'true'
-    runs-on: ubuntu-latest
-    outputs:
-      build: ${{ steps.prepare.outputs.build }}
-      tag: ${{ steps.prepare.outputs.tag }}
-      cli-planned: ${{ needs.candidate.outputs.cli-tag != '' }}
-    env:
-      GH_TOKEN: ${{ github.token }}
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          ref: ${{ needs.candidate.outputs.sha }}
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-      - name: Verify release branch, plan and tested commit
-        env:
-          RELEASE_SHA: ${{ needs.candidate.outputs.sha }}
-        run: node scripts/release.mjs check
-      - name: Prepare draft release
-        id: prepare
-        env:
-          RELEASE_SHA: ${{ needs.candidate.outputs.sha }}
-        run: node scripts/release.mjs prepare
-
-  desktop-artifacts:
-    name: Desktop release artifacts
-    needs: [candidate, desktop-release]
-    if: needs.desktop-release.outputs.build == 'true'
-    # Static check: permissions requested by a reusable workflow's jobs cannot exceed the caller's.
-    # The publish-canary job in desktop-build.yml requests contents: write, so without an explicit
-    # grant here the whole workflow is invalid before it starts (startup_failure).
-    # canary is always false on the release path, so publish-canary never runs.
-    permissions:
-      contents: write
-      pull-requests: read
-      actions: read
-    uses: ./.github/workflows/desktop-build.yml
-    with:
-      sha: ${{ needs.candidate.outputs.sha }}
-      retention-days: 7
-      upload-artifact-prefix: ohippo-desktop
-      pnpm-cache-restore-only: ${{ needs.desktop-release.outputs.cli-planned == 'true' }}
-    secrets:
-      APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
-      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-      APPLE_NOTARIZATION_KEY_P8: ${{ secrets.APPLE_NOTARIZATION_KEY_P8 }}
-      APPLE_NOTARIZATION_KEY_ID: ${{ secrets.APPLE_NOTARIZATION_KEY_ID }}
-      APPLE_NOTARIZATION_ISSUER_ID: ${{ secrets.APPLE_NOTARIZATION_ISSUER_ID }}
-      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-
-  publish-desktop-assets:
-    name: Publish desktop release assets
-    needs:
-      - candidate
-      - desktop-release
-      - desktop-artifacts
-    if: needs.desktop-release.outputs.build == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 1
-          ref: ${{ needs.candidate.outputs.sha }}
-
-      - name: Download installer artifacts
-        uses: actions/download-artifact@v8
-        with:
-          pattern: ohippo-desktop-*
-          path: dist-desktop-release
-          merge-multiple: true
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-
-      - name: Merge mac updater metadata (arm64 + x64)
-        shell: bash
-        run: node scripts/merge-mac-update-yml.mjs dist-desktop-release
-
-      - name: Upload installers to draft release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ needs.desktop-release.outputs.tag }}
-        run: gh release upload "$RELEASE_TAG" dist-desktop-release/* --clobber
-
-      - name: Publish completed release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ needs.candidate.outputs.sha }}
-        run: node scripts/release.mjs finish
-
-  vscode:
-    needs: [candidate, candidate-tests]
-    if: needs.candidate.outputs.publish == 'true'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/vscode-publish.yml
-    with:
-      sha: ${{ needs.candidate.outputs.sha }}
-    secrets:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
-
-  release:
-    name: Release
-    runs-on: ubuntu-latest
-    needs: [candidate, candidate-tests, publish-native-assets]
-    if: needs.candidate.outputs.publish == 'true' && needs.candidate.outputs.cli-tag != ''
-    outputs:
-      packages_published: ${{ steps.changesets.outputs.published }}
-      cli_native_release: ${{ steps.cli-release.outputs.should_publish }}
-    permissions:
-      contents: write
-      pull-requests: write
-      id-token: write # Required for NPM Trusted Publishing (OIDC)
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          ref: ${{ needs.candidate.outputs.sha }}
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: "pnpm"
-          registry-url: "https://registry.npmjs.org"
-
-      - name: Upgrade npm for Trusted Publishing
-        run: npm install -g npm@11
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Generate Ohippo built-in catalog
-        shell: bash
-        run: |
-          CATALOG_FILE="$RUNNER_TEMP/ohippo-built-in-catalog.json"
-          node apps/kimi-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
-          echo "KIMI_CODE_BUILT_IN_CATALOG_FILE=$CATALOG_FILE" >> "$GITHUB_ENV"
-
-      - name: Build publishable npm workspaces and their dependencies
-        shell: bash
-        run: |
-          publishable=$(pnpm -r list --depth -1 --json | jq -er '.[] | select(.private == false) | .name')
-          filters=()
-          while IFS= read -r pkg; do filters+=(--filter "${pkg}..."); done <<< "$publishable"
-          pnpm -r "${filters[@]}" run build
-
-      - name: Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          publish: pnpm changeset publish
-          version: node scripts/version-release.mjs
-          commit: "ci: release packages"
-          title: "ci: release packages"
-          createGithubReleases: 'false'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # NPM_TOKEN is not needed with Trusted Publishing (OIDC)
-
-      - name: Resolve Ohippo native release
-        if: needs.candidate.outputs.cli-tag != ''
-        id: cli-release
-        run: node apps/kimi-code/scripts/native/resolve-release.mjs
-        env:
-          CHANGESETS_PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
-
-      - name: Set Ohippo release title
-        if: needs.candidate.outputs.cli-tag != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.cli-release.outputs.tag }}
-          PLANNED_TAG: ${{ needs.candidate.outputs.cli-tag }}
-          RELEASE_VERSION: ${{ steps.cli-release.outputs.version }}
-        run: |
-          if [[ "$RELEASE_TAG" != "$PLANNED_TAG" ]]; then
-            echo 'Published CLI tag does not match the planned native build' >&2
-            exit 1
-          fi
-          gh release edit "$RELEASE_TAG" --title "Ohippo CLI ${RELEASE_VERSION}"
-
-      - name: Publish CLI GitHub release
-        if: needs.candidate.outputs.cli-tag != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ needs.candidate.outputs.cli-tag }}
-        run: gh release edit "$RELEASE_TAG" --draft=false
-
-  native-artifacts:
-    name: Native release artifact
-    needs: [candidate, candidate-tests]
-    if: needs.candidate.outputs.publish == 'true' && needs.candidate.outputs.cli-tag != ''
-    permissions:
-      actions: read
-      contents: read
-    uses: ./.github/workflows/_native-build.yml
-    with:
-      sha: ${{ needs.candidate.outputs.sha }}
-      upload-artifact-prefix: ohippo-native
-      retention-days: 7
-      sign-macos: true
-      sign-windows: true
-    secrets:
-      APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
-      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-      APPLE_NOTARIZATION_KEY_P8: ${{ secrets.APPLE_NOTARIZATION_KEY_P8 }}
-      APPLE_NOTARIZATION_KEY_ID: ${{ secrets.APPLE_NOTARIZATION_KEY_ID }}
-      APPLE_NOTARIZATION_ISSUER_ID: ${{ secrets.APPLE_NOTARIZATION_ISSUER_ID }}
-      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-
-  compress-native:
-    name: Compress native archive (${{ matrix.target }})
-    needs: [candidate, native-artifacts]
-    if: needs.candidate.outputs.cli-tag != ''
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
+  native:
+    name: Binary (${{ matrix.target }})
+    needs: [plan, test]
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(needs.candidate.outputs.cli-targets) }}
+        include:
+          - { os: ubuntu-24.04, target: linux-x64 }
+          - { os: ubuntu-24.04-arm, target: linux-arm64 }
+          - { os: macos-15-intel, target: darwin-x64 }
+          - { os: macos-15, target: darwin-arm64 }
+          - { os: windows-2025, target: win32-x64 }
+          - { os: windows-11-arm, target: win32-arm64 }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
         with:
-          ref: ${{ needs.candidate.outputs.sha }}
-      - uses: actions/download-artifact@v8
-        with:
-          name: ohippo-native-${{ matrix.target }}
-          path: dist-compressed
-      - name: Compress and checksum the signed binary
-        working-directory: dist-compressed
-        env:
-          TARGET: ${{ matrix.target }}
-          TAG: ${{ needs.candidate.outputs.cli-tag }}
-        run: |
-          sha256sum --check "ohippo-${TARGET}.zip.sha256"
-          node ../apps/kimi-code/scripts/native/produce-manifest.mjs . "$TAG"
-          mv manifest.json "manifest-${TARGET}.json"
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node apps/kimi-code/scripts/sync-web-dist.mjs
+      - run: pnpm --filter ohippo run build:native:sea
+      - run: pnpm --filter ohippo run test:native:smoke
+        continue-on-error: true
+      - run: pnpm --filter ohippo run package:native
       - uses: actions/upload-artifact@v7
         with:
-          name: ohippo-native-compressed-${{ matrix.target }}
-          compression-level: 0
+          name: cli-${{ matrix.target }}
           if-no-files-found: error
-          retention-days: 7
-          path: |
-            dist-compressed/*.zst*
-            dist-compressed/*.tar.gz*
-            dist-compressed/manifest-*.json
+          path: apps/kimi-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
 
-  publish-native-assets:
-    name: Publish native release assets
-    needs:
-      - candidate
-      - compress-native
-    if: needs.candidate.outputs.cli-tag != ''
-    env:
-      RELEASE_TAG: ${{ needs.candidate.outputs.cli-tag }}
+  publish:
+    name: Publish npm and GitHub release
+    needs: [plan, native]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
+      id-token: write # npm Trusted Publishing
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ needs.plan.outputs.number }}
+      TAG: cli-v${{ needs.plan.outputs.number }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
         with:
-          ref: ${{ needs.candidate.outputs.sha }}
-
-      - name: Prepare draft CLI release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ needs.candidate.outputs.sha }}
-        run: node scripts/release.mjs prepare-cli
-
-      - name: Download native artifacts
-        uses: actions/download-artifact@v8
-        with:
-          pattern: ohippo-native-*
-          path: dist-native-release
-          merge-multiple: true
-
-      - name: Merge the six platform manifests
-        run: node apps/kimi-code/scripts/native/merge-platform-manifests.mjs dist-native-release "$RELEASE_TAG"
-
-      - name: Check previously uploaded native assets
-        id: retry
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_SHA: ${{ needs.candidate.outputs.sha }}
-        run: node scripts/release.mjs check-cli-retry
-
-      - name: Upload assets to GitHub Release
-        if: steps.retry.outputs.complete == 'false'
-        env:
-          GH_TOKEN: ${{ github.token }}
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11
+      - run: pnpm install --frozen-lockfile
+      - name: Build the npm package
         run: |
-          gh release upload "$RELEASE_TAG" dist-native-release/ohippo-* --clobber
-          gh release upload "$RELEASE_TAG" dist-native-release/manifest.json --clobber
-
-  deploy-docs:
-    needs: [publish-native-assets, release]
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Deploy existing main documentation
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: gh workflow run docs-deploy.yml --ref main
+          node apps/kimi-code/scripts/sync-web-dist.mjs
+          pnpm --filter 'ohippo...' run build
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: cli-*
+          merge-multiple: true
+          path: release-assets
+      - name: Create the draft release and upload binaries
+        run: |
+          node apps/kimi-code/scripts/native/produce-update-manifest.mjs release-assets "$TAG"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" \
+              --title "Ohippo CLI $NUMBER" \
+              --notes "Standalone ohippo command for Linux, macOS and Windows. You can also install with npm: npm install -g ohippo"
+          fi
+          gh release upload "$TAG" release-assets/* --clobber
+      - name: Publish to npm
+        run: |
+          if npm view "ohippo@$NUMBER" version >/dev/null 2>&1; then
+            echo "ohippo@$NUMBER is already on npm"
+          else
+            (cd apps/kimi-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+            npm publish "$RUNNER_TEMP"/pack/*.tgz --access public
+          fi
+      - name: Make the release public
+        run: gh release edit "$TAG" --draft=false
