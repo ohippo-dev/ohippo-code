@@ -98,6 +98,8 @@ export async function runSignStep({ identity = '-', keychainPath = null } = {}) 
       keychainPath,
     });
     await run('codesign', args);
+  } else if (target.startsWith('darwin')) {
+    await run('rcodesign', ['sign', executable]);
   }
   if (process.platform === 'win32' && process.env.KIMI_AZURE_TRUSTED_SIGNING === 'true') {
     await signWithAzureTrustedSigning(executable);

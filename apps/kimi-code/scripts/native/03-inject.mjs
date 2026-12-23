@@ -27,7 +27,7 @@ async function ensureBlobExists() {
 async function copyNodeExecutable(target) {
   await mkdir(nativeBinDir(target), { recursive: true });
   const out = nativeBinPath(target);
-  await copyFile(process.execPath, out);
+  await copyFile(process.env.KIMI_CODE_NODE_BINARY ?? process.execPath, out);
   if (process.platform !== 'win32') {
     await run('chmod', ['755', out]);
   }
@@ -73,7 +73,7 @@ async function removeSignatureIfNeeded(target) {
 async function injectSeaBlob(target) {
   const out = nativeBinPath(target);
   const args = [out, 'NODE_SEA_BLOB', nativeBlobPath(), '--sentinel-fuse', SEA_SENTINEL_FUSE];
-  if (process.platform === 'darwin') {
+  if (target.startsWith('darwin')) {
     args.push('--macho-segment-name', 'NODE_SEA');
   }
   await run(postjectPath(), args);

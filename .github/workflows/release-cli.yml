@@ -18,10 +18,12 @@ jobs:
             target: linux-x64
           - os: ubuntu-24.04-arm
             target: linux-arm64
-          - os: macos-26-intel
+          - os: ubuntu-24.04
             target: darwin-x64
-          - os: macos-26
+            cross: true
+          - os: ubuntu-24.04
             target: darwin-arm64
+            cross: true
           - os: windows-2025
             target: win32-x64
           - os: windows-11-arm
@@ -34,7 +36,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '24.24.0'
           cache: pnpm
 
       - name: Check that the tag matches the CLI version
@@ -46,13 +48,37 @@ jobs:
             exit 1
           fi
 
+      - name: Include macOS native packages
+        if: ${{ matrix.cross }}
+        run: printf '\nsupportedArchitectures:\n  os: [current, darwin]\n  cpu: [current, x64, arm64]\n' >> pnpm-workspace.yaml
+
       - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Prepare the macOS cross build
+        if: ${{ matrix.cross }}
+        run: |
+          case "${{ matrix.target }}" in
+            darwin-arm64) PKG=node-bin-darwin-arm64 ;;
+            darwin-x64) PKG=node-darwin-x64 ;;
+          esac
+          cd "$RUNNER_TEMP"
+          npm pack "$PKG@$(node -p process.versions.node)"
+          mkdir mac-node
+          tar -xzf "$PKG"-*.tgz -C mac-node
+          NAME=apple-codesign-0.29.0-x86_64-unknown-linux-musl
+          curl -fsSL -o rcodesign.tgz "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/$NAME.tar.gz"
+          echo "dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002  rcodesign.tgz" | sha256sum -c -
+          tar -xzf rcodesign.tgz
+          echo "$RUNNER_TEMP/$NAME" >> "$GITHUB_PATH"
+          echo "KIMI_CODE_NODE_BINARY=$RUNNER_TEMP/mac-node/package/bin/node" >> "$GITHUB_ENV"
+          echo "KIMI_CODE_BUILD_TARGET=${{ matrix.target }}" >> "$GITHUB_ENV"
 
       - run: node apps/kimi-code/scripts/sync-web-dist.mjs
 
       - run: pnpm --filter ohippo run build:native:sea
 
       - run: pnpm --filter ohippo run test:native:smoke
+        if: ${{ !matrix.cross }}
         continue-on-error: true
 
       - run: pnpm --filter ohippo run package:native
