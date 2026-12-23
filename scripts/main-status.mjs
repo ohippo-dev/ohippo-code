@@ -114,7 +114,7 @@ export function decide({ greensToRecover, builtBy }, runs, attempts, state = { r
 }
 
 function listed(entries) {
-  return entries.map(({ surface }) => surface).join('、');
+  return entries.map(({ surface }) => surface).join(', ');
 }
 
 function beijingTime(timestamp) {
@@ -133,13 +133,13 @@ function caseLines(results) {
     cases.set(title, seen);
   }
   const errors = [...new Set(results.flatMap(result => [...(result.errors ?? []), ...(result.unreadable === undefined ? [] : [result.unreadable])]))].slice(0, MOST_CASES).map(error => `· Error outside test cases: ${shortened(error)}`);
-  const lines = [...cases].slice(0, MOST_CASES).map(([title, { projects, status, note }]) => `· ${title}（${[...projects].join('、')}）${CASE_STATUSES[status] ?? ''}${note ? `：${shortened(note)}` : ''}`);
+  const lines = [...cases].slice(0, MOST_CASES).map(([title, { projects, status, note }]) => `· ${title} (${[...projects].join(', ')})${CASE_STATUSES[status] ?? ''}${note ? `: ${shortened(note)}` : ''}`);
   return [...lines, ...(cases.size > MOST_CASES ? [`...${cases.size - MOST_CASES} more; see the run summary`] : []), ...errors];
 }
 
 function brokenLine({ surface, pushes, reasons }) {
   const how = pushes === 1 ? 'still failing after automatic rerun' : `failed on ${pushes} merges in a row`;
-  return `· ${surface}：${how}（${reasons.join('、')}）`;
+  return `· ${surface}: ${how} (${reasons.join(', ')})`;
 }
 
 export function redCard({ watched, broken, stillRed, latest, details, candidates, repository, triage }) {
@@ -187,7 +187,7 @@ export function errorsIn(log) {
   const matching = pattern => lines.flatMap((line, index) => {
     const text = pattern.exec(line)?.[1];
     if (text === undefined) return [];
-    const cause = pattern === FAILED_TEST && ERROR_NAME.test(lines[index + 1] ?? '') ? `：${shortened(lines[index + 1])}` : '';
+    const cause = pattern === FAILED_TEST && ERROR_NAME.test(lines[index + 1] ?? '') ? `: ${shortened(lines[index + 1])}` : '';
     return [`${shortened(text)}${cause}`];
   });
   const found = [FAILED_TEST, REPORTED_ERROR, FAILED_CHECK].map(matching).find(errors => errors.length > 0) ?? [];
@@ -203,7 +203,7 @@ export async function failedJobs(latest, github) {
   const failed = latest.jobs.filter(job => outcomeOf(job) === 'red');
   const lines = await Promise.all(failed.map(async ({ id, name }) => {
     const errors = await github.jobLog(id).then(errorsIn, error => [`Could not read the log: ${shortened(error.message)}`]);
-    return errors.length === 0 ? [`· ${name}`] : errors.map(error => `· ${name}：${error}`);
+    return errors.length === 0 ? [`· ${name}`] : errors.map(error => `· ${name}: ${error}`);
   }));
   return lines.flat();
 }

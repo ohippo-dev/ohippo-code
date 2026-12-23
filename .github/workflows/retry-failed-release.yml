@@ -10,6 +10,7 @@ on:
   workflow_run:
     workflows:
       - release-cli-binaries
+      - Release
       - release-desktop
     types:
       - completed
