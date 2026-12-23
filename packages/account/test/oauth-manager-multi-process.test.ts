@@ -5,13 +5,28 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { createTempWorkDir, spawnInlineWorkers, type TempDirHandle } from './helpers';
 
-const skipOnWindows = process.platform === 'win32';
 const OAUTH_ENTRY_URL = new URL('../src/index.ts', import.meta.url).href;
 
 const WORKER_SCRIPT = `
-  import { readFile, writeFile, appendFile, mkdir, stat } from 'node:fs/promises';
+  import { readFile, writeFile, appendFile, mkdir, rm, stat } from 'node:fs/promises';
   import { join } from 'node:path';
-  const { OAuthManager } = await import(process.env.KIMI_OAUTH_ENTRY);
+
+  // The lock checks its directory every few seconds. Set once it found the directory gone and dealt with that.
+  let lockLossHandled = false;
+  if (process.env.KIMI_LOSE_LOCK === '1') {
+    const { default: fs } = await import('node:fs');
+    const realStat = fs.stat;
+    fs.stat = (path, ...args) => {
+      const callback = args.pop();
+      realStat(path, ...args, (error, stats) => {
+        const lockIsGone = error?.code === 'ENOENT' && String(path).endsWith('test-provider.lock');
+        callback(error, stats);
+        if (lockIsGone) lockLossHandled = true;
+      });
+    };
+  }
+
+  const { OAuthManager, OAuthUnauthorizedError } = await import(process.env.KIMI_OAUTH_ENTRY);
 
   const shareDir = process.env.KIMI_CODE_HOME;
   const tokenPath = join(shareDir, 'token.json');
@@ -80,6 +95,11 @@ const WORKER_SCRIPT = `
   const refreshImpl = async () => {
     // One byte per observed refresh; O_APPEND is atomic on POSIX.
     await appendFile(counterPath, '.');
+    if (process.env.KIMI_SINGLE_USE_REFRESH === '1') await takeTurn(refreshToken);
+    if (process.env.KIMI_LOSE_LOCK === '1') {
+      await rm(join(lockDir, 'test-provider.lock'), { recursive: true });
+      await until(async () => lockLossHandled);
+    }
     const nowSec = Math.floor(Date.now() / 1000);
     return {
       accessToken: 'at-refreshed-' + String(nowSec),
@@ -152,7 +172,7 @@ afterEach(async () => {
   }
 });
 
-describe.skipIf(skipOnWindows)('OAuthManager cross-process refresh lock', () => {
+describe('OAuthManager cross-process refresh lock', () => {
   it('2 workers concurrently force-refresh → exactly one refreshImpl fires', async () => {
     const dir = await createTempWorkDir();
     tmpHandles.push(dir);
@@ -206,11 +226,56 @@ describe.skipIf(skipOnWindows)('OAuthManager cross-process refresh lock', () => 
     expect(workers[0]?.exitCode).toBe(0);
     expect(workers[0]?.stdout.startsWith('ok:')).toBe(true);
   }, 30_000);
+
+  it('finishes the refresh and keeps running when its lock is taken away meanwhile', async () => {
+    const dir = await createTempWorkDir();
+    tmpHandles.push(dir);
+    await seedInitialToken(dir.path);
+
+    const [worker] = await spawnInlineWorkers({
+      count: 1,
+      inlineScript: WORKER_SCRIPT,
+      tmpDir: dir.path,
+      shareDir: dir.path,
+      timeoutMs: 20_000,
+      env: {
+        KIMI_OAUTH_ENTRY: OAUTH_ENTRY_URL,
+        KIMI_LOSE_LOCK: '1',
+      },
+    });
+
+    expect(worker?.exitCode, worker?.stderr).toBe(0);
+    expect(worker?.stdout).toMatch(/^ok:at-refreshed-/);
+    expect(await readFile(join(dir.path, 'token.json'), 'utf8')).toContain('rt-rotated-');
+  }, 30_000);
 });
 
-describe.skipIf(!skipOnWindows)('OAuthManager cross-process refresh lock (Windows skip)', () => {
-  it('skipped on Windows — covered by KIMI_DISABLE_OAUTH_LOCK=1 env escape hatch', () => {
-    expect(skipOnWindows).toBe(true);
-  });
+describe('OAuthManager refreshing in two processes with the lock turned off', () => {
+  it('signs neither process out when the server accepts the shared refresh token once', async () => {
+    const dir = await createTempWorkDir();
+    tmpHandles.push(dir);
+    await seedInitialToken(dir.path);
+
+    const workers = await spawnInlineWorkers({
+      count: 2,
+      inlineScript: WORKER_SCRIPT,
+      tmpDir: dir.path,
+      shareDir: dir.path,
+      timeoutMs: 30_000,
+      env: {
+        KIMI_OAUTH_ENTRY: OAUTH_ENTRY_URL,
+        KIMI_DISABLE_OAUTH_LOCK: '1',
+        KIMI_SINGLE_USE_REFRESH: '1',
+        KIMI_SYNC_FIRST_LOAD: '1',
+        KIMI_WORKER_COUNT: '2',
+      },
+    });
+
+    expect(await readRefreshCount(dir.path)).toBe(2);
+    const stored = JSON.parse(await readFile(join(dir.path, 'token.json'), 'utf8')) as Record<string, { accessToken: string }>;
+    const { accessToken } = stored['test-provider']!;
+    expect(accessToken).toMatch(/^at-refreshed-/);
+    expect(workers.map((worker) => worker.stdout.trim())).toEqual([`ok:${accessToken}`, `ok:${accessToken}`]);
+  }, 45_000);
 });
 
