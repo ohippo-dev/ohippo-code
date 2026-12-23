@@ -321,14 +321,11 @@ export function main(): void {
         },
       });
     }
-    // Ohippo: auto-update disabled until we have our own update source.
-    if (false as boolean) {
-      initAutoUpdater({
-        confirmRestart: () => confirmUpdateRestart(getMainWindow()),
-        prepareSessionContinue,
-        beforeRestart: closeServerHandle,
-      });
-    }
+    initAutoUpdater({
+      confirmRestart: () => confirmUpdateRestart(getMainWindow()),
+      prepareSessionContinue,
+      beforeRestart: closeServerHandle,
+    });
     const startupDeepLink = process.platform === 'darwin' ? undefined : extractDeepLink(process.argv);
     if (startupDeepLink !== undefined) {
       routeDeepLink(startupDeepLink);

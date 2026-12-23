@@ -129,8 +129,7 @@ module.exports = {
 
   files: ['out/**', 'package.json'],
 
-  // Ohippo: no update feed yet. Add our own here when we have one.
-  publish: null,
+  publish: { provider: 'generic', url: 'https://updates.loophole-ai.com/desktop/' },
 
   extraResources: [
     { from: 'desktop-dist', to: 'desktop-dist' },
