@@ -1,0 +1,25 @@
+name: Feature Request (short)
+description: Suggest a new feature for Ohippo
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Is Ohippo missing a feature you want? Suggest it here.
+
+        Before you submit a feature request:
+        1. Search existing issues first. If a similar feature exists, add a 👍 instead of opening a new issue.
+        2. The Ohippo team tries to balance the needs of the community when prioritizing or declining features, so not every feature will be accepted.
+        3. Do not submit feature PRs. External feature PRs are not accepted. Features are discussed and decided in the issue; if accepted, the team implements it or explicitly invites you to contribute.
+  - type: textarea
+    id: feature
+    attributes:
+      label: What feature would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional information
+      description: Anything else you want us to know?
