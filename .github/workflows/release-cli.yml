@@ -94,12 +94,27 @@ jobs:
     needs: build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          registry-url: https://registry.npmjs.org
+
+      - run: npm install -g npm@11
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the npm package
+        run: |
+          node apps/kimi-code/scripts/sync-web-dist.mjs
+          pnpm --filter 'ohippo...' run build
 
       - uses: actions/download-artifact@v4
         with:
@@ -124,6 +139,17 @@ jobs:
 
       - name: Generate CLI update manifest and zstd artifacts
         run: node apps/kimi-code/scripts/native/produce-update-manifest.mjs dist "$GITHUB_REF_NAME"
+
+      - name: Publish to npm
+        run: |
+          version="${GITHUB_REF_NAME#cli-v}"
+          if npm view "ohippo@$version" version >/dev/null 2>&1; then
+            echo "ohippo@$version is already on npm"
+          else
+            mkdir -p "$RUNNER_TEMP/pack"
+            (cd apps/kimi-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+            npm publish "$RUNNER_TEMP"/pack/*.tgz --access public
+          fi
 
       - name: Publish the GitHub release
         run: |
