@@ -4708,6 +4708,353 @@ export class RendererSurface implements Omit<DriverActionsOn<'desktop' | 'web'>,
     }
   }
 
+  async newProject(folder: string): Promise<void> {
+    const verb = 'newProject()';
+    if ((await this.projectGroup(folder).count()) > 0) throw new Error(`${verb} found the project ${JSON.stringify(folder)} already in the sidebar.\n${await this.describe()}`);
+    await this.press(verb, NEW_PROJECT, this.sidebar().getByRole('button', { name: NEW_PROJECT, exact: true }));
+    await this.createProject(verb, join(this.workspace, folder));
+  }
+
+  async newSessionIn(project: string): Promise<void> {
+    const verb = 'newSessionIn()';
+    const group = this.projectGroup(project);
+    if ((await group.count()) !== 1) throw new Error(`${verb} needs one project named ${JSON.stringify(project)} in the sidebar.\n${await this.describe()}`);
+    await (await reach(group.getByText(project, { exact: true }).first())).hover({ timeout: TIMEOUTS.wait });
+    await this.press(verb, 'New session in this project', group.getByRole('button', { name: 'New session in this project', exact: true }));
+    await this.wait('a new, empty conversation', async () => ((await this.conversationSize()) === 0 && (await this.emptyConversationReady()) ? true : undefined));
+  }
+
+  async showMoreSessions(project: string): Promise<void> {
+    const verb = 'showMoreSessions()';
+    const { shown } = await this.projectRows(project);
+    const more = this.projectGroup(project).getByRole('button', { name: 'Show more', exact: true });
+    if (!(await more.isVisible())) throw new Error(`${verb} needs a project with more sessions than the ${String(shown)} it lists.\n${await this.describe()}`);
+    await this.press(verb, 'Show more', more);
+    await this.wait('the project to list more sessions', async () => ((await this.projectRows(project)).shown > shown ? true : undefined));
+  }
+
+  async newSessionByKey(): Promise<void> {
+    const verb = 'newSessionByKey()';
+    if (!(await this.idle())) throw new Error(`${verb} needs an idle product, but a turn is running, a message is queued or an approval is pending.\n${await this.describe()}`);
+    if ((await this.conversationSize()) === 0) throw new Error(`${verb} needs an open conversation to leave, but it is already empty.\n${await this.describe()}`);
+    await this.page.keyboard.press('ControlOrMeta+n');
+    await this.wait('a new, empty conversation', async () => ((await this.conversationSize()) === 0 && (await this.emptyConversationReady()) ? true : undefined));
+  }
+
+  async switchSessionByKey(direction: 'previous' | 'next', title: string): Promise<void> {
+    const verb = 'switchSessionByKey()';
+    const target = await this.otherSessionTitled(verb, title);
+    await this.page.keyboard.press(direction === 'next' ? 'ControlOrMeta+Shift+BracketRight' : 'ControlOrMeta+Shift+BracketLeft');
+    await this.showOpenedSession(verb, title, target.id);
+  }
+
+  async renameListedSession(from: string, to: string): Promise<void> {
+    const verb = 'renameListedSession()';
+    const { rows, current } = await this.titledRows(from);
+    const named = rows.filter((row) => row.title === from);
+    if (named.length !== 1) throw new Error(`${verb} needs one session titled ${JSON.stringify(from)} in the sidebar.\n${await this.describe()}`);
+    const row = this.sessionRow(named[0]!.id);
+    await row.locator(SESSION_TITLE).dblclick({ timeout: TIMEOUTS.wait });
+    const input = row.getByRole('textbox');
+    await this.wait('the name of the session to become editable, all of it selected', async () => ((await input.inputValue({ timeout: TIMEOUTS.wait })) === from && (await input.and(this.page.locator(':focus')).count()) === 1 ? true : undefined));
+    await this.page.keyboard.type(to);
+    await this.page.keyboard.press('Enter');
+    await this.wait(`the sidebar to list the session as ${JSON.stringify(to)}`, async () => ((await input.count()) === 0 && (await row.locator(SESSION_TITLE).innerText()).trim() === to ? true : undefined));
+    if (named[0]!.id === current) await this.wait(`the heading of the conversation to read ${JSON.stringify(to)}`, async () => ((await this.page.locator(OUTSIDE_SIDEBARS).getByText(to, { exact: true }).first().isVisible()) ? true : undefined));
+  }
+
+  private async sessionListView(): Promise<SessionListView | undefined> {
+    if (await this.sidebar().getByRole('button', { name: /^(Collapse|Expand) sessions$/ }).isVisible()) return 'flat';
+    if (await this.sidebar().getByRole('button', { name: /^(Collapse|Expand) projects$/ }).isVisible()) return 'grouped';
+    return undefined;
+  }
+
+  async setSessionListView(view: SessionListView): Promise<void> {
+    const verb = 'setSessionListView()';
+    if ((await this.sessionListView()) === view) throw new Error(`${verb} found the session list already ${view}.\n${await this.describe()}`);
+    await this.press(verb, 'List options', this.sidebar().getByRole('button', { name: 'List options', exact: true }));
+    const choice = view === 'flat' ? 'Flat list' : 'Group by project';
+    await this.press(verb, choice, this.page.getByRole('menuitem', { name: choice, exact: true }));
+    await this.expectSessionListView(view);
+  }
+
+  async expectSessionListView(view: SessionListView): Promise<void> {
+    await this.wait(`the session list to be ${view}`, async () => ((await this.sessionListView()) === view ? true : undefined));
+  }
+
+  private async projectRows(name: string): Promise<{ readonly shown: number; readonly hidden: number }> {
+    const group = this.projectGroup(name);
+    if ((await group.count()) !== 1) throw new Error(`The sidebar needs one project named ${JSON.stringify(name)}.\n${await this.describe()}`);
+    const titles = group.locator(SESSION_TITLE);
+    const inside = await titles.count();
+    const list = await group.locator('.group-sessions').boundingBox();
+    const open = list !== null && list.height > 1;
+    return { shown: open ? inside : 0, hidden: open ? 0 : inside };
+  }
+
+  async foldProject(name: string): Promise<void> {
+    const verb = 'foldProject()';
+    if ((await this.projectRows(name)).shown === 0) throw new Error(`${verb} needs the project ${JSON.stringify(name)} open with its sessions listed.\n${await this.describe()}`);
+    await this.press(verb, `the project ${JSON.stringify(name)}`, this.projectGroup(name).getByText(name, { exact: true }).first());
+    await this.expectProjectFolded(name, true);
+  }
+
+  async expectProjectFolded(name: string, folded: boolean): Promise<void> {
+    await this.wait(`the project ${JSON.stringify(name)} to be ${folded ? 'folded with its sessions out of sight' : 'open with its sessions listed'}`, async () => {
+      const { shown, hidden } = await this.projectRows(name);
+      return (folded ? shown === 0 && hidden > 0 : shown > 0) ? true : undefined;
+    });
+  }
+
+  private async pinnedTitles(): Promise<readonly string[]> {
+    return (await this.pinnedRows().locator(SESSION_TITLE).allInnerTexts()).map((text) => text.trim());
+  }
+
+  private pinnedRows(): Locator {
+    return this.sidebar().locator('[data-pin-key]');
+  }
+
+  async dragPinnedSession(title: string, place: 'above' | 'below', other: string): Promise<void> {
+    const verb = 'dragPinnedSession()';
+    await this.titledRows(title);
+    const order = await this.pinnedTitles();
+    if (!order.includes(title) || !order.includes(other)) throw new Error(`${verb} needs both sessions pinned, but the Pinned section lists ${JSON.stringify(order)}.\n${await this.describe()}`);
+    const row = (wanted: string) => this.pinnedRows().filter({ has: this.page.locator(SESSION_TITLE).getByText(wanted, { exact: true }) });
+    const target = await row(other).boundingBox();
+    if (target === null) throw new Error(`${verb} cannot see ${JSON.stringify(other)} in the Pinned section.\n${await this.describe()}`);
+    await row(title).dragTo(row(other), { targetPosition: { x: 40, y: place === 'above' ? 3 : target.height - 3 }, timeout: TIMEOUTS.wait });
+    await this.expectPinnedOrder(order.filter((entry) => entry !== title).flatMap((entry) => (entry !== other ? [entry] : place === 'above' ? [title, other] : [other, title])));
+  }
+
+  async expectPinnedOrder(titles: readonly string[]): Promise<void> {
+    let shown: readonly string[] = [];
+    try {
+      await this.wait(`the Pinned section to list ${JSON.stringify(titles)}`, async () => {
+        shown = await this.pinnedTitles();
+        return JSON.stringify(shown) === JSON.stringify(titles) ? true : undefined;
+      });
+    } catch (cause) {
+      throw new Error(`expectPinnedOrder() wanted the Pinned section to list ${JSON.stringify(titles)}, but it lists ${JSON.stringify(shown)}.\n${await this.describe()}`, { cause });
+    }
+  }
+
+  private detailPanel(): Locator {
+    return this.page.getByRole('complementary', { name: DETAIL_PANEL });
+  }
+
+  async expectOpenFile(line: string): Promise<void> {
+    const lines = this.detailPanel().locator('[data-line] .hl-text:visible');
+    await this.wait(`the open file to show the line ${JSON.stringify(line)}`, async () => ((await lines.allInnerTexts()).includes(line) ? true : undefined));
+  }
+
+  async switchPanelTab(title: string, line: string): Promise<void> {
+    const tab = this.detailPanel().getByRole('tab', { name: title, exact: true });
+    await this.press('switchPanelTab()', `the tab ${JSON.stringify(title)}`, tab);
+    await this.wait(`the tab ${JSON.stringify(title)} to be the current one`, async () => ((await tab.getAttribute('aria-selected', { timeout: TIMEOUTS.wait })) === 'true' ? true : undefined));
+    await this.expectOpenFile(line);
+  }
+
+  async closePanelTab(title: string): Promise<void> {
+    await this.closeBrowserTab(title);
+  }
+
+  async expectPanelTabs(titles: readonly string[], active?: string): Promise<void> {
+    const tabs = this.detailPanel().getByRole('tablist').first().getByRole('tab');
+    let shown = '';
+    let closed = 0;
+    try {
+      await this.wait('the panel to show the expected tabs', async () => {
+        if (!(await this.detailPanel().isVisible())) {
+          shown = 'no panel';
+          closed = (await this.page.getByRole('button', { name: 'Open right panel', exact: true }).isVisible()) ? closed + 1 : 0;
+          return titles.length === 0 && closed > 2 ? true : undefined;
+        }
+        closed = 0;
+        const reading = await tabs.evaluateAll((elements) => elements.map((element) => ({ title: element.getAttribute('aria-label') ?? '', selected: element.getAttribute('aria-selected') === 'true' })));
+        shown = JSON.stringify(reading);
+        const current = reading.filter((tab) => tab.selected).map((tab) => tab.title);
+        return JSON.stringify(reading.map((tab) => tab.title)) === JSON.stringify(titles) && titles.length > 0 && (active === undefined || (current.length === 1 && current[0] === active)) ? true : undefined;
+      });
+    } catch (cause) {
+      throw new Error(`expectPanelTabs() wanted ${titles.length === 0 ? 'no open panel' : `the tabs ${JSON.stringify(titles)}`}${active === undefined ? '' : ` with ${JSON.stringify(active)} in front`}, but found ${shown}.\n${await this.describe()}`, { cause });
+    }
+  }
+
+  async expandPanel(): Promise<void> {
+    await this.press('expandPanel()', 'Expand panel', this.detailPanel().getByRole('button', { name: 'Expand panel', exact: true }));
+    await this.wait('the panel to cover the conversation', async () => ((await this.detailPanel().getByRole('button', { name: 'Restore panel', exact: true }).first().isVisible()) && !(await this.conversation().first().isVisible()) ? true : undefined));
+  }
+
+  async restorePanelByKey(): Promise<void> {
+    const verb = 'restorePanelByKey()';
+    if (!(await this.detailPanel().getByRole('button', { name: 'Restore panel', exact: true }).first().isVisible())) throw new Error(`${verb} needs an expanded panel.\n${await this.describe()}`);
+    await this.page.keyboard.press('Escape');
+    await this.wait('the panel to go back beside the conversation', async () => ((await this.detailPanel().getByRole('button', { name: 'Expand panel', exact: true }).isVisible()) && (await this.conversation().first().isVisible()) ? true : undefined));
+  }
+
+  async searchTreeFile(query: string, path: string, line: string): Promise<void> {
+    const verb = 'searchTreeFile()';
+    const panel = this.filesPanel();
+    if (!(await panel.isVisible())) {
+      await this.focusComposer(verb);
+      await this.page.keyboard.press('ControlOrMeta+Shift+e');
+      await panel.waitFor({ state: 'visible', timeout: TIMEOUTS.server });
+    }
+    await this.press(verb, 'the file search', panel.getByPlaceholder('Search files', { exact: true }));
+    await this.page.keyboard.type(query);
+    await this.wait(`the results for ${JSON.stringify(query)} to replace the file tree`, async () => ((await panel.getByRole('listitem').count()) === 0 ? true : undefined));
+    const result = panel.getByRole('button').and(panel.locator(`[data-file-path=${quoted(path)}]`));
+    await this.press(verb, `the result ${path}`, result);
+    await this.expectOpenFile(line);
+  }
+
+  async findInConversation(query: string, matches: readonly string[]): Promise<void> {
+    await this.page.keyboard.press('ControlOrMeta+f');
+    const bar = this.page.getByRole('search');
+    const input = bar.getByPlaceholder('Search chat…', { exact: true });
+    await this.wait('the search bar of the conversation to take the keyboard', async () => ((await input.and(this.page.locator(':focus')).count()) === 1 ? true : undefined));
+    await this.page.keyboard.type(query);
+    const ring = this.page.locator('.tsearch-ring').first();
+    const current = async () => {
+      const count = /^(\d+)\/(\d+)/.exec((await bar.getByRole('status').innerText()).trim());
+      return count === null || Number(count[2]) !== matches.length ? undefined : Number(count[1]);
+    };
+    const inView = async (at: number) => {
+      const expected = matches[at - 1]!;
+      await this.wait(`the match ${String(at)} in ${JSON.stringify(expected)} to be marked in view`, async () => {
+        const mark = await ring.boundingBox();
+        const view = await this.page.locator(SCROLLER).first().boundingBox();
+        if (mark === null || view === null || mark.y < view.y || mark.y + mark.height > view.y + view.height) return undefined;
+        const text = this.conversation().getByText(expected, { exact: true });
+        const around = (await text.count()) === 1 ? await text.boundingBox() : null;
+        return around !== null && mark.y + mark.height / 2 >= around.y && mark.y + mark.height / 2 <= around.y + around.height ? true : undefined;
+      });
+    };
+    const start = await this.wait(`the search to show one of ${String(matches.length)} matches`, current);
+    await inView(start);
+    const wrap = (at: number) => ((at - 1 + matches.length) % matches.length) + 1;
+    let next = start;
+    for (const [key, direction] of [['Enter', 1], ['Shift+Enter', -1]] as const) {
+      for (let step = 1; step < matches.length; step += 1) {
+        next = wrap(next + direction);
+        await this.page.keyboard.press(key);
+        await this.wait(`${key} to go to match ${String(next)} of ${String(matches.length)}`, async () => ((await current()) === next ? true : undefined));
+        await inView(next);
+      }
+    }
+    await this.page.keyboard.press('Escape');
+    await this.wait('the search bar to close', async () => ((await bar.count()) === 0 ? true : undefined));
+  }
+
+  async approveByKey(options?: ApproveOptions): Promise<void> {
+    const session = options?.for === 'session';
+    await this.answerApprovalByKey('approveByKey()', session ? this.approveForSessionButton() : this.approveButton(), session ? 'ControlOrMeta+Enter' : 'Enter');
+  }
+
+  async rejectByKey(): Promise<void> {
+    await this.answerApprovalByKey('rejectByKey()', this.page.getByRole('button', { name: 'Reject', exact: true }), 'Escape');
+  }
+
+  private async answerApprovalByKey(verb: string, button: Locator, key: string): Promise<void> {
+    await this.pendingApproval(verb);
+    const waiting = await button.elementHandle({ timeout: TIMEOUTS.wait });
+    if (waiting === null) throw new Error(`${verb} lost the approval before it could answer it.\n${await this.describe()}`);
+    await this.page.keyboard.press(key);
+    try {
+      await waiting.waitForElementState('hidden', { timeout: TIMEOUTS.server });
+    } catch (cause) {
+      throw new Error(`${verb} pressed ${key}, but the approval is still waiting.\n${await this.describe()}`, { cause });
+    } finally {
+      await waiting.dispose();
+    }
+  }
+
+  async stopByKey(): Promise<void> {
+    const verb = 'stopByKey()';
+    if ((await this.questionShown()) || (await this.approvalShown())) throw new Error(`${verb} needs a turn that waits for nothing: Esc answers the card instead of stopping the turn.\n${await this.describe()}`);
+    if (await this.idle()) throw new Error(`${verb} needs a running turn, but the product is idle.\n${await this.describe()}`);
+    await this.page.keyboard.press('Escape');
+    await this.page.keyboard.press('Escape');
+    await this.wait('the turn to stop', async () => ((await this.idle()) ? true : undefined));
+    if ((await this.stoppedMarkOutcome()) === 'over') throw new Error(`${verb} pressed Esc twice, but the turn ended without being stopped.\n${await this.describe()}`);
+  }
+
+  async answerByKey(options: readonly string[]): Promise<void> {
+    const verb = 'answerByKey()';
+    const card = await this.singleQuestion(verb);
+    const choices = (await card.locator('label').allInnerTexts()).map((text) => text.split('\n').map((line) => line.trim()));
+    const keys = options.map((option) => choices.findIndex((lines) => lines.includes(option)) + 1);
+    if (keys.includes(0)) throw new Error(`${verb} did not find every option of ${JSON.stringify(options)} on the question card. The card shows:\n${await this.cardLines(card)}\n${await this.describe()}`);
+    const answer = new Intl.ListFormat('en-US', { type: 'conjunction' }).format(options);
+    const recorded = await this.collectedAnswers(answer);
+    for (const key of keys) await this.page.keyboard.press(String(key));
+    await this.page.keyboard.press('Enter');
+    await this.wait(`the conversation to record the answer ${JSON.stringify(answer)}`, async () => ((await this.collectedAnswers(answer)) > recorded ? true : undefined));
+  }
+
+  async dropFile(path: string, text: string): Promise<void> {
+    const verb = 'dropFile()';
+    if (!(await this.idle())) throw new Error(`${verb} needs an idle product, but a turn is running, a message is queued or an approval is pending.\n${await this.describe()}`);
+    await this.assertEmptyInput(verb);
+    const file = join(this.workspace, path);
+    if (!existsSync(file)) throw new Error(`${verb} found no file ${JSON.stringify(path)} in the workspace to drop.\n${await this.describe()}`);
+    const before = await this.conversationSize();
+    await dropFile(this.page, this.composer(), file);
+    const shown = await this.shownAttachment(basename(path));
+    await this.focusComposer(verb);
+    await this.page.keyboard.type(text);
+    await this.enter(shown === 'inline' ? `${basename(path)} ${text}` : text, before);
+    this.steered = [];
+  }
+
+  async submitPastes(text: string, times: number): Promise<void> {
+    const verb = 'submitPastes()';
+    if (!(await this.idle())) throw new Error(`${verb} needs an idle product, but a turn is running, a message is queued or an approval is pending.\n${await this.describe()}`);
+    await this.assertEmptyInput(verb);
+    const pasted = this.composer().locator('.pasted-text-pill');
+    const before = await this.conversationSize();
+    await usingClipboard(async () => {
+      await this.pastePlainText(verb, text);
+      for (let shown = 1; ; shown += 1) {
+        await this.wait(`the message input to hold ${String(shown)} pasted block(s)`, async () => ((await pasted.count()) === shown ? true : undefined));
+        if (shown === times) return;
+        await this.page.keyboard.press('ControlOrMeta+v');
+      }
+    });
+    await this.pressSend();
+    await this.wait('the pasted message to appear in the conversation, or to come back to the message input', async () => {
+      if (!(await this.composer().isEnabled())) return undefined;
+      return (await this.conversationSize()) > before || ((await pasted.count()) > 0 && (await this.notices(/\S/).count()) > 0) ? true : undefined;
+    });
+    this.steered = [];
+  }
+
+  async resendFewerPastes(kept: number): Promise<void> {
+    const verb = 'resendFewerPastes()';
+    const pasted = this.composer().locator('.pasted-text-pill');
+    const before = await this.conversationSize();
+    const held = await pasted.count();
+    if (held <= kept) throw new Error(`${verb} needs more than ${String(kept)} pasted block(s) still in the message input, but it holds ${String(held)}.\n${await this.describe()}`);
+    await this.focusComposer(verb);
+    await this.page.keyboard.press('ControlOrMeta+End');
+    for (let left = held; left > kept; ) {
+      await this.page.keyboard.press('Backspace');
+      left = await pasted.count();
+    }
+    await this.pressSend();
+    await this.wait('the shortened message to appear in the conversation', async () => ((await this.conversationSize()) > before ? true : undefined));
+    this.steered = [];
+  }
+
+  async openLinkedFile(link: string, line: string): Promise<void> {
+    const verb = 'openLinkedFile()';
+    const shown = this.replies().locator('.md-file-link, a').filter({ hasText: link });
+    if ((await shown.count()) !== 1) throw new Error(`${verb} needs one file link ${JSON.stringify(link)} in the replies, but found ${String(await shown.count())}.\n${await this.describe()}`);
+    await this.press(verb, `the file link ${JSON.stringify(link)}`, shown);
+    const lines = this.page.getByRole('complementary', { name: DETAIL_PANEL }).locator('[data-line] .hl-text:visible');
+    await this.wait(`the file behind ${JSON.stringify(link)} to open beside the conversation with the line ${JSON.stringify(line)}`, async () => ((await lines.allInnerTexts()).includes(line) ? true : undefined));
+  }
+
   private async followApproval(other: RendererSurface, answer: () => Promise<void>): Promise<void> {
     const session = this.openSessionId();
     const prompt = await this.latestPromptId();

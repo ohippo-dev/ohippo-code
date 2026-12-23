@@ -13,6 +13,7 @@
 | `background-agent-conversations-open-from-the-dock-and-after-restart` | 两个后台子 agent 在输入框上方的后台 agent 列表里各自显示状态：都在跑时两条都是 `running`，先完成的那个变成 `Done`、另一个仍在跑；从列表打开先完成的那个，详情面板里只有它自己的回复；重启后从对话里的子 agent 卡片还能打开另一个的对话，会话照常继续 | #5079，迁自旧 Desktop 用例 `agents-subagents` | 契约：每个子 agent 的状态各自对，打开的对话只有这个子 agent 的回复，不混进另一个子 agent 或父 agent 的。现状：重启后列表里没有已经结束的子 agent（`expectSubagents([])`），原因和任务列表一样：Desktop、Web 重启后只拿到还在跑的任务；产品改成保留已结束的之后，这一步改成查 `done`。只在 Desktop、Web：TUI 和 ACP 没有后台 agent 列表和子 agent 对话视图 |
 | `editor-stops-parallel-agents` | 编辑器一次停止两个并行的前台子任务，两条模型请求都中止，后续提问不带入未完成的结果 | #6448 中 ACP 的 `session/cancel` 对照 | 契约要求核对取消回执和两个实际请求。仅 ACP 有编辑器的取消回执，不涉及后台任务或 Swarm |
 | `swarm-card-shows-each-member-while-it-runs` | 开着 Swarm 模式时模型调 `AgentSwarm` 派出两个成员，对话里的 Swarm 卡片在 Swarm 结束之前就逐个列出成员和状态：两个都在跑时两行都是 `Running`、计数 `0 / 2`；先完成的那个变成 `Finished`、计数 `1 / 2`，另一个仍在跑；全部结束后主 agent 收到两个成员各自的报告 | #4922 | 契约：成员行和计数在 Swarm 结束前就随服务端推来的任务事件变化，不是等工具结束后从结果文字回填（#4922 的回归就是一直显示「Waiting for subagents…」和 `0 / 2`）。只在 Desktop、Web：它们的 Swarm 卡片靠服务端推送的任务事件；TUI 的 Swarm 进度网格不走这条推送，驱动也还不读它，ACP 没有打开 Swarm 模式的请求 |
+| `terminal-swarm-reports-every-member-back` | 在终端里还没发第一条消息就用 `/swarm on` 打开 Swarm 模式，随后模型按条目派出两个成员，对话里出现 Agent Swarm 进度，全部结束后主 agent 收到两个成员各自的报告并作答 | #6603 | 契约：`/swarm on` 之后 `AgentSwarm` 真的派出成员，而不是报模式关着；两份报告都进了汇总前的那次请求。现状：默认权限下 `/swarm on` 会先问要不要换权限，驱动选保持不变。成员在动画网格里显示，逐个状态由 `apps/ohippo-code/test/tui/components/messages/agent-swarm-progress.test.ts` 守 |
 
 ## 不在这里
 
