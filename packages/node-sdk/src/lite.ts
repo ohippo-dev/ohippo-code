@@ -67,6 +67,7 @@ export {
 export { PluginAvailabilityStore } from '@ohippo/agent-core-v2/features/plugin/app/availability';
 export { resolveConfigPath, resolveKimiHome } from '@ohippo/agent-core-v2/app/bootstrap/bootstrap';
 export { formatApprovalReviewTitle } from '@ohippo/agent-core-v2/features/interaction/approval';
+export { DEFAULT_INIT_PROMPT } from '@ohippo/agent-core-v2/features/sessionInit/profile/init';
 export { sameDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 export type { LogContext, LogLevel, LogPayload, Logger } from '#/logging/index';
 
