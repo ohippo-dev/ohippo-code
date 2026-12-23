@@ -1,0 +1,72 @@
+name: Bug Report (detailed)
+description: Report a problem, including your plan and model
+labels:
+  - bug
+  - needs triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for submitting a bug report! It helps make Ohippo better.
+
+        Make sure you are running the latest version of Ohippo CLI. Your problem may already have been fixed.
+
+        Please give as much information as you can.
+
+        If you plan to submit a fix, tick the Contribution box below and wait for a maintainer to comment `/approve` on this issue before opening a PR.
+  - type: input
+    id: version
+    attributes:
+      label: Which version of Ohippo are you running?
+      description: Copy the output of `ohippo --version` or `/version`
+    validations:
+      required: true
+  - type: input
+    id: plan
+    attributes:
+      label: Which open platform or subscription are you using?
+      description: The one you chose when running `/login`
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Which model are you using?
+      description: Shown in the bottom status bar
+  - type: input
+    id: platform
+    attributes:
+      label: What is your computer platform?
+      description: |
+        macOS and Linux: copy the output of `uname -mprs`
+        Windows: run `"$([Environment]::OSVersion | ForEach-Object VersionString) $(if ([Environment]::Is64BitOperatingSystem) { "x64" } else { "x86" })"` in PowerShell and copy the output
+  - type: textarea
+    id: actual
+    attributes:
+      label: What issue did you run into?
+      description: Include the full error message and prompt, with private information removed. Text is preferred over screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What steps reproduce it?
+      description: Explain the bug and give a code snippet that reproduces it. Include the session ID and context usage if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      description: Text is preferred over screenshots.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional information
+      description: Anything else you want us to know?
+  - type: checkboxes
+    id: willing-to-pr
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to submit a PR that fixes this bug (wait for a maintainer to approve it in this issue first)
