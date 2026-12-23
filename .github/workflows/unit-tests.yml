@@ -1,0 +1,104 @@
+name: Unit tests
+
+# Vitest unit tests on a chosen system: with no tests given, the suite is split across shards.
+# os is the runner label and label is its name in artifacts; node defaults to .nvmrc, or set it to test a newer Node.
+# Called by desktop-ci manual runs and the nightly E2E run (Windows, macOS, and latest LTS Node on Linux).
+# Each shard uploads the Vitest JSON report (vitest-<label>-n) and the failed tests written by
+# scripts/vitest-nightly-results.mjs (e2e-results-unit-<label>-n), which the nightly notification reads.
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      label:
+        type: string
+        required: true
+      node:
+        type: string
+        default: ''
+      tests:
+        type: string
+        default: ''
+      shards:
+        type: string
+        default: '6'
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    name: shard ${{ matrix.shard }}/${{ strategy.job-total }}
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.tests == '' && fromJSON('{"1":"[1]","2":"[1,2]","4":"[1,2,3,4]","6":"[1,2,3,4,5,6]","8":"[1,2,3,4,5,6,7,8]"}')[inputs.shards] || '[1]') }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node }}
+          node-version-file: ${{ inputs.node == '' && '.nvmrc' || '' }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-windows-test-bash
+        if: runner.os == 'Windows'
+        timeout-minutes: 5
+      - name: Provide unzip without putting GNU tar or Bash on PATH
+        if: runner.os == 'Windows'
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $runtime = 'apps/desktop/resources-stage/windows-bash'
+          $tools = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'manifest-tools') -Force
+          Copy-Item "$runtime/usr/bin/unzip.exe", "$runtime/usr/bin/msys-*.dll" -Destination $tools
+          & (Join-Path $tools.FullName 'unzip.exe') -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $tools.FullName >> $env:GITHUB_PATH
+      - name: Build the screenshot helpers the Desktop tests load
+        if: runner.os != 'Linux'
+        run: pnpm --filter ohippo-desktop run build:native:screenshot
+      - if: runner.os == 'Windows'
+        run: pnpm --filter ohippo-desktop exec electron tests/main/fixtures/screenshot-windows-native.cjs
+      - name: Download the Electron binary before parallel cases start it
+        if: runner.os == 'macOS'
+        run: pnpm --filter ohippo-desktop exec node -e "require('electron')"
+      # All three systems use pwsh. Git Bash is avoided on Windows because it puts GNU tools first on PATH.
+      # When node is set, two flags offset test-only changes in newer Node versions:
+      # Node 25 enables Web Storage by default, hiding jsdom's localStorage in Vitest 4 (vitest-dev/vitest#10867);
+      # Node 26 deprecates module.register() (DEP0205), used by tsx and the raw text loader.
+      - name: Run tests
+        shell: pwsh
+        env:
+          NODE_OPTIONS: ${{ inputs.node != '' && '--no-experimental-webstorage --disable-warning=DEP0205' || '' }}
+          TESTS: ${{ inputs.tests }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+          RESULT: .tmp/vitest-${{ inputs.label }}-${{ matrix.shard }}.json
+          NIGHTLY_RESULTS_FILE: .tmp/unit-results-${{ inputs.label }}-${{ matrix.shard }}.json
+        run: |
+          node --version
+          $targets = @(if ($env:TESTS) { -split $env:TESTS } else { "--shard=$env:SHARD/$env:SHARDS" })
+          pnpm test @targets --testTimeout=30000 --reporter=default --reporter=json --reporter=./scripts/vitest-nightly-results.mjs "--outputFile.json=$env:RESULT"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: vitest-${{ inputs.label }}-${{ matrix.shard }}
+          path: .tmp/vitest-${{ inputs.label }}-${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-results-unit-${{ inputs.label }}-${{ matrix.shard }}
+          path: .tmp/unit-results-${{ inputs.label }}-${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 7
