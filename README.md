@@ -23,6 +23,10 @@ cd apps/desktop
 pnpm dev
 ```
 
+## Privacy
+
+Ohippo sends usage telemetry to the Ohippo telemetry server. Events include a device ID, a session ID, timestamps and details about the event. Telemetry is on by default. To turn it off, set `telemetry = false` in `~/.ohippo/config.toml`, or set the environment variable `KIMI_DISABLE_TELEMETRY=1`.
+
 ## Acknowledgements
 
 Ohippo is built on Kimi Code by Moonshot AI, released under the MIT license. See LICENSE.
