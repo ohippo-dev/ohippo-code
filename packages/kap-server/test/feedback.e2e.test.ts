@@ -1239,7 +1239,7 @@ alternate = ""
     await writeFile(join(sessionDir, 'remote-only.txt'), 'This file belongs to the selected session.');
     const logs = join(remoteHome, 'logs');
     await mkdir(logs, { recursive: true });
-    await writeFile(join(logs, 'kimi-code.log'), 'remote global log');
+    await writeFile(join(logs, 'ohippo.log'), 'remote global log');
     await writeFile(join(logs, 'ohippo-desktop.log'), 'remote desktop log');
 
     const { data: feedback } = await request<{ feedback_id: number }>('POST', '/feedback', {
@@ -1265,7 +1265,7 @@ alternate = ""
     expect(uploadRequest(attached.data.upload_id)).toMatchObject({ feedback_id: feedback.feedback_id, file_name: 'session.zip' });
     const archive = storedPart(attached.data.upload_id)?.bytes;
     expect(archive?.includes(Buffer.from('remote-only.txt'))).toBe(true);
-    for (const forbidden of ['logs/global/kimi-code.log', 'logs/kimi-desktop.log', 'logs/kimi-web.jsonl']) {
+    for (const forbidden of ['logs/global/ohippo.log', 'logs/kimi-desktop.log', 'logs/kimi-web.jsonl']) {
       expect(archive?.includes(Buffer.from(forbidden))).toBe(false);
     }
     expect(completed().at(-1)).toMatchObject({ upload_id: attached.data.upload_id });
@@ -1508,7 +1508,7 @@ alternate = ""
 
     const logs = join(home, 'logs');
     await mkdir(logs, { recursive: true });
-    await writeFile(join(logs, 'kimi-code.log'), 'global log that was not selected');
+    await writeFile(join(logs, 'ohippo.log'), 'global log that was not selected');
     await writeFile(join(logs, 'ohippo-desktop.log'), 'desktop log that was not selected');
 
     const previousParts = storedPartCount();
@@ -1531,7 +1531,7 @@ alternate = ""
     expect(uploadRequest(attached.data.upload_id)).toMatchObject({ feedback_id: result.data.feedback_id, file_name: 'session.zip' });
     const archive = storedPart(attached.data.upload_id)?.bytes;
     expect(archive?.includes(Buffer.from('manifest.json'))).toBe(true);
-    for (const forbidden of ['logs/global/kimi-code.log', 'logs/kimi-desktop.log', 'logs/kimi-web.jsonl']) {
+    for (const forbidden of ['logs/global/ohippo.log', 'logs/kimi-desktop.log', 'logs/kimi-web.jsonl']) {
       expect(archive?.includes(Buffer.from(forbidden))).toBe(false);
     }
     expect((await request('PATCH', path, { kind: 'cancel' })).code).toBe(0);

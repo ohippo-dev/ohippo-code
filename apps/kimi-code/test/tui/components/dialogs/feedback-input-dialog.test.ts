@@ -556,7 +556,7 @@ describe('promptFeedbackAttachment', () => {
     void promptFeedbackAttachment(host as never, false, {
       sessionId: 'ses-42',
       sessionDir: '/tmp/sessions/ses-42',
-      files: ['agents/main/wire.jsonl', 'logs/kimi-code.log', 'state.json'],
+      files: ['agents/main/wire.jsonl', 'logs/ohippo.log', 'state.json'],
     });
     expect(mounted).toBeDefined();
     const rendered = strip(mounted!.render(100).join('\n'));

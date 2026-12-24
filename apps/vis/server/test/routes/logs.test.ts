@@ -19,9 +19,9 @@ describe('logs route (local sessions)', () => {
     const { home, sessionDir, cleanup: c } = await buildSessionFixture('sample-main');
     cleanup = c;
     await mkdir(join(sessionDir, 'logs'), { recursive: true });
-    await writeFile(join(sessionDir, 'logs', 'kimi-code.log'), '2026-06-01T00:00:00.000Z INFO  session boot  k=v\n');
+    await writeFile(join(sessionDir, 'logs', 'ohippo.log'), '2026-06-01T00:00:00.000Z INFO  session boot  k=v\n');
     await mkdir(join(home, 'logs'), { recursive: true });
-    await writeFile(join(home, 'logs', 'kimi-code.log'), '2026-06-01T00:00:01.000Z WARN  global thing  g=1\n');
+    await writeFile(join(home, 'logs', 'ohippo.log'), '2026-06-01T00:00:01.000Z WARN  global thing  g=1\n');
 
     const app = logsRoute(home);
 
@@ -51,7 +51,7 @@ describe('logs route (local sessions)', () => {
     const { home, sessionDir, cleanup: c } = await buildSessionFixture('sample-main');
     cleanup = c;
     await mkdir(join(sessionDir, 'logs'), { recursive: true });
-    await writeFile(join(sessionDir, 'logs', 'kimi-code.log.1'), '2026-06-01T00:00:00.000Z INFO  rotated only  r=1\n');
+    await writeFile(join(sessionDir, 'logs', 'ohippo.log.1'), '2026-06-01T00:00:00.000Z INFO  rotated only  r=1\n');
 
     const res = await logsRoute(home).request('/session_fixture/logs');
     const b = (await res.json()) as LogsBody;
@@ -63,9 +63,9 @@ describe('logs route (local sessions)', () => {
     const { home, sessionDir, cleanup: c } = await buildSessionFixture('sample-main');
     cleanup = c;
     await mkdir(join(sessionDir, 'logs'), { recursive: true });
-    await writeFile(join(sessionDir, 'logs', 'kimi-code.log.2'), '2026-06-01T00:00:00.000Z INFO  oldest\n');
-    await writeFile(join(sessionDir, 'logs', 'kimi-code.log.1'), '2026-06-01T00:00:01.000Z INFO  middle\n');
-    await writeFile(join(sessionDir, 'logs', 'kimi-code.log'), '2026-06-01T00:00:02.000Z INFO  newest\n');
+    await writeFile(join(sessionDir, 'logs', 'ohippo.log.2'), '2026-06-01T00:00:00.000Z INFO  oldest\n');
+    await writeFile(join(sessionDir, 'logs', 'ohippo.log.1'), '2026-06-01T00:00:01.000Z INFO  middle\n');
+    await writeFile(join(sessionDir, 'logs', 'ohippo.log'), '2026-06-01T00:00:02.000Z INFO  newest\n');
 
     const res = await logsRoute(home).request('/session_fixture/logs');
     const b = (await res.json()) as LogsBody;

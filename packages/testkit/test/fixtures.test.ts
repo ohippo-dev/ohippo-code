@@ -1073,11 +1073,11 @@ describe('createTestHome', () => {
       expect(await productRecords(home)).toEqual([]);
       const session = join(home.dataDir, 'sessions', 'wm_1', 'session_062f87fe-8ae5-4768-864b-3dbdca8414a1');
       const written = [
-        join(home.dataDir, 'logs', 'kimi-code.log'),
+        join(home.dataDir, 'logs', 'ohippo.log'),
         join(home.dataDir, 'logs', 'incidents', 'incident.json'),
         join(session, 'agents', 'main', 'wire.jsonl'),
         join(session, 'agents', 'agent-1', 'wire.jsonl'),
-        join(session, 'logs', 'kimi-code.log'),
+        join(session, 'logs', 'ohippo.log'),
         join(session, 'state.json'),
         join(session, 'agents', 'main', 'file-history', 'blob@v1'),
         join(session, 'presence', '1234.json'),
@@ -1096,10 +1096,10 @@ describe('createTestHome', () => {
       const records = await productRecords(home);
       expect(records).toEqual([
         { name: 'product-log-incidents/incident.json', path: join(snapshots, 'logs', 'incidents', 'incident.json') },
-        { name: 'product-log-kimi-code.log', path: join(snapshots, 'logs', 'kimi-code.log') },
+        { name: 'product-log-ohippo.log', path: join(snapshots, 'logs', 'ohippo.log') },
         { name: 'product-session-062f87fe/agents/agent-1/wire.jsonl', path: join(sessionSnapshot, 'agents', 'agent-1', 'wire.jsonl') },
         { name: 'product-session-062f87fe/agents/main/wire.jsonl', path: join(sessionSnapshot, 'agents', 'main', 'wire.jsonl') },
-        { name: 'product-session-062f87fe/logs/kimi-code.log', path: join(sessionSnapshot, 'logs', 'kimi-code.log') },
+        { name: 'product-session-062f87fe/logs/ohippo.log', path: join(sessionSnapshot, 'logs', 'ohippo.log') },
         { name: 'product-session-062f87fe/state.json', path: join(sessionSnapshot, 'state.json') },
       ]);
       for (const record of records) expect('path' in record && (await readFile(record.path, 'utf8'))).toBe('{}\n');

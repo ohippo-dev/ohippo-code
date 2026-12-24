@@ -85,7 +85,7 @@ describe('business system prompt session snapshot lifecycle', () => {
       [IBusinessSystemPromptService, businessSystemPrompt],
       ...logSeed({
         level: 'off',
-        globalLogPath: join(homeDir, 'logs/kimi-code.log'),
+        globalLogPath: join(homeDir, 'logs/ohippo.log'),
         globalMaxBytes: 1024 * 1024,
         globalFiles: 1,
         sessionMaxBytes: 1024 * 1024,

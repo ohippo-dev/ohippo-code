@@ -68,7 +68,7 @@ describe('rotatedLogIndex', () => {
     expect(rotatedLogIndex('ohippo-desktop.log.12')).toBe(12);
     expect(rotatedLogIndex('ohippo-desktop.log')).toBeNull();
     expect(rotatedLogIndex('ohippo-desktop.log.bak')).toBeNull();
-    expect(rotatedLogIndex('kimi-code.log.1')).toBeNull();
+    expect(rotatedLogIndex('ohippo.log.1')).toBeNull();
   });
 });
 
@@ -79,7 +79,7 @@ describe('pruneDiagnosticFiles', () => {
     const recent = await fileAt(join(root, 'ohippo-desktop.log.1'), 2);
     const expired = await fileAt(join(root, 'ohippo-desktop.log.2'), 31);
     const surplus = await fileAt(join(root, 'ohippo-desktop.log.6'), 1);
-    const coreLog = await fileAt(join(root, 'kimi-code.log.3'), 90);
+    const coreLog = await fileAt(join(root, 'ohippo.log.3'), 90);
 
     expect(await pruneDiagnosticFiles(NOW, [root])).toBe(2);
 

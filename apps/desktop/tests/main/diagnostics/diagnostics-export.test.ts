@@ -79,8 +79,8 @@ async function seedHome(): Promise<string> {
   const logs = join(home, 'logs');
   await put(join(logs, 'ohippo-desktop.log'), 'desktop current\n');
   await put(join(logs, 'ohippo-desktop.log.1'), 'desktop rotated\n');
-  await put(join(logs, 'kimi-code.log'), 'core current\n');
-  await put(join(logs, 'kimi-code.log.2'), 'core rotated\n');
+  await put(join(logs, 'ohippo.log'), 'core current\n');
+  await put(join(logs, 'ohippo.log.2'), 'core rotated\n');
   await put(join(logs, 'feedback-upload.log'), 'unrelated\n');
   await put(join(logs, 'desktop-launch-stable.json'), '{"stage":"ui-ready"}');
   await put(join(logs, 'desktop-incidents', 'white-screen.json'), '{"kind":"not-mounted"}');
@@ -105,8 +105,8 @@ describe('collectDiagnosticsEntries', () => {
       'logs/desktop-launch-stable.json',
       'logs/ohippo-desktop.log',
       'logs/ohippo-desktop.log.1',
-      'logs/kimi-code.log',
-      'logs/kimi-code.log.2',
+      'logs/ohippo.log',
+      'logs/ohippo.log.2',
       'incidents/white-screen.json',
       'crashes/stable/completed/recent.dmp',
     ]);
@@ -154,8 +154,8 @@ it('collects feedback logs, launch state, incidents and recent crash dumps witho
   const home = await seedHome();
   vi.stubEnv('KIMI_CODE_HOME', home);
   const logs = join(home, 'logs');
-  await symlink(join(logs, 'feedback-upload.log'), join(logs, 'kimi-code.log.3'), 'file');
-  await mkdir(join(logs, 'kimi-code.log.4'));
+  await symlink(join(logs, 'feedback-upload.log'), join(logs, 'ohippo.log.3'), 'file');
+  await mkdir(join(logs, 'ohippo.log.4'));
   await put(join(home, 'outside.dmp'), 'MDMP outside');
   await symlink(
     join(home, 'outside.dmp'),
@@ -173,8 +173,8 @@ it('collects feedback logs, launch state, incidents and recent crash dumps witho
     'logs/desktop-launch-stable.json',
     'logs/ohippo-desktop.log',
     'logs/ohippo-desktop.log.1',
-    'logs/kimi-code.log',
-    'logs/kimi-code.log.2',
+    'logs/ohippo.log',
+    'logs/ohippo.log.2',
     'incidents/white-screen.json',
     'crashes/stable/completed/recent.dmp',
     'diagnostics.json',
@@ -186,7 +186,7 @@ it('collects feedback logs, launch state, incidents and recent crash dumps witho
 it('omits logs when the feedback log directory is a symbolic link', async () => {
   const home = await mkdtemp(join(tmpdir(), 'kimi-export-home-'));
   const source = join(home, 'sample-logs');
-  await put(join(source, 'kimi-code.log'), 'local sample');
+  await put(join(source, 'ohippo.log'), 'local sample');
   await symlink(source, join(home, 'logs'), 'junction');
   vi.stubEnv('KIMI_CODE_HOME', home);
 
@@ -207,7 +207,7 @@ describe('exportDiagnostics', () => {
     const [archive] = await readdir(mocks.paths.downloads);
     expect(archive).toMatch(/^kimi-code-diagnostics-\d{8}-\d{6}\.zip$/);
     const zip = await readZip(join(mocks.paths.downloads, archive!));
-    expect(zip.get('logs/kimi-code.log')).toBe('core current\n');
+    expect(zip.get('logs/ohippo.log')).toBe('core current\n');
     expect(zip.get('crashes/stable/completed/recent.dmp')).toBe('MDMP recent');
     expect(JSON.parse(zip.get('diagnostics.json') ?? '')).toEqual({ generatedAt: 'now', page: { appChildren: 0 } });
     expect(await readdir(mocks.paths.temp)).toEqual([]);

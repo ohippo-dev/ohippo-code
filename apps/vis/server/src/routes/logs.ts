@@ -5,9 +5,9 @@ import { KIMI_CODE_HOME } from '../config';
 import { discoverLogFiles, readLogs } from '../lib/log-reader';
 import { readSessionDetail } from '../lib/session-store';
 
-const SESSION_LOG_REL = ['logs', 'kimi-code.log'] as const;
-const GLOBAL_LOG_REL = ['logs', 'global', 'kimi-code.log'] as const;
-const HOME_GLOBAL_LOG_REL = ['logs', 'kimi-code.log'] as const;
+const SESSION_LOG_REL = ['logs', 'ohippo.log'] as const;
+const GLOBAL_LOG_REL = ['logs', 'global', 'ohippo.log'] as const;
+const HOME_GLOBAL_LOG_REL = ['logs', 'ohippo.log'] as const;
 
 export function logsRoute(home: string = KIMI_CODE_HOME): Hono {
   const r = new Hono();
