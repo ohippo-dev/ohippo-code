@@ -17,12 +17,19 @@ jobs:
         include:
           - os: macos-15
             name: mac-arm64
-          - os: macos-15-intel
+            args: ''
+          # The hosted macos-15-intel runner is rarely available and leaves the
+          # whole release queued. Build the x64 app from the arm64 runner instead;
+          # node-pty ships both darwin prebuilds.
+          - os: macos-15
             name: mac-x64
+            args: '-- --x64'
           - os: windows-2025
             name: windows-x64
+            args: ''
           - os: ubuntu-24.04
             name: linux-x64
+            args: ''
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +61,7 @@ jobs:
 
       - name: Build the installer
         working-directory: apps/desktop
-        run: pnpm dist
+        run: pnpm dist ${{ matrix.args }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           NODE_OPTIONS: ${{ runner.os == 'macOS' && '--max-old-space-size=4096' || '--max-old-space-size=5120' }}
