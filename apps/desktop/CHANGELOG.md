@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3 (2026-12-24)
+
+- The app is now named Ohippo Desktop in the title bar.
+- The interface is English only.
+- Themes are now called Light and Dark.
+- Fix the desktop log missing from session exports.
+- Telemetry no longer sends your login token.
+
 ## 1.0.2 (2026-12-22)
 
 - Fix auto-update so users can update the desktop app and it automatically fetches the latest version.
