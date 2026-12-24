@@ -2287,7 +2287,7 @@ export async function captureBrowserScreenshot(browserId: BrowserId): Promise<bo
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   const result = await dialog.showSaveDialog(host, {
     title: (effectiveContextMenuLocale() === 'zh' ? browserZh : browserEn).saveDialog.screenshot,
-    defaultPath: join(app.getPath('pictures'), `Kimi Browser ${timestamp}.png`),
+    defaultPath: join(app.getPath('pictures'), `Ohippo Browser ${timestamp}.png`),
     filters: [{ name: 'PNG image', extensions: ['png'] }],
   });
   if (result.canceled || result.filePath === undefined) return false;

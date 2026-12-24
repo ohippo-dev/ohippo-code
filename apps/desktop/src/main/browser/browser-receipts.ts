@@ -132,7 +132,7 @@ async function store(directory: string, id: string, data: Buffer, meta: object):
 function receiptWorker(): CropWorker {
   if (cropWorker !== null) return cropWorker;
   const current: CropWorker = {
-    worker: new Worker(fileURLToPath(new URL('./browser-receipt-worker.cjs', import.meta.url)), { name: 'kimi-browser-receipts' }),
+    worker: new Worker(fileURLToPath(new URL('./browser-receipt-worker.cjs', import.meta.url)), { name: 'ohippo-browser-receipts' }),
     jobs: new Map(),
   };
   const { worker, jobs } = current;
