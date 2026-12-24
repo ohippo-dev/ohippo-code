@@ -1,7 +1,7 @@
 import { app } from 'electron';
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 
 export type LidActions = { ac: number; dc: number };
@@ -10,7 +10,10 @@ type State = { version: 1; plans: Record<string, Plan>; released: string[] };
 
 function statePath(): string {
   if (!process.env['LOCALAPPDATA']) throw new Error('LOCALAPPDATA is unavailable');
-  return join(process.env['LOCALAPPDATA'], 'Kimi Code', 'power-management', 'lid.json');
+  const base = process.env['LOCALAPPDATA'];
+  const next = join(base, 'Ohippo', 'power-management', 'lid.json');
+  const old = join(base, 'Kimi Code', 'power-management', 'lid.json');
+  return !existsSync(next) && existsSync(old) ? old : next;
 }
 
 function ownerId(): string {
