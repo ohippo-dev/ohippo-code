@@ -5,7 +5,7 @@
     "url": "git+https://github.com/ohippo-dev/ohippo-code.git",
     "directory": "apps/kimi-code"
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "The Starting Point for Next-Gen Agents",
   "license": "MIT",
   "author": "Moonshot AI",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (2026-12-24)
+
+- Fix the npm package build so update checks, announcement banners, and telemetry use the Loophole AI servers.
+- Load the startup announcement banner from the updates server.
+- Stop sending the login token with telemetry events.
+- Rename the native cache folder to `ohippo`.
+
 ## 1.0.2 (2026-12-22)
 
 - Fix auto-update so users can update the CLI and it automatically fetches the latest version.
