@@ -129,6 +129,7 @@ module.exports = {
 
   files: ['out/**', 'package.json'],
 
+  electronLanguages: ['en', 'en-US'],
   publish: { provider: 'generic', url: 'https://updates.loophole-ai.com/desktop/' },
 
   extraResources: [

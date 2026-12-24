@@ -14,6 +14,10 @@ import {
   logRuntimeEnvironmentBootIssue,
 } from './runtime-environment';
 
+// English only, whatever the system language is.
+if (!process.argv.includes('--restore-lid-sleep-on-uninstall')) app.commandLine.appendSwitch('lang', 'en-US');
+app.getLocale = () => 'en-US';
+
 const DEV_RELAUNCH_EXIT_CODE = 75;
 
 if (!app.isPackaged && process.env['KIMI_DESKTOP_DEV_SUPERVISOR'] === '1') {

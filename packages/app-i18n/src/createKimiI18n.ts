@@ -1,8 +1,7 @@
 import { createI18n, type I18n } from 'vue-i18n';
 import en from './locales/en';
-import zh from './locales/zh';
 
-export const messages = { en, zh };
+export const messages = { en };
 
 const LOCALE_STORAGE_KEY = 'kimi-locale';
 

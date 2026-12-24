@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppearance, type ColorScheme } from '@moonshot-ai/app-core/composables';
 import { Button, Link } from '@moonshot-ai/app-ui';
-import { availableLocales, setLocale, type LocaleCode } from '../../i18n';
 import { type OAuthLoginFlowCallbacks, type OAuthRegion } from '@moonshot-ai/app-client/composables';
 import { track } from '../../lib/track';
 import BrandLogo from './BrandLogo.vue';
@@ -99,10 +98,6 @@ function onAddProvider(): void {
   emit('addProvider');
 }
 
-function chooseLocale(code: LocaleCode): void {
-  if (locale.value !== code) setLocale(code);
-}
-
 const { colorScheme, setColorScheme } = useAppearance();
 const themeOptions: ReadonlyArray<{ value: ColorScheme; labelKey: string }> = [
   { value: 'system', labelKey: 'theme.system' },
@@ -124,23 +119,6 @@ function onLoginSuccess(): void {
         <BrandLogo :size="72" />
         <h1 class="wiz-title">{{ t('onboarding.welcome.title') }}</h1>
         <p class="wiz-sub">{{ t('onboarding.welcome.subtitle') }}</p>
-
-        <div class="pref-group">
-          <div class="pref-label">{{ t('onboarding.welcome.languageLabel') }}</div>
-          <div class="lang-cards">
-            <button
-              v-for="l in availableLocales"
-              :key="l.code"
-              class="opt-card lang-card"
-              :class="{ selected: locale === l.code }"
-              type="button"
-              @click="chooseLocale(l.code)"
-            >
-              <span class="opt-radio" :class="{ on: locale === l.code }" />
-              <span class="opt-label">{{ l.label }}</span>
-            </button>
-          </div>
-        </div>
 
         <div class="pref-group">
           <div class="pref-label">{{ t('onboarding.welcome.themeLabel') }}</div>
