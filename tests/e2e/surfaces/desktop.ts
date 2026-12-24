@@ -53,7 +53,7 @@ class DesktopDriver extends PageDriver {
   constructor(app: ElectronApplication, home: TestHome, networkLog: string, { launch, lastPrompt, workspaceTrust, account, serverFolderTaken, external }: DesktopLaunch) {
     super(app.context(), home.root, 'desktop', launch, account);
     this.browserLog = browserLogOf(home.root);
-    this.desktopLog = join(external ? join(home.root, 'desktop-home') : home.dataDir, 'logs', 'kimi-code-desktop.log');
+    this.desktopLog = join(external ? join(home.root, 'desktop-home') : home.dataDir, 'logs', 'ohippo-desktop.log');
     this.launchNumber = launch;
     this.reopening = launch > 1;
     this.lastPrompt = lastPrompt;

@@ -440,7 +440,7 @@ describe('server-v2 /api/v1/sessions', () => {
     const id = created.body.data.id;
     await mkdir(join(home as string, 'logs'), { recursive: true });
     await writeFile(
-      join(home as string, 'logs', 'kimi-code-desktop.log'),
+      join(home as string, 'logs', 'ohippo-desktop.log'),
       '2026-07-27T00:00:00.000Z INFO  [renderer] hello\n',
       'utf-8',
     );

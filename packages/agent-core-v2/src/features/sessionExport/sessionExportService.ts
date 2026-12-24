@@ -102,7 +102,7 @@ export class SessionExportService implements ISessionExportService {
       globalLogPath: resolveGlobalLogPath(this.bootstrap.homeDir),
       desktopLogPath:
         input.includeDesktopLog === true
-          ? join(this.bootstrap.homeDir, 'logs', 'kimi-code-desktop.log')
+          ? join(this.bootstrap.homeDir, 'logs', 'ohippo-desktop.log')
           : undefined,
       webLog: options.webLog,
       signal: options.signal,

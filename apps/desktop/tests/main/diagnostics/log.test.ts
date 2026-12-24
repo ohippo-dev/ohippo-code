@@ -36,7 +36,7 @@ let stderrSpy: MockInstance<typeof process.stderr.write>;
 
 async function freshLogPath(): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), 'kimi-desktop-log-'));
-  return join(dir, 'kimi-code-desktop.log');
+  return join(dir, 'ohippo-desktop.log');
 }
 
 beforeEach(() => {
@@ -256,7 +256,7 @@ describe('defaultMainLogPath', () => {
   it('lives under <KIMI_CODE_HOME>/logs', () => {
     vi.stubEnv('KIMI_CODE_HOME', '/tmp/kimi-home-test');
     expect(logsDir()).toBe(join('/tmp/kimi-home-test', 'logs'));
-    expect(defaultMainLogPath()).toBe(join('/tmp/kimi-home-test', 'logs', 'kimi-code-desktop.log'));
+    expect(defaultMainLogPath()).toBe(join('/tmp/kimi-home-test', 'logs', 'ohippo-desktop.log'));
   });
 });
 

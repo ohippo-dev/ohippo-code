@@ -197,7 +197,7 @@ function trayCheck(app) {
 async function checkDesktop(app, work, timeoutMs, artifact) {
   const deadline = Date.now() + timeoutMs;
   const logs = join(work, 'kimi-home', 'logs');
-  const log = () => readText(join(logs, 'kimi-code-desktop.log'));
+  const log = () => readText(join(logs, 'ohippo-desktop.log'));
   const checks = [];
   const ready = await until(app, deadline, () => {
     const steps = startupSteps(log(), app.pid);

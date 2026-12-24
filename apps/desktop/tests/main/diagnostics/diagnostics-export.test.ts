@@ -77,8 +77,8 @@ function readZip(path: string): Promise<Map<string, string>> {
 async function seedHome(): Promise<string> {
   const home = await mkdtemp(join(tmpdir(), 'kimi-export-home-'));
   const logs = join(home, 'logs');
-  await put(join(logs, 'kimi-code-desktop.log'), 'desktop current\n');
-  await put(join(logs, 'kimi-code-desktop.log.1'), 'desktop rotated\n');
+  await put(join(logs, 'ohippo-desktop.log'), 'desktop current\n');
+  await put(join(logs, 'ohippo-desktop.log.1'), 'desktop rotated\n');
   await put(join(logs, 'kimi-code.log'), 'core current\n');
   await put(join(logs, 'kimi-code.log.2'), 'core rotated\n');
   await put(join(logs, 'feedback-upload.log'), 'unrelated\n');
@@ -103,8 +103,8 @@ describe('collectDiagnosticsEntries', () => {
     const entries = await collectDiagnosticsEntries([join(home, 'logs')]);
     expect(entries.map((entry) => entry.name)).toEqual([
       'logs/desktop-launch-stable.json',
-      'logs/kimi-code-desktop.log',
-      'logs/kimi-code-desktop.log.1',
+      'logs/ohippo-desktop.log',
+      'logs/ohippo-desktop.log.1',
       'logs/kimi-code.log',
       'logs/kimi-code.log.2',
       'incidents/white-screen.json',
@@ -115,10 +115,10 @@ describe('collectDiagnosticsEntries', () => {
   it('prefixes extra log folders and skips duplicates', async () => {
     const first = await seedHome();
     const second = await mkdtemp(join(tmpdir(), 'kimi-export-other-'));
-    await put(join(second, 'kimi-code-desktop.log'), 'before re-target\n');
+    await put(join(second, 'ohippo-desktop.log'), 'before re-target\n');
     const entries = await collectDiagnosticsEntries([join(first, 'logs'), second, join(first, 'logs')]);
-    expect(entries.at(-1)?.name).toBe('extra-1/logs/kimi-code-desktop.log');
-    expect(entries.filter((entry) => entry.name === 'logs/kimi-code-desktop.log')).toHaveLength(1);
+    expect(entries.at(-1)?.name).toBe('extra-1/logs/ohippo-desktop.log');
+    expect(entries.filter((entry) => entry.name === 'logs/ohippo-desktop.log')).toHaveLength(1);
   });
 });
 
@@ -130,7 +130,7 @@ describe('writeDiagnosticsZip', () => {
     const result = await writeDiagnosticsZip(
       target,
       [
-        { source: join(home, 'logs', 'kimi-code-desktop.log'), name: 'logs/kimi-code-desktop.log' },
+        { source: join(home, 'logs', 'ohippo-desktop.log'), name: 'logs/ohippo-desktop.log' },
         { source: join(home, 'logs', 'missing.log'), name: 'logs/missing.log' },
       ],
       { generatedAt: 'now' },
@@ -138,8 +138,8 @@ describe('writeDiagnosticsZip', () => {
     );
     expect(result.files).toBe(1);
     const zip = await readZip(target);
-    expect([...zip.keys()]).toEqual(['logs/kimi-code-desktop.log', 'diagnostics.json']);
-    expect(zip.get('logs/kimi-code-desktop.log')).toBe('desktop current\n');
+    expect([...zip.keys()]).toEqual(['logs/ohippo-desktop.log', 'diagnostics.json']);
+    expect(zip.get('logs/ohippo-desktop.log')).toBe('desktop current\n');
     expect(JSON.parse(zip.get('diagnostics.json') ?? '')).toEqual({ generatedAt: 'now' });
   });
 });
@@ -171,8 +171,8 @@ it('collects feedback logs, launch state, incidents and recent crash dumps witho
 
   expect([...zip.keys()]).toEqual([
     'logs/desktop-launch-stable.json',
-    'logs/kimi-code-desktop.log',
-    'logs/kimi-code-desktop.log.1',
+    'logs/ohippo-desktop.log',
+    'logs/ohippo-desktop.log.1',
     'logs/kimi-code.log',
     'logs/kimi-code.log.2',
     'incidents/white-screen.json',

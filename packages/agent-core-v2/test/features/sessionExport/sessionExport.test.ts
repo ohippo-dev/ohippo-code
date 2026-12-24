@@ -590,7 +590,7 @@ describe('sessionExport', () => {
     const sessionDir = join(tmp, 'sessions', 'ws_demo', 'ses_desktop_log');
     await mkdir(sessionDir, { recursive: true });
     await writeFile(join(sessionDir, 'state.json'), '{}\n', 'utf-8');
-    const desktopLogPath = join(tmp, 'logs', 'kimi-code-desktop.log');
+    const desktopLogPath = join(tmp, 'logs', 'ohippo-desktop.log');
     await mkdir(join(tmp, 'logs'), { recursive: true });
     const desktopLog = '2026-07-27T00:00:00.000Z INFO  [renderer] hello\n';
     await writeFile(desktopLogPath, desktopLog, 'utf-8');

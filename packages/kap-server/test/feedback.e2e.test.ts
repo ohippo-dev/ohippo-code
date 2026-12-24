@@ -1240,7 +1240,7 @@ alternate = ""
     const logs = join(remoteHome, 'logs');
     await mkdir(logs, { recursive: true });
     await writeFile(join(logs, 'kimi-code.log'), 'remote global log');
-    await writeFile(join(logs, 'kimi-code-desktop.log'), 'remote desktop log');
+    await writeFile(join(logs, 'ohippo-desktop.log'), 'remote desktop log');
 
     const { data: feedback } = await request<{ feedback_id: number }>('POST', '/feedback', {
       kind: 'global', source: 'sidebar', category: 'bug', content: 'Issue on a remote host', upload_session: true,
@@ -1509,7 +1509,7 @@ alternate = ""
     const logs = join(home, 'logs');
     await mkdir(logs, { recursive: true });
     await writeFile(join(logs, 'kimi-code.log'), 'global log that was not selected');
-    await writeFile(join(logs, 'kimi-code-desktop.log'), 'desktop log that was not selected');
+    await writeFile(join(logs, 'ohippo-desktop.log'), 'desktop log that was not selected');
 
     const previousParts = storedPartCount();
     const rejected = await request('POST', '/feedback/999/attachments/session', { session_id: session.id });
