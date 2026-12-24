@@ -115,7 +115,7 @@ pnpm --filter ohippo-desktop exec electron-builder --config electron-builder.con
 # ---------------------------------------------------------------------------
 # 5. 验证：签名完整、Gatekeeper 接受、公证票据已 staple
 # ---------------------------------------------------------------------------
-APP="$DIST_DIR/mac-arm64/Kimi Code.app"
+APP="$DIST_DIR/mac-arm64/Ohippo.app"
 [ -d "$APP" ] || { echo "ERROR: 未找到产物 $APP"; exit 1; }
 
 echo "==> codesign 验证"
@@ -133,11 +133,11 @@ shopt -s nullglob
 for dmg in "$DIST_DIR"/*.dmg; do
   echo "==> dmg 验证（$(basename "$dmg")，挂载检查内部 app）"
   (
-    MNT="$(mktemp -d /tmp/kimi-dmg-verify.XXXXXX)"
+    MNT="$(mktemp -d /tmp/ohippo-dmg-verify.XXXXXX)"
     trap 'hdiutil detach "$MNT" -force >/dev/null 2>&1; rmdir "$MNT" 2>/dev/null || true' EXIT
     hdiutil attach -nobrowse -readonly -mountpoint "$MNT" "$dmg" > /dev/null
-    xcrun stapler validate "$MNT/Kimi Code.app"
-    spctl -a -vv "$MNT/Kimi Code.app"
+    xcrun stapler validate "$MNT/Ohippo.app"
+    spctl -a -vv "$MNT/Ohippo.app"
   )
 done
 
