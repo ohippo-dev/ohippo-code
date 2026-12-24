@@ -1,6 +1,6 @@
 export default {
   colorSchemeLabel: 'Appearance',
-  light: 'Moon bright',
-  dark: 'Moon dark',
+  light: 'Light',
+  dark: 'Dark',
   system: 'System',
 } as const;
