@@ -55,15 +55,15 @@ if (process.platform === 'darwin') {
       '-create', '-output', `dist/${name}`,
       `dist/${base}-arm64.node`, `dist/${base}-x86_64.node`,
     ]);
-    await rm(`dist/${base}-arm64.node`);
-    await rm(`dist/${base}-x86_64.node`);
+    await rm(join(dist, `${base}-arm64.node`));
+    await rm(join(dist, `${base}-x86_64.node`));
   }
   run('lipo', [
     '-create', '-output', 'dist/screenshot-window-list',
     'dist/screenshot-window-list-arm64', 'dist/screenshot-window-list-x86_64',
   ]);
-  await rm('dist/screenshot-window-list-arm64');
-  await rm('dist/screenshot-window-list-x86_64');
+  await rm(join(dist, 'screenshot-window-list-arm64'));
+  await rm(join(dist, 'screenshot-window-list-x86_64'));
 } else if (process.platform === 'win32') {
   const clArgs = [
     '/nologo',
