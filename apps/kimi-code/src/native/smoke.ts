@@ -43,7 +43,7 @@ function smokeSqlite(manifest: NativeAssetManifest): void {
     throw new Error('SQLite must use built-in node:sqlite without external native bindings.');
   }
 
-  const dir = mkdtempSync(join(tmpdir(), 'kimi-sqlite-native-smoke-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ohippo-sqlite-native-smoke-'));
   try {
     const db = new DatabaseSync(join(dir, 'smoke.sqlite'));
     try {

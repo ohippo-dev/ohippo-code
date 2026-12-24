@@ -81,7 +81,7 @@ export async function createSshAskpass(options: SshAuthOptions): Promise<SshAskp
   try {
     let binary = options.command[0];
     if (options.command.length > 1 && process.platform !== 'win32') {
-      directory = await mkdtemp(join(tmpdir(), 'kimi-ssh-askpass-'));
+      directory = await mkdtemp(join(tmpdir(), 'ohippo-ssh-askpass-'));
       binary = join(directory, 'askpass');
       await writeFile(binary, `#!/bin/sh\nexec ${options.command.map(shQuote).join(' ')} "$@"\n`, {
         mode: 0o700,

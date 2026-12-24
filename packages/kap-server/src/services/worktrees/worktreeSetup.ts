@@ -424,7 +424,7 @@ async function snapshotLocalChanges(
   repoRoot: string,
   signal: AbortSignal,
 ): Promise<{ readonly commit?: string; readonly result: CommandResult }> {
-  const indexDir = await mkdtemp(join(tmpdir(), 'kimi-worktree-index-'));
+  const indexDir = await mkdtemp(join(tmpdir(), 'ohippo-worktree-index-'));
   const env = { ...SNAPSHOT_IDENTITY, GIT_INDEX_FILE: join(indexDir, 'index') };
   const options = { env, signal, timeoutMs: CHANGES_TIMEOUT_MS };
   try {

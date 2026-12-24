@@ -369,7 +369,7 @@ export async function verifyWindowsBashRuntime(runtimeDir, options = {}) {
     const isolatedKeys = ['PATH', 'TMP', 'TEMP', 'TMPDIR', 'BASH_ENV', 'HOME', 'HOMEDRIVE', 'HOMEPATH', 'USERPROFILE'];
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !isolatedKeys.includes(key.toUpperCase())));
     env.PATH = [binDir, `${systemRoot}\\System32`, systemRoot].join(';');
-    const userTemp = await mkdtemp(path.join(tmpdir(), 'kimi bash temp '));
+    const userTemp = await mkdtemp(path.join(tmpdir(), 'ohippo bash temp '));
     try {
       env.TMP = userTemp;
       env.TEMP = userTemp;

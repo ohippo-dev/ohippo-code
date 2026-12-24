@@ -340,7 +340,7 @@ async function withAttachment<T>(
 ): Promise<T> {
   let scratch: string | undefined;
   try {
-    scratch = await mkdtemp(join(tmpdir(), 'kimi-feedback-'));
+    scratch = await mkdtemp(join(tmpdir(), 'ohippo-feedback-'));
     signal.throwIfAborted();
     return await operation(scratch, signal);
   } finally {

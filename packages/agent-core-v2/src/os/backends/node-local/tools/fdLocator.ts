@@ -271,7 +271,7 @@ async function readFdBinary(
   resolveRegion?: () => KimiRegion | undefined,
 ): Promise<Buffer> {
   const archive = fdArchiveForAsset(assetName, resolveRegion);
-  const tmp = await mkdtemp(join(tmpdir(), 'kimi-fd-'));
+  const tmp = await mkdtemp(join(tmpdir(), 'ohippo-fd-'));
   try {
     const bytes = await readFile(await fetchAndExtractFdArchive(archive, tmp));
     return archive.isOhos ? selfSignOhosElf(bytes) : bytes;
@@ -300,7 +300,7 @@ function downloadLocalFdWithLock(
         );
       }
       const archive = fdArchiveForAsset(assetName, resolveRegion);
-      const tmp = await mkdtemp(join(tmpdir(), 'kimi-fd-'));
+      const tmp = await mkdtemp(join(tmpdir(), 'ohippo-fd-'));
       try {
         const extracted = await fetchAndExtractFdArchive(archive, tmp);
         await stageAndInstallBinary(join(shareDir, 'bin'), localFdBinaryName(), async (staged) => {

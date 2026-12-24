@@ -35,7 +35,7 @@ function edgeDifference(page: Electron.NativeImage, desktop: Electron.NativeImag
 }
 
 export async function runScreenshotDiagnostics(): Promise<void> {
-  const directory = await mkdtemp(join(tmpdir(), 'kimi-screenshot-diagnostics-'));
+  const directory = await mkdtemp(join(tmpdir(), 'ohippo-screenshot-diagnostics-'));
   app.setPath('userData', join(directory, 'user-data'));
   await app.whenReady();
   app.on('window-all-closed', () => {});

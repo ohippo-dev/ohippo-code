@@ -301,7 +301,7 @@ export class PluginManager {
                 expectedPluginId: options.expectedPluginId,
                 fetchImpl: options.fetchImpl,
               });
-        zipTmpDir = await mkdtemp(path.join(tmpdir(), 'kimi-plugin-zip-'));
+        zipTmpDir = await mkdtemp(path.join(tmpdir(), 'ohippo-plugin-zip-'));
         sourceRoot = await extractZip(buffer, zipTmpDir);
       }
 
@@ -746,7 +746,7 @@ export class PluginManager {
       expectedPluginId: options.expectedPluginId,
       fetchImpl: options.fetchImpl,
     });
-    const zipTmpDir = await mkdtemp(path.join(tmpdir(), 'kimi-plugin-inspect-'));
+    const zipTmpDir = await mkdtemp(path.join(tmpdir(), 'ohippo-plugin-inspect-'));
     try {
       const sourceRoot = await extractZip(buffer, zipTmpDir);
       const parsed = await parseManifest(sourceRoot);

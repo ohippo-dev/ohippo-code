@@ -438,7 +438,7 @@ async function downloadAndInstallRg(
   await mkdir(binDir, { recursive: true });
   const destination = join(binDir, rgBinaryName());
 
-  const tmp = await mkdtemp(join(tmpdir(), 'kimi-rg-'));
+  const tmp = await mkdtemp(join(tmpdir(), 'ohippo-rg-'));
   try {
     const archivePath = join(tmp, archive.archiveName);
     await fetchRgArchive(archive, archivePath);
@@ -465,7 +465,7 @@ async function downloadRgBinary(
   resolveRegion: (() => KimiRegion | undefined) | undefined,
 ): Promise<Uint8Array> {
   const archive = rgArchiveForTarget(target, resolveRegion);
-  const tmp = await mkdtemp(join(tmpdir(), 'kimi-rg-'));
+  const tmp = await mkdtemp(join(tmpdir(), 'ohippo-rg-'));
   try {
     const archivePath = join(tmp, archive.archiveName);
     await fetchRgArchive(archive, archivePath);
