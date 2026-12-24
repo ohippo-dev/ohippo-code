@@ -215,21 +215,11 @@ export class CloudTransport {
     signal: AbortSignal | undefined,
     endpoint: string,
   ): Promise<void> {
-    const token = this.getAccessToken === null ? null : await this.getAccessToken();
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
     };
-    if (token !== null && token.length > 0) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
 
     const response = await this.post(payload, headers, signal, endpoint);
-    if (response.status === 401 && headers['Authorization'] !== undefined) {
-      delete headers['Authorization'];
-      const retry = await this.post(payload, headers, signal, endpoint);
-      handleStatus(retry.status);
-      return;
-    }
     handleStatus(response.status);
   }
 

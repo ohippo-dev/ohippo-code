@@ -464,7 +464,7 @@ describe('CloudAppender', () => {
     expect(requests[0]?.body.events[0]).not.toHaveProperty('user_id');
   });
 
-  it('sends Authorization header when a token is provided', async () => {
+  it('never sends the login token', async () => {
     const requests: CapturedRequest[] = [];
     const appender = new CloudAppender(
       baseOptions({
@@ -480,7 +480,7 @@ describe('CloudAppender', () => {
     appender.track({ event: 'evt', context: {}, properties: {} });
     await appender.flush();
 
-    expect(requests[0]?.headers['Authorization']).toBe('Bearer tok123');
+    expect(requests[0]?.headers['Authorization']).toBeUndefined();
   });
 
   it('auto-flushes when the buffer reaches the threshold', async () => {
@@ -539,28 +539,6 @@ describe('CloudAppender', () => {
     expect(attempts).toBe(4);
     const files = readdirSync(join(homeDir, 'telemetry')).filter((f) => f.startsWith('failed_'));
     expect(files).toHaveLength(1);
-  });
-
-  it('retries a 401 once without the Authorization header', async () => {
-    const seenAuths: (string | undefined)[] = [];
-    const appender = new CloudAppender(
-      baseOptions({
-        homeDir,
-        getAccessToken: () => 'tok',
-        fetchImpl: makeFetch((req) => {
-          seenAuths.push(req.headers['Authorization']);
-          if (req.headers['Authorization'] !== undefined) {
-            return statusResponse(401);
-          }
-          return okResponse();
-        }),
-      }),
-    );
-
-    appender.track({ event: 'evt', context: {}, properties: {} });
-    await appender.flush();
-
-    expect(seenAuths).toEqual(['Bearer tok', undefined]);
   });
 
   it('retries disk events and requeues the whole batch when the disk write fails', async () => {

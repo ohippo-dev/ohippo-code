@@ -982,7 +982,7 @@ describe('AsyncTransport', () => {
     expect(RETRY_BACKOFFS_MS).toEqual([1_000, 4_000, 16_000]);
   });
 
-  it('sends the outbound payload with bearer token when available', async () => {
+  it('sends the outbound payload without the login token', async () => {
     const fetchImpl = vi.fn(async () => new Response('', { status: 200 }));
     const transport = new AsyncTransport({
       homeDir: await tempHome(),
@@ -996,7 +996,7 @@ describe('AsyncTransport', () => {
     await transport.send([sampleEvent()]);
 
     const init = requestInitFrom(fetchImpl);
-    expect(init.headers).toMatchObject({ Authorization: 'Bearer token-1' });
+    expect(init.headers).not.toHaveProperty('Authorization');
     expect(JSON.parse(init.body as string)).toMatchObject({
       user_id: 'kfc_device_id_dev',
     });
@@ -1038,78 +1038,6 @@ describe('AsyncTransport', () => {
       retryBackoffsMs: [],
     });
     await expect(failingTransport.send([sampleEvent('spooled')])).rejects.toThrow();
-  });
-
-  it('retries anonymously on 401 with a token', async () => {
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValueOnce(new Response('', { status: 401 }))
-      .mockResolvedValueOnce(new Response('', { status: 200 }));
-    const transport = new AsyncTransport({
-      homeDir: await tempHome(),
-      deviceId: 'dev',
-      endpoint: 'https://mock.test/events',
-      getAccessToken: () => 'token-1',
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-      retryBackoffsMs: [],
-    });
-
-    await transport.send([sampleEvent()]);
-
-    const first = requestInitFrom(fetchImpl);
-    const second = requestInitFrom(fetchImpl, 1);
-    expect(first.headers).toMatchObject({ Authorization: 'Bearer token-1' });
-    expect(second.headers).not.toHaveProperty('Authorization');
-  });
-
-  it('spools to disk when the anonymous 401 retry gets a transient response', async () => {
-    const homeDir = await tempHome();
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValueOnce(new Response('', { status: 401 }))
-      .mockResolvedValueOnce(new Response('', { status: 500 }));
-    const transport = new AsyncTransport({
-      homeDir,
-      deviceId: 'dev',
-      endpoint: 'https://mock.test/events',
-      getAccessToken: () => 'token-1',
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-      retryBackoffsMs: [],
-    });
-
-    await transport.send([sampleEvent('anonymous_retry_server_error')]);
-
-    const first = requestInitFrom(fetchImpl);
-    const second = requestInitFrom(fetchImpl, 1);
-    expect(first.headers).toMatchObject({ Authorization: 'Bearer token-1' });
-    expect(second.headers).not.toHaveProperty('Authorization');
-    const telemetryDir = join(homeDir, 'telemetry');
-    const file = readFileSync(join(telemetryDir, readdirOne(telemetryDir)), 'utf-8');
-    expect(file).toContain('"event":"anonymous_retry_server_error"');
-  });
-
-  it('drops events when the anonymous 401 retry gets a non-retryable 4xx', async () => {
-    const homeDir = await tempHome();
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValueOnce(new Response('', { status: 401 }))
-      .mockResolvedValueOnce(new Response('', { status: 403 }));
-    const transport = new AsyncTransport({
-      homeDir,
-      deviceId: 'dev',
-      endpoint: 'https://mock.test/events',
-      getAccessToken: () => 'token-1',
-      fetchImpl: fetchImpl as unknown as typeof fetch,
-      retryBackoffsMs: [],
-    });
-
-    await transport.send([sampleEvent('anonymous_retry_forbidden')]);
-
-    const first = requestInitFrom(fetchImpl);
-    const second = requestInitFrom(fetchImpl, 1);
-    expect(first.headers).toMatchObject({ Authorization: 'Bearer token-1' });
-    expect(second.headers).not.toHaveProperty('Authorization');
-    expect(() => statSync(join(homeDir, 'telemetry'))).toThrow();
   });
 
   it('spools transient failures to disk after retries exhaust', async () => {
