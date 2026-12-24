@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
     <div class="custom-titlebar-safe">
       <div class="custom-titlebar-brand">
         <BrandLogo :size="24" variant="theme" :canary="canary.isCanaryBuild.value" />
-        <span>Kimi Code</span>
+        <span>Ohippo Desktop</span>
       </div>
       <IconButton
         class="custom-sidebar-toggle"
