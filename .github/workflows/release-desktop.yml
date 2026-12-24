@@ -15,15 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            name: mac-arm64
-            args: ''
-          # The hosted macos-15-intel runner is rarely available and leaves the
-          # whole release queued. Build the x64 app from the arm64 runner instead;
-          # node-pty ships both darwin prebuilds.
-          - os: macos-15
-            name: mac-x64
-            args: '-- --x64'
+          # Build both macOS architectures on the Intel runner in one job. The
+          # hosted arm64 macOS runners drop jobs before acquiring a machine far
+          # too often; the app's macOS native helpers and node-pty prebuilds are
+          # universal, so one runner can package both x64 and arm64 apps.
+          - os: macos-15-intel
+            name: mac
+            args: '-- --x64 --arm64'
           - os: windows-2025
             name: windows-x64
             args: ''
@@ -105,7 +103,7 @@ jobs:
         run: |
           names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate --jq '.artifacts[].name')
           missing=0
-          for expected in installer-mac-arm64 installer-mac-x64 installer-windows-x64 installer-linux-x64; do
+          for expected in installer-mac installer-windows-x64 installer-linux-x64; do
             if ! printf '%s\n' "$names" | grep -qx "$expected"; then
               echo "::error::Missing installer artifact $expected"
               missing=1

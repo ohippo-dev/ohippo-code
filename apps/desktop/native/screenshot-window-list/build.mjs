@@ -1,4 +1,4 @@
-import { mkdir, realpath, writeFile } from 'node:fs/promises';
+import { mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -15,33 +15,55 @@ function run(command, args) {
 }
 
 if (process.platform === 'darwin') {
-  const target = `${process.arch === 'arm64' ? 'arm64' : 'x86_64'}-apple-macosx12.0`;
+  // Build universal binaries so the same macOS artifact works with both the
+  // arm64 and x64 Electron apps, regardless of the runner's architecture.
   const nodeInclude = join(dirname(await realpath(process.execPath)), '..', 'include', 'node');
-  run('xcrun', [
-    'clang++', '-std=c++17', '-O2', '-fobjc-arc', '-bundle', '-undefined', 'dynamic_lookup',
-    '-target', target, '-DNAPI_VERSION=8', '-I', nodeInclude, '-framework', 'AppKit',
-    'macos/overlay.mm', '-o', 'dist/screenshot-overlay.node',
+  const targets = [
+    { arch: 'arm64', target: 'arm64-apple-macosx12.0' },
+    { arch: 'x86_64', target: 'x86_64-apple-macosx12.0' },
+  ];
+  for (const { arch, target } of targets) {
+    run('xcrun', [
+      'clang++', '-std=c++17', '-O2', '-fobjc-arc', '-bundle', '-undefined', 'dynamic_lookup',
+      '-target', target, '-DNAPI_VERSION=8', '-I', nodeInclude, '-framework', 'AppKit',
+      'macos/overlay.mm', '-o', `dist/screenshot-overlay-${arch}.node`,
+    ]);
+    run('xcrun', [
+      'clang++', '-std=c++17', '-O2', '-fobjc-arc', '-bundle', '-undefined', 'dynamic_lookup',
+      '-target', target, '-DNAPI_VERSION=8', '-I', nodeInclude,
+      '-framework', 'AppKit', '-weak_framework', 'ScreenCaptureKit',
+      'macos/capture.mm', '-o', `dist/screenshot-capture-${arch}.node`,
+    ]);
+    run('xcrun', [
+      'swiftc',
+      '-target', target,
+      'macos/main.swift',
+      '-O',
+      '-framework',
+      'AppKit',
+      '-framework',
+      'CoreGraphics',
+      '-framework',
+      'Foundation',
+      '-o',
+      `dist/screenshot-window-list-${arch}`,
+    ]);
+  }
+  for (const name of ['screenshot-overlay.node', 'screenshot-capture.node']) {
+    const base = name.slice(0, -'.node'.length);
+    run('lipo', [
+      '-create', '-output', `dist/${name}`,
+      `dist/${base}-arm64.node`, `dist/${base}-x86_64.node`,
+    ]);
+    await rm(`dist/${base}-arm64.node`);
+    await rm(`dist/${base}-x86_64.node`);
+  }
+  run('lipo', [
+    '-create', '-output', 'dist/screenshot-window-list',
+    'dist/screenshot-window-list-arm64', 'dist/screenshot-window-list-x86_64',
   ]);
-  run('xcrun', [
-    'clang++', '-std=c++17', '-O2', '-fobjc-arc', '-bundle', '-undefined', 'dynamic_lookup',
-    '-target', target, '-DNAPI_VERSION=8', '-I', nodeInclude,
-    '-framework', 'AppKit', '-weak_framework', 'ScreenCaptureKit',
-    'macos/capture.mm', '-o', 'dist/screenshot-capture.node',
-  ]);
-  run('xcrun', [
-    'swiftc',
-    '-target', target,
-    'macos/main.swift',
-    '-O',
-    '-framework',
-    'AppKit',
-    '-framework',
-    'CoreGraphics',
-    '-framework',
-    'Foundation',
-    '-o',
-    'dist/screenshot-window-list',
-  ]);
+  await rm('dist/screenshot-window-list-arm64');
+  await rm('dist/screenshot-window-list-x86_64');
 } else if (process.platform === 'win32') {
   const clArgs = [
     '/nologo',
