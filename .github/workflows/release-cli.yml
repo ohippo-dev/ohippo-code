@@ -140,17 +140,6 @@ jobs:
       - name: Generate CLI update manifest and zstd artifacts
         run: node apps/kimi-code/scripts/native/produce-update-manifest.mjs dist "$GITHUB_REF_NAME"
 
-      - name: Publish to npm
-        run: |
-          version="${GITHUB_REF_NAME#cli-v}"
-          if npm view "ohippo@$version" version >/dev/null 2>&1; then
-            echo "ohippo@$version is already on npm"
-          else
-            mkdir -p "$RUNNER_TEMP/pack"
-            (cd apps/kimi-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
-            npm publish "$RUNNER_TEMP"/pack/*.tgz --access public
-          fi
-
       - name: Publish the GitHub release
         run: |
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -163,3 +152,16 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to npm
+        run: |
+          version="${GITHUB_REF_NAME#cli-v}"
+          if npm view "ohippo@$version" version >/dev/null 2>&1; then
+            echo "ohippo@$version is already on npm"
+          else
+            mkdir -p "$RUNNER_TEMP/pack"
+            (cd apps/kimi-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+            npm publish "$RUNNER_TEMP"/pack/*.tgz --access public
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
