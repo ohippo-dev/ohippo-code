@@ -1,4 +1,4 @@
-import { read, say, withUsage } from '@moonshot-ai/testkit/model';
+import { read, say, withUsage } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

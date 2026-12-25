@@ -68,7 +68,7 @@ import {
   withUsage,
   type FakeModel,
   type ModelRequest,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 import { IFileSystemStorageService } from '#/persistence/interface/storage';
 import { InMemoryStorageService } from '#/persistence/backends/memory/inMemoryStorageService';
 import { ISessionTokenCountingService } from '#/features/tokenCounting/session/sessionTokenCounting';

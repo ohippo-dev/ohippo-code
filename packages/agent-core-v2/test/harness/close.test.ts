@@ -2,8 +2,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { deferred } from '@moonshot-ai/testkit/fixtures';
-import { say } from '@moonshot-ai/testkit/model';
+import { deferred } from '@ohippo/testkit/fixtures';
+import { say } from '@ohippo/testkit/model';
 import { expect, it, onTestFinished, vi } from 'vitest';
 
 import { ISessionIndexMirror } from '#/app/sessionIndex/sessionIndex';

@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { createControlledPromise } from '@antfu/utils';
 import type { UserMessage } from '@ohippo/core/llm/message';
-import { nodeShellCommand, until } from '@moonshot-ai/testkit/fixtures';
-import { bash, held, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { nodeShellCommand, until } from '@ohippo/testkit/fixtures';
+import { bash, held, say, type FakeModel } from '@ohippo/testkit/model';
 import { describe, expect, it, vi, type TestContext } from 'vitest';
 
 import type { IAgentScopeHandle } from '#/_base/di/scope';

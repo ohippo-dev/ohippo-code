@@ -1,5 +1,5 @@
-import { zipArchive } from '@moonshot-ai/testkit/fixtures';
-import type { ModelRequest } from '@moonshot-ai/testkit/model';
+import { zipArchive } from '@ohippo/testkit/fixtures';
+import type { ModelRequest } from '@ohippo/testkit/model';
 
 interface PluginArchives {
   pluginArchive(name: string, bytes: Uint8Array): { readonly url: string; readonly sha256: string };

@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
-import { kimiRendererViteConfig } from '@moonshot-ai/vite-preset';
+import { kimiRendererViteConfig } from '@ohippo/vite-preset';
 import { KIMI_CORE_VERSION } from './scripts/kimi-core-version.mjs';
 import { HOST_COMPAT } from './scripts/pr-preview-compat.mjs';
 

@@ -1,4 +1,4 @@
-import { held, say } from '@moonshot-ai/testkit/model';
+import { held, say } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { basename } from 'pathe';
 

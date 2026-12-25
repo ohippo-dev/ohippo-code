@@ -1,4 +1,4 @@
-import type { FakeModel, ModelRequest } from '@moonshot-ai/testkit/model';
+import type { FakeModel, ModelRequest } from '@ohippo/testkit/model';
 import { PNG } from 'pngjs';
 
 export async function checkPastedImage(expected: Uint8Array, history: ModelRequest['view']['messages'] | undefined, model: Pick<FakeModel, 'uploads'>): Promise<void> {

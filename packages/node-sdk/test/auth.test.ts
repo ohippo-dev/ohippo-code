@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { slashPathOf } from '@ohippo/testkit/fixtures';
 
 import { IConfigService, IOAuthService } from '@ohippo/agent-core-v2';
 import {

@@ -1,4 +1,4 @@
-import { read, say, withoutReminders, type ModelRequest } from '@moonshot-ai/testkit/model';
+import { read, say, withoutReminders, type ModelRequest } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

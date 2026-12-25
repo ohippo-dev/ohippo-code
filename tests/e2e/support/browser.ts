@@ -1,5 +1,5 @@
-import { TIMEOUTS } from '@moonshot-ai/testkit/fixtures';
-import { call, type FakeModel, type ModelRequest, type ReplyStep, type Step, type StepFactory } from '@moonshot-ai/testkit/model';
+import { TIMEOUTS } from '@ohippo/testkit/fixtures';
+import { call, type FakeModel, type ModelRequest, type ReplyStep, type Step, type StepFactory } from '@ohippo/testkit/model';
 
 const BROWSER_TOOL = 'mcp__desktop_browser__run';
 

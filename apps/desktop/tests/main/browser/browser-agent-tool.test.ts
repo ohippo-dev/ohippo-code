@@ -21,7 +21,7 @@ import {
 import { startServer } from '@ohippo/kap-server';
 import type { AgentCoreTool } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutor';
 import { failedToolReturn } from '@ohippo/agent-core-v2/agent/toolExecutor/toolPrepared';
-import { removeDirectory, startFakeMcpHttpServer } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory, startFakeMcpHttpServer } from '@ohippo/testkit/fixtures';
 import { historyEntryFromContext } from '@ohippo/agent-core-v2/agent/loop/history';
 import { ISessionEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
 import { CoreLoopEvent } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';

@@ -1,6 +1,6 @@
 import { appendFileSync } from 'node:fs';
 
-import { createFakeModel, say, type FakeModel, type PromptCacheEntry, type ViewMessage } from '@moonshot-ai/testkit/model';
+import { createFakeModel, say, type FakeModel, type PromptCacheEntry, type ViewMessage } from '@ohippo/testkit/model';
 import { expect } from 'vitest';
 
 import type { TestModelEndpoint } from './model-endpoint';

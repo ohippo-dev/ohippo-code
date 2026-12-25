@@ -1,4 +1,4 @@
-import { call, say, type FakeModel, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { call, say, type FakeModel, type ReplyStep } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DisposableStore } from '#/_base/di/lifecycle';

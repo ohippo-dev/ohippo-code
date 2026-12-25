@@ -41,7 +41,7 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "tree-sitter-bash": "0.25.0",
     "web-tree-sitter": "0.25.10"
   }

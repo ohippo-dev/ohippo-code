@@ -17,10 +17,10 @@ import {
   writeKimiConfig,
   type ReleasedCorpus,
   type TestHome,
-} from '@moonshot-ai/testkit/fixtures';
-import { KapProcess, type KapSocket, type KapTurn } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, held, say, type FakeModel } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/fixtures';
+import { KapProcess, type KapSocket, type KapTurn } from '@ohippo/testkit/kap';
+import { bash, fakeModelConfig, held, say, type FakeModel } from '@ohippo/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { untilTurnEndedOnDisk } from './support/released-corpus';

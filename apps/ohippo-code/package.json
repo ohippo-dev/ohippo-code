@@ -83,7 +83,7 @@
     "@ohippo/pi-tui": "workspace:^",
     "@ohippo/remote-control": "workspace:^",
     "@ohippo/session-import": "workspace:^",
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "@ohippo/tree-sitter-bash": "workspace:^",
     "@moonshot-ai/vis-server": "workspace:^",
     "@moonshot-ai/vis-web": "workspace:*",

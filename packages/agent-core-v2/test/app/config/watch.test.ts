@@ -1,7 +1,7 @@
 import { once } from 'node:events';
 import { writeFile } from 'node:fs/promises';
 
-import { homeFixtures, type HomeFixtures } from '@moonshot-ai/testkit/vitest';
+import { homeFixtures, type HomeFixtures } from '@ohippo/testkit/vitest';
 import { FSWatcher } from 'chokidar';
 import { join, normalize } from 'pathe';
 import { expect, test as base, vi } from 'vitest';

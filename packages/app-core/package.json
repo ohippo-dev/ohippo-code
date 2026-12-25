@@ -37,7 +37,7 @@
   "devDependencies": {
     "@ohippo/app-i18n": "workspace:^",
     "@ohippo/kap-server": "workspace:^",
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "shiki": "^4.3.0",
     "typescript": "6.0.2",
     "vitest": "4.1.4",

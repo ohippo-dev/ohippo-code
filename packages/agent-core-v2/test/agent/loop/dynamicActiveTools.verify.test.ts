@@ -1,4 +1,4 @@
-import { call, say, type ModelRequest } from '@moonshot-ai/testkit/model';
+import { call, say, type ModelRequest } from '@ohippo/testkit/model';
 import { expect, test as base } from 'vitest';
 
 import { createUserMessage } from '@ohippo/core/llm/message';

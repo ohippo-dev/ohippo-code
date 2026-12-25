@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
-import { bashPathOf, removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { bashPathOf, removeDirectory, slashPathOf } from '@ohippo/testkit/fixtures';
 import {
   call,
   createFakeModel,
@@ -12,7 +12,7 @@ import {
   say,
   type FakeModel,
   type Lane,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

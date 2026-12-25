@@ -3,8 +3,8 @@ import { afterEach, beforeEach } from 'vitest';
 import { openAIProtocol } from '@ohippo/core/llm/builtin/protocol/openai/index';
 import { createRequester, type InitializedLlmRequester } from '@ohippo/core/llm/requester';
 import { requestMetadataHeaders } from '#/agent/loop/requestMetadata';
-import { createFakeModel, type FakeModel, type FakeModelOptions } from '@moonshot-ai/testkit/model';
-import { describeModel, modelFixtures, verifyModelOnce, type ModelFixtures, type ModelFixtureDefinitions, type Use } from '@moonshot-ai/testkit/vitest';
+import { createFakeModel, type FakeModel, type FakeModelOptions } from '@ohippo/testkit/model';
+import { describeModel, modelFixtures, verifyModelOnce, type ModelFixtures, type ModelFixtureDefinitions, type Use } from '@ohippo/testkit/vitest';
 
 import { openTestAgent, type AgentTestContext, type TestAgentInput } from './agent';
 

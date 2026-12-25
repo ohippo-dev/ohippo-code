@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { IAtomicDocumentStore, ISessionContext, ISessionIndex, ISessionManager } from '@ohippo/agent-core-v2';
-import { createGitWorktree } from '@moonshot-ai/testkit/fixtures';
+import { createGitWorktree } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

@@ -17,7 +17,7 @@ import { IAgentLoopService } from '@ohippo/agent-core-v2/agent/loop/loop';
 import { IAgentLifecycleService } from '@ohippo/agent-core-v2/session/agentLifecycle/agentLifecycle';
 import { IWireService } from '@ohippo/agent-core-v2/wire/wire';
 import { streamLlmRequest } from '@ohippo/core/llm/stream';
-import { deferred, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { deferred, slashPathOf } from '@ohippo/testkit/fixtures';
 import {
   bash,
   call,
@@ -28,7 +28,7 @@ import {
   think,
   type FakeModel,
   type ScriptedStep,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,

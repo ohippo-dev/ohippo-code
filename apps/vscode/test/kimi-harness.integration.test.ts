@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { removeDirectory, slashPathOf } from "@moonshot-ai/testkit/fixtures";
+import { removeDirectory, slashPathOf } from "@ohippo/testkit/fixtures";
 
 import {
   createKimiHarness,
@@ -28,7 +28,7 @@ import {
   startFakeModel,
   type FakeModel,
   type Lane,
-} from "@moonshot-ai/testkit/model";
+} from "@ohippo/testkit/model";
 import { Events, Methods } from "../shared/bridge";
 import {
   MCP_SECRET_MASK,

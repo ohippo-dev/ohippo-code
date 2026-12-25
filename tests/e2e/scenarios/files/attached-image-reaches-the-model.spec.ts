@@ -1,4 +1,4 @@
-import { say, type FakeModel, type ModelRequest } from '@moonshot-ai/testkit/model';
+import { say, type FakeModel, type ModelRequest } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

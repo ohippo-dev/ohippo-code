@@ -44,7 +44,7 @@
     }
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "@types/semver": "^7.7.0"
   },
   "scripts": {

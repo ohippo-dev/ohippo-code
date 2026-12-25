@@ -2,9 +2,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'pathe';
 
-import { deferred, ONE_PIXEL_PNG_BASE64 } from '@moonshot-ai/testkit/fixtures';
-import { batch, call, say, type FakeModel } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { deferred, ONE_PIXEL_PNG_BASE64 } from '@ohippo/testkit/fixtures';
+import { batch, call, say, type FakeModel } from '@ohippo/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { describe, expect, it, vi } from 'vitest';
 
 import { IInstantiationService } from '#/_base/di/instantiation';

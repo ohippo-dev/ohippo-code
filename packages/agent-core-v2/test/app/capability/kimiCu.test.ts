@@ -4,8 +4,8 @@ import path from 'node:path';
 import { Readable, Writable } from 'node:stream';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
-import { nextTimeout } from '@moonshot-ai/testkit/vitest/timers';
+import { deferred } from '@ohippo/testkit/fixtures';
+import { nextTimeout } from '@ohippo/testkit/vitest/timers';
 
 import type { InstallPluginInput, IPluginService } from '#/features/plugin/app/plugin';
 import type { IPluginMarketplaceService } from '#/features/plugin/app/marketplaceService';

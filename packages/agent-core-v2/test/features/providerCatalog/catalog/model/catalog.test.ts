@@ -1,5 +1,5 @@
-import { say, withResponseId, withUsage } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { say, withResponseId, withUsage } from '@ohippo/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';

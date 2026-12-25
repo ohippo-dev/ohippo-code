@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
-import { call, reply, say, type ViewMessage } from '@moonshot-ai/testkit/model';
+import { call, reply, say, type ViewMessage } from '@ohippo/testkit/model';
 import { dirname, join } from 'pathe';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 

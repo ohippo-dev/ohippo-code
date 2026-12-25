@@ -19,7 +19,7 @@ import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/provider
 import { fakeModelCatalog } from './helpers/fakeModelCatalog';
 import { estimateTextTokens as estimateTokens } from '@ohippo/core/llm/context-usage';
 import type { ToolCall } from '@ohippo/core/llm/message';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

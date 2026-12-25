@@ -7,9 +7,9 @@ import {
   TIMEOUTS,
   writeKimiConfig,
   type TestHome,
-} from '@moonshot-ai/testkit/fixtures';
-import { batch, fakeModelConfig, held, say, updateGoal } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/fixtures';
+import { batch, fakeModelConfig, held, say, updateGoal } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, onTestFinished, test as base } from 'vitest';
 
 const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...modelFixtures() });

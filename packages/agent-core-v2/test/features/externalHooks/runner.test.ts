@@ -1,4 +1,4 @@
-import { nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
+import { nodeShellCommand } from '@ohippo/testkit/fixtures';
 import { describe, expect, it, vi } from 'vitest';
 
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';

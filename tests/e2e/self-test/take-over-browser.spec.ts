@@ -1,4 +1,4 @@
-import { held, say } from '@moonshot-ai/testkit/model';
+import { held, say } from '@ohippo/testkit/model';
 
 import { BROWSER_PERMISSION, browse, browserTab, expect, lastBrowserText, openBrowserPage, selfTest } from '../support/scenario';
 

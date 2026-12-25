@@ -13,8 +13,8 @@ import {
   writeKimiConfig,
   type McpServerEntry,
   type TestHome,
-} from '@moonshot-ai/testkit/fixtures';
-import { fakeModelConfig, type FakeModel } from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/fixtures';
+import { fakeModelConfig, type FakeModel } from '@ohippo/testkit/model';
 
 const CWD_TOOL = { name: 'get_cwd', description: 'Returns the server process cwd', reply: { text: { cwd: true } } } as const;
 

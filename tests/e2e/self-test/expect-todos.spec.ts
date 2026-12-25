@@ -1,4 +1,4 @@
-import { held, say, todoList } from '@moonshot-ai/testkit/model';
+import { held, say, todoList } from '@ohippo/testkit/model';
 
 import { expect, observedMismatch, selfTest } from '../support/scenario';
 

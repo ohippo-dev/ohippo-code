@@ -1,6 +1,6 @@
 import { PassThrough } from 'node:stream';
 
-import { createTestHome } from '@moonshot-ai/testkit/fixtures';
+import { createTestHome } from '@ohippo/testkit/fixtures';
 import { expect, test as base } from '@playwright/test';
 
 import { AcpDriver } from '../surfaces/acp';

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import { kimiRendererViteConfig } from '@moonshot-ai/vite-preset';
+import { kimiRendererViteConfig } from '@ohippo/vite-preset';
 
 const root = fileURLToPath(new URL('./src/renderer', import.meta.url));
 const outDir = fileURLToPath(new URL('./desktop-dist', import.meta.url));

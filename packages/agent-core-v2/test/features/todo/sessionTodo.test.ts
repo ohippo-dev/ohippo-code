@@ -1,7 +1,7 @@
 import type { TurnOutcome } from '@ohippo/core/loop/index';
 import type { LoopHookRegistry } from '@ohippo/core/hook/loop/registry';
 import { runStepStarting } from '@ohippo/core/hook/loop/run';
-import { held, say, todoList } from '@moonshot-ai/testkit/model';
+import { held, say, todoList } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';

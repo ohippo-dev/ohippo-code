@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type { KapFrame, KapSocket } from '@moonshot-ai/testkit/kap';
+import type { KapFrame, KapSocket } from '@ohippo/testkit/kap';
 import { test as base, describe, expect } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

@@ -1,6 +1,6 @@
 import { Readable, type Writable } from 'node:stream';
 
-import { bash, say } from '@moonshot-ai/testkit/model';
+import { bash, say } from '@ohippo/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

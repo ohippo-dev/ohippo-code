@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { IConfigService } from '@ohippo/agent-core-v2';
 import { IFeatureManager } from '@ohippo/agent-core-v2/app/feature/featureManager';
 import { defaultFeatures } from '@ohippo/agent-core-v2/app/composition/defaultFeatures';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -11,7 +11,7 @@ import {
   OAuthUnauthorizedError,
   resolveKimiCodeOAuthRef,
 } from '@ohippo/kimi-code-account';
-import { removeDirectory, zipArchive } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory, zipArchive } from '@ohippo/testkit/fixtures';
 import {
   serviceError,
   startKimiServices,
@@ -19,7 +19,7 @@ import {
   type KimiServices,
   type PublishedPluginArchive,
   type ServiceRequest,
-} from '@moonshot-ai/testkit/services';
+} from '@ohippo/testkit/services';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';
 

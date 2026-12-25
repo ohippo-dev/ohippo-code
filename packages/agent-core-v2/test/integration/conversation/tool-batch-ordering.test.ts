@@ -2,8 +2,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { call, reply, say } from '@moonshot-ai/testkit/model';
-import { verifyModelOnce } from '@moonshot-ai/testkit/vitest';
+import { call, reply, say } from '@ohippo/testkit/model';
+import { verifyModelOnce } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { HostEnvironmentService } from '#/os/backends/node-local/hostEnvironmentService';

@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
-import { childProcessTree } from '@moonshot-ai/testkit/fixtures';
+import { childProcessTree } from '@ohippo/testkit/fixtures';
 
 const exec = promisify(execFile);
 

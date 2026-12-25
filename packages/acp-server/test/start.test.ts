@@ -5,7 +5,7 @@ import { PassThrough } from 'node:stream';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 
 import { runAcpServer } from '../src/start';
 

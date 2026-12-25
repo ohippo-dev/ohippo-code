@@ -1,4 +1,4 @@
-import { edit, say, write } from '@moonshot-ai/testkit/model';
+import { edit, say, write } from '@ohippo/testkit/model';
 
 import { expect, observedMismatch, selfTest } from '../support/scenario';
 

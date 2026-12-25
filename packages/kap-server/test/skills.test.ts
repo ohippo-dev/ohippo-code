@@ -23,7 +23,7 @@ import {
   skillEntrySchema,
   type SkillEntryWire,
 } from '../src/protocol/rest-skill';
-import { createGitWorktree, removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { createGitWorktree, removeDirectory, slashPathOf } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

@@ -2,8 +2,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { zipArchive } from '@moonshot-ai/testkit/fixtures';
-import { createKimiServices, serviceError, type KimiServices } from '@moonshot-ai/testkit/services';
+import { zipArchive } from '@ohippo/testkit/fixtures';
+import { createKimiServices, serviceError, type KimiServices } from '@ohippo/testkit/services';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { downloadZip } from '#/features/plugin/app/archive';

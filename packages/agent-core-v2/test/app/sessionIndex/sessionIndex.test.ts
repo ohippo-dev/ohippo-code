@@ -3,7 +3,7 @@ import os from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Emitter } from '#/_base/event';

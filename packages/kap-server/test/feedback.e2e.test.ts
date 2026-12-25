@@ -19,9 +19,9 @@ import {
   resolveKimiCodeOAuthRef,
   resolveKimiTokenStorageName,
 } from '@ohippo/kimi-code-account';
-import { installNetworkGuard } from '@moonshot-ai/testkit/fixtures';
-import { agent, createFakeModel, held, say, type ReplyStep } from '@moonshot-ai/testkit/model';
-import { createKimiServices, startHttpProxy, startKimiServices } from '@moonshot-ai/testkit/services';
+import { installNetworkGuard } from '@ohippo/testkit/fixtures';
+import { agent, createFakeModel, held, say, type ReplyStep } from '@ohippo/testkit/model';
+import { createKimiServices, startHttpProxy, startKimiServices } from '@ohippo/testkit/services';
 import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, expect, it, onTestFinished, type TestContext, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

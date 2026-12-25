@@ -1,4 +1,4 @@
-import { call as scriptedCall, createFakeModel } from '@moonshot-ai/testkit/model';
+import { call as scriptedCall, createFakeModel } from '@ohippo/testkit/model';
 import { describe, expect, it } from 'vitest';
 
 import { openAIProtocol } from '@ohippo/core/llm/builtin/protocol/openai/index';

@@ -2,8 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { REFRESH_ENV, stableJson } from '@moonshot-ai/testkit/fixtures';
-import { agent, read, requestCost, say, type FakeModel, type FakeProviderType, type RequestCost } from '@moonshot-ai/testkit/model';
+import { REFRESH_ENV, stableJson } from '@ohippo/testkit/fixtures';
+import { agent, read, requestCost, say, type FakeModel, type FakeProviderType, type RequestCost } from '@ohippo/testkit/model';
 import { afterAll, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

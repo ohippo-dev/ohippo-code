@@ -5,7 +5,7 @@
     // process. Add DOM libs on top of the base `ES2023` and swap the base
     // `node` types for Vite's client types so the renderer type-checks as a
     // browser bundle. `unplugin-icons/types/vue` types the bare `~icons/*`
-    // component imports (the `@moonshot-ai/vite-preset/icons` ambient only
+    // component imports (the `@ohippo/vite-preset/icons` ambient only
     // covers `~icons/*?raw`). Most strict flags (`strict`,
     // `noUncheckedIndexedAccess`, …) are inherited from tsconfig.base.json.
     "lib": ["ES2023", "DOM", "DOM.Iterable"],

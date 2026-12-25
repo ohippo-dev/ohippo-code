@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { IConfigService } from '@ohippo/agent-core-v2';
-import { createModelCatalog, type ModelCatalog } from '@moonshot-ai/testkit/services';
+import { createModelCatalog, type ModelCatalog } from '@ohippo/testkit/services';
 import { parse as parseToml } from 'smol-toml';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 

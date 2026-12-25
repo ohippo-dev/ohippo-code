@@ -3,9 +3,9 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { bashPathOf, deferred, slashPathOf, solidPng, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import type { KapFrame, KapItem, KapSession, KapSocket, KapTurn, KapTurnsPage } from '@moonshot-ai/testkit/kap';
-import { agent, bash, batch, call, fakeModelConfig, held, httpError, say, streamError, think, todoList, withoutReminders, withUsage } from '@moonshot-ai/testkit/model';
+import { bashPathOf, deferred, slashPathOf, solidPng, type TestHome } from '@ohippo/testkit/fixtures';
+import type { KapFrame, KapItem, KapSession, KapSocket, KapTurn, KapTurnsPage } from '@ohippo/testkit/kap';
+import { agent, bash, batch, call, fakeModelConfig, held, httpError, say, streamError, think, todoList, withoutReminders, withUsage } from '@ohippo/testkit/model';
 import { test as base, describe, expect } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

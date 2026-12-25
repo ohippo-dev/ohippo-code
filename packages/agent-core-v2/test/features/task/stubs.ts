@@ -9,7 +9,7 @@ import {
 import { TaskStarted, TaskTerminated } from '#/features/task/agent/taskOps';
 import { FileStorageService } from '#/persistence/backends/node-fs/fileStorageService';
 import type { WireRecord } from '#/wire/record';
-import { call, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { call, say, type FakeModel } from '@ohippo/testkit/model';
 import type { TestAgentContext } from '../../harness';
 import { IAgentToolExecutorService, type AgentToolContext, type AgentToolHook } from '#/agent/toolExecutor/toolExecutor';
 import { IAgentPermissionGate } from '#/agent/permissionGate/permissionGate';

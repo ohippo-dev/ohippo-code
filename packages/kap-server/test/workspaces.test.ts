@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { bashPathOf, createGitWorktree, removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { bashPathOf, createGitWorktree, removeDirectory, slashPathOf } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import {

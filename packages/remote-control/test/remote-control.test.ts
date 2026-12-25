@@ -16,7 +16,7 @@ import {
   resolveKimiTokenStorageName,
   type TokenInfo,
 } from '@ohippo/kimi-code-account';
-import { startHttpProxy } from '@moonshot-ai/testkit/services';
+import { startHttpProxy } from '@ohippo/testkit/services';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebSocketServer, type RawData, type WebSocket } from 'ws';
 

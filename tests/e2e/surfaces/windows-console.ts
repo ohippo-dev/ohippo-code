@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type { TestHome } from '@moonshot-ai/testkit/fixtures';
+import type { TestHome } from '@ohippo/testkit/fixtures';
 
 import { hostedClipboard } from './clipboard';
 

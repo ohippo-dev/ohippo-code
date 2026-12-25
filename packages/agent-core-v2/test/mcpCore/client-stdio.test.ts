@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
 
-import { readMcpLeftChildren, readMcpStarts } from '@moonshot-ai/testkit/fixtures';
+import { readMcpLeftChildren, readMcpStarts } from '@ohippo/testkit/fixtures';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import type { EnvironmentLease, EnvironmentStatus } from '#/environment/environment';

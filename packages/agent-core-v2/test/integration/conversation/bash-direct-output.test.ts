@@ -2,8 +2,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { call, reply, say } from '@moonshot-ai/testkit/model';
-import { verifyModelOnce } from '@moonshot-ai/testkit/vitest';
+import { call, reply, say } from '@ohippo/testkit/model';
+import { verifyModelOnce } from '@ohippo/testkit/vitest';
 import { expect, test as base, vi } from 'vitest';
 
 import { ISessionEventBus } from '#/app/event/eventBus';

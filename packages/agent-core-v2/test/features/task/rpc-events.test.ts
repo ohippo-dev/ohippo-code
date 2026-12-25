@@ -2,7 +2,7 @@ import { PassThrough, Readable } from 'node:stream';
 import type { Writable } from 'node:stream';
 import { join } from 'pathe';
 
-import { createFakeModel, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { createFakeModel, say, type FakeModel } from '@ohippo/testkit/model';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { IHostProcess } from '#/os/interface/hostProcess';

@@ -14,8 +14,8 @@ import {
   templateOf,
   type CapturedPaths,
   type CorpusManifest,
-} from '@moonshot-ai/testkit/fixtures';
-import { createFakeModel } from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/fixtures';
+import { createFakeModel } from '@ohippo/testkit/model';
 
 import { contextOf } from './support/released-corpus';
 import { describeStep, firstSentForms, RICH_STEPS, writeInteractiveSession, writeRichSession, writerTurns } from './support/released-writer';

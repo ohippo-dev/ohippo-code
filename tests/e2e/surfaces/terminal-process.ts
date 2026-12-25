@@ -10,7 +10,7 @@ import {
   TIMEOUTS,
   until,
   type FetchStub,
-} from '@moonshot-ai/testkit/fixtures';
+} from '@ohippo/testkit/fixtures';
 import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import type { IPty } from 'node-pty';
 

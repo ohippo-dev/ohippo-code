@@ -2,8 +2,8 @@ import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
-import { edit, read, say, write } from '@moonshot-ai/testkit/model';
+import { slashPathOf } from '@ohippo/testkit/fixtures';
+import { edit, read, say, write } from '@ohippo/testkit/model';
 import { Immer } from 'immer';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 

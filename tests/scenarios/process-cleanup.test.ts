@@ -11,10 +11,10 @@ import {
   writeKimiConfig,
   writeMcpConfig,
   type ProcessEntry,
-} from '@moonshot-ai/testkit/fixtures';
-import { KapProcess } from '@moonshot-ai/testkit/kap';
-import { agent, bash, fakeModelConfig } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/fixtures';
+import { KapProcess } from '@ohippo/testkit/kap';
+import { agent, bash, fakeModelConfig } from '@ohippo/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 const test = base.extend<ModelFixtures>(modelFixtures());

@@ -1,7 +1,7 @@
 import type { Message, ToolCall } from '@ohippo/core/llm/message';
 import { skillActivationPart } from '@ohippo/core/llm/origin';
 import { appendContext } from './stubs';
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

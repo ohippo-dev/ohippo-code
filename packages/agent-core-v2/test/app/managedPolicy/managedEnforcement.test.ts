@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'pathe';
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import type { ToolCall } from '@ohippo/core/llm/message';
 import { afterEach, describe, expect, test as base, it } from 'vitest';
 

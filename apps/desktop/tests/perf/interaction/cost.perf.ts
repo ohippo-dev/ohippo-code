@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { agent, read, requestCost, say, type FakeProviderType, type RequestCost } from '@moonshot-ai/testkit/model';
+import { agent, read, requestCost, say, type FakeProviderType, type RequestCost } from '@ohippo/testkit/model';
 import { expect, it } from 'vitest';
 
 import { PerfReport } from '../../../../../tests/scenarios/support/perf-metrics';

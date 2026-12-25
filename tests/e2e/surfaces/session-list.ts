@@ -1,4 +1,4 @@
-import { until, WaitTimeoutError } from '@moonshot-ai/testkit/fixtures';
+import { until, WaitTimeoutError } from '@ohippo/testkit/fixtures';
 
 import type { SessionBadge } from '../support/verbs';
 import { ObservedMismatch } from './observation';

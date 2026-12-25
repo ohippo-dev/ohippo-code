@@ -26,7 +26,7 @@ import {
   type ModelRequest,
   type ReplyStep,
   type StepFactory,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { IDisposable } from '#/_base/di/lifecycle';

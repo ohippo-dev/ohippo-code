@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { edit, held, paced, say, unitsOf } from '@moonshot-ai/testkit/model';
+import { edit, held, paced, say, unitsOf } from '@ohippo/testkit/model';
 import type { Page } from '@playwright/test';
 import { expect, it } from 'vitest';
 

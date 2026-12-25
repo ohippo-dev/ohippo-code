@@ -6,7 +6,7 @@ import {
   type FakeMcpHttpServerOptions,
   type FakeMcpProcessTool,
   type FakeMcpServerOptions,
-} from '@moonshot-ai/testkit/fixtures';
+} from '@ohippo/testkit/fixtures';
 
 import type { ToolDescription as KosongTool } from '#human/message';
 import type { McpOAuthStore } from '#/mcpCore/oauth/store';

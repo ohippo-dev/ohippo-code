@@ -8,7 +8,7 @@ import {
   IWorktreeService,
   type TelemetryAppenderRecord,
 } from '@ohippo/agent-core-v2';
-import { gitOutput, normalize } from '@moonshot-ai/testkit/fixtures';
+import { gitOutput, normalize } from '@ohippo/testkit/fixtures';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

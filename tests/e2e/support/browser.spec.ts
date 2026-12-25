@@ -1,4 +1,4 @@
-import { call, createFakeModel, say, type FakeModel, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { call, createFakeModel, say, type FakeModel, type ReplyStep } from '@ohippo/testkit/model';
 import { expect, test } from '@playwright/test';
 
 import { browse, checkBrowserToolResults } from './browser';

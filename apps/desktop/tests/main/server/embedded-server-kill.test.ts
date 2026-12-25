@@ -3,9 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import { createServerLogger } from '@ohippo/kap-server';
-import { removeDirectory, until, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapClient } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, say, startFakeModel } from '@moonshot-ai/testkit/model';
+import { removeDirectory, until, writeKimiConfig } from '@ohippo/testkit/fixtures';
+import { KapClient } from '@ohippo/testkit/kap';
+import { bash, fakeModelConfig, say, startFakeModel } from '@ohippo/testkit/model';
 
 vi.mock('electron', () => ({
   app: { getVersion: () => '1.2.3' },

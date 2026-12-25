@@ -1,4 +1,4 @@
-import { call, say } from '@moonshot-ai/testkit/model';
+import { call, say } from '@ohippo/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';

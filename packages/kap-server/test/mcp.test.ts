@@ -12,7 +12,7 @@ import {
   type McpServerLocator,
   type McpServerTestTarget,
 } from '@ohippo/agent-core-v2';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

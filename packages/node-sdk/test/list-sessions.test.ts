@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { createGitWorktree, slashPathOf, type GitWorktreeLayout } from '@moonshot-ai/testkit/fixtures';
+import { createGitWorktree, slashPathOf, type GitWorktreeLayout } from '@ohippo/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,4 +1,4 @@
-import { acceptanceProblems } from '@moonshot-ai/testkit/model';
+import { acceptanceProblems } from '@ohippo/testkit/model';
 import { describe } from 'vitest';
 
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';

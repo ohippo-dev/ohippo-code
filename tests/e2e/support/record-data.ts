@@ -1,5 +1,5 @@
-import type { DirectoryChange } from '@moonshot-ai/testkit/fixtures';
-import type { FakeModel, ModelRequest, ScriptedStep } from '@moonshot-ai/testkit/model';
+import type { DirectoryChange } from '@ohippo/testkit/fixtures';
+import type { FakeModel, ModelRequest, ScriptedStep } from '@ohippo/testkit/model';
 import { fileURLToPath } from 'node:url';
 
 import type { DesktopShutdown } from './desktop-shutdown';

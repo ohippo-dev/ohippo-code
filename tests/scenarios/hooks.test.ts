@@ -2,8 +2,8 @@ import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { until } from '@moonshot-ai/testkit/fixtures';
-import { held, say } from '@moonshot-ai/testkit/model';
+import { until } from '@ohippo/testkit/fixtures';
+import { held, say } from '@ohippo/testkit/model';
 import { test as base, describe, expect } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

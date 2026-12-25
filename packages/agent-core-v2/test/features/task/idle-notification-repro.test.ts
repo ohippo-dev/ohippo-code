@@ -2,8 +2,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'pathe';
 
-import { deferred } from '@moonshot-ai/testkit/fixtures';
-import { say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { deferred } from '@ohippo/testkit/fixtures';
+import { say, type FakeModel } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LifecycleScope } from '#/app/scopes';
 import { type IAgentScopeHandle } from '#/_base/di/scope';

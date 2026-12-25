@@ -19,7 +19,7 @@ import {
   PromptSubmitted,
 } from '#/agent/prompt/promptEvents';
 import type { ContentPart } from '@ohippo/core/llm/message';
-import { call, held, reply, say, unitsOf } from '@moonshot-ai/testkit/model';
+import { call, held, reply, say, unitsOf } from '@ohippo/testkit/model';
 
 import {
   appService,

@@ -1,4 +1,4 @@
-import { call, httpError, networkError, say, withResponseId, withUsage, type ViewMessage } from '@moonshot-ai/testkit/model';
+import { call, httpError, networkError, say, withResponseId, withUsage, type ViewMessage } from '@ohippo/testkit/model';
 import type {
   Message,
   StreamedMessagePart,

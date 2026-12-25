@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { Command } from 'commander';
-import { createModelCatalog, serviceError, type ModelCatalog, type ServiceFailure } from '@moonshot-ai/testkit/services';
+import { createModelCatalog, serviceError, type ModelCatalog, type ServiceFailure } from '@ohippo/testkit/services';
 import type { KimiConfig, KimiHarness } from '@ohippo/kimi-code-sdk';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -9,7 +9,7 @@ import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,
 } from '@ohippo/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 
 import {
   handleCatalogAdd,

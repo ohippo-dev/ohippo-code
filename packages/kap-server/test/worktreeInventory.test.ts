@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { IProjectService, ISessionManager, IWorktreeService } from '@ohippo/agent-core-v2';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { gitOutput, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { gitOutput, slashPathOf } from '@ohippo/testkit/fixtures';
 
 import { ErrorCode } from '../src/protocol/error-codes';
 import type { Session } from '../src/protocol/session';

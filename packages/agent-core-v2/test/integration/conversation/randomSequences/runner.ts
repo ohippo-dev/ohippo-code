@@ -3,7 +3,7 @@ import { PassThrough, Readable } from 'node:stream';
 
 import * as fc from 'fast-check';
 import type { ContentPart, ToolDescription } from '@ohippo/core/llm/message';
-import { ONE_PIXEL_PNG_BASE64, startFakeMcpHttpServer, type FakeMcpHttpServer, type FakeMcpTool } from '@moonshot-ai/testkit/fixtures';
+import { ONE_PIXEL_PNG_BASE64, startFakeMcpHttpServer, type FakeMcpHttpServer, type FakeMcpTool } from '@ohippo/testkit/fixtures';
 import {
   createFakeModel,
   httpError,
@@ -19,7 +19,7 @@ import {
   type ModelRequest,
   type RequestFacts,
   type Step,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 
 import { stubSkill } from '../../../features/skill/catalog/stubs';
 import { vi } from 'vitest';

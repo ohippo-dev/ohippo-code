@@ -3,7 +3,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises
 import { tmpdir, userInfo } from 'node:os';
 import { delimiter, join } from 'node:path';
 
-import { bashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { bashPathOf } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { resolveProgramPath } from '#/environment/programPath';

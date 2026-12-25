@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, realpath, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 
-import { shortPathOf } from '@moonshot-ai/testkit/fixtures';
+import { shortPathOf } from '@ohippo/testkit/fixtures';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import {

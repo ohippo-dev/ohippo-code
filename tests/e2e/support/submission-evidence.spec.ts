@@ -1,4 +1,4 @@
-import { solidPng, zipArchive } from '@moonshot-ai/testkit/fixtures';
+import { solidPng, zipArchive } from '@ohippo/testkit/fixtures';
 import { expect, test } from '@playwright/test';
 
 import { feedbackArchive } from './feedback-archive';

@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { fakeMcpServer } from '@moonshot-ai/testkit/fixtures';
-import { agent, bash, call, held, httpError, say, think, withUsage, type FakeModel, type ModelRequest, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { fakeMcpServer } from '@ohippo/testkit/fixtures';
+import { agent, bash, call, held, httpError, say, think, withUsage, type FakeModel, type ModelRequest, type ReplyStep } from '@ohippo/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures, type ScenarioOptions } from './support/scenario';

@@ -1,8 +1,8 @@
 import { glob, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { LONG_SESSION_NOTES, longSessionNotes, runTurns } from '@moonshot-ai/testkit/kap';
-import { say } from '@moonshot-ai/testkit/model';
+import { LONG_SESSION_NOTES, longSessionNotes, runTurns } from '@ohippo/testkit/kap';
+import { say } from '@ohippo/testkit/model';
 import { expect, it } from 'vitest';
 
 import { median } from '../../../../../tests/scenarios/support/perf-stats';

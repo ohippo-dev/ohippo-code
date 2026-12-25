@@ -1,4 +1,4 @@
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { IAgentLoopService, WIRE_PROTOCOL_VERSION } from '#/index';

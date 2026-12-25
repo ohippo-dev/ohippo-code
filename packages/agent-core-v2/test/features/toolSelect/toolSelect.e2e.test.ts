@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type TestContext } from 'vitest';
 import { appendContext } from '../../agent/contextMemory/stubs';
 import { createControlledPromise } from '@antfu/utils';
-import { call, say, type FakeModel, type ModelRequest } from '@moonshot-ai/testkit/model';
+import { call, say, type FakeModel, type ModelRequest } from '@ohippo/testkit/model';
 
 import { IAgentConversationUndoService } from '#/agent/undo/undo';
 import type { ContextMessage } from '#/agent/contextMemory/types';

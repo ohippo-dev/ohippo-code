@@ -2,9 +2,9 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
+import { nodeShellCommand } from '@ohippo/testkit/fixtures';
 import { describe, expect, it, test as base, vi } from 'vitest';
-import { call, finishWith, held, reply, say } from '@moonshot-ai/testkit/model';
+import { call, finishWith, held, reply, say } from '@ohippo/testkit/model';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
 import { Disposable, DisposableStore } from '#/_base/di/lifecycle';

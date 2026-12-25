@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { LONG_SESSION_NOTES, longSessionNotes, longSessionTurn, runTurns } from '@moonshot-ai/testkit/kap';
+import { LONG_SESSION_NOTES, longSessionNotes, longSessionTurn, runTurns } from '@ohippo/testkit/kap';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

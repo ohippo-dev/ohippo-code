@@ -11,7 +11,7 @@ import {
   startRemoteControlRelay,
   type RelayDevice,
   type RemoteControlRelay,
-} from '@moonshot-ai/testkit/services';
+} from '@ohippo/testkit/services';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { RemoteControlDeviceClient } from '../src/device-client';

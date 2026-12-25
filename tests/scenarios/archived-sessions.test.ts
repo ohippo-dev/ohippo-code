@@ -1,4 +1,4 @@
-import type { KapFrame } from '@moonshot-ai/testkit/kap';
+import type { KapFrame } from '@ohippo/testkit/kap';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

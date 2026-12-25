@@ -28,7 +28,7 @@ import { ProjectFsService } from '#/project/projectFs/fsService';
 import { IProjectGitService } from '#/project/projectGit/projectGit';
 import { ProjectGitService } from '#/project/projectGit/projectGitService';
 import { HandshakeError } from '#/remote/client/connection';
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { slashPathOf } from '@ohippo/testkit/fixtures';
 import picomatch from 'picomatch';
 import { create as createTar } from 'tar';
 import { afterEach, describe, expect, it, vi } from 'vitest';

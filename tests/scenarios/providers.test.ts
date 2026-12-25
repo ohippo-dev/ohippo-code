@@ -1,5 +1,5 @@
-import type { KapFrame } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, say, think, withUsage, type FakeProviderType, type ProtocolName } from '@moonshot-ai/testkit/model';
+import type { KapFrame } from '@ohippo/testkit/kap';
+import { bash, fakeModelConfig, say, think, withUsage, type FakeProviderType, type ProtocolName } from '@ohippo/testkit/model';
 import { test as base, describe, expect } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

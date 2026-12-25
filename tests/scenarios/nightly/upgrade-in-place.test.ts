@@ -1,7 +1,7 @@
-import { kimiCliCommand, kimiCliEnv, kimiServiceStubs, RICH_CONTINUE_ANSWER, RICH_CONTINUE_PROMPT, TestProcess } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess, type KapTurn } from '@moonshot-ai/testkit/kap';
-import { say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { kimiCliCommand, kimiCliEnv, kimiServiceStubs, RICH_CONTINUE_ANSWER, RICH_CONTINUE_PROMPT, TestProcess } from '@ohippo/testkit/fixtures';
+import { KapProcess, type KapTurn } from '@ohippo/testkit/kap';
+import { say } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, onTestFinished, test as base } from 'vitest';
 
 import { expectContinuedContext } from '../support/released-checks';

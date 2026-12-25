@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { RequestError } from '@agentclientprotocol/sdk';
 import { isHostFsNotDirectory, isHostFsNotFound } from '@ohippo/agent-core-v2/os/interface/hostFsErrors';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { AcpHostFileSystem } from '../src/acp-fs/acpFsService';

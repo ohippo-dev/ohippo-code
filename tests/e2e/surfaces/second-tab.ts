@@ -1,4 +1,4 @@
-import { TIMEOUTS } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS } from '@ohippo/testkit/fixtures';
 import type { Page } from '@playwright/test';
 
 import type { ApprovalExpectation, ApproveOptions, Frame, SecondClientDriver, ToolExpectation } from '../support/verbs';

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { createKimiHarness, type KimiHarness } from '@ohippo/kimi-code-sdk';
 import { importedSessionDir } from '@ohippo/migration-legacy';
-import { createGitWorktree, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { createGitWorktree, slashPathOf } from '@ohippo/testkit/fixtures';
 import { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

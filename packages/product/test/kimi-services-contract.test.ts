@@ -1,4 +1,4 @@
-import { createKimiServices, serviceError, startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+import { createKimiServices, serviceError, startKimiServices, type KimiServices } from '@ohippo/testkit/services';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 

@@ -1,4 +1,4 @@
-import { TIMEOUTS, WaitTimeoutError } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS, WaitTimeoutError } from '@ohippo/testkit/fixtures';
 import { expect, test } from '@playwright/test';
 
 import type { SessionBadge } from '../support/verbs';

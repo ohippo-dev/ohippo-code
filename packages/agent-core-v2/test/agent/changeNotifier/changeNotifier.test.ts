@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, normalize, basename, dirname } from 'pathe';
 
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Draft } from 'immer';

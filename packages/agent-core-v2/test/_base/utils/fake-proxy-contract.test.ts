@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import { startHttpProxy, type HttpProxy } from '@moonshot-ai/testkit/services';
+import { startHttpProxy, type HttpProxy } from '@ohippo/testkit/services';
 import { fetch as undiciFetch, type Dispatcher } from 'undici';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

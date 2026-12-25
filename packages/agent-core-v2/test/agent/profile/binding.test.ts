@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { resolve as resolveHostPath } from 'node:path';
 import { join, normalize } from 'pathe';
 
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Emitter, Event } from '#/_base/event';

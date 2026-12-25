@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { read, reply, say } from '@moonshot-ai/testkit/model';
+import { read, reply, say } from '@ohippo/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures, type ScenarioOptions } from './support/scenario';

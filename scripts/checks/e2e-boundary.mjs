@@ -14,8 +14,8 @@ const E2E_ROOT = 'tests/e2e/';
 const SOURCE_FILE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const SCENARIO_ROOTS = ['tests/e2e/scenarios/', 'tests/e2e/self-test/'];
 const SCENARIO_SUPPORT = ['tests/e2e/support/scenario', 'tests/e2e/support/scenario.ts'];
-const TESTKIT_MODEL = '@moonshot-ai/testkit/model';
-const TESTKIT_FIXTURES = '@moonshot-ai/testkit/fixtures';
+const TESTKIT_MODEL = '@ohippo/testkit/model';
+const TESTKIT_FIXTURES = '@ohippo/testkit/fixtures';
 const PLAYWRIGHT = '@playwright/test';
 const KIMI_NAME = /KIMI_[A-Z0-9_]+/g;
 const TABLE_RULE = 'exceptions';
@@ -35,7 +35,7 @@ const ALLOWED_EVERYWHERE = new Set([
 const ALLOWED_ONLY_IN = {
   '@agentclientprotocol/sdk': ['tests/e2e/surfaces/acp.ts'],
   '@ohippo/pi-tui/testing': ['tests/e2e/surfaces/tui.ts', 'tests/e2e/surfaces/terminal-process.ts'],
-  '@moonshot-ai/testkit/services': ['tests/e2e/support/scenario.ts'],
+  '@ohippo/testkit/services': ['tests/e2e/support/scenario.ts'],
   '@vscode/ripgrep': ['tests/e2e/support/scenario.ts'],
   'pngjs': ['tests/e2e/support/pasted-image.ts'],
   'fflate': ['tests/e2e/support/diagnostics.ts', 'tests/e2e/support/feedback-archive.ts', 'tests/e2e/probes/diagnostics.spec.ts'],

@@ -13,9 +13,9 @@ import { renderToolResultForModel } from '@ohippo/agent-core-v2/agent/contextMem
 import { IReadTool, ReadInputSchema, type ReadInput } from '@ohippo/agent-core-v2/agent/tools/os/read/read';
 import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
 
-import { bashPathOf, createGitWorktree, deferred, FAKE_MCP_SERVER, fakeMcpServer, removeDirectory, slashPathOf, until } from '@moonshot-ai/testkit/fixtures';
-import type { KapFrame, KapHarness, KapItem } from '@moonshot-ai/testkit/kap';
-import { startKimiServices } from '@moonshot-ai/testkit/services';
+import { bashPathOf, createGitWorktree, deferred, FAKE_MCP_SERVER, fakeMcpServer, removeDirectory, slashPathOf, until } from '@ohippo/testkit/fixtures';
+import type { KapFrame, KapHarness, KapItem } from '@ohippo/testkit/kap';
+import { startKimiServices } from '@ohippo/testkit/services';
 import {
   agent,
   bash,
@@ -30,8 +30,8 @@ import {
   type FakeModel,
   type Lane,
   type RequestFacts,
-} from '@moonshot-ai/testkit/model';
-import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/model';
+import { kapFixtures, type KapFixtures } from '@ohippo/testkit/vitest';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, test as base, vi } from 'vitest';
 
 import {

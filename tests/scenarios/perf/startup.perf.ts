@@ -13,9 +13,9 @@ import {
   writeKimiConfig,
   type NodeCommand,
   type TestHome,
-} from '@moonshot-ai/testkit/fixtures';
-import { KapProcess } from '@moonshot-ai/testkit/kap';
-import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/fixtures';
+import { KapProcess } from '@ohippo/testkit/kap';
+import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@ohippo/testkit/model';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { PerfReport } from '../support/perf-metrics';

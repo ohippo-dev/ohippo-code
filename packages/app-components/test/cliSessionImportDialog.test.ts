@@ -14,7 +14,7 @@ import { initClientApi, resetClientApi, startKimiClient } from '@ohippo/app-clie
 import { cliSessionImportStore, sessionsStore, workspacesStore } from '@ohippo/app-client/stores';
 import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
 import { createKimiI18n } from '@ohippo/app-i18n';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 
 const { selectSession, toastSpy } = vi.hoisted(() => ({
   selectSession: vi.fn(async () => {}),

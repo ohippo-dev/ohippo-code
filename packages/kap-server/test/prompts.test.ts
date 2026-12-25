@@ -50,7 +50,7 @@ import { replaceFile } from '@ohippo/core/utils/fs';
 import { HostFileSystem } from '@ohippo/agent-core-v2/os/backends/node-local/hostFsService';
 import { HostProcessService } from '@ohippo/agent-core-v2/os/backends/node-local/hostProcessService';
 import { FakeEnvironment } from '@ohippo/agent-core-v2/environment/fakeEnvironment';
-import { normalize, removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { normalize, removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

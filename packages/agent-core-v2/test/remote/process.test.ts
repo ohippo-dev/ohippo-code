@@ -7,7 +7,7 @@ import { join } from 'node:path';
 
 import { useFakeTimers } from 'sinon';
 import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { deferred, killProcessTree } from '@moonshot-ai/testkit/fixtures';
+import { deferred, killProcessTree } from '@ohippo/testkit/fixtures';
 
 import { RemoteExecConnection } from '#/remote/client/connection';
 import { RemoteProcessService } from '#/os/backends/remote/remoteProcess';

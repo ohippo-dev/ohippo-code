@@ -1,4 +1,4 @@
-import { acceptanceProblems } from '@moonshot-ai/testkit/model';
+import { acceptanceProblems } from '@ohippo/testkit/model';
 import { describe, expect, it } from 'vitest';
 
 import { anthropicProtocol } from '#/llm/builtin/protocol/anthropic/index';

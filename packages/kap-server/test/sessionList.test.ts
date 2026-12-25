@@ -26,8 +26,8 @@ import {
 import { FakeEnvironment } from '@ohippo/agent-core-v2/environment/fakeEnvironment';
 import { HostFileSystem } from '@ohippo/agent-core-v2/os/backends/node-local/hostFsService';
 import { HostProcessService } from '@ohippo/agent-core-v2/os/backends/node-local/hostProcessService';
-import { removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
-import { holdTimeout } from '@moonshot-ai/testkit/vitest/timers';
+import { removeDirectory, slashPathOf } from '@ohippo/testkit/fixtures';
+import { holdTimeout } from '@ohippo/testkit/vitest/timers';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Session } from '../src/protocol/session';

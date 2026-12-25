@@ -1,4 +1,4 @@
-import { say, streamError } from '@moonshot-ai/testkit/model';
+import { say, streamError } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

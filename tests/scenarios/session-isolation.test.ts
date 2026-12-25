@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { bash, held, say, withoutReminders } from '@moonshot-ai/testkit/model';
+import { bash, held, say, withoutReminders } from '@ohippo/testkit/model';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

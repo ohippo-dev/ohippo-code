@@ -13,7 +13,7 @@ import {
 import { afterAll, afterEach, beforeAll, expect, onTestFinished, vi } from 'vitest';
 import { WebSocket, type RawData } from 'ws';
 
-import { createGitRepositoryTemplate, gitOutput, removeDirectory, type GitRepositoryTemplate } from '@moonshot-ai/testkit/fixtures';
+import { createGitRepositoryTemplate, gitOutput, removeDirectory, type GitRepositoryTemplate } from '@ohippo/testkit/fixtures';
 
 import type { Session } from '../../src/protocol/session';
 import {

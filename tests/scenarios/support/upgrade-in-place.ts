@@ -1,8 +1,8 @@
 import { isAbsolute, join } from 'node:path';
 
-import type { TestHome } from '@moonshot-ai/testkit/fixtures';
-import type { KapProcess } from '@moonshot-ai/testkit/kap';
-import type { FakeModel } from '@moonshot-ai/testkit/model';
+import type { TestHome } from '@ohippo/testkit/fixtures';
+import type { KapProcess } from '@ohippo/testkit/kap';
+import type { FakeModel } from '@ohippo/testkit/model';
 
 import type { ContinuedContext } from './released-checks';
 import { contextOf, untilTurnEndedInWire } from './released-corpus';

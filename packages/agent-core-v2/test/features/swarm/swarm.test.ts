@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import type { LoopEmitted } from '@ohippo/core/loop/index';
 import { registerAppendLogStore } from '../../persistence/appendLog';
 import { appendContext } from '../../agent/contextMemory/stubs';

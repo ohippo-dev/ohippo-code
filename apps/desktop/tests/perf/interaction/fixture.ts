@@ -1,6 +1,6 @@
-import { createTestHome, kimiCliCommand, writeKimiConfig, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess } from '@moonshot-ai/testkit/kap';
-import { createFakeModel, fakeModelConfig, say, type FakeModel, type FakeProviderOptions } from '@moonshot-ai/testkit/model';
+import { createTestHome, kimiCliCommand, writeKimiConfig, type TestHome } from '@ohippo/testkit/fixtures';
+import { KapProcess } from '@ohippo/testkit/kap';
+import { createFakeModel, fakeModelConfig, say, type FakeModel, type FakeProviderOptions } from '@ohippo/testkit/model';
 
 import { offlineStubs } from '../../../../../tests/e2e/surfaces/offline';
 

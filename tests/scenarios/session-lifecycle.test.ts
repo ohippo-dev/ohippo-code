@@ -2,10 +2,10 @@ import { globSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { until, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess, LONG_SESSION_NOTES, longSessionTurn, runTurns } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, say, withoutReminders } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { until, writeKimiConfig } from '@ohippo/testkit/fixtures';
+import { KapProcess, LONG_SESSION_NOTES, longSessionTurn, runTurns } from '@ohippo/testkit/kap';
+import { bash, fakeModelConfig, say, withoutReminders } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

@@ -3,7 +3,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough, Readable } from 'node:stream';
-import { removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory, slashPathOf } from '@ohippo/testkit/fixtures';
 import { Jimp } from 'jimp';
 
 import type { ToolCall } from '#human/message';

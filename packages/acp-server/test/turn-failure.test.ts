@@ -11,15 +11,15 @@ import {
   type PromptWaitMode,
   type PromptWaitOptions,
 } from '@ohippo/agent-core-v2';
-import { deferred, gate, mergeKimiConfig, writeKimiConfig, type KimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { agent, call, fakeModelConfig, finishWith, held, httpError, read, say } from '@moonshot-ai/testkit/model';
+import { deferred, gate, mergeKimiConfig, writeKimiConfig, type KimiConfig } from '@ohippo/testkit/fixtures';
+import { agent, call, fakeModelConfig, finishWith, held, httpError, read, say } from '@ohippo/testkit/model';
 import {
   homeFixtures,
   modelFixtures,
   useNetworkGuard,
   type HomeFixtures,
   type ModelFixtures,
-} from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/vitest';
 import { describe, expect, test as base, vi } from 'vitest';
 
 import { retryingToSessionUpdate } from '../src/events-map';

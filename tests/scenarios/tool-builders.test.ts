@@ -31,7 +31,7 @@ import {
   type TaskStopArgs,
   type WaitForArgs,
   type WriteArgs,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 import { test as base, expect } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

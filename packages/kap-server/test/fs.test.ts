@@ -10,7 +10,7 @@ import { HostFileSystem } from '@ohippo/agent-core-v2/os/backends/node-local/hos
 import { HostProcessService } from '@ohippo/agent-core-v2/os/backends/node-local/hostProcessService';
 import { FakeEnvironment } from '@ohippo/agent-core-v2/environment/fakeEnvironment';
 import type { EnvironmentCapability } from '@ohippo/agent-core-v2/environment/environment';
-import { createGitRepository, createGitWorktree, removeDirectory, shortPathOf, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { createGitRepository, createGitWorktree, removeDirectory, shortPathOf, slashPathOf } from '@ohippo/testkit/fixtures';
 import { ErrorCode } from '../src/protocol/error-codes';
 import { sendMappedError } from '../src/routes/fs';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';

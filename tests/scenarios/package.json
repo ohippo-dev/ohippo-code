@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/scenarios",
+  "name": "@ohippo/scenarios",
   "version": "0.0.0",
   "private": true,
   "description": "Protocol scenario tests: a real kap-server and engine driven over KAP, with the testkit fake model.",
@@ -11,6 +11,6 @@
   },
   "devDependencies": {
     "@ohippo/kap-server": "workspace:^",
-    "@moonshot-ai/testkit": "workspace:^"
+    "@ohippo/testkit": "workspace:^"
   }
 }

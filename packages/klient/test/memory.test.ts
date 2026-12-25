@@ -8,7 +8,7 @@ import {
 } from '@ohippo/agent-core-v2';
 import { TurnPrompt } from '@ohippo/agent-core-v2/agent/loop/turnOps';
 import { ISessionEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 
 import { defineKlientConformance } from './helpers/conformance.js';
 import { createKlient } from '../src/transports/memory/index.js';

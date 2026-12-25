@@ -1,7 +1,7 @@
 import { PassThrough, Readable, type Writable } from 'node:stream';
 
 import { createControlledPromise } from '@antfu/utils';
-import { batch, call, say } from '@moonshot-ai/testkit/model';
+import { batch, call, say } from '@ohippo/testkit/model';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

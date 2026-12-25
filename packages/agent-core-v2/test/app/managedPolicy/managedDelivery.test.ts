@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'pathe';
-import { normalize } from '@moonshot-ai/testkit/fixtures';
-import { say } from '@moonshot-ai/testkit/model';
+import { normalize } from '@ohippo/testkit/fixtures';
+import { say } from '@ohippo/testkit/model';
 import { afterEach, describe, expect, test as base, it, vi } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';

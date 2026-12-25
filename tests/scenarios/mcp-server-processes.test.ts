@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { fakeMcpServer, readMcpStarts } from '@moonshot-ai/testkit/fixtures';
-import { say } from '@moonshot-ai/testkit/model';
+import { fakeMcpServer, readMcpStarts } from '@ohippo/testkit/fixtures';
+import { say } from '@ohippo/testkit/model';
 import { afterAll, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

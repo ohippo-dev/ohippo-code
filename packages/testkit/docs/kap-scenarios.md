@@ -9,8 +9,8 @@
 ```ts
 import { once } from 'node:events';
 
-import { deferred } from '@moonshot-ai/testkit/fixtures';
-import { say } from '@moonshot-ai/testkit/model';
+import { deferred } from '@ohippo/testkit/fixtures';
+import { say } from '@ohippo/testkit/model';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { zipDirectory } from '@moonshot-ai/testkit/fixtures';
+import { zipDirectory } from '@ohippo/testkit/fixtures';
 import { describe, expect, it, vi } from 'vitest';
 
 import { isError2 } from '#/errors';

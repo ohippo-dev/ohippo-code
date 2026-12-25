@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { solidPng } from '@moonshot-ai/testkit/fixtures';
+import { solidPng } from '@ohippo/testkit/fixtures';
 import { PNG } from 'pngjs';
 
 import { seed, type Session } from './fixture';

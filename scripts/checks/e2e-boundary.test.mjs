@@ -60,7 +60,7 @@ await test('moduleReferences reads every way a file can name a module', () => {
   const { references, dynamic, sleeps, parseErrors } = moduleReferences(
     TUI,
     [
-      "import a, { until } from '@moonshot-ai/testkit/fixtures';",
+      "import a, { until } from '@ohippo/testkit/fixtures';",
       "import 'side-effect';",
       "export { x } from './x';",
       "export * from './y';",
@@ -79,7 +79,7 @@ await test('moduleReferences reads every way a file can name a module', () => {
   assert.deepEqual(sleeps, []);
   assert.deepEqual(
     references.map(({ specifier, line }) => `${line}:${specifier}`),
-    ['1:@moonshot-ai/testkit/fixtures', '2:side-effect', '3:./x', '4:./y', '5:@playwright/test', '6:node:fs', '7:@ohippo/kap-server', '8:./lazy', '10:req', '12:tsx'],
+    ['1:@ohippo/testkit/fixtures', '2:side-effect', '3:./x', '4:./y', '5:@playwright/test', '6:node:fs', '7:@ohippo/kap-server', '8:./lazy', '10:req', '12:tsx'],
   );
   assert.deepEqual(dynamic, [
     { call: 'import(', line: 9 },
@@ -90,8 +90,8 @@ await test('moduleReferences reads every way a file can name a module', () => {
 await test('imports: support and driver files may use the testkit, Playwright, the listed builtins and files inside tests/e2e', () => {
   const allowed = [
     "import { expect, test } from '@playwright/test';",
-    "import { until } from '@moonshot-ai/testkit/fixtures';",
-    "import { say } from '@moonshot-ai/testkit/model';",
+    "import { until } from '@ohippo/testkit/fixtures';",
+    "import { say } from '@ohippo/testkit/model';",
     "import { createHash } from 'node:crypto';",
     "import { existsSync } from 'node:fs';",
     "import { readFile } from 'node:fs/promises';",
@@ -113,9 +113,9 @@ await test('imports: anything outside the allowlist is rejected, including produ
     '@ohippo/agent-core-v2',
     '@ohippo/acp-server',
     '@ohippo/app-core',
-    '@moonshot-ai/testkit/kap',
-    '@moonshot-ai/testkit/vitest',
-    '@moonshot-ai/testkit',
+    '@ohippo/testkit/kap',
+    '@ohippo/testkit/vitest',
+    '@ohippo/testkit',
     '@moonshot-ai/a-package-added-next-year',
     'vitest',
     'ws',
@@ -153,20 +153,20 @@ await test('imports: the editor SDK, the virtual terminal, node-pty and child_pr
 });
 
 await test('imports: the fake Kimi services are started only by support/scenario', () => {
-  const services = "import { startKimiServices } from '@moonshot-ai/testkit/services';";
+  const services = "import { startKimiServices } from '@ohippo/testkit/services';";
   assert.deepEqual(importFindings(SUPPORT, services), []);
-  assert.deepEqual(importPatterns(DESKTOP, services), ['@moonshot-ai/testkit/services']);
+  assert.deepEqual(importPatterns(DESKTOP, services), ['@ohippo/testkit/services']);
   assert.match(importFindings(DESKTOP, services)[0].instead, /allowed only in tests\/e2e\/support\/scenario\.ts/);
-  assert.deepEqual(importPatterns(SCENARIO, services), ['@moonshot-ai/testkit/services']);
+  assert.deepEqual(importPatterns(SCENARIO, services), ['@ohippo/testkit/services']);
 });
 
 await test('imports: scenarios and self-tests see only support/scenario and the testkit script steps', () => {
-  const allowed = ["import { edit, read, say } from '@moonshot-ai/testkit/model';", "import { expect, scenario } from '../../support/scenario';"].join('\n');
+  const allowed = ["import { edit, read, say } from '@ohippo/testkit/model';", "import { expect, scenario } from '../../support/scenario';"].join('\n');
   assert.deepEqual(importFindings(SCENARIO, allowed), []);
   assert.deepEqual(importFindings(SELF_TEST, "import { expect, scenario } from '../support/scenario.ts';"), []);
   const rejected = [
     '@playwright/test',
-    '@moonshot-ai/testkit/fixtures',
+    '@ohippo/testkit/fixtures',
     'node:fs',
     '../../support/verbs',
     '../../surfaces/tui',
@@ -312,10 +312,10 @@ await test('no-flake-masking: retries is allowed only as exactly `retries: 0`', 
 
 await test('no-flake-masking: importing sleep from the testkit fixtures is reported, condition waits are not', () => {
   const sleepRule = (file, text) => importFindings(file, text).filter((finding) => finding.rule === 'no-flake-masking');
-  assert.deepEqual(sleepRule(TUI, "import { sleep, until } from '@moonshot-ai/testkit/fixtures';").map(({ pattern, line }) => `${pattern}:${line}`), ['sleep:1']);
-  assert.deepEqual(sleepRule(TUI, "import {\n  until,\n  sleep as pause,\n} from '@moonshot-ai/testkit/fixtures';").map(({ pattern, line }) => `${pattern}:${line}`), ['sleep:3']);
-  assert.deepEqual(sleepRule(TUI, "export { sleep } from '@moonshot-ai/testkit/fixtures';").map(({ pattern }) => pattern), ['sleep']);
-  assert.deepEqual(sleepRule(TUI, "import { TIMEOUTS, until } from '@moonshot-ai/testkit/fixtures';"), []);
+  assert.deepEqual(sleepRule(TUI, "import { sleep, until } from '@ohippo/testkit/fixtures';").map(({ pattern, line }) => `${pattern}:${line}`), ['sleep:1']);
+  assert.deepEqual(sleepRule(TUI, "import {\n  until,\n  sleep as pause,\n} from '@ohippo/testkit/fixtures';").map(({ pattern, line }) => `${pattern}:${line}`), ['sleep:3']);
+  assert.deepEqual(sleepRule(TUI, "export { sleep } from '@ohippo/testkit/fixtures';").map(({ pattern }) => pattern), ['sleep']);
+  assert.deepEqual(sleepRule(TUI, "import { TIMEOUTS, until } from '@ohippo/testkit/fixtures';"), []);
   assert.deepEqual(sleepRule(TUI, "import { sleep } from './local';"), []);
   const allowed = [
     "await until('the approval panel', () => screen.includes('confirm'));",

@@ -1,4 +1,4 @@
-import { read, say, type StepFactory } from '@moonshot-ai/testkit/model';
+import { read, say, type StepFactory } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

@@ -18,8 +18,8 @@ import {
 import { fetchOpenPlatformModels } from '@ohippo/kimi-code-account';
 import type { MigrationPlan } from '@ohippo/migration-legacy';
 import type { Component, Focusable, ProgramStatus } from '@ohippo/pi-tui';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
-import { useKimiServices } from '@moonshot-ai/testkit/vitest';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
+import { useKimiServices } from '@ohippo/testkit/vitest';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { BannerProvider } from '#/tui/banner/banner-provider';

@@ -2,10 +2,10 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { until, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapEnvelopeError, KapProcess, type KapClient } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, held, say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { until, writeKimiConfig } from '@ohippo/testkit/fixtures';
+import { KapEnvelopeError, KapProcess, type KapClient } from '@ohippo/testkit/kap';
+import { bash, fakeModelConfig, held, say } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

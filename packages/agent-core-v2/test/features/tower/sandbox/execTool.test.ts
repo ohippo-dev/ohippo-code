@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
-import { say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { say, type FakeModel } from '@ohippo/testkit/model';
 import { describe, expect, it, vi, type TestContext } from 'vitest';
 
 import { IInstantiationService } from '#/_base/di/instantiation';

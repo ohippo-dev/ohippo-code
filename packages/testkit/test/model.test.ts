@@ -781,7 +781,7 @@ describe('closing and unsendable responses', () => {
     const probe = `
       import { rejects } from 'node:assert/strict';
       import { setImmediate } from 'node:timers/promises';
-      import { createFakeModel, FakeModelClosedError } from '@moonshot-ai/testkit/model';
+      import { createFakeModel, FakeModelClosedError } from '@ohippo/testkit/model';
 
       const model = createFakeModel();
       const waits = new Map();

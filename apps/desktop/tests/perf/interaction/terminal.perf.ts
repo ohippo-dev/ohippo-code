@@ -4,8 +4,8 @@ import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import {
   childProcessTree, kimiCliEnv, NETWORK_GUARD_PRELOAD, networkGuardEnv,
   readNetworkViolations, stopLeftoverProcesses, TIMEOUTS, until,
-} from '@moonshot-ai/testkit/fixtures';
-import { FAKE_PROVIDER_DEFAULTS, held, paced, say } from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/fixtures';
+import { FAKE_PROVIDER_DEFAULTS, held, paced, say } from '@ohippo/testkit/model';
 import { spawn } from 'node-pty-for-tests';
 import { expect, it } from 'vitest';
 

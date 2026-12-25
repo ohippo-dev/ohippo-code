@@ -1,7 +1,7 @@
 import { mkdir, rmdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { TIMEOUTS, until } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS, until } from '@ohippo/testkit/fixtures';
 
 export function hostedClipboard(): boolean {
   return process.env['GITHUB_ACTIONS'] === 'true' && process.env['RUNNER_ENVIRONMENT'] === 'github-hosted';

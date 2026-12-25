@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
+import { kapFixtures, type KapFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { startServer, type RunningServer } from '../src/start';

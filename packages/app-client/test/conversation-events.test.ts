@@ -16,7 +16,7 @@ import type {
   ConversationTurnHeader,
   UserMessageItem,
 } from '@ohippo/app-core/conversation';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

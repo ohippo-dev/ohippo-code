@@ -1,4 +1,4 @@
-import { held, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { held, say, type FakeModel } from '@ohippo/testkit/model';
 
 import { expect, occupyImportedSession, selfTest, selfTestCase, type SecondTerminal } from '../support/scenario';
 

@@ -52,7 +52,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "@types/proper-lockfile": "^4.1.4"
   }
 }

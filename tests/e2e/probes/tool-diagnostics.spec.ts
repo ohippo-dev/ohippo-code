@@ -1,4 +1,4 @@
-import { WaitTimeoutError } from '@moonshot-ai/testkit/fixtures';
+import { WaitTimeoutError } from '@ohippo/testkit/fixtures';
 import { expect, test } from '@playwright/test';
 
 import { withToolDiagnostics } from '../surfaces/renderer';

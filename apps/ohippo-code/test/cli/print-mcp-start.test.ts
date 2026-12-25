@@ -1,6 +1,6 @@
-import { TIMEOUTS, until } from '@moonshot-ai/testkit/fixtures';
-import { held, say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { TIMEOUTS, until } from '@ohippo/testkit/fixtures';
+import { held, say } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { PROJECT_SERVERS, preparePrint, SESSIONS } from '../helpers/print-mcp';

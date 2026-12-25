@@ -15,6 +15,6 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^"
+    "@ohippo/testkit": "workspace:^"
   }
 }

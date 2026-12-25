@@ -12,9 +12,9 @@ import {
   readMcpStarts,
   solidPng,
   startFakeMcpHttpServer,
-} from '@moonshot-ai/testkit/fixtures';
-import { agent as subagent, call, createFakeModel, held, reply, say, thinkSigned, withUsage } from '@moonshot-ai/testkit/model';
-import { verifyModelOnce } from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/fixtures';
+import { agent as subagent, call, createFakeModel, held, reply, say, thinkSigned, withUsage } from '@ohippo/testkit/model';
+import { verifyModelOnce } from '@ohippo/testkit/vitest';
 import { expect, test as base, vi } from 'vitest';
 
 import { IAgentTaskService } from '#/features/task/agent/task';

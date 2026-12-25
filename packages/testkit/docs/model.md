@@ -4,11 +4,11 @@
 
 ## 写第一个 SDK 用例
 
-下面是可直接放进 `packages/testkit/test/` 的完整 Vitest 测试文件。在其他工作区使用时，给测试所在的包声明 `@moonshot-ai/testkit` 的 `workspace:^` 开发依赖，以及用例实际导入的 SDK。
+下面是可直接放进 `packages/testkit/test/` 的完整 Vitest 测试文件。在其他工作区使用时，给测试所在的包声明 `@ohippo/testkit` 的 `workspace:^` 开发依赖，以及用例实际导入的 SDK。
 
 ```ts
-import { say } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { say } from '@ohippo/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import OpenAI from 'openai';
 import { expect, test as base } from 'vitest';
 
@@ -50,7 +50,7 @@ test('reads a reply from the side lane', async ({ model }) => {
 | 工具结果回到模型 | `model.script(bash('echo hi'), say('done'))` | 真实引擎先执行工具，第二次请求携带对应的工具结果，然后回合结束 |
 | 引擎在服务暂时不可用时重试 | `model.script(httpError(503), say('recovered'))` | 主通道记录两次请求，同一回合的最终文本是 `recovered` |
 
-每行是一个独立用例。所用步骤从 `@moonshot-ai/testkit/model` 导入。假模型只负责按顺序回应，工具由引擎执行，是否重试由被测客户端决定。单测需要直接观察第一次 HTTP 失败时，像上例一样关闭 SDK 自带的重试。[工具执行和重试的真实场景](../../../tests/scenarios/conversation.test.ts) · [步骤 API](../README.md#scripts-and-steps)
+每行是一个独立用例。所用步骤从 `@ohippo/testkit/model` 导入。假模型只负责按顺序回应，工具由引擎执行，是否重试由被测客户端决定。单测需要直接观察第一次 HTTP 失败时，像上例一样关闭 SDK 自带的重试。[工具执行和重试的真实场景](../../../tests/scenarios/conversation.test.ts) · [步骤 API](../README.md#scripts-and-steps)
 
 ## 给并发请求分配脚本
 
@@ -95,8 +95,8 @@ test('reads a reply from the side lane', async ({ model }) => {
 服务端只能复用请求开头那段与之前请求完全相同的内容。假模型按服务端缓存的顺序把每个请求切成段（模型、思考参数与结构化输出的 schema，system，tools，messages），记在 `model.promptCache()` 里：每个请求复用了多少估算 token、复用自哪个请求、主通道和压缩请求比上一个主请求在哪一段变了。这项检查默认开启，没有声明过的断点会让 `verify()` 失败，`checkPromptCache: false` 可以关掉。创建模型时传 `reportCachedTokens: true`，没写 usage 的步骤会把复用的 token 作为缓存读数报给客户端。
 
 ```ts
-import { say } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { say } from '@ohippo/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import OpenAI from 'openai';
 import { expect, test as base } from 'vitest';
 

@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { createFakeModel, say } from '@moonshot-ai/testkit/model';
+import { createFakeModel, say } from '@ohippo/testkit/model';
 import { expect, test, vi, type TestContext } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

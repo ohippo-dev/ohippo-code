@@ -1,4 +1,4 @@
-import { held, say, type ModelRequest } from '@moonshot-ai/testkit/model';
+import { held, say, type ModelRequest } from '@ohippo/testkit/model';
 
 import { expect, selfTest } from '../support/scenario';
 

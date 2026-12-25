@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { Readable, type Writable } from 'node:stream';
 
-import { call, reply, say, withUsage, write } from '@moonshot-ai/testkit/model';
-import { verifyModelOnce, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { call, reply, say, withUsage, write } from '@ohippo/testkit/model';
+import { verifyModelOnce, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { afterEach, describe, expect, test as base, vi } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

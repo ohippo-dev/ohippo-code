@@ -1,4 +1,4 @@
-import { call, reply, say, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { call, reply, say, type ReplyStep } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

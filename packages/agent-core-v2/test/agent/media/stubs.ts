@@ -1,4 +1,4 @@
-import { mp4Header } from '@moonshot-ai/testkit/fixtures';
+import { mp4Header } from '@ohippo/testkit/fixtures';
 
 import { MAX_IMAGE_EDGE_PX, READ_IMAGE_BYTE_BUDGET } from '#/agent/media/image-compress';
 import type { IImageLimitsService } from '#/agent/media/imageLimits';

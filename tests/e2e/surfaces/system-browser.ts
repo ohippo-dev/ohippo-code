@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { delimiter, join } from 'node:path';
 
-import { FAKE_MCP_OAUTH_APPROVE, powerShellBrowserStandIn, systemBrowserEnv } from '@moonshot-ai/testkit/fixtures';
+import { FAKE_MCP_OAUTH_APPROVE, powerShellBrowserStandIn, systemBrowserEnv } from '@ohippo/testkit/fixtures';
 
 import { pathKeyOf } from './environment';
 

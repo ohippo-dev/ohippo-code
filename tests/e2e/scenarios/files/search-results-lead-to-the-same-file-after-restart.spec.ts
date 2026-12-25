@@ -1,4 +1,4 @@
-import { edit, glob, grep, read, say } from '@moonshot-ai/testkit/model';
+import { edit, glob, grep, read, say } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

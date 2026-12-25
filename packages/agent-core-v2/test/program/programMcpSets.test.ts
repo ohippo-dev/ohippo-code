@@ -31,7 +31,7 @@ import type { ProjectTrustChange } from '#/project/projectTrust/projectTrust';
 import { stubLog } from '../_base/log/stubs';
 import { stubAgentIdentity } from '../app/agentIdentity/stubs';
 import { bareRepository, forgedPointer, linkedWorktree, mainCheckout } from '../app/git/checkoutLayouts';
-import { fakeMcpServerName } from '@moonshot-ai/testkit/fixtures';
+import { fakeMcpServerName } from '@ohippo/testkit/fixtures';
 
 import { createMemoryMcpOAuthStore, cwdStdioServer, hostPathClass, startEchoHttpMcpServer } from '../mcpCore/stubs';
 

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createTestLoop as createLoop } from './core/factory';
 import { createUserMessage, extractText, type ToolMessage } from '@ohippo/core/llm/message';
 import type { LoopEmitted } from '@ohippo/core/loop/index';
-import { batch, call, held, say, type Step } from '@moonshot-ai/testkit/model';
+import { batch, call, held, say, type Step } from '@ohippo/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../harness';
 import { textToolContent } from '@ohippo/core/tool/tool-executor';
 import type { ToolReturn } from '@ohippo/core/tool/types';

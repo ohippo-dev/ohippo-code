@@ -1,4 +1,4 @@
-import { held, say } from '@moonshot-ai/testkit/model';
+import { held, say } from '@ohippo/testkit/model';
 
 import type { ScenarioContext, SecondTerminal } from './scenario';
 

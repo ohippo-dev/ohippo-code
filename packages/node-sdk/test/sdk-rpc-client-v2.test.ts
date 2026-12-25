@@ -9,9 +9,9 @@ import {
   resolveKimiCodeOAuthRef,
   resolveKimiTokenStorageName,
 } from '@ohippo/kimi-code-account';
-import { createGitRepository, createGitWorktree, fakeMcpServer, normalize, removeDirectory, slashPathOf, type GitWorktreeLayout } from '@moonshot-ai/testkit/fixtures';
-import { createFakeModel, say } from '@moonshot-ai/testkit/model';
-import { createKimiServices, createModelCatalog, startModelCatalog } from '@moonshot-ai/testkit/services';
+import { createGitRepository, createGitWorktree, fakeMcpServer, normalize, removeDirectory, slashPathOf, type GitWorktreeLayout } from '@ohippo/testkit/fixtures';
+import { createFakeModel, say } from '@ohippo/testkit/model';
+import { createKimiServices, createModelCatalog, startModelCatalog } from '@ohippo/testkit/services';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

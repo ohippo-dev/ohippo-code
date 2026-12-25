@@ -121,7 +121,7 @@ jobs:
         run: |
           node -p "'PLAYWRIGHT_BROWSERS_PATH='+require('node:path').join(process.env.RUNNER_TEMP,'browsers')" >> "$GITHUB_ENV"
       - if: matrix.browser
-        run: pnpm --filter @moonshot-ai/e2e exec playwright install chromium --only-shell
+        run: pnpm --filter @ohippo/e2e exec playwright install chromium --only-shell
       - if: matrix.desktop
         run: |
           bash scripts/test-infra/install-desktop-deps.sh

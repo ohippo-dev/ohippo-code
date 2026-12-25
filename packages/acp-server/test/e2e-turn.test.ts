@@ -18,8 +18,8 @@ import {
   say,
   write,
   type FakeModel,
-} from '@moonshot-ai/testkit/model';
-import { removeDirectory, slashPathOf, writeKimiConfig, type KimiConfig } from '@moonshot-ai/testkit/fixtures';
+} from '@ohippo/testkit/model';
+import { removeDirectory, slashPathOf, writeKimiConfig, type KimiConfig } from '@ohippo/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AcpInteractionBridge } from '../src/interaction-bridge';

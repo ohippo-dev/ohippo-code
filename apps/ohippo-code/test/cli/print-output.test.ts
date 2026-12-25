@@ -10,9 +10,9 @@ import {
   type ProcessExit,
   writeKimiConfig,
   type TestHome,
-} from '@moonshot-ai/testkit/fixtures';
-import { bash, batch, fakeModelConfig, httpError, say, think } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@ohippo/testkit/fixtures';
+import { bash, batch, fakeModelConfig, httpError, say, think } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 import { expect, onTestFinished, test as base } from 'vitest';
 
 const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...modelFixtures() });

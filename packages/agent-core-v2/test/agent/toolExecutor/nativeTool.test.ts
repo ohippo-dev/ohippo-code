@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ToolCall } from '@ohippo/core/llm/message';
-import { call as modelCall, reply, say } from '@moonshot-ai/testkit/model';
+import { call as modelCall, reply, say } from '@ohippo/testkit/model';
 import type { IAgentToolExecutorService, NativeAgentTool } from '#/agent/toolExecutor/toolExecutor';
 import { IAgentToolExecutorService as ToolExecutorToken } from '#/agent/toolExecutor/toolExecutor';
 import {

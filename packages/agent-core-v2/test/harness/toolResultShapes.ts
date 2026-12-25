@@ -1,5 +1,5 @@
 import type { ContentPart } from '@ohippo/core/llm/message';
-import { ONE_PIXEL_PNG_BASE64 } from '@moonshot-ai/testkit/fixtures';
+import { ONE_PIXEL_PNG_BASE64 } from '@ohippo/testkit/fixtures';
 
 import type { AgentCoreTool } from '#/agent/toolExecutor/toolExecutor';
 import type { AgentToolResultData } from '#/agent/toolExecutor/toolResult';

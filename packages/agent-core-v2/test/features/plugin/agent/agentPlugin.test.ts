@@ -1,4 +1,4 @@
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import type { LoopHookRegistry } from '@ohippo/core/hook/loop/registry';
 import { runStepStarting } from '@ohippo/core/hook/loop/run';
 import { afterEach, describe, expect, it } from 'vitest';

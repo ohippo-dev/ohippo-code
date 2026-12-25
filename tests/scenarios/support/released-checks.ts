@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import { RICH_CONTINUE_PROMPT, RICH_FINAL_ANSWER } from '@moonshot-ai/testkit/fixtures';
-import type { FakeModel } from '@moonshot-ai/testkit/model';
+import { RICH_CONTINUE_PROMPT, RICH_FINAL_ANSWER } from '@ohippo/testkit/fixtures';
+import type { FakeModel } from '@ohippo/testkit/model';
 import { expect } from 'vitest';
 
 import { contextOf, type ContextMessage } from './released-corpus';

@@ -1,5 +1,5 @@
 import type { ModelCapability } from '@ohippo/core/llm/request';
-import { call, reply, say } from '@moonshot-ai/testkit/model';
+import { call, reply, say } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

@@ -1,9 +1,9 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { createGitRepository, runGit } from '@moonshot-ai/testkit/fixtures';
-import type { KapSocket } from '@moonshot-ai/testkit/kap';
-import { read, say } from '@moonshot-ai/testkit/model';
+import { createGitRepository, runGit } from '@ohippo/testkit/fixtures';
+import type { KapSocket } from '@ohippo/testkit/kap';
+import { read, say } from '@ohippo/testkit/model';
 import type { Page } from '@playwright/test';
 import { expect, it } from 'vitest';
 

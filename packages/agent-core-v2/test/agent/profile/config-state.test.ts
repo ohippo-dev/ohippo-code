@@ -1,6 +1,6 @@
 import { contentsOf } from '@ohippo/core/llm/requester';
 import type { Loop } from '@ohippo/core/loop/index';
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IConfigService } from '#/app/config/config';

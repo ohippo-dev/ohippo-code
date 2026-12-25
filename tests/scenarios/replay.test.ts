@@ -2,9 +2,9 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { expectGolden } from '@moonshot-ai/testkit/fixtures';
-import { KapRecorder, type KapTurnsPage } from '@moonshot-ai/testkit/kap';
-import { edit, held, say, withUsage } from '@moonshot-ai/testkit/model';
+import { expectGolden } from '@ohippo/testkit/fixtures';
+import { KapRecorder, type KapTurnsPage } from '@ohippo/testkit/kap';
+import { edit, held, say, withUsage } from '@ohippo/testkit/model';
 import { expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

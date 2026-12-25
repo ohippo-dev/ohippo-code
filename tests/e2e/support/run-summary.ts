@@ -261,7 +261,7 @@ function viewingHints(name: string, surface: Surface | undefined, shard: Shard |
     `看画面：下载本次运行的 artifact \`${report}\`，解压后双击 \`index.html\`，点进场景。${surface === undefined ? '每一步之后的画面在用例的附件里' : FRAME_PLACES[surface]}，按步骤编号排列。`,
   ];
   if (surface !== undefined && HAS_TRACE[surface]) {
-    hints.push(`失败的用例另有 Playwright trace：在仓库里运行 \`pnpm --filter @moonshot-ai/e2e exec playwright show-report <解压的目录>\` 打开报告，点用例里的「View Trace」；双击打开的 \`index.html\` 看不了 trace。`);
+    hints.push(`失败的用例另有 Playwright trace：在仓库里运行 \`pnpm --filter @ohippo/e2e exec playwright show-report <解压的目录>\` 打开报告，点用例里的「View Trace」；双击打开的 \`index.html\` 看不了 trace。`);
   }
   return hints;
 }

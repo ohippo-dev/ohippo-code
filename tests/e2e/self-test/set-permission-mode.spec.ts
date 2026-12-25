@@ -1,4 +1,4 @@
-import { bash, edit, say } from '@moonshot-ai/testkit/model';
+import { bash, edit, say } from '@ohippo/testkit/model';
 
 import { expect, selfTest } from '../support/scenario';
 

@@ -1,6 +1,6 @@
 import { createRenderer, defineComponent, h, nextTick, ref, ssrContextKey } from 'vue';
 import { afterEach, expect, it, vi } from 'vitest';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 import { copyTextToClipboard } from '@ohippo/app-core/lib';
 import ChatHeader from '../../src/renderer/components/chat/ChatHeader.vue';
 import type { BrowserOverlayMenuRegistration } from '../../src/renderer/lib/browserOverlayMenu';

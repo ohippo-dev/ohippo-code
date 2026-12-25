@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
 
 import { usingClipboard } from './clipboard';
-import { TIMEOUTS, until, WaitTimeoutError } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS, until, WaitTimeoutError } from '@ohippo/testkit/fixtures';
 import type { Locator, Page } from '@playwright/test';
 
 import {

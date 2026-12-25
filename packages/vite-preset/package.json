@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/vite-preset",
+  "name": "@ohippo/vite-preset",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "vite": "^6.4.6"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "@vitejs/plugin-vue": "^5.2.4",
     "typescript": "6.0.2",
     "unplugin-icons": "^23.0.0",

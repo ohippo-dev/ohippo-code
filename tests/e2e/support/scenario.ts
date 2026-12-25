@@ -46,9 +46,9 @@ import {
   runGit,
   type TestHome,
   until,
-} from '@moonshot-ai/testkit/fixtures';
-import { fakeModelConfig, historyFeatures, startFakeModel, type FakeModel, type FakeProviderOptions } from '@moonshot-ai/testkit/model';
-import { startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+} from '@ohippo/testkit/fixtures';
+import { fakeModelConfig, historyFeatures, startFakeModel, type FakeModel, type FakeProviderOptions } from '@ohippo/testkit/model';
+import { startKimiServices, type KimiServices } from '@ohippo/testkit/services';
 import { expect, test as base, type TestInfo } from '@playwright/test';
 
 import { startAcp } from '../surfaces/acp';
@@ -115,7 +115,7 @@ export { occupyImportedSession } from './imported-session';
 export { expect };
 export type { SecondTerminal };
 
-export { solidPng } from '@moonshot-ai/testkit/fixtures';
+export { solidPng } from '@ohippo/testkit/fixtures';
 export { offersPluginSkill, publishPlugin, type MarketplacePlugin } from './plugins';
 export { BROWSER_PERMISSION, browse, browserTab, browserElement, browserDialog, lastBrowserText, openBrowserPage, showsBrowserPage, uploadBrowserFile } from './browser';
 

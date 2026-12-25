@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Event, Session } from "@ohippo/kimi-code-sdk";
-import { checkReportedFailures } from "@moonshot-ai/testkit/vitest/failures";
+import { checkReportedFailures } from "@ohippo/testkit/vitest/failures";
 import type * as vscode from "vscode";
 import { Methods } from "../shared/bridge";
 import { BridgeHandler } from "../src/bridge-handler";

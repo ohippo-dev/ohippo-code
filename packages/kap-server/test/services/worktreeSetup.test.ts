@@ -11,7 +11,7 @@ import {
   startHangingGitRemote,
   type GitRepositoryTemplate,
   type HangingGitRemote,
-} from '@moonshot-ai/testkit/fixtures';
+} from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { isDirty, listLocalBranches, resolveRemoteRef } from '../../src/services/worktrees/gitRefs';

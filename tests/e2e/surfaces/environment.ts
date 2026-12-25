@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
 
-import { kimiCliEnv, UNIT_TEST_SWITCHES, type TestHome } from '@moonshot-ai/testkit/fixtures';
+import { kimiCliEnv, UNIT_TEST_SWITCHES, type TestHome } from '@ohippo/testkit/fixtures';
 
 import type { KimiAccount } from '../support/verbs';
 

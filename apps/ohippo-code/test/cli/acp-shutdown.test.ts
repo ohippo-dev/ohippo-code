@@ -13,7 +13,7 @@ import {
   until,
   writeKimiConfig,
   type TestHome,
-} from '@moonshot-ai/testkit/fixtures';
+} from '@ohippo/testkit/fixtures';
 import { describe, expect, it } from 'vitest';
 
 function isAlive(pid: number): boolean {

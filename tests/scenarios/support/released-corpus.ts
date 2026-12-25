@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
-import { installedCorpusPath, installedCorpusText, until, type ReleasedCorpus, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import type { ViewMessage } from '@moonshot-ai/testkit/model';
+import { installedCorpusPath, installedCorpusText, until, type ReleasedCorpus, type TestHome } from '@ohippo/testkit/fixtures';
+import type { ViewMessage } from '@ohippo/testkit/model';
 
 export interface ContextMessage {
   readonly role: ViewMessage['role'];

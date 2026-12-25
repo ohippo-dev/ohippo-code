@@ -24,9 +24,9 @@ import {
   type GoalSnapshot,
   type Session,
 } from '@ohippo/kimi-code-sdk';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
-import { call, held, say, startFakeModel } from '@moonshot-ai/testkit/model';
-import { checkReportedFailures, useKimiServices } from '@moonshot-ai/testkit/vitest';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
+import { call, held, say, startFakeModel } from '@ohippo/testkit/model';
+import { checkReportedFailures, useKimiServices } from '@ohippo/testkit/vitest';
 import chalk from 'chalk';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 

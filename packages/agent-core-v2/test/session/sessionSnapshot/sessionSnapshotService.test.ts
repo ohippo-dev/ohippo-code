@@ -1,6 +1,6 @@
 import { IProjectService } from '#/app/project/project';
 import { ITelemetryService, noopTelemetryService } from '#/app/telemetry/telemetry';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';

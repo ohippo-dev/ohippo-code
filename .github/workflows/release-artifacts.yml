@@ -107,12 +107,12 @@ jobs:
           retention-days: 7
       - name: Install the browser the Web scenarios run in
         if: ${{ !cancelled() && env.TESTKIT_CLI_ENTRY != '' }}
-        run: pnpm --filter @moonshot-ai/e2e exec playwright install chromium
+        run: pnpm --filter @ohippo/e2e exec playwright install chromium
       - name: Run a set of scenarios on the installed CLI over the TUI, ACP and the Web interface
         id: scenarios
         if: ${{ !cancelled() && env.TESTKIT_CLI_ENTRY != '' }}
         run: >-
-          pnpm --filter @moonshot-ai/e2e exec playwright test
+          pnpm --filter @ohippo/e2e exec playwright test
           scenarios/conversation/chinese-prompt-and-reply.spec.ts
           scenarios/conversation/tools-work-after-two-restarts.spec.ts
           scenarios/shell/run-command.spec.ts

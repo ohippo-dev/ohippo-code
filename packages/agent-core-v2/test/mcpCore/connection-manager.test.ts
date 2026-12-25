@@ -60,7 +60,7 @@ function createManager(options: McpConnectionManagerOptions = {}): McpConnection
   });
 }
 
-import { deferred, startFakeMcpHttpServer } from '@moonshot-ai/testkit/fixtures';
+import { deferred, startFakeMcpHttpServer } from '@ohippo/testkit/fixtures';
 
 import {
   crashAfterConnectServer,

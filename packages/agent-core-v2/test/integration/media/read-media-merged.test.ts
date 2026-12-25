@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { call, say } from '@moonshot-ai/testkit/model';
+import { call, say } from '@ohippo/testkit/model';
 import { expect, test as base } from 'vitest';
 
 import { Emitter } from '#/_base/event';

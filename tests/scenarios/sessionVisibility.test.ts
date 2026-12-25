@@ -3,10 +3,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { startServer, type RunningServer } from '@ohippo/kap-server';
-import { slashPathOf, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapClient, type KapSocket } from '@moonshot-ai/testkit/kap';
-import { fakeModelConfig, say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures } from '@moonshot-ai/testkit/vitest';
+import { slashPathOf, writeKimiConfig } from '@ohippo/testkit/fixtures';
+import { KapClient, type KapSocket } from '@ohippo/testkit/kap';
+import { fakeModelConfig, say } from '@ohippo/testkit/model';
+import { homeFixtures, modelFixtures } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 const test = base.extend({ ...modelFixtures(), ...homeFixtures() });

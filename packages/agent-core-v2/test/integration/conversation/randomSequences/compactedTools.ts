@@ -1,4 +1,4 @@
-import type { ModelRequest } from '@moonshot-ai/testkit/model';
+import type { ModelRequest } from '@ohippo/testkit/model';
 
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { COMPACTION_TOOL_RESULT_STUB, planCompactionCut } from '#/features/compaction/fullCompactionService';

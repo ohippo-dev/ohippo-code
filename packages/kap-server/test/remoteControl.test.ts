@@ -23,8 +23,8 @@ import {
   serviceError,
   startRemoteControlRelay,
   type RelayDevice,
-} from '@moonshot-ai/testkit/services';
-import { holdTimeout } from '@moonshot-ai/testkit/vitest/timers';
+} from '@ohippo/testkit/services';
+import { holdTimeout } from '@ohippo/testkit/vitest/timers';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

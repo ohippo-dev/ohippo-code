@@ -1,5 +1,5 @@
 import { createControlledPromise } from '@antfu/utils';
-import { batch, call, finishWith, held, httpError, reply, say, streamError, think, withUsage, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { batch, call, finishWith, held, httpError, reply, say, streamError, think, withUsage, type ReplyStep } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 
 import { abortError } from '#/_base/utils/abort';

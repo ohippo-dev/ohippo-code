@@ -8,8 +8,8 @@ import {
   installCorpus,
   installedCorpusPath,
   releasedCorpus,
-} from '@moonshot-ai/testkit/fixtures';
-import { call, say } from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/fixtures';
+import { call, say } from '@ohippo/testkit/model';
 import { describe, expect, it } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

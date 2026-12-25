@@ -17,7 +17,7 @@ import {
   TelemetryService,
 } from '@ohippo/agent-core-v2';
 import { readKimiDeviceId } from '@ohippo/kimi-code-account';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { initializeServerTelemetry, shutdownServerTelemetry } from '../src/services/telemetry';

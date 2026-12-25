@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { call, say } from '@moonshot-ai/testkit/model';
+import { call, say } from '@ohippo/testkit/model';
 import { describe, expect, it as base } from 'vitest';
 
 import type { ContextMessage } from '#/agent/contextMemory/types';

@@ -1,4 +1,4 @@
-import type { FakeModel, RequestView, ViewMessage } from '@moonshot-ai/testkit/model';
+import type { FakeModel, RequestView, ViewMessage } from '@ohippo/testkit/model';
 import { expect } from 'vitest';
 
 import { WIRE_PROTOCOL_VERSION } from '#/wire/migration/migration';

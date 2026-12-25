@@ -1,5 +1,5 @@
-import { kimiCliEnv, TestProcess, TIMEOUTS, until } from '@moonshot-ai/testkit/fixtures';
-import { agent, batch, held, say } from '@moonshot-ai/testkit/model';
+import { kimiCliEnv, TestProcess, TIMEOUTS, until } from '@ohippo/testkit/fixtures';
+import { agent, batch, held, say } from '@ohippo/testkit/model';
 import { expect, it } from 'vitest';
 
 import { offlineStubs } from '../../../../../tests/e2e/surfaces/offline';

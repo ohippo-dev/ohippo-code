@@ -1,4 +1,4 @@
-import { TIMEOUTS, until, WaitTimeoutError } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS, until, WaitTimeoutError } from '@ohippo/testkit/fixtures';
 
 export class ObservedMismatch extends Error {
   override readonly name = 'ObservedMismatch';

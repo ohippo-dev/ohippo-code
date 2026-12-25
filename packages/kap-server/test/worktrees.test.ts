@@ -18,7 +18,7 @@ import {
   patchSessionMetadata,
 } from '@ohippo/agent-core-v2';
 import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { gitOutput, slashPathOf, startHangingGitRemote, type HangingGitRemote } from '@moonshot-ai/testkit/fixtures';
+import { gitOutput, slashPathOf, startHangingGitRemote, type HangingGitRemote } from '@ohippo/testkit/fixtures';
 import { REMOTE_CONTROL_ACCESS_HEADER } from '@ohippo/remote-control';
 
 import { ErrorCode } from '../src/protocol/error-codes';

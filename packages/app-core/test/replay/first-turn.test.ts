@@ -1,4 +1,4 @@
-import { repoPath } from '@moonshot-ai/testkit/fixtures';
+import { repoPath } from '@ohippo/testkit/fixtures';
 import {
   dropFrames,
   duplicateFrames,
@@ -8,7 +8,7 @@ import {
   replayKapRecording,
   type KapRecording,
   type KapRecordingReducer,
-} from '@moonshot-ai/testkit/kap';
+} from '@ohippo/testkit/kap';
 import { expect, it } from 'vitest';
 
 import {

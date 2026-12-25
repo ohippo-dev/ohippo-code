@@ -1,4 +1,4 @@
-import type { PromptCacheEntry } from '@moonshot-ai/testkit/model';
+import type { PromptCacheEntry } from '@ohippo/testkit/model';
 
 export const REBUILD_COVERAGE = 'prompt-cache-rebuilds';
 

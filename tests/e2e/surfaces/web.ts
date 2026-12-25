@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-import { FAKE_MCP_OAUTH_APPROVE, kimiCliCommand, repoPath, TIMEOUTS, until, type TestHome } from '@moonshot-ai/testkit/fixtures';
+import { FAKE_MCP_OAUTH_APPROVE, kimiCliCommand, repoPath, TIMEOUTS, until, type TestHome } from '@ohippo/testkit/fixtures';
 import { chromium, test, type BrowserContext, type Page } from '@playwright/test';
 
 import type { Diagnostics } from '../support/diagnostics';

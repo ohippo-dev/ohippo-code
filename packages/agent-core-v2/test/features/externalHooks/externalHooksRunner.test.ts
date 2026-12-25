@@ -2,7 +2,7 @@ import { realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 import type { ContentPart } from '@ohippo/core/llm/message';
-import { nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
+import { nodeShellCommand } from '@ohippo/testkit/fixtures';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ILogService } from '#/_base/log/log';

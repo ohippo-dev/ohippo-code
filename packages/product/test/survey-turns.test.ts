@@ -2,7 +2,7 @@ import { TurnPrompt } from '@ohippo/agent-core-v2/agent/loop/turnOps';
 import type { WireRecord } from '@ohippo/agent-core-v2/wire/record';
 import { flattenChain } from '@ohippo/agent-core-v2/wire/tree/index';
 import { sliceMainRecordsAtTurn } from '@ohippo/agent-core-v2/wire/forkTurnSlice';
-import { createFakeModel, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { createFakeModel, say, type FakeModel } from '@ohippo/testkit/model';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { InMemoryWireRecordPersistence, testAgent, type TestAgentContext } from '../../agent-core-v2/test/harness';

@@ -1,4 +1,4 @@
-import { agent, askUserQuestion, held, read, say } from '@moonshot-ai/testkit/model';
+import { agent, askUserQuestion, held, read, say } from '@ohippo/testkit/model';
 
 import { expect, selfTest, selfTestCase } from '../support/scenario';
 

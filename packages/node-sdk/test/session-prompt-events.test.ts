@@ -15,7 +15,7 @@ import {
   type Lane,
   type ModelRequest,
   type RequestFacts,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 
 import { createKimiHarness, type Event, type KimiHarness } from '#/index';
 

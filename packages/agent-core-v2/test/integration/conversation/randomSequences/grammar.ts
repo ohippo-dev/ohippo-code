@@ -2,8 +2,8 @@ import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 
 import * as fc from 'fast-check';
-import { createTestHome } from '@moonshot-ai/testkit/fixtures';
-import { batch, call, disconnect, held, read, say, streamError, think, thinkSigned, write, type Hold, type ModelRequest, type ReplyStep, type ScriptedStep } from '@moonshot-ai/testkit/model';
+import { createTestHome } from '@ohippo/testkit/fixtures';
+import { batch, call, disconnect, held, read, say, streamError, think, thinkSigned, write, type Hold, type ModelRequest, type ReplyStep, type ScriptedStep } from '@ohippo/testkit/model';
 
 import { toolResultProblems } from './compactedTools';
 import { IAgentLoopService } from '#/agent/loop/loop';

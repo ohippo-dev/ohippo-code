@@ -1,4 +1,4 @@
-import { inlineSchemaRefs } from '@moonshot-ai/testkit/contract';
+import { inlineSchemaRefs } from '@ohippo/testkit/contract';
 import { describe, expect, it } from 'vitest';
 
 import { sharedAuthHeaders, sharedServer } from './helpers/sharedServer';

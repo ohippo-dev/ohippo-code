@@ -8,7 +8,7 @@ import {
   type InstallPluginInput,
   type PluginSummary,
 } from '@ohippo/kimi-code-sdk/lite';
-import { startKimiServices } from '@moonshot-ai/testkit/services';
+import { startKimiServices } from '@ohippo/testkit/services';
 import { resetCapabilitiesCache, setCapabilities, type Component } from '@ohippo/pi-tui';
 
 import { __pluginsCommandInternals } from '#/tui/commands/plugins';

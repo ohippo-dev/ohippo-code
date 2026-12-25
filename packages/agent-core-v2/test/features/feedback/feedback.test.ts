@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { KIMI_CODE_PROVIDER_NAME } from '@ohippo/kimi-code-account';
-import { createKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+import { createKimiServices, type KimiServices } from '@ohippo/testkit/services';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FeedbackService } from '#/features/feedback/feedbackService';

@@ -13,8 +13,8 @@ import {
   TIMEOUTS,
   until,
   WaitTimeoutError,
-} from '@moonshot-ai/testkit/fixtures';
-import { FAKE_PROVIDER_DEFAULTS } from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/fixtures';
+import { FAKE_PROVIDER_DEFAULTS } from '@ohippo/testkit/model';
 import type { IPty } from 'node-pty';
 
 import {

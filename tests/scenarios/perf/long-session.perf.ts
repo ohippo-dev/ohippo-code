@@ -3,9 +3,9 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
-import { createTestHome, kimiCliCommand, TIMEOUTS, writeKimiConfig, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess, LONG_SESSION_NOTES, longSessionNotes, runTurns } from '@moonshot-ai/testkit/kap';
-import { createFakeModel, fakeModelConfig, type FakeModel } from '@moonshot-ai/testkit/model';
+import { createTestHome, kimiCliCommand, TIMEOUTS, writeKimiConfig, type TestHome } from '@ohippo/testkit/fixtures';
+import { KapProcess, LONG_SESSION_NOTES, longSessionNotes, runTurns } from '@ohippo/testkit/kap';
+import { createFakeModel, fakeModelConfig, type FakeModel } from '@ohippo/testkit/model';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { PerfReport } from '../support/perf-metrics';

@@ -64,8 +64,8 @@ import type { IEventDispatcher } from '#/state/eventDispatcher';
 import type { Message, ToolCall } from '@ohippo/core/llm/message';
 import type { ThinkingEffort } from '@ohippo/core/llm/request';
 import { ClientConfigClient } from '@ohippo/kimi-code-account';
-import { call, createFakeModel, say, type FakeModel, type ScriptedStep } from '@moonshot-ai/testkit/model';
-import { serviceError, startKimiServices } from '@moonshot-ai/testkit/services';
+import { call, createFakeModel, say, type FakeModel, type ScriptedStep } from '@ohippo/testkit/model';
+import { serviceError, startKimiServices } from '@ohippo/testkit/services';
 
 import { stubLog } from '../../_base/log/stubs';
 import { stubFlag } from '../../app/flag/stubs';

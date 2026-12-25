@@ -13,7 +13,7 @@ import {
   type TurnRuntime,
 } from '@ohippo/core/loop/index';
 import { requesterContents } from '@ohippo/core/llm/requester';
-import { held, say, type Step } from '@moonshot-ai/testkit/model';
+import { held, say, type Step } from '@ohippo/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop } from './factory';
 import { successfulExecutor } from './executor';

@@ -1,4 +1,4 @@
-import { bash, held, say, think, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { bash, held, say, think, type ReplyStep } from '@ohippo/testkit/model';
 
 import { expect, selfTest } from '../support/scenario';
 

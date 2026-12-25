@@ -3,7 +3,7 @@ import { appendContext } from '../../agent/contextMemory/stubs';
 import { tmpdir } from 'node:os';
 import { join } from 'pathe';
 
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import type { ContextMessage } from '#/agent/contextMemory/types';

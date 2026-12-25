@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
 
-import { deferred, slashPathOf } from '@moonshot-ai/testkit/fixtures';
-import { call, httpError, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { deferred, slashPathOf } from '@ohippo/testkit/fixtures';
+import { call, httpError, say, type FakeModel } from '@ohippo/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock, type TestContext } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';

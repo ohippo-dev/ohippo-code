@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OAuthConnectionError, OAuthUnauthorizedError } from '@ohippo/kimi-code-account';
-import { createKimiServices, serviceError, type KimiServices } from '@moonshot-ai/testkit/services';
+import { createKimiServices, serviceError, type KimiServices } from '@ohippo/testkit/services';
 
 import { DisposableStore, type IDisposable } from '#/_base/di/lifecycle';
 import { type IAgentScopeHandle } from '#/_base/di/scope';

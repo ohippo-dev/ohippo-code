@@ -27,8 +27,8 @@ import {
   ToolCallStarted,
   ToolResultEvent,
 } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { startKimiServices, type KimiServices } from '@ohippo/testkit/services';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import type { SessionRatingResult } from '../src/protocol/rest-session-rating';
 import { pino } from 'pino';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';

@@ -1,4 +1,4 @@
-import { kimiServiceStubs, type FetchStub } from '@moonshot-ai/testkit/fixtures';
+import { kimiServiceStubs, type FetchStub } from '@ohippo/testkit/fixtures';
 
 const CDN_BASES = ['https://code.kimi.com/kimi-code', 'https://code.kimi.ai/kimi-code'];
 const CDN_TOOL_DOWNLOADS = ['fd', 'rg'];

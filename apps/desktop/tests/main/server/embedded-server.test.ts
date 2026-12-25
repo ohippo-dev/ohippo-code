@@ -6,7 +6,7 @@ import { InstantiationService } from '@ohippo/agent-core-v2/_base/di/instantiati
 import { ServiceCollection } from '@ohippo/agent-core-v2/_base/di/serviceCollection';
 import { IHostEnvironment } from '@ohippo/agent-core-v2/os/interface/hostEnvironment';
 import { IHostProcessService } from '@ohippo/agent-core-v2/os/interface/hostProcess';
-import { startHttpProxy } from '@moonshot-ai/testkit/services';
+import { startHttpProxy } from '@ohippo/testkit/services';
 
 const {
   startServerMock,

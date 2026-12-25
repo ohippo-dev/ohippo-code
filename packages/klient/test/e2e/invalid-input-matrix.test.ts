@@ -13,7 +13,7 @@ import {
   type FakeModel,
   type Lane,
   type ModelRequest,
-} from '@moonshot-ai/testkit/model';
+} from '@ohippo/testkit/model';
 
 import { TEST_CLIENT_IDENTITY } from '../helpers/engine.js';
 import type { ContentPart } from '@ohippo/agent-core-v2/human/message';
@@ -24,7 +24,7 @@ import type { KlientEvents } from '../../src/core/events/hub.js';
 import { KlientValidationError } from '../../src/core/validation.js';
 import { createKlient as createMemoryKlient } from '../../src/transports/memory/index.js';
 import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 
 async function waitFor(
   predicate: () => Promise<boolean> | boolean,

@@ -1,4 +1,4 @@
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@ohippo/testkit/model';
 import { describe, expect, it as base } from 'vitest';
 
 import { IEventService } from '#/app/event/event';

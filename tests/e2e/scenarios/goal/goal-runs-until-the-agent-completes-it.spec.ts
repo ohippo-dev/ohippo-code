@@ -1,4 +1,4 @@
-import { held, say, updateGoal } from '@moonshot-ai/testkit/model';
+import { held, say, updateGoal } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

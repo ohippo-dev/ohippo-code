@@ -34,8 +34,8 @@
     "vue": "^3.5.35"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
-    "@moonshot-ai/vite-preset": "workspace:*",
+    "@ohippo/testkit": "workspace:^",
+    "@ohippo/vite-preset": "workspace:*",
     "shiki": "^4.3.0",
     "typescript": "6.0.2",
     "vue": "^3.5.35",

@@ -4,7 +4,7 @@ import { createApp, h, nextTick, ref, type App } from 'vue';
 import { createKimiI18n } from '@ohippo/app-i18n';
 import { buildWholeFileDiffLines, type ChatTurn, type QueuedPromptView } from '@ohippo/app-core/client';
 import { draftStorageKey } from '@ohippo/app-core/lib';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 import { FetchTurnFileContentKey, ModelDisplayKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
 import { panelApiKey } from '@ohippo/app-client/panel';
 import { usePanelTabs } from '@ohippo/app-client/composables';

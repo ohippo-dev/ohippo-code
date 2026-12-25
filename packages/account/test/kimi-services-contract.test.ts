@@ -1,4 +1,4 @@
-import { serviceError, startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+import { serviceError, startKimiServices, type KimiServices } from '@ohippo/testkit/services';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { fetchCompleteFeedbackUpload, fetchCreateFeedbackUploadUrl } from '../src/managed-feedback-upload';

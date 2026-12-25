@@ -7,7 +7,7 @@ import type { LlmRetryable } from '@ohippo/core/llm/policy/retry';
 import type { LlmModelSpec, LlmRequest } from '@ohippo/core/llm/request';
 import { createRequester, type LlmDimension, type LlmRequester } from '@ohippo/core/llm/requester';
 import type { LoopEmitted } from '@ohippo/core/loop/index';
-import { call, httpError, say, type Step } from '@moonshot-ai/testkit/model';
+import { call, httpError, say, type Step } from '@ohippo/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop } from './factory';
 import { executorFrom, successfulExecutor } from './executor';

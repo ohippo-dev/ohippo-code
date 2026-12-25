@@ -1,4 +1,4 @@
-import { held, httpError, say } from '@moonshot-ai/testkit/model';
+import { held, httpError, say } from '@ohippo/testkit/model';
 
 import { expect, selfTest } from '../support/scenario';
 

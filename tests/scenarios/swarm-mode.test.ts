@@ -1,4 +1,4 @@
-import { bash, batch, call, say } from '@moonshot-ai/testkit/model';
+import { bash, batch, call, say } from '@ohippo/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

@@ -61,7 +61,7 @@ import {
 } from '../../../harness';
 import { McpConnectionManager } from '#/mcpCore/connection-manager';
 import { startEchoHttpMcpServer } from '../../../mcpCore/stubs';
-import { call, held, reply, say, type ModelRequest, type ViewMessage } from '@moonshot-ai/testkit/model';
+import { call, held, reply, say, type ModelRequest, type ViewMessage } from '@ohippo/testkit/model';
 import { shapeTool, toolResultCombinations } from '../../../harness/toolResultShapes';
 import { stubFlag } from '../../../app/flag/stubs';
 import { recordingTelemetry, type TelemetryRecord } from '../../../app/telemetry/stubs';

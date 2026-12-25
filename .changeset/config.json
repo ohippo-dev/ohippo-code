@@ -10,7 +10,7 @@
     "@moonshot-ai/vis",
     "@moonshot-ai/vis-server",
     "@moonshot-ai/vis-web",
-    "@moonshot-ai/vite-preset",
+    "@ohippo/vite-preset",
     "@ohippo/app-core",
     "@ohippo/app-i18n",
     "@ohippo/app-markdown",

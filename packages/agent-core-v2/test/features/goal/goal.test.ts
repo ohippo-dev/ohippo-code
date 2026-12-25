@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { PassThrough, Readable, type Writable } from 'node:stream';
 
-import { call, finishWith, held, httpError, networkError, say, type Step } from '@moonshot-ai/testkit/model';
-import { checkReportedFailures, modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { call, finishWith, held, httpError, networkError, say, type Step } from '@ohippo/testkit/model';
+import { checkReportedFailures, modelFixtures, type ModelFixtures } from '@ohippo/testkit/vitest';
 
 import { resetUnexpectedErrorHandler, setUnexpectedErrorHandler } from '#/_base/errors/unexpectedError';
 import { ISessionActivityView } from '#/session/sessionActivity/sessionActivity';

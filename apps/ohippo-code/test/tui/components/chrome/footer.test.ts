@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 
-import { deferred, nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
+import { deferred, nodeShellCommand } from '@ohippo/testkit/fixtures';
 import chalk from 'chalk';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 

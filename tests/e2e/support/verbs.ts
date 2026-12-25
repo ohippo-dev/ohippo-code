@@ -1,8 +1,8 @@
 import { realpathSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { TestHome } from '@moonshot-ai/testkit/fixtures';
-import type { FakeModel, TodoItem } from '@moonshot-ai/testkit/model';
+import type { TestHome } from '@ohippo/testkit/fixtures';
+import type { FakeModel, TodoItem } from '@ohippo/testkit/model';
 
 import type { Recording } from './replay';
 import type { ShutdownResult } from './desktop-shutdown';

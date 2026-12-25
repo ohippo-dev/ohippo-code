@@ -1,5 +1,5 @@
-import { say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, type HomeFixtures, modelFixtures, verifyModelOnce } from '@moonshot-ai/testkit/vitest';
+import { say } from '@ohippo/testkit/model';
+import { homeFixtures, type HomeFixtures, modelFixtures, verifyModelOnce } from '@ohippo/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { dehydrateLoopJournalRecord } from '#/wire/dehydrate';

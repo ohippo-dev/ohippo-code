@@ -1,7 +1,7 @@
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { httpError, say, type StepFactory } from '@moonshot-ai/testkit/model';
+import { httpError, say, type StepFactory } from '@ohippo/testkit/model';
 import { appendContext, compactContext } from '../contextMemory/stubs';
 
 import { type IDisposable } from '#/_base/di/lifecycle';

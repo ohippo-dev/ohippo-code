@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/e2e",
+  "name": "@ohippo/e2e",
   "version": "0.0.0",
   "private": true,
   "description": "End-to-end scenarios: simulated user input against the real product processes, with the testkit fake model as the only fake.",
@@ -12,7 +12,7 @@
   "devDependencies": {
     "@agentclientprotocol/sdk": "1.5.0",
     "@ohippo/pi-tui": "workspace:^",
-    "@moonshot-ai/testkit": "workspace:^",
+    "@ohippo/testkit": "workspace:^",
     "@playwright/test": "1.63.0",
     "@types/pngjs": "6.0.5",
     "@vscode/ripgrep": "1.18.0",

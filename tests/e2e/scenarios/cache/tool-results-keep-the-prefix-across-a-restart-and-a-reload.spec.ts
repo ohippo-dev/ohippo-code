@@ -1,4 +1,4 @@
-import { agent, askUserQuestion, bash, batch, edit, glob, grep, read, say, todoList, write, type PromptCacheEntry } from '@moonshot-ai/testkit/model';
+import { agent, askUserQuestion, bash, batch, edit, glob, grep, read, say, todoList, write, type PromptCacheEntry } from '@ohippo/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

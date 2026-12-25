@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
-import '@moonshot-ai/vite-preset/icons';
-import '@moonshot-ai/vite-preset/worker';
+import '@ohippo/vite-preset/icons';
+import '@ohippo/vite-preset/worker';
 
 declare global {
   const __KIMI_DEV_PROXY_TARGET__: string;

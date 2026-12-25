@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { IConfigService } from '@ohippo/agent-core-v2';
 import { authSummarySchema, type AuthSummary } from '../src/protocol/rest-auth';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory } from '@ohippo/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

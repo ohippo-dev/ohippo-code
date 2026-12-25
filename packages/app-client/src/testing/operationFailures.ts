@@ -1,4 +1,4 @@
-import { checkReportedFailures } from '@moonshot-ai/testkit/vitest/failures';
+import { checkReportedFailures } from '@ohippo/testkit/vitest/failures';
 import { onTestFinished } from 'vitest';
 import { nextTick } from 'vue';
 import type { warningsStore } from '../stores/warnings';

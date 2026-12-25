@@ -10,7 +10,7 @@ import {
   uiPreferences,
 } from '@ohippo/app-core/lib';
 import { createKimiI18n } from '@ohippo/app-i18n';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@ohippo/testkit/fixtures';
 
 import { initClientApi, resetClientApi } from '../src/client/api';
 import {

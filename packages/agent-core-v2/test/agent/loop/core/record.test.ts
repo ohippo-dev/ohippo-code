@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createUserMessage, extractText } from '@ohippo/core/llm/message';
-import { batch, call, httpError, say, type Step } from '@moonshot-ai/testkit/model';
+import { batch, call, httpError, say, type Step } from '@ohippo/testkit/model';
 import type { LoopToolExecutor } from '@ohippo/core/loop/create-loop';
 import {
   loopProjection,
