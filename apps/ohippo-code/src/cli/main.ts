@@ -23,7 +23,7 @@ import { takeProgramResumeToken } from '@ohippo/pi-tui';
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE, PROCESS_NAME } from '#/constant/app';
 import { runHeadlessMigrate, type MigrateCommandOptions } from '#/migration/index';
 import { installNativeModuleHook } from '#/native/module-hook';
-import { cleanupStaleNativeCacheForCurrent } from '#/native/native-assets';
+import { cleanupStaleNativeCacheForCurrent, pruneOtherVersionCachesForCurrent } from '#/native/native-assets';
 import { runNativeAssetSmokeIfRequested } from '#/native/smoke';
 import { startupTrace } from '#/utils/startup-trace';
 
@@ -191,6 +191,8 @@ export function main(): void {
     });
 }
 
+const OTHER_VERSION_CACHE_PRUNE_DELAY_MS = 5000;
+
 function bootstrap(): void {
   const programResumeToken = takeProgramResumeToken(process.env);
   installGlobalProxyDispatcher();
@@ -202,6 +204,9 @@ function bootstrap(): void {
       cleanupStaleNativeCacheForCurrent();
     } catch {}
   });
+  setTimeout(() => {
+    void pruneOtherVersionCachesForCurrent().catch(() => {});
+  }, OTHER_VERSION_CACHE_PRUNE_DELAY_MS).unref();
 
   const version = getVersion();
 
