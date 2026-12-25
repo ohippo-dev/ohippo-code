@@ -416,7 +416,7 @@ function launchPort(reopen: SurfaceLaunch['reopen'], ownPorts: PortRange): strin
 }
 
 export async function startWeb({ home, reopen, workspaceTrust, kimiAccount, variant, serverToken, withoutProject, sessionLoadLagMs }: SurfaceLaunch, diagnostics: Diagnostics, desktop = false): Promise<WebDriver> {
-  const assets = repoPath('apps', 'kimi-code', 'web-dist', 'index.html');
+  const assets = repoPath('apps', 'ohippo-code', 'web-dist', 'index.html');
   if (!existsSync(assets)) throw new Error(`${assets} does not exist; build the web assets first with "pnpm sync:web".`);
   const ownPorts = workerWebPorts(test.info().parallelIndex);
   const wanted = reopen === undefined ? undefined : launchPort(reopen, ownPorts);

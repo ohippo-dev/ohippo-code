@@ -3,8 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const CANDIDATES = [
-  fileURLToPath(new URL('../../kimi-code/package.json', import.meta.url)),
-  join(process.cwd(), '../kimi-code/package.json'),
+  fileURLToPath(new URL('../../ohippo-code/package.json', import.meta.url)),
+  join(process.cwd(), '../ohippo-code/package.json'),
   join(process.cwd(), 'apps/ohippo-code/package.json'),
 ];
 

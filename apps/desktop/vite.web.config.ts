@@ -56,7 +56,7 @@ function rcDevicesStubPlugin(): Plugin {
 function readCliVersion(): string {
   try {
     const pkg = JSON.parse(
-      readFileSync(new URL('../kimi-code/package.json', import.meta.url), 'utf-8'),
+      readFileSync(new URL('../ohippo-code/package.json', import.meta.url), 'utf-8'),
     ) as { version: string };
     return pkg.version;
   } catch {

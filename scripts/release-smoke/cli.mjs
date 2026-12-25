@@ -11,7 +11,7 @@ export const POSTINSTALL_WARNING = '[kimi-code] postinstall warning';
 export const POSTINSTALL_COMMAND = 'node scripts/postinstall.mjs';
 
 const REPO = resolve(import.meta.dirname, '../..');
-const APP = join(REPO, 'apps', 'kimi-code');
+const APP = join(REPO, 'apps', 'ohippo-code');
 const SMOKE = join(APP, 'scripts', 'smoke.mjs');
 const USAGE = 'Usage: node scripts/release-smoke/cli.mjs --work <dir outside the repository> [--global] [--previous <npm spec>] [--export-entry] [--results <file>]\n--export-entry writes TESTKIT_CLI_ENTRY to $GITHUB_ENV once the installed package passes the bundle smoke, even if a later check fails.';
 

@@ -405,7 +405,7 @@ describe('child process environment', () => {
       });
       expect(env).not.toHaveProperty('KIMI_CODE_EXPERIMENTAL_FLAG');
       expect(env).not.toHaveProperty('OPENAI_API_KEY');
-      expect(existsSync(repoPath('apps', 'kimi-code', 'src', 'main.ts'))).toBe(true);
+      expect(existsSync(repoPath('apps', 'ohippo-code', 'src', 'main.ts'))).toBe(true);
       expect(kimiServiceStubs()).toEqual([
         { method: 'POST', url: `${KIMI_SERVICE_URL}/client_configs`, status: 404 },
         { method: 'POST', url: `${KIMI_SERVICE_URL}/resource_configs`, status: 404 },
@@ -422,8 +422,8 @@ describe('child process environment', () => {
     expect(kimiCliBuild('source')).toBe('source');
     expect(kimiCliBuild('dist')).toBe('dist');
     expect(() => kimiCliBuild('built')).toThrow('TESTKIT_CLI_BUILD must be "source" or "dist", got "built"');
-    expect(kimiCliCommand('source')).toMatchObject({ entry: repoPath('apps', 'kimi-code', 'src', 'main.ts'), env: { KIMI_CODE_DEV_SERVER: '1' } });
-    expect(kimiCliCommand('dist')).toEqual({ entry: repoPath('apps', 'kimi-code', 'dist', 'main.mjs') });
+    expect(kimiCliCommand('source')).toMatchObject({ entry: repoPath('apps', 'ohippo-code', 'src', 'main.ts'), env: { KIMI_CODE_DEV_SERVER: '1' } });
+    expect(kimiCliCommand('dist')).toEqual({ entry: repoPath('apps', 'ohippo-code', 'dist', 'main.mjs') });
     const restore = isolateProcessEnv({ set: { [CLI_BUILD_ENV]: 'dist' } });
     try {
       expect(kimiCliCommand()).toEqual(kimiCliCommand('dist'));
@@ -443,8 +443,8 @@ describe('child process environment', () => {
     const restore = isolateProcessEnv({ set: { [CLI_ENTRY_ENV]: entry } });
     try {
       expect(kimiCliCommand()).toEqual({ entry, env: { NODE_PATH: '' } });
-      expect(kimiCliCommand('source')).toMatchObject({ entry: repoPath('apps', 'kimi-code', 'src', 'main.ts') });
-      expect(kimiCliCommand('dist')).toEqual({ entry: repoPath('apps', 'kimi-code', 'dist', 'main.mjs') });
+      expect(kimiCliCommand('source')).toMatchObject({ entry: repoPath('apps', 'ohippo-code', 'src', 'main.ts') });
+      expect(kimiCliCommand('dist')).toEqual({ entry: repoPath('apps', 'ohippo-code', 'dist', 'main.mjs') });
     } finally {
       restore();
     }
@@ -458,7 +458,7 @@ describe('child process environment', () => {
     expect(() => installedKimiCliEntry({ [CLI_ENTRY_ENV]: entry, [CLI_BUILD_ENV]: 'dist' })).toThrow(`Set ${CLI_ENTRY_ENV} or ${CLI_BUILD_ENV}, not both`);
     expect(() => installedKimiCliEntry({ [CLI_ENTRY_ENV]: 'dist/main.mjs' })).toThrow('must be an absolute path');
     expect(() => installedKimiCliEntry({ [CLI_ENTRY_ENV]: join(installed, 'missing.mjs') })).toThrow('which does not exist');
-    expect(() => installedKimiCliEntry({ [CLI_ENTRY_ENV]: repoPath('apps', 'kimi-code', 'package.json') })).toThrow('points inside the repository');
+    expect(() => installedKimiCliEntry({ [CLI_ENTRY_ENV]: repoPath('apps', 'ohippo-code', 'package.json') })).toThrow('points inside the repository');
     expect(() => installedKimiCliEntry({ [CLI_ENTRY_ENV]: repoPath() })).toThrow('points inside the repository');
   });
 });

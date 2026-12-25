@@ -47,12 +47,12 @@ export function kimiCliCommand(build?: KimiCliBuild): NodeCommand {
     if (installed !== undefined) return { entry: installed, env: { NODE_PATH: '' } };
     return kimiCliCommand(kimiCliBuild());
   }
-  if (build === 'dist') return { entry: repoPath('apps', 'kimi-code', 'dist', 'main.mjs') };
+  if (build === 'dist') return { entry: repoPath('apps', 'ohippo-code', 'dist', 'main.mjs') };
   return {
-    entry: repoPath('apps', 'kimi-code', 'src', 'main.ts'),
+    entry: repoPath('apps', 'ohippo-code', 'src', 'main.ts'),
     imports: [import.meta.resolve('tsx'), pathToFileURL(repoPath('build', 'register-raw-text-loader.mjs')).href],
     env: {
-      TSX_TSCONFIG_PATH: repoPath('apps', 'kimi-code', 'tsconfig.dev.json'),
+      TSX_TSCONFIG_PATH: repoPath('apps', 'ohippo-code', 'tsconfig.dev.json'),
       KIMI_CODE_DEV_SERVER: '1',
     },
   };
