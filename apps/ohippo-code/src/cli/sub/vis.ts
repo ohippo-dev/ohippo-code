@@ -113,7 +113,7 @@ function createDefaultVisDeps(overrides: Partial<VisDeps> = {}): VisDeps {
     startVisServer:
       overrides.startVisServer ??
       (async (opts) => {
-        const { startVisServer } = await import('@moonshot-ai/vis-server/start');
+        const { startVisServer } = await import('@ohippo/vis-server/start');
         return startVisServer(opts);
       }),
     openUrl:

@@ -11,7 +11,7 @@ const out = join(here, '..', 'src', 'generated', 'vis-web-asset.ts');
 
 console.log('[build-vis-asset] building vis web single-file bundle…');
 try {
-  execSync('pnpm --filter @moonshot-ai/vis-web exec vite build', {
+  execSync('pnpm --filter @ohippo/vis-web exec vite build', {
     stdio: 'inherit',
     cwd: repoRoot,
     env: { ...process.env, VIS_SINGLEFILE: '1' },

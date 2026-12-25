@@ -7,9 +7,9 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@moonshot-ai/vis",
-    "@moonshot-ai/vis-server",
-    "@moonshot-ai/vis-web",
+    "@ohippo/vis",
+    "@ohippo/vis-server",
+    "@ohippo/vis-web",
     "@ohippo/vite-preset",
     "@ohippo/app-core",
     "@ohippo/app-i18n",
