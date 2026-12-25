@@ -1,21 +1,21 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, reactive, toValue, type App, type MaybeRefOrGetter } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { getIcon, type IconName } from '@ohippo/app-ui/icons';
 import type {
   AppPluginMarketplaceEntry,
   AppPluginOrigin,
   AppPluginSummary,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   usePlugins,
   useMcpAuthorization,
   type McpAuthorizationViewState,
   type PluginsShelfState,
   type PluginViewModel,
-} from '@moonshot-ai/app-client/composables';
+} from '@ohippo/app-client/composables';
 
 const fakes = vi.hoisted(() => ({
   current: null as unknown as ReturnType<typeof usePlugins>,
@@ -28,8 +28,8 @@ const fakes = vi.hoisted(() => ({
   toast: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/composables')>();
+vi.mock('@ohippo/app-client/composables', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-client/composables')>();
   return {
     ...actual,
     usePlugins: (options?: { locale?: MaybeRefOrGetter<string> }) => {
@@ -72,16 +72,16 @@ vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/contracts', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/contracts')>();
+vi.mock('@ohippo/app-client/contracts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-client/contracts')>();
   return {
     ...actual,
     track: (event: string, payload?: Record<string, unknown>) => fakes.track(event, payload),
   };
 });
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-core/lib')>();
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-core/lib')>();
   return {
     ...actual,
     get isMacosDesktop() {
@@ -91,8 +91,8 @@ vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/client')>();
+vi.mock('@ohippo/app-client/client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-client/client')>();
   return {
     ...actual,
     connectEventsIfNeeded: vi.fn(),

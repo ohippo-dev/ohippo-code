@@ -1,9 +1,9 @@
 import { getClientApi } from './api';
-import type { AppSession, ReadRequestOptions } from '@moonshot-ai/app-core/api';
+import type { AppSession, ReadRequestOptions } from '@ohippo/app-core/api';
 import { sessionReadScope } from './observationScope';
-import { isDaemonApiError } from '@moonshot-ai/app-core/api';
-import type { SessionUrlMode } from '@moonshot-ai/app-core/lib';
-import { isWorktreeSession } from '@moonshot-ai/app-core/lib';
+import { isDaemonApiError } from '@ohippo/app-core/api';
+import type { SessionUrlMode } from '@ohippo/app-core/lib';
+import { isWorktreeSession } from '@ohippo/app-core/lib';
 import { t } from './deps';
 import { track } from '../contracts';
 import { startSessionOpenTiming } from '../lib/perfTracking';

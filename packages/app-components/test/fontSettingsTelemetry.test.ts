@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { noopProductTracker, setProductTracker } from '@moonshot-ai/app-client/contracts';
-import { useFontPrefs, type FontTarget } from '@moonshot-ai/app-core/composables';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { noopProductTracker, setProductTracker } from '@ohippo/app-client/contracts';
+import { useFontPrefs, type FontTarget } from '@ohippo/app-core/composables';
 
 vi.mock('../src/settings/FontSettingsPreview.vue', () => ({
   default: defineComponent({ render: () => h('figure') }),

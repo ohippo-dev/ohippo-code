@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest';
-import type { KimiEventHandlers } from '@moonshot-ai/app-core/api';
+import type { KimiEventHandlers } from '@ohippo/app-core/api';
 
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

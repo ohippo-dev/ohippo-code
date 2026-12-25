@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { PromptAttachment } from '@moonshot-ai/app-client/client';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+import type { PromptAttachment } from '@ohippo/app-client/client';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
+import type { ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
 
 export interface ComposerSubmitPayload {
   text: string;
@@ -57,23 +57,23 @@ import { applyModelMenuDraft } from './modelMenuDraft';
 import BrowserReferenceDetails from './BrowserReferenceDetails.vue';
 import ContextSummaryBody, { resolveCompactPhase } from './ContextSummaryBody.vue';
 import { useBrowserReferenceDetails } from './browserReferenceDetails';
-import { BrowserScreenshotRecovery } from '@moonshot-ai/app-client/lib';
+import { BrowserScreenshotRecovery } from '@ohippo/app-client/lib';
 import { useComposerBrowserReferenceHost, restoreBrowserCaptureBookmark, browserMentionReference, browserReferenceAnchor, type BrowserCaptureResource } from './browserReferences';
-import type { BrowserCapture, BrowserReference } from '@moonshot-ai/app-core/browser-reference';
-import { newAttId } from '@moonshot-ai/app-composer/features/attachment';
-import { composerSnapshotDocument, docToText } from '@moonshot-ai/app-composer/model';
-import type { NativeMenuItem } from '@moonshot-ai/app-core/native-menu';
+import type { BrowserCapture, BrowserReference } from '@ohippo/app-core/browser-reference';
+import { newAttId } from '@ohippo/app-composer/features/attachment';
+import { composerSnapshotDocument, docToText } from '@ohippo/app-composer/model';
+import type { NativeMenuItem } from '@ohippo/app-core/native-menu';
 import { measureNaturalWidth, prepareWithSegments } from '@chenglou/pretext';
 import { v4 as randomUUID } from 'uuid';
 import { computed, h, inject, nextTick, onMounted, onUnmounted, ref, shallowRef, useId, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { MANAGED_KIMI_CODE_PROVIDER_ID, type AppModel, type ReadRequestOptions, type SessionContextSummary, type ThinkingLevel } from '@moonshot-ai/app-core/api';
-import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
-import { analyzeLeadingSlashCommand, basename, buildSlashItems, formatShortcutText, formatTokens, providerDisplayName, type SlashCommand } from '@moonshot-ai/app-core/lib';
-import { placeholderText } from '@moonshot-ai/app-core/lib';
-import { useAppearance, useContextInspector } from '@moonshot-ai/app-core/composables';
-import type { IconName } from '@moonshot-ai/app-ui/icons';
-import type { PermissionMode, ToolMedia, TurnAttachment } from '@moonshot-ai/app-core/client/types';
+import { MANAGED_KIMI_CODE_PROVIDER_ID, type AppModel, type ReadRequestOptions, type SessionContextSummary, type ThinkingLevel } from '@ohippo/app-core/api';
+import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
+import { analyzeLeadingSlashCommand, basename, buildSlashItems, formatShortcutText, formatTokens, providerDisplayName, type SlashCommand } from '@ohippo/app-core/lib';
+import { placeholderText } from '@ohippo/app-core/lib';
+import { useAppearance, useContextInspector } from '@ohippo/app-core/composables';
+import type { IconName } from '@ohippo/app-ui/icons';
+import type { PermissionMode, ToolMedia, TurnAttachment } from '@ohippo/app-core/client/types';
 import {
   commitLevel,
   effectiveThinkingLevel,
@@ -82,29 +82,29 @@ import {
   levelDeclaredBy,
   resolveEffortDescription,
   thinkingLevelForModelSwitch,
-} from '@moonshot-ai/app-core/lib';
-import { openAgentSettings, openHostSettings, useInlineSlashTrigger, useInputHistory, useIsMobile, useRunningSendMode, useSlashMenu, useWorkspaceFiles, useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { useMentionMenu, type MentionEntry } from '@moonshot-ai/app-client/composables';
-import { useComposerDraft } from '@moonshot-ai/app-client/composables';
-import { useAttachmentUpload, usePasteImageAutoMention } from '@moonshot-ai/app-client/composables';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { effortSwitchStore, hostsStore, sessionsStore, modelsStore } from '@moonshot-ai/app-client/stores';
+} from '@ohippo/app-core/lib';
+import { openAgentSettings, openHostSettings, useInlineSlashTrigger, useInputHistory, useIsMobile, useRunningSendMode, useSlashMenu, useWorkspaceFiles, useWorkspaceViews } from '@ohippo/app-client/composables';
+import { useMentionMenu, type MentionEntry } from '@ohippo/app-client/composables';
+import { useComposerDraft } from '@ohippo/app-client/composables';
+import { useAttachmentUpload, usePasteImageAutoMention } from '@ohippo/app-client/composables';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import { effortSwitchStore, hostsStore, sessionsStore, modelsStore } from '@ohippo/app-client/stores';
 import {
   createComposerEditor,
   discardStashedEditorState,
   liveComposerEditorFor,
   registerLiveComposerEditor,
   type ComposerEditorApi,
-} from '@moonshot-ai/app-composer/runtime';
+} from '@ohippo/app-composer/runtime';
 import {
   adoptAttachment,
   attachmentReferenceName,
   rebaseAttachmentMediaOrdinals,
   type AttachmentInventoryState,
-} from '@moonshot-ai/app-composer/features/attachment';
-import { startMentionSelectionSync } from '@moonshot-ai/app-composer/features/mention';
+} from '@ohippo/app-composer/features/attachment';
+import { startMentionSelectionSync } from '@ohippo/app-composer/features/mention';
 import { resolveComposerLinkTitle } from './linkTitleResolver';
-import { mayStartWithSlashCommand, parseAttachmentLinks, removeAttachmentLinks, rewriteAttachmentLinksForSubmit, serializeAttachment, stripAttachmentLinks, submitNormalizedText } from '@moonshot-ai/app-composer/model';
+import { mayStartWithSlashCommand, parseAttachmentLinks, removeAttachmentLinks, rewriteAttachmentLinksForSubmit, serializeAttachment, stripAttachmentLinks, submitNormalizedText } from '@ohippo/app-composer/model';
 import {
   applyEntryPatch,
   attachmentKind,
@@ -132,9 +132,9 @@ import {
   unreferencedSeedFiles,
   type SubmitDecision,
   type AttachmentInputSource,
-} from '@moonshot-ai/app-client/lib';
-import { getClientApi, sessionObservationOptions } from '@moonshot-ai/app-client/client';
-import { composerSessionScope } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-client/lib';
+import { getClientApi, sessionObservationOptions } from '@ohippo/app-client/client';
+import { composerSessionScope } from '@ohippo/app-core/lib';
 import {
   ContextRing,
   Icon,
@@ -146,9 +146,9 @@ import {
   Spinner,
   Tooltip,
   trackMenuSurface,
-} from '@moonshot-ai/app-ui';
-import { resolveComposerBinding } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
+} from '@ohippo/app-ui';
+import { resolveComposerBinding } from '@ohippo/app-client/contracts';
+import { panelApiKey } from '@ohippo/app-client/panel';
 import BottomSheet from '../dialogs/BottomSheet.vue';
 import MediaLightbox from '../chat/MediaLightbox.vue';
 import ComposerMediaRail from './ComposerMediaRail.vue';

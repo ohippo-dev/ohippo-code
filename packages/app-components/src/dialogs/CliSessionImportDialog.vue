@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue';
 
-import type { AppImportableSession } from '@moonshot-ai/app-core/api';
-import { basename } from '@moonshot-ai/app-core/lib';
-import { nextToastKey, toast, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { useCliSessionImportActions, useDeviceFs } from '@moonshot-ai/app-client/composables';
-import { cliSessionImportStore, formatTime } from '@moonshot-ai/app-client/stores';
-import { useKimiI18n } from '@moonshot-ai/app-i18n';
-import { Button, Checkbox, Dialog, Icon, Spinner } from '@moonshot-ai/app-ui';
+import type { AppImportableSession } from '@ohippo/app-core/api';
+import { basename } from '@ohippo/app-core/lib';
+import { nextToastKey, toast, useKimiWebClient } from '@ohippo/app-client/client';
+import { useCliSessionImportActions, useDeviceFs } from '@ohippo/app-client/composables';
+import { cliSessionImportStore, formatTime } from '@ohippo/app-client/stores';
+import { useKimiI18n } from '@ohippo/app-i18n';
+import { Button, Checkbox, Dialog, Icon, Spinner } from '@ohippo/app-ui';
 
 import { shortenHomePath } from '../worktree/sessionDirectoryDisplay';
 

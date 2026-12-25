@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { TERMINAL_ANSI_SLOTS, TERMINAL_MINIMUM_CONTRAST_RATIO, TERMINAL_THEME_FALLBACKS } from '@moonshot-ai/app-ui';
+import { TERMINAL_ANSI_SLOTS, TERMINAL_MINIMUM_CONTRAST_RATIO, TERMINAL_THEME_FALLBACKS } from '@ohippo/app-ui';
 import type { ITerminalOptions, ITheme } from '@xterm/xterm';
 
 const mocks = vi.hoisted(() => ({
@@ -39,13 +39,13 @@ vi.mock('@xterm/xterm', () => {
   return { Terminal: MockTerminal };
 });
 vi.mock('@xterm/addon-fit', () => ({ FitAddon: class { fit(): void {} } }));
-vi.mock('@moonshot-ai/app-core/composables', () => ({
+vi.mock('@ohippo/app-core/composables', () => ({
   useIsDark: () => {
     mocks.isDark ??= ref(false);
     return mocks.isDark;
   },
 }));
-vi.mock('@moonshot-ai/app-client/composables', () => ({
+vi.mock('@ohippo/app-client/composables', () => ({
   useTerminalFonts: () => ({
     readOptions: () => ({ fontFamily: 'monospace', fontSize: 13 }),
   }),

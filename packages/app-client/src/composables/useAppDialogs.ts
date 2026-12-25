@@ -6,9 +6,9 @@ import { workspacesStore } from '../stores/workspaces';
 import { useIsMobile } from './useIsMobile';
 import { useWorkspaceViews } from './useWorkspaceViews';
 import { registerWorktreeSettingsOpener } from './useWorktreeManageDialogs';
-import { openDialogCount } from '@moonshot-ai/app-ui';
-import { resolveUpgradeRegion } from '@moonshot-ai/app-core/lib';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import { openDialogCount } from '@ohippo/app-ui';
+import { resolveUpgradeRegion } from '@ohippo/app-core/lib';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
 import { hostsStore } from '../stores/hosts';
 import { uiPreferencesStore } from '../stores/uiPreferences';
 

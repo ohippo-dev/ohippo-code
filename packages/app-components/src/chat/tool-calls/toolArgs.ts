@@ -1,5 +1,5 @@
 
-import { parsePartialArg } from '@moonshot-ai/app-core/lib';
+import { parsePartialArg } from '@ohippo/app-core/lib';
 
 export function parseArgRecord(arg: string): Record<string, unknown> | null {
   return parsePartialArg(arg);

@@ -2,10 +2,10 @@
 import { useHistoryState } from '../historyState';
 import { computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, IconButton, Spinner } from '@moonshot-ai/app-ui';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import { ResolveAgentModelKey, ResolveAgentTaskIdKey, ResolveAgentTaskStateKey, ResolveDetachableTaskKey } from '@moonshot-ai/app-client/contracts';
+import { Icon, IconButton, Spinner } from '@ohippo/app-ui';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import type { ToolCall } from '@ohippo/app-core/client/types';
+import { ResolveAgentModelKey, ResolveAgentTaskIdKey, ResolveAgentTaskStateKey, ResolveDetachableTaskKey } from '@ohippo/app-client/contracts';
 import { toolLabel } from '../../lib/toolMeta';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';

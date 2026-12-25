@@ -1,13 +1,13 @@
 
 import { computed, h, ref, watch, watchEffect, type Component } from 'vue';
-import { formatDuration as formatTaskDuration } from '@moonshot-ai/app-core/lib';
+import { formatDuration as formatTaskDuration } from '@ohippo/app-core/lib';
 import { getClientApi } from './api';
 import { t } from './deps';
 import { notifySessionDeleted, notifySessionDestroyed, notifyWorkspaceDestroyed } from './sessionLifecycle';
 import { traceKeyEvent } from '../lib/trace';
 import { dismissToastByKey, nextToastKey, onToast, toast, toastReplaceRevision } from './toast';
 import { planAdminBatchToast, undoBatchDirectionOf, type AdminBatchToastPlan } from './adminBatchToast';
-import type { ToastOptions } from '@moonshot-ai/app-ui';
+import type { ToastOptions } from '@ohippo/app-ui';
 import { getDraftPromotion } from './draftPromotion';
 import {
   isBusinessMembershipRevokedCode,
@@ -18,22 +18,22 @@ import {
   type ManagedWorkspace,
   type ManagedWorkspaceTarget,
   type SessionWorktreeRetryInput,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   type WorkspaceSortMode,
-} from '@moonshot-ai/app-core/lib';
-import type { ConnectIssue } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
+import type { ConnectIssue } from '@ohippo/app-core/lib';
 import { notifyPluginsShelfEvent, openArchivedSettings, openModelPicker, track } from '../contracts';
-import { isDesktop, logWarn, workspaceRootKey } from '@moonshot-ai/app-core/lib';
+import { isDesktop, logWarn, workspaceRootKey } from '@ohippo/app-core/lib';
 import {
   classifySessionEnvironment,
   sessionWorktreeBlocksSend,
   sessionWorktreeHoldsPrompts,
   type SessionEnvironmentKind,
-} from '@moonshot-ai/app-core/lib';
-import { buildApprovalBlock } from '@moonshot-ai/app-core/client';
-import { thinkingLevelToConfig, thinkingLevelToPersist } from '@moonshot-ai/app-core/lib';
-import { permissionModeFromConfig } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
+import { buildApprovalBlock } from '@ohippo/app-core/client';
+import { thinkingLevelToConfig, thinkingLevelToPersist } from '@ohippo/app-core/lib';
+import { permissionModeFromConfig } from '@ohippo/app-core/lib';
 import { clearTurnFileHistorySession } from './turnFileHistory';
 import {
   effectiveThinkingLevel,
@@ -44,8 +44,8 @@ import {
   upstreamModelIdFromConfigModels,
   type ModelSwitchAction,
   type ModelSwitchRule,
-} from '@moonshot-ai/app-core/lib';
-import { detect as detectKimiLocale } from '@moonshot-ai/app-i18n';
+} from '@ohippo/app-core/lib';
+import { detect as detectKimiLocale } from '@ohippo/app-i18n';
 import { modelSwitchConfirmStore } from '../stores/modelSwitchConfirm';
 import { effortSwitchStore } from '../stores/effortSwitch';
 import {
@@ -56,16 +56,16 @@ import {
   safeGetString,
   safeRemove,
   STORAGE_KEYS,
-} from '@moonshot-ai/app-core/lib';
-import { liveComposerEditorFor } from '@moonshot-ai/app-composer/runtime';
+} from '@ohippo/app-core/lib';
+import { liveComposerEditorFor } from '@ohippo/app-composer/runtime';
 import { createPromptPrediction } from './promptPrediction';
-import { sessionTasksToAppTasks, subagentDisplayName } from '@moonshot-ai/app-core/client';
+import { sessionTasksToAppTasks, subagentDisplayName } from '@ohippo/app-core/client';
 import {
   conversationTurnError,
   conversationTurnRetry,
   pendingPromptTurn,
   sessionPlansOf,
-} from '@moonshot-ai/app-core/client';
+} from '@ohippo/app-core/client';
 import {
   findPromptMessage,
   turnResult,
@@ -76,8 +76,8 @@ import {
   type ConversationTurn,
   type ConversationTurnHeader,
   type ModelContextSnapshot,
-} from '@moonshot-ai/app-core/conversation';
-import { useAppearance, useSidebarTabs } from '@moonshot-ai/app-core/composables';
+} from '@ohippo/app-core/conversation';
+import { useAppearance, useSidebarTabs } from '@ohippo/app-core/composables';
 import { shouldNotifyCompletion } from '../composables/useNotification';
 import { notificationsStore } from '../stores/notifications';
 import { promptAttachmentToTurnAttachment, queuedContentAttachment } from './attachmentsToContent';
@@ -184,7 +184,7 @@ import type {
   ManagedUserInfo,
   ReadRequestOptions,
   ThinkingLevel,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   reduceAppEvent,
   buildAgentErrorNotice,
@@ -193,10 +193,10 @@ import {
   shallowEqualArray,
   type CompactionStatus,
   type KimiClientState,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 
-import { buildSwarmGroups, countSwarmMembers, swarmMembersByToolCall } from '@moonshot-ai/app-core/client';
-import type { SwarmGroup, SwarmMember } from '@moonshot-ai/app-core/client';
+import { buildSwarmGroups, countSwarmMembers, swarmMembersByToolCall } from '@ohippo/app-core/client';
+import type { SwarmGroup, SwarmMember } from '@ohippo/app-core/client';
 import type {
   ActivityState,
   ActivationBadges,
@@ -212,9 +212,9 @@ import type {
   TodoView,
   UIQuestion,
   Workspace,
-} from '@moonshot-ai/app-core/client/types';
+} from '@ohippo/app-core/client/types';
 
-export type { ColorScheme, FontScale } from '@moonshot-ai/app-core/composables';
+export type { ColorScheme, FontScale } from '@ohippo/app-core/composables';
 
 const LEGACY_PREFERENCE_KEYS = [
   STORAGE_KEYS.codeFont,

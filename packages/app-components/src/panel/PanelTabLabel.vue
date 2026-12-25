@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { Favicon, Icon, Tooltip } from '@moonshot-ai/app-ui';
-import type { PanelTabPresentation } from '@moonshot-ai/app-client/composables';
+import { Favicon, Icon, Tooltip } from '@ohippo/app-ui';
+import type { PanelTabPresentation } from '@ohippo/app-client/composables';
 
 const props = defineProps<{ title: string; icon: string; presentation?: PanelTabPresentation }>();
 const faviconFailed = ref(false);

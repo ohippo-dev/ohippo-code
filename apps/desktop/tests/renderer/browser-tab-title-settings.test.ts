@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { resetClientApi, resetKimiClientDeps } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { STORAGE_KEYS } from '@ohippo/app-core/lib';
+import { resetClientApi, resetKimiClientDeps } from '@ohippo/app-client/client';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
   HistoryImageCacheKey: Symbol('HistoryImageCache'),
   createHistoryImageCache: () => ({}),
@@ -34,10 +34,10 @@ describe('BrowserTabTitleSetting placement and interactions', () => {
       onUpdateStatus: () => () => {},
       getUpdateStatus: async () => ({ state: 'idle' }),
     });
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-    const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@moonshot-ai/app-client/client');
-    const { clientPinia } = await import('@moonshot-ai/app-client/stores');
+    const { IconResolverKey } = await import('@ohippo/app-ui');
+    const { KimiI18nKey } = await import('@ohippo/app-i18n');
+    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@ohippo/app-client/client');
+    const { clientPinia } = await import('@ohippo/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'
@@ -70,11 +70,11 @@ describe('BrowserTabTitleSetting placement and interactions', () => {
 
   it('renders under General -> Appearance in browser pages and updates preview + localStorage on toggle/reorder', async () => {
     vi.stubGlobal('kimiDesktop', undefined);
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-    const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@moonshot-ai/app-client/client');
-    const { useBrowserTabTitle } = await import('@moonshot-ai/app-client/composables');
-    const { clientPinia } = await import('@moonshot-ai/app-client/stores');
+    const { IconResolverKey } = await import('@ohippo/app-ui');
+    const { KimiI18nKey } = await import('@ohippo/app-i18n');
+    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@ohippo/app-client/client');
+    const { useBrowserTabTitle } = await import('@ohippo/app-client/composables');
+    const { clientPinia } = await import('@ohippo/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'

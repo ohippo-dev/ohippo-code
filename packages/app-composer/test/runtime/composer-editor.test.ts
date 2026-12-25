@@ -6,7 +6,7 @@ import { createAttachmentErrorDecorations, composerClipboardSerializer, composer
 import { liveComposerEditorFor, registerLiveComposerEditor } from '../../src/runtime/editorRegistry';
 import type { ComposerEditorApi } from '../../src/runtime/contracts';
 import { composerSchema, docToText, posToTextOffset, quoteNode, removeAttachmentLinks, textToDoc } from '../../src/model';
-import { buildSlashItems, modeCommandFor, parseSlash } from '@moonshot-ai/app-core/lib';
+import { buildSlashItems, modeCommandFor, parseSlash } from '@ohippo/app-core/lib';
 import { attachmentInventory } from '../../src/features/attachment/inventory';
 
 const WIRE = 'see [a.pdf](kimi-code-composer://attachments/aaaaaaaa) and [b.pdf](kimi-code-composer://attachments/bbbbbbbb)';

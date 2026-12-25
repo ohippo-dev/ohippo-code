@@ -9,14 +9,14 @@ import {
   useWorkspaceViews,
   useWrapReorderDrag,
   type BrowserTabTitleToken,
-} from '@moonshot-ai/app-client/composables';
-import { track } from '@moonshot-ai/app-client/contracts';
+} from '@ohippo/app-client/composables';
+import { track } from '@ohippo/app-client/contracts';
 import {
   configStore,
   sessionListStore,
   sessionsStore,
-} from '@moonshot-ai/app-client/stores';
-import { Icon } from '@moonshot-ai/app-ui';
+} from '@ohippo/app-client/stores';
+import { Icon } from '@ohippo/app-ui';
 
 const props = withDefaults(
   defineProps<{

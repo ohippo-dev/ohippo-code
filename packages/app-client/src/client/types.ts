@@ -1,7 +1,7 @@
 
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+import type { ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
 
-export type { GitStatusEntry } from '@moonshot-ai/app-core/api';
+export type { GitStatusEntry } from '@ohippo/app-core/api';
 
 export type PromptAttachment = {
   clientId?: string;

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Checkbox, Dialog, Link } from '@moonshot-ai/app-ui';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { useUpdateStatus } from '@moonshot-ai/app-client/composables';
-import { configStore } from '@moonshot-ai/app-client/stores';
+import { Button, Checkbox, Dialog, Link } from '@ohippo/app-ui';
+import { Markdown } from '@ohippo/app-markdown';
+import { useUpdateStatus } from '@ohippo/app-client/composables';
+import { configStore } from '@ohippo/app-client/stores';
 import { track } from '../lib/track';
 
 const { t, locale } = useI18n();

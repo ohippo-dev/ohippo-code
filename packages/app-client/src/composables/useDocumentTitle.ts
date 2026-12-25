@@ -2,7 +2,7 @@ import { computed, toValue, type ComputedRef, type MaybeRefOrGetter } from 'vue'
 import {
   DEFAULT_BROWSER_TAB_TITLE_SEGMENTS,
   type BrowserTabTitleSegment,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 
 export interface DocumentTitleOptions {
   webTitle: MaybeRefOrGetter<string>;

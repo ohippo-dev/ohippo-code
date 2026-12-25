@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { DaemonApiError, type AppSessionProfileUpdate } from '@moonshot-ai/app-core/api';
+import { DaemonApiError, type AppSessionProfileUpdate } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { useSessionProfile } from '../src/composables/useSessionProfile';
 import { sessionRuntimeStore } from '../src/stores/sessionRuntime';
@@ -11,8 +11,8 @@ import { appSession } from '../src/testing/worktreeFixtures';
 
 const logs = vi.hoisted(() => ({ error: vi.fn() }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-core/lib')>();
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-core/lib')>();
   return { ...actual, logError: logs.error };
 });
 

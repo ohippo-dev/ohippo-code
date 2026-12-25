@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { EmptyState, ScrollArea } from '@moonshot-ai/app-ui';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import type { FilePreviewRequest } from '@moonshot-ai/app-core/client/types';
+import { EmptyState, ScrollArea } from '@ohippo/app-ui';
+import { Markdown } from '@ohippo/app-markdown';
+import type { FilePreviewRequest } from '@ohippo/app-core/client/types';
 import { createCwdAssumedResolver } from './turnFilePathIndex';
 
 const LEGACY_SUMMARY_PREFIX =

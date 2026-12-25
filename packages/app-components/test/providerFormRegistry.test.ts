@@ -1,25 +1,25 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AppProvider } from '@moonshot-ai/app-core/api';
+import type { AppProvider } from '@ohippo/app-core/api';
 
 const client = vi.hoisted(() => ({ current: undefined as unknown }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   useKimiWebClient: () => client.current,
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/composables')>()),
+vi.mock('@ohippo/app-client/composables', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@ohippo/app-client/composables')>()),
   useProviderRegistryActions: () => ({
     deleteProviderRegistry: (id: string) =>
       (client.current as { deleteProviderRegistry: (id: string) => Promise<boolean> }).deleteProviderRegistry(id),
   }),
 }));
 
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 
 import ProviderForm from '../src/settings/ProviderForm.vue';
 import ProvidersPanel from '../src/settings/ProvidersPanel.vue';

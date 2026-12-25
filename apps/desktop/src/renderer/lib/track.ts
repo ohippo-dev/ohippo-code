@@ -1,5 +1,5 @@
 
-import type { ProductTracker } from '@moonshot-ai/app-client/contracts';
+import type { ProductTracker } from '@ohippo/app-client/contracts';
 import type { RendererEventName, RendererEventPayloads } from '../../shared/track-events';
 
 interface TrackBridge {

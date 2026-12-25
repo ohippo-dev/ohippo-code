@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
 import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { ConfirmDialogHost } from '@moonshot-ai/app-components';
+import { STORAGE_KEYS } from '@ohippo/app-core/lib';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
+import { ConfirmDialogHost } from '@ohippo/app-components';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
   HistoryImageCacheKey: Symbol('HistoryImageCache'),
   createHistoryImageCache: () => ({}),
@@ -22,9 +22,9 @@ afterEach(async () => {
   app = null;
   document.body.innerHTML = '';
   localStorage.clear();
-  const { configStore } = await import('@moonshot-ai/app-client/stores');
+  const { configStore } = await import('@ohippo/app-client/stores');
   configStore().resetConfig();
-  const { resetClientApi, resetKimiClientDeps } = await import('@moonshot-ai/app-client/client');
+  const { resetClientApi, resetKimiClientDeps } = await import('@ohippo/app-client/client');
   resetClientApi();
   resetKimiClientDeps();
 });
@@ -42,11 +42,11 @@ describe('SettingsDialog Lab two-tier layout', () => {
     const setConfig = vi.fn().mockResolvedValue({ providers: {} });
     const getMeta = vi.fn().mockResolvedValue(null);
 
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-    const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@moonshot-ai/app-client/client');
-    const { useContextInspector, useSidebarTabs } = await import('@moonshot-ai/app-core/composables');
-    const { clientPinia, configStore } = await import('@moonshot-ai/app-client/stores');
+    const { IconResolverKey } = await import('@ohippo/app-ui');
+    const { KimiI18nKey } = await import('@ohippo/app-i18n');
+    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@ohippo/app-client/client');
+    const { useContextInspector, useSidebarTabs } = await import('@ohippo/app-core/composables');
+    const { clientPinia, configStore } = await import('@ohippo/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'
@@ -424,10 +424,10 @@ describe('SettingsDialog Lab two-tier layout', () => {
 
   it('does not add extra hints when toggling Tower in Lab', async () => {
     vi.stubGlobal('kimiDesktop', undefined);
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-    const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@moonshot-ai/app-client/client');
-    const { clientPinia, configStore } = await import('@moonshot-ai/app-client/stores');
+    const { IconResolverKey } = await import('@ohippo/app-ui');
+    const { KimiI18nKey } = await import('@ohippo/app-i18n');
+    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@ohippo/app-client/client');
+    const { clientPinia, configStore } = await import('@ohippo/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'
@@ -499,10 +499,10 @@ describe('SettingsDialog Lab two-tier layout', () => {
 
   it('prompts when enabling auto_review without [auto_review].model for non-managed users, and skips the prompt when configured or signed in to managed Kimi Code', async () => {
     vi.stubGlobal('kimiDesktop', undefined);
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-    const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@moonshot-ai/app-client/client');
-    const { clientPinia, configStore } = await import('@moonshot-ai/app-client/stores');
+    const { IconResolverKey } = await import('@ohippo/app-ui');
+    const { KimiI18nKey } = await import('@ohippo/app-i18n');
+    const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@ohippo/app-client/client');
+    const { clientPinia, configStore } = await import('@ohippo/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'

@@ -2,13 +2,13 @@
 import { useHistoryState } from '../historyState';
 import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import { ModelDisplayKey, ResolveSwarmMembersKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
+import type { ToolCall } from '@ohippo/app-core/client/types';
+import { ModelDisplayKey, ResolveSwarmMembersKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
+import { panelApiKey } from '@ohippo/app-client/panel';
 import { toolLabel } from '../../lib/toolMeta';
-import { parseSwarmResult } from '@moonshot-ai/app-core/lib';
-import { buildSwarmCardRows, type SwarmCardRow } from '@moonshot-ai/app-core/client';
-import { Icon, ScrollArea, Spinner, Tooltip } from '@moonshot-ai/app-ui';
+import { parseSwarmResult } from '@ohippo/app-core/lib';
+import { buildSwarmCardRows, type SwarmCardRow } from '@ohippo/app-core/client';
+import { Icon, ScrollArea, Spinner, Tooltip } from '@ohippo/app-ui';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';
 

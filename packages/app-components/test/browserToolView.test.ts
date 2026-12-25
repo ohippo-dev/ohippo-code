@@ -1,7 +1,7 @@
 import { encode } from '@toon-format/toon';
 import { describe, expect, it } from 'vitest';
-import { normalizeToolOutput, toolResultText } from '@moonshot-ai/app-core/client';
-import type { ChatTurn, ToolCall, ToolMedia } from '@moonshot-ai/app-core/client/types';
+import { normalizeToolOutput, toolResultText } from '@ohippo/app-core/client';
+import type { ChatTurn, ToolCall, ToolMedia } from '@ohippo/app-core/client/types';
 import { browserToolContexts } from '../src/chat/tool-calls/browserToolPresentation';
 import {
   browserToolView,

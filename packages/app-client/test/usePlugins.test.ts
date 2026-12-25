@@ -26,7 +26,7 @@ import {
   DaemonNetworkError,
   type AppCapabilityStatus,
   type ManagedUserInfo,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   usePlugins,
   __resetPluginsForTests,

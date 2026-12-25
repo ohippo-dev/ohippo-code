@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Checkbox, Dialog, Textarea } from '@moonshot-ai/app-ui';
-import { browserCaptureTime } from '@moonshot-ai/app-composer/features/browser-reference';
+import { Button, Checkbox, Dialog, Textarea } from '@ohippo/app-ui';
+import { browserCaptureTime } from '@ohippo/app-composer/features/browser-reference';
 import type { BrowserReferenceDetailsState } from './browserReferenceDetails';
 import type { BrowserReferenceEditResult } from './browserReferences';
 

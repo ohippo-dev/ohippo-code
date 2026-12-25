@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { formatSkillSourceLabel, matchRanges, stripSkillPrefix, type SlashCommand, type SlashMatchRanges } from '@moonshot-ai/app-core/lib';
-import { mentionIconSvg } from '@moonshot-ai/app-composer/features/mention';
+import { formatSkillSourceLabel, matchRanges, stripSkillPrefix, type SlashCommand, type SlashMatchRanges } from '@ohippo/app-core/lib';
+import { mentionIconSvg } from '@ohippo/app-composer/features/mention';
 import ComposerMenuHints from './ComposerMenuHints.vue';
 import ComposerMenuSectionLabel from './ComposerMenuSectionLabel.vue';
 import { useComposerMenuScroll } from './menuScroll';

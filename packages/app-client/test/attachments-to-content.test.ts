@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { pendingPromptTurn } from '@moonshot-ai/app-core/client';
+import { pendingPromptTurn } from '@ohippo/app-core/client';
 import {
   buildMessageCopyFlavor,
   parseComposerClipboardPayload,
-} from '@moonshot-ai/app-composer/features/attachment';
-import { serializeAttachment } from '@moonshot-ai/app-composer/model';
+} from '@ohippo/app-composer/features/attachment';
+import { serializeAttachment } from '@ohippo/app-composer/model';
 
 import {
   attachmentsToContent,

@@ -1,7 +1,7 @@
 import { effectScope, shallowRef } from 'vue';
 import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
-import { dismissToastByKey, onToast, type ToastEvent } from '@moonshot-ai/app-client/client';
-import { DaemonApiError, DaemonNetworkError } from '@moonshot-ai/app-core/api';
+import { dismissToastByKey, onToast, type ToastEvent } from '@ohippo/app-client/client';
+import { DaemonApiError, DaemonNetworkError } from '@ohippo/app-core/api';
 import { FEEDBACK_FORM_STALE_MS, useDesktopFeedback, type FeedbackForm, type TurnFeedbackTarget } from '../../src/renderer/composables/useDesktopFeedback';
 import { i18n } from '../../src/renderer/i18n';
 import { rendererTrackEventSchema } from '../../src/shared/track-events';
@@ -15,8 +15,8 @@ const { api, getClientConfig, track } = vi.hoisted(() => ({
 }));
 vi.mock('../../src/renderer/api', () => ({ getKimiWebApi: () => api }));
 vi.mock('../../src/renderer/lib/track', () => ({ track }));
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/client')>();
+vi.mock('@ohippo/app-client/client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-client/client')>();
   return {
     ...actual,
     getDeviceApi: (hostId?: string) => ({

@@ -1,8 +1,8 @@
 import { inject } from 'vue';
-import type { TaskItem } from '@moonshot-ai/app-core/client/types';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { formatDuration } from '@moonshot-ai/app-core/lib';
+import type { TaskItem } from '@ohippo/app-core/client/types';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { ModelDisplayKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
+import { formatDuration } from '@ohippo/app-core/lib';
 
 export interface TaskListProps {
   tasks: TaskItem[];

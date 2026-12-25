@@ -1,5 +1,5 @@
 
-import type { ComposerKeymapResolver } from '@moonshot-ai/app-client/contracts';
+import type { ComposerKeymapResolver } from '@ohippo/app-client/contracts';
 import { matchBinding } from './keymap';
 import { resolvedBinding } from '../composables/useShortcuts';
 

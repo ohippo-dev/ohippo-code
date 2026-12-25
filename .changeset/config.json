@@ -11,13 +11,13 @@
     "@moonshot-ai/vis-server",
     "@moonshot-ai/vis-web",
     "@moonshot-ai/vite-preset",
-    "@moonshot-ai/app-core",
-    "@moonshot-ai/app-i18n",
-    "@moonshot-ai/app-markdown",
-    "@moonshot-ai/app-ui",
-    "@moonshot-ai/app-client",
-    "@moonshot-ai/app-components",
-    "@moonshot-ai/app-composer"
+    "@ohippo/app-core",
+    "@ohippo/app-i18n",
+    "@ohippo/app-markdown",
+    "@ohippo/app-ui",
+    "@ohippo/app-client",
+    "@ohippo/app-components",
+    "@ohippo/app-composer"
   ],
   "snapshot": {
     "useCalculatedVersion": true,

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { TaskNotification } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import type { TaskNotification } from '@ohippo/app-core/client/types';
 import NotificationCard from '../src/chat/NotificationCard.vue';
 
 const QUESTION = 'core 修复需要基于最新 origin/main，你希望在哪里实施？';

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, reactive, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import type { Session, WorkspaceGroup as WorkspaceGroupView } from '@moonshot-ai/app-core/client/types';
-import { loadCollapsedWorkspaces, loadSidebarViewMode, saveCollapsedWorkspaces, saveSidebarViewMode } from '@moonshot-ai/app-core/lib';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import type { Session, WorkspaceGroup as WorkspaceGroupView } from '@ohippo/app-core/client/types';
+import { loadCollapsedWorkspaces, loadSidebarViewMode, saveCollapsedWorkspaces, saveSidebarViewMode } from '@ohippo/app-core/lib';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 
 const fakes = vi.hoisted(() => ({
   views: null as unknown as {
@@ -34,7 +34,7 @@ const fakes = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@ohippo/app-client/stores', () => ({
   sessionViewsStore: () => fakes.views,
   sessionsStore: () => fakes.sessions,
   workspacesStore: () => fakes.workspaces,
@@ -42,7 +42,7 @@ vi.mock('@moonshot-ai/app-client/stores', () => ({
   cliSessionImportStore: () => fakes.cliImport,
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
+vi.mock('@ohippo/app-client/composables', async (importOriginal) => {
   const { computed, toRef } = await import('vue');
   return {
     ...(await importOriginal<Record<string, unknown>>()),
@@ -58,7 +58,7 @@ vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
     usePinnedOrdering: () => fakes.pinned,
   };
 });
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   SESSIONS_EXPAND_BATCH: 20,
   useKimiWebClient: () => fakes.client,
 }));

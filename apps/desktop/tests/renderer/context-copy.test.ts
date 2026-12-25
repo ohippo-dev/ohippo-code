@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SessionContextItemDetail } from '@moonshot-ai/app-core/api';
+import type { SessionContextItemDetail } from '@ohippo/app-core/api';
 import { contextItemText, contextPartText } from '../../src/renderer/inspector/contextCopy';
 
 function detail(parts: SessionContextItemDetail['parts']): SessionContextItemDetail {

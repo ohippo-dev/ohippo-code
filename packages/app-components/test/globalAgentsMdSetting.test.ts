@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 
 const fakes = vi.hoisted(() => ({
   readHostTextFile: vi.fn(),
@@ -11,7 +11,7 @@ const fakes = vi.hoisted(() => ({
   confirm: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   useKimiWebClient: () => ({
     loadServerHome: async () => '/home/.ohippo',
     readHostTextFile: fakes.readHostTextFile,
@@ -20,7 +20,7 @@ vi.mock('@moonshot-ai/app-client/client', () => ({
   toast: fakes.toast,
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', () => ({
+vi.mock('@ohippo/app-client/composables', () => ({
   useConfirmDialog: () => ({ confirm: fakes.confirm }),
 }));
 

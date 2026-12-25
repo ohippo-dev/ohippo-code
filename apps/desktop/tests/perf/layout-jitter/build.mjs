@@ -15,7 +15,7 @@ await build({
       return { ...options, input: { main: resolve(root, 'index.html') } };
     },
     resolveId(id) {
-      if (id === '@moonshot-ai/app-client/client') return resolve(root, 'client.mjs');
+      if (id === '@ohippo/app-client/client') return resolve(root, 'client.mjs');
     },
   }],
   build: { outDir: resolve(process.argv[2]), emptyOutDir: true, rollupOptions: { input: { main: resolve(root, 'index.html') } } },

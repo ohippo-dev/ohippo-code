@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import type { FontTarget } from '@moonshot-ai/app-core/composables';
+import type { FontTarget } from '@ohippo/app-core/composables';
 import type { FontPreviewChrome } from './fontPreviewChrome';
-import { formatMessageTime } from '@moonshot-ai/app-core/lib';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { Icon } from '@moonshot-ai/app-ui';
+import { formatMessageTime } from '@ohippo/app-core/lib';
+import { Markdown } from '@ohippo/app-markdown';
+import { Icon } from '@ohippo/app-ui';
 import FontUiPreview from './FontUiPreview.vue';
 import TerminalFontPreview from './TerminalFontPreview.vue';
 import HighlightedCode from '../HighlightedCode.vue';

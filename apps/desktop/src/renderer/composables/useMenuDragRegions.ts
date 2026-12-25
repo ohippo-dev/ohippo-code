@@ -1,5 +1,5 @@
 import { onScopeDispose, watch } from 'vue';
-import { anyMenuOpen } from '@moonshot-ai/app-ui';
+import { anyMenuOpen } from '@ohippo/app-ui';
 
 export function useMenuDragRegions(): void {
   const root = document.documentElement;

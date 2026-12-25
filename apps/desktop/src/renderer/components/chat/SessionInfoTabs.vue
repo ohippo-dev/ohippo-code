@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { panelRegistry } from '@moonshot-ai/app-client/panel';
-import type { PanelTab } from '@moonshot-ai/app-client/composables';
-import type { PanelLauncherType } from '@moonshot-ai/app-client/panel';
+import { Icon } from '@ohippo/app-ui';
+import { panelRegistry } from '@ohippo/app-client/panel';
+import type { PanelTab } from '@ohippo/app-client/composables';
+import type { PanelLauncherType } from '@ohippo/app-client/panel';
 import type { PanelLauncherItem } from '../../lib/panelLauncher';
 
 const props = withDefaults(defineProps<{

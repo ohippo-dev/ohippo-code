@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Icon, Link } from '@moonshot-ai/app-ui';
+import { Icon, Link } from '@ohippo/app-ui';
 
 const props = withDefaults(defineProps<{ value: unknown; name?: string; depth?: number; root?: boolean }>(), { depth: 0, root: false });
 const expanded = ref(false);

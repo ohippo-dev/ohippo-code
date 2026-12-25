@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
 
 const clientState = vi.hoisted(() => ({
   activeSessionId: null as null | { value: string | null },
@@ -11,7 +11,7 @@ const clientState = vi.hoisted(() => ({
   searchFiles: null as null | ((query: string) => Promise<unknown[]>),
 }));
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
+vi.mock('@ohippo/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   const vue = await import('vue');
   clientState.activeSessionId = vue.ref<string | null>('sess-1');
@@ -62,8 +62,8 @@ vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { createComposerSnapshot, textToDoc } from '@moonshot-ai/app-composer/model';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { createComposerSnapshot, textToDoc } from '@ohippo/app-composer/model';
 
 let app: App | undefined;
 let host: HTMLDivElement;
@@ -111,12 +111,12 @@ afterEach(() => {
 });
 
 async function mountFreshComposer(locale: 'zh' | 'en' = 'zh', componentProps: Record<string, unknown> = {}) {
-  const { initClientApi } = await import('@moonshot-ai/app-client/client');
+  const { initClientApi } = await import('@ohippo/app-client/client');
   initClientApi(createFakeKimiWebApi());
   const [{ default: Composer }, { useAppDialogs, useRunningSendMode }, { liveComposerEditorFor }] = await Promise.all([
     import('../src/composer/Composer.vue'),
-    import('@moonshot-ai/app-client/composables'),
-    import('@moonshot-ai/app-composer/runtime'),
+    import('@ohippo/app-client/composables'),
+    import('@ohippo/app-composer/runtime'),
   ]);
   let composerRef!: InstanceType<typeof Composer>;
   let dialogs!: ReturnType<typeof useAppDialogs>;
@@ -387,8 +387,8 @@ describe('Composer running send mode and first-time steer tip', () => {
   });
 
   it('shows the host model setup pill and gates submit when the ready SSH host has no models', async () => {
-    const { hostsStore } = await import('@moonshot-ai/app-client/stores');
-    const { showOnlyWorkspace } = await import('@moonshot-ai/app-client/testing');
+    const { hostsStore } = await import('@ohippo/app-client/stores');
+    const { showOnlyWorkspace } = await import('@ohippo/app-client/testing');
     const { initClientApi } = await import('../../app-client/src/client/api');
     const hostApi = createFakeKimiWebApi({ listModels: async () => [], getConfig: async () => ({ providers: {} }) } as never);
     initClientApi(createFakeKimiWebApi({ deviceApi: () => hostApi } as never));
@@ -547,7 +547,7 @@ describe('Composer mention menu while file results are pending', () => {
     initClientApi(createFakeKimiWebApi({
       suggestFiles: async (_workspaceId: string, input: { query: string }) => ({ items: await clientState.searchFiles!(input.query) }),
     } as never));
-    const { showOnlyWorkspace } = await import('@moonshot-ai/app-client/testing');
+    const { showOnlyWorkspace } = await import('@ohippo/app-client/testing');
     showOnlyWorkspace('ws-1');
     const { setDraft, steers } = await mountFreshComposer('en');
     clientState.activity!.value = 'running';

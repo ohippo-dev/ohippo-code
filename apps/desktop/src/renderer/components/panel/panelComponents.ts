@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import type { PanelTabType } from '@moonshot-ai/app-client/panel';
+import type { PanelTabType } from '@ohippo/app-client/panel';
 import {
   AgentPanel,
   CompactionPanel,
@@ -9,7 +9,7 @@ import {
   InspectorPane,
   SideChatPanel,
   TurnDiffPanel,
-} from '@moonshot-ai/app-components';
+} from '@ohippo/app-components';
 import ContextPanel from '../../inspector/ContextPanel.vue';
 
 export const panelComponents: Partial<Record<PanelTabType, Component>> = {

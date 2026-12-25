@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { nextTick } from 'vue';
 
-import type { AppConfig, AppSession, AppWorkspace, ReadRequestOptions, SessionsPage } from '@moonshot-ai/app-core/api';
+import type { AppConfig, AppSession, AppWorkspace, ReadRequestOptions, SessionsPage } from '@ohippo/app-core/api';
 import { connectionStore } from '../src/stores/connection';
 import { filesStore } from '../src/stores/files';
 import { workspacesStore } from '../src/stores/workspaces';

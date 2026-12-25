@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Tooltip } from '@moonshot-ai/app-ui';
-import { cronScheduleText } from '@moonshot-ai/app-core/lib';
+import { Icon, Tooltip } from '@ohippo/app-ui';
+import { cronScheduleText } from '@ohippo/app-core/lib';
 import MessageTime from './MessageTime.vue';
-import type { CronTurnData } from '@moonshot-ai/app-core/client/types';
+import type { CronTurnData } from '@ohippo/app-core/client/types';
 
 const props = defineProps<{
   text: string;

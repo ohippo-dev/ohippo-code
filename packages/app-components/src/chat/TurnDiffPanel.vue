@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, inject, onActivated, onDeactivated, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, IconButton, PanelHeader, Spinner } from '@moonshot-ai/app-ui';
-import { MAX_TURN_DIFF_CHARS } from '@moonshot-ai/app-core/client';
-import type { DiffViewLine, TurnFileChange } from '@moonshot-ai/app-core/client/types';
+import { Button, Icon, IconButton, PanelHeader, Spinner } from '@ohippo/app-ui';
+import { MAX_TURN_DIFF_CHARS } from '@ohippo/app-core/client';
+import type { DiffViewLine, TurnFileChange } from '@ohippo/app-core/client/types';
 import type { TurnDiffResult } from './turnDiff.worker';
-import { logWarn } from '@moonshot-ai/app-core/lib';
-import { FetchTurnFileContentKey } from '@moonshot-ai/app-client/contracts';
-import { useIsMobile } from '@moonshot-ai/app-client/composables';
+import { logWarn } from '@ohippo/app-core/lib';
+import { FetchTurnFileContentKey } from '@ohippo/app-client/contracts';
+import { useIsMobile } from '@ohippo/app-client/composables';
 import HighlightedCode from '../HighlightedCode.vue';
 import HtmlOpenActions from '../HtmlOpenActions.vue';
 import { absoluteFilePath, displayFilePath } from '../lib/displayPath';

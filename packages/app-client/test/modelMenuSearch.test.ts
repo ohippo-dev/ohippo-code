@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AppModel } from '@moonshot-ai/app-core/api';
+import type { AppModel } from '@ohippo/app-core/api';
 import { searchModelsForMenu } from '../src/lib/modelMenuSearch';
 
 const models: AppModel[] = [

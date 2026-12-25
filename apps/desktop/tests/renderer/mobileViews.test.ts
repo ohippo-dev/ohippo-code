@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 import type { ConversationStatus, PinnedEntry, Session, WorkspaceGroup } from '../../src/renderer/types';
-import type { MainView, RcDevice } from '@moonshot-ai/app-core/lib';
+import type { MainView, RcDevice } from '@ohippo/app-core/lib';
 import { parseMobileLocation } from '../../src/renderer/components/mobile/mobileRoute';
 
-vi.mock('@moonshot-ai/app-components', () => ({
+vi.mock('@ohippo/app-components', () => ({
   BottomSheet: defineComponent({
     props: { modelValue: Boolean },
     setup(props, { slots }) {

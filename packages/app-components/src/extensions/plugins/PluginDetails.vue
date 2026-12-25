@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Icon, IconButton, Link, Spinner } from '@moonshot-ai/app-ui';
+import { Badge, Icon, IconButton, Link, Spinner } from '@ohippo/app-ui';
 import {
   isKimiCuMacCapability,
   isKimiCuPermissionMissing,
@@ -12,8 +12,8 @@ import {
   usePlugins,
   useMcpAuthorization,
   type PluginViewModel,
-} from '@moonshot-ai/app-client/composables';
-import type { AppPluginCapabilities } from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-client/composables';
+import type { AppPluginCapabilities } from '@ohippo/app-core/api';
 import PluginActions from './PluginActions.vue';
 import PluginCapabilities from './PluginCapabilities.vue';
 import PluginIcon from './PluginIcon.vue';

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import WorkspaceEditDialog from '../src/dialogs/WorkspaceEditDialog.vue';
-import type { AppHost } from '@moonshot-ai/app-core/api';
-import { resetKimiClientDeps, setKimiClientDeps, initClientApi, resetClientApi } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import type { AppHost } from '@ohippo/app-core/api';
+import { resetKimiClientDeps, setKimiClientDeps, initClientApi, resetClientApi } from '@ohippo/app-client/client';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
+import { hostsStore } from '@ohippo/app-client/stores';
 
 
 

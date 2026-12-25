@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { ToolCall } from '@ohippo/app-core/client/types';
 import { BrowserReceiptReaderKey, loadBrowserReceipt, type BrowserReceiptImage, type BrowserReceiptReader } from '../src/chat/tool-calls/browserReceipts';
 import BrowserReceiptThumb from '../src/chat/tool-calls/browser/BrowserReceiptThumb.vue';
 import BrowserReceiptView from '../src/chat/tool-calls/browser/BrowserReceiptView.vue';

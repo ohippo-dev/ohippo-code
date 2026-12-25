@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Button, Icon, Link, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import type { AppPluginCapabilities } from '@moonshot-ai/app-core/api';
+import { Badge, Button, Icon, Link, Spinner, Tooltip } from '@ohippo/app-ui';
+import type { AppPluginCapabilities } from '@ohippo/app-core/api';
 import type {
   McpAuthorizationTarget,
   McpAuthorizationViewState,
-} from '@moonshot-ai/app-client/composables';
+} from '@ohippo/app-client/composables';
 import ConfirmDialog from '../../dialogs/ConfirmDialog.vue';
 
 type McpServer = AppPluginCapabilities['mcpServers'][number];

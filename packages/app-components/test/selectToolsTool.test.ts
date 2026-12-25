@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { HistoryStateKey } from '@moonshot-ai/app-core/contracts';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { HistoryStateKey } from '@ohippo/app-core/contracts';
+import type { ToolCall } from '@ohippo/app-core/client/types';
 import SelectToolsTool from '../src/chat/tool-calls/SelectToolsTool.vue';
 import { parseSelectToolsNames, parseSelectToolsResult } from '../src/chat/tool-calls/selectToolsTool';
 

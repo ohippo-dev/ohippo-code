@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Dialog, Icon, Textarea } from '@moonshot-ai/app-ui';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import { pastedTextCharCount, pastedTextLineCount } from '@moonshot-ai/app-composer/model';
+import { Button, Dialog, Icon, Textarea } from '@ohippo/app-ui';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
+import { copyTextToClipboard } from '@ohippo/app-core/lib';
+import { pastedTextCharCount, pastedTextLineCount } from '@ohippo/app-composer/model';
 import { closePastedTextDialog, pastedTextDialogState, usePastedTextStats } from './pastedTextDialog';
 
 const { t } = useI18n();

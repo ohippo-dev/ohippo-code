@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-ui",
+  "name": "@ohippo/app-ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,8 +10,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@moonshot-ai/app-core": "workspace:^",
-    "@moonshot-ai/app-i18n": "workspace:*"
+    "@ohippo/app-core": "workspace:^",
+    "@ohippo/app-i18n": "workspace:*"
   },
   "peerDependencies": {
     "vue": "^3.5.35"

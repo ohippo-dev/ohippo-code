@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Tooltip } from '@moonshot-ai/app-ui';
-import { basename } from '@moonshot-ai/app-core/lib';
-import { parseReadOutput } from '@moonshot-ai/app-core/lib';
+import { Icon, Tooltip } from '@ohippo/app-ui';
+import { basename } from '@ohippo/app-core/lib';
+import { parseReadOutput } from '@ohippo/app-core/lib';
 import { argFilePath, num } from './toolArgs';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';

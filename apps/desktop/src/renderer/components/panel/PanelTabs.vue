@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useConfirmDialog, useFileDiffs, useIsMobile, useIsWideMobile, useWarningActions, useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { filesStore } from '@moonshot-ai/app-client/stores';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import type { useFilePreview, usePanelTabs } from '@moonshot-ai/app-client/composables';
-import type { FilePreviewRequest } from '@moonshot-ai/app-core/client';
-import { hasDesktopBridge } from '@moonshot-ai/app-core/lib';
-import { ResizeHandle, useFileStaleness } from '@moonshot-ai/app-components';
+import { useConfirmDialog, useFileDiffs, useIsMobile, useIsWideMobile, useWarningActions, useWorkspaceViews } from '@ohippo/app-client/composables';
+import { filesStore } from '@ohippo/app-client/stores';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import type { useFilePreview, usePanelTabs } from '@ohippo/app-client/composables';
+import type { FilePreviewRequest } from '@ohippo/app-core/client';
+import { hasDesktopBridge } from '@ohippo/app-core/lib';
+import { ResizeHandle, useFileStaleness } from '@ohippo/app-components';
 import { useTerminalArea } from '../../composables/terminalStartup';
 import { useNativeTerminal } from '../../composables/useNativeTerminal';
 import { createTerminalCloseGuard } from '../../lib/terminalCloseGuard';
@@ -21,10 +21,10 @@ import type {
   PanelLauncherType,
   TermTabPayload,
   TurnDiffTabPayload,
-} from '@moonshot-ai/app-client/panel';
-import { isDebugModeEnabled, setTraceEnabled } from '@moonshot-ai/app-client/trace';
-import { createSideChatCloseGuard, panelCloseTargets, type PanelCloseAction } from '@moonshot-ai/app-client/panel';
-import type { SelectionActionPayload } from '@moonshot-ai/app-client/lib';
+} from '@ohippo/app-client/panel';
+import { isDebugModeEnabled, setTraceEnabled } from '@ohippo/app-client/trace';
+import { createSideChatCloseGuard, panelCloseTargets, type PanelCloseAction } from '@ohippo/app-client/panel';
+import type { SelectionActionPayload } from '@ohippo/app-client/lib';
 import { panelComponents } from './panelComponents';
 import { panelTabProps, type PanelAdapterCtx } from './panelAdapters';
 import type { OpenMediaRequest } from '../../types';

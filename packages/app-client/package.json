@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-client",
+  "name": "@ohippo/app-client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,10 +16,10 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@moonshot-ai/app-composer": "workspace:^",
-    "@moonshot-ai/app-core": "workspace:^",
-    "@moonshot-ai/app-i18n": "workspace:^",
-    "@moonshot-ai/app-ui": "workspace:^",
+    "@ohippo/app-composer": "workspace:^",
+    "@ohippo/app-core": "workspace:^",
+    "@ohippo/app-i18n": "workspace:^",
+    "@ohippo/app-ui": "workspace:^",
     "photoswipe": "^5.4.4",
     "pinia": "4.0.3",
     "uuid": "14.0.1",

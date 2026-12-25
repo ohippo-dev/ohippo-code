@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SessionAdminBatchOutcome } from '@moonshot-ai/app-client/client';
+import type { SessionAdminBatchOutcome } from '@ohippo/app-client/client';
 
 const client = vi.hoisted(() => ({
   archiveSessions: vi.fn(),
@@ -8,7 +8,7 @@ const client = vi.hoisted(() => ({
   showActionToast: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   useKimiWebClient: () => client,
   planAdminBatchToast: (direction: 'archive' | 'restore', outcome: SessionAdminBatchOutcome) =>
     outcome.succeeded === 0

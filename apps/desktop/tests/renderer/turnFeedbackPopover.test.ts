@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, effectScope, h, nextTick, provide, ref, shallowRef, type App, type EffectScope } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { DaemonApiError, DaemonNetworkError } from '@moonshot-ai/app-core/api';
-import { AppToasts } from '@moonshot-ai/app-components';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { DaemonApiError, DaemonNetworkError } from '@ohippo/app-core/api';
+import { AppToasts } from '@ohippo/app-components';
 
 import TurnFeedbackActions from '../../src/renderer/components/feedback/TurnFeedbackActions.vue';
 import TurnFeedbackPopover from '../../src/renderer/components/feedback/TurnFeedbackPopover.vue';
@@ -23,8 +23,8 @@ const { api, getClientConfig, track } = vi.hoisted(() => ({
 }));
 vi.mock('../../src/renderer/api', () => ({ getKimiWebApi: () => api }));
 vi.mock('../../src/renderer/lib/track', () => ({ track }));
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/client')>();
+vi.mock('@ohippo/app-client/client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-client/client')>();
   return {
     ...actual,
     getDeviceApi: (hostId?: string) => ({

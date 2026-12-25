@@ -1,6 +1,6 @@
-import { sessionWorktreeBlocksSend, sessionWorktreeHoldsPrompts } from '@moonshot-ai/app-core/lib';
-import { GOAL_OBJECTIVE_MAX_LENGTH, isDaemonApiError } from '@moonshot-ai/app-core/api';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import { sessionWorktreeBlocksSend, sessionWorktreeHoldsPrompts } from '@ohippo/app-core/lib';
+import { GOAL_OBJECTIVE_MAX_LENGTH, isDaemonApiError } from '@ohippo/app-core/api';
+import type { Translator } from '@ohippo/app-core/contracts';
 import { getClientApi } from '../client/api';
 import type { PromptEnvelope, PromptEnvelopeContent } from '../client/types';
 import { composerDisplayText } from '../lib/browserReferenceSubmission';

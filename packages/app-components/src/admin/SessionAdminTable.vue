@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Checkbox, Icon, IconButton, Spinner } from '@moonshot-ai/app-ui';
-import { basename } from '@moonshot-ai/app-core/lib';
-import type { AppSession } from '@moonshot-ai/app-core/api';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client';
-import { useKimiWebClient, type SessionAdminBatchDirection } from '@moonshot-ai/app-client/client';
+import { Button, Checkbox, Icon, IconButton, Spinner } from '@ohippo/app-ui';
+import { basename } from '@ohippo/app-core/lib';
+import type { AppSession } from '@ohippo/app-core/api';
+import type { WorkspaceView } from '@ohippo/app-core/client';
+import { useKimiWebClient, type SessionAdminBatchDirection } from '@ohippo/app-client/client';
 import { formatAdminTime, formatAdminTimeCompact } from './formatAdminTime';
 import SessionAdminMenu, {
   type SessionAdminMenuAction,

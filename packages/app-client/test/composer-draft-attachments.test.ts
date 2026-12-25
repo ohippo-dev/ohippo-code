@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { useComposerDraft } from '../src/composables';
-import { draftAttachmentsStorageKey, draftStorageKey } from '@moonshot-ai/app-core/lib';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import { draftAttachmentsStorageKey, draftStorageKey } from '@ohippo/app-core/lib';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
 
 function memoryStorage(): Storage {
   const map = new Map<string, string>();

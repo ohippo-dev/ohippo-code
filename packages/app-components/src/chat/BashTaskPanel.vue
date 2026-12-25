@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, IconButton, Spinner } from '@moonshot-ai/app-ui';
-import { usePanelScroll } from '@moonshot-ai/app-client/composables';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import type { AgentMember } from '@moonshot-ai/app-core/client/types';
+import { Icon, IconButton, Spinner } from '@ohippo/app-ui';
+import { usePanelScroll } from '@ohippo/app-client/composables';
+import { copyTextToClipboard } from '@ohippo/app-core/lib';
+import type { AgentMember } from '@ohippo/app-core/client/types';
 import JumpToBottomPill from './JumpToBottomPill.vue';
 
 const props = defineProps<{ member: AgentMember | null }>();

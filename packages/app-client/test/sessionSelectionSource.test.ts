@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DaemonApiError, type AppSession } from '@moonshot-ai/app-core/api';
+import { DaemonApiError, type AppSession } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

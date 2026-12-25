@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { TodoView } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import type { TodoView } from '@ohippo/app-core/client/types';
 import TodoCard from '../src/chat/dock/TodoCard.vue';
 
 let app: App | undefined;

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Icon } from '@moonshot-ai/app-ui';
-import type { IconName } from '@moonshot-ai/app-ui/icons';
-import type { ContextCue } from '@moonshot-ai/app-core/client/types';
-import { formatTokens } from '@moonshot-ai/app-core/lib';
+import { Badge, Icon } from '@ohippo/app-ui';
+import type { IconName } from '@ohippo/app-ui/icons';
+import type { ContextCue } from '@ohippo/app-core/client/types';
+import { formatTokens } from '@ohippo/app-core/lib';
 import { useHistoryState } from './historyState';
 import ToolDisclosure from './tool-calls/ToolDisclosure.vue';
 import ToolPanel from './tool-calls/ToolPanel.vue';

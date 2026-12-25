@@ -2,7 +2,7 @@
 import { createApp, h, nextTick, reactive, type App, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -13,11 +13,11 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { resetKimiClientDeps, setKimiClientDeps } from '@moonshot-ai/app-client/client';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { resetKimiClientDeps, setKimiClientDeps } from '@ohippo/app-client/client';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import type { ToolCall } from '@ohippo/app-core/client/types';
 import ActivityRun from '../src/chat/ActivityRun.vue';
 import GenericTool from '../src/chat/tool-calls/GenericTool.vue';
 import GrepTool from '../src/chat/tool-calls/GrepTool.vue';

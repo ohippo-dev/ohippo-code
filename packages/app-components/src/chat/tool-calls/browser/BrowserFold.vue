@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue';
-import { Icon } from '@moonshot-ai/app-ui';
+import { Icon } from '@ohippo/app-ui';
 import { useHistoryState } from '../../historyState';
 
 const props = withDefaults(defineProps<{ stateKey: string; label: string; meta?: string; initiallyOpen?: boolean }>(), {

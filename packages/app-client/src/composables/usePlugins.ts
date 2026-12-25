@@ -2,15 +2,15 @@ import { getClientApi } from '../client/api';
 import { authStore } from '../stores/auth';
 import { openLoginDialog } from './useAppDialogs';
 import { computed, reactive, toValue, type ComputedRef, type MaybeRefOrGetter } from 'vue';
-import { DaemonNetworkError, isDaemonApiError, isDaemonNetworkError } from '@moonshot-ai/app-core/api';
-import { isCodeMembershipPlan, isMacosDesktop } from '@moonshot-ai/app-core/lib';
+import { DaemonNetworkError, isDaemonApiError, isDaemonNetworkError } from '@ohippo/app-core/api';
+import { isCodeMembershipPlan, isMacosDesktop } from '@ohippo/app-core/lib';
 import type {
   AppCapabilityInstallProgress,
   AppCapabilityStatus,
   AppPluginCapabilities,
   AppPluginMarketplaceEntry,
   AppPluginSummary,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 
 export type PluginRowAction = 'install' | 'remove' | 'toggle';
 

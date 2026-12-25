@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { normalizeToolOutput, toolResultText } from '@moonshot-ai/app-core/client';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { normalizeToolOutput, toolResultText } from '@ohippo/app-core/client';
+import type { ToolCall } from '@ohippo/app-core/client/types';
 import BrowserToolDetails from '../src/chat/tool-calls/browser/BrowserToolDetails.vue';
 import type { BrowserToolContext } from '../src/chat/tool-calls/browserToolPresentation';
 import { browserToolView } from '../src/chat/tool-calls/browserToolView';

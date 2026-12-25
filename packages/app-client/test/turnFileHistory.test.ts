@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { KimiWebApi, TurnFileHistoryChange } from '@moonshot-ai/app-core/api';
+import type { KimiWebApi, TurnFileHistoryChange } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

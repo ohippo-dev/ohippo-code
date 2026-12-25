@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { AppApprovalRequest, AppQuestionRequest } from '@moonshot-ai/app-core/api';
+import type { AppApprovalRequest, AppQuestionRequest } from '@ohippo/app-core/api';
 import { approvalsStore } from '../src/stores/approvals';
 
 function approval(sessionId: string, approvalId: string): AppApprovalRequest {

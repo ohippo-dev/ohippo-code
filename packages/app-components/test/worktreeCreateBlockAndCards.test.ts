@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { nextTick, reactive } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sessionWorktree } from '@moonshot-ai/app-client/testing';
-import type { AppSessionWorktree, AppWorktreeSetupStep } from '@moonshot-ai/app-core/api';
+import { sessionWorktree } from '@ohippo/app-client/testing';
+import type { AppSessionWorktree, AppWorktreeSetupStep } from '@ohippo/app-core/api';
 import CreateDecisionCard from '../src/worktree/CreateDecisionCard.vue';
 import CreateProgressBlock from '../src/worktree/CreateProgressBlock.vue';
 import { forgetCreateRuns } from '../src/worktree/createBlockMemory';

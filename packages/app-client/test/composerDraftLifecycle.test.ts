@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   draftAttachmentsStorageKey,
   draftStorageKey,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import { stashEditorState, takeEditorState } from '../../app-composer/src/runtime/editorStateCache';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
 import {
   persistComposerDraftSnapshot,
   resetComposerAfterDispatch,

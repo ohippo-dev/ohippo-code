@@ -1,9 +1,9 @@
 import { computed } from 'vue';
-import type { AppWorkspace } from '@moonshot-ai/app-core/api';
-import { createRowMemo } from '@moonshot-ai/app-core/client';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { useHostProfile } from '@moonshot-ai/app-core/composables';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import type { AppWorkspace } from '@ohippo/app-core/api';
+import { createRowMemo } from '@ohippo/app-core/client';
+import type { WorkspaceView } from '@ohippo/app-core/client/types';
+import { useHostProfile } from '@ohippo/app-core/composables';
+import type { Translator } from '@ohippo/app-core/contracts';
 import {
   buildWorkspaceRecencyKeys,
   filterListedSessions,
@@ -15,7 +15,7 @@ import {
   sortWorkspacesByRecent,
   workspaceRootKey,
   type PanelRoots,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import { hostsStore } from '../stores/hosts';
 import { sessionsStore } from '../stores/sessions';
 import { workspacesStore } from '../stores/workspaces';

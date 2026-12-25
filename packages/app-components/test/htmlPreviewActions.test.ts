@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { FetchTurnFileContentKey, OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import { OpenHtmlFileInPanelKey } from '@moonshot-ai/app-core/contracts';
-import type { FileData, TurnFileChange } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { FetchTurnFileContentKey, OpenWithDefaultAppKey } from '@ohippo/app-client/contracts';
+import { OpenHtmlFileInPanelKey } from '@ohippo/app-core/contracts';
+import type { FileData, TurnFileChange } from '@ohippo/app-core/client/types';
 import FilePreview from '../src/FilePreview.vue';
 import TurnDiffPanel from '../src/chat/TurnDiffPanel.vue';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: { template: '<div />' },
 }));
 
 const workspaceLocation = vi.hoisted(() => ({ local: { value: true } }));
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@ohippo/app-client/stores', () => ({
   useWarningsStore: () => ({ pushWarning: () => {} }),
 }));
-vi.mock('@moonshot-ai/app-client/composables', async () => {
+vi.mock('@ohippo/app-client/composables', async () => {
   const { toRef } = await import('vue');
   return {
     useWorkspaceViews: () => ({ isLocalWorkspace: toRef(() => workspaceLocation.local.value) }),

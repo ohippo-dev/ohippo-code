@@ -10,8 +10,8 @@ import {
   Select,
   Textarea,
   Tooltip,
-} from '@moonshot-ai/app-ui';
-import type { AppConfig, SecondaryModelConfigPatch } from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-ui';
+import type { AppConfig, SecondaryModelConfigPatch } from '@ohippo/app-core/api';
 import {
   arrangeProviderModels,
   buildSecondaryModelConfig,
@@ -25,9 +25,9 @@ import {
   toSecondaryModelConfigPatch,
   type ModelThinkingInfo,
   type SecondaryModelSelectionItem,
-} from '@moonshot-ai/app-core/lib';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { hostsStore, modelsStore } from '@moonshot-ai/app-client/stores';
+} from '@ohippo/app-core/lib';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
+import { hostsStore, modelsStore } from '@ohippo/app-client/stores';
 import SecondaryModelPicker, { type SecondaryModelGroup } from './SecondaryModelPicker.vue';
 
 const props = defineProps<{

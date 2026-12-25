@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { openHostSettings } from '@moonshot-ai/app-client/composables';
-import { hostsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { Icon, Menu, MenuItem } from '@moonshot-ai/app-ui';
+import type { WorkspaceView } from '@ohippo/app-core/client/types';
+import { openHostSettings } from '@ohippo/app-client/composables';
+import { hostsStore, workspacesStore } from '@ohippo/app-client/stores';
+import { Icon, Menu, MenuItem } from '@ohippo/app-ui';
 import { useAnchoredMenu } from '../composables/useAnchoredMenu';
 
 const { t } = useI18n();

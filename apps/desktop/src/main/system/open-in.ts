@@ -4,7 +4,7 @@ import { existsSync, lstatSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, extname, join, win32 } from 'node:path';
 
-import { isOfficeDocumentPath } from '@moonshot-ai/app-core/preview';
+import { isOfficeDocumentPath } from '@ohippo/app-core/preview';
 
 import { queryRegValue, type RegQuery } from './win-registry';
 

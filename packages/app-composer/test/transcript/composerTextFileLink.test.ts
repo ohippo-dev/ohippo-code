@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick } from 'vue';
 import { expect, it, vi } from 'vitest';
-import { OpenFileLinkKey, type OpenFileLink } from '@moonshot-ai/app-core/contracts';
+import { OpenFileLinkKey, type OpenFileLink } from '@ohippo/app-core/contracts';
 import ComposerText from '../../src/transcript/ComposerText.vue';
 import { createComposerSnapshot, type ComposerDocumentSnapshot } from '../../src/model/snapshot';
 import { textToDoc } from '../../src/model/documentCodec';

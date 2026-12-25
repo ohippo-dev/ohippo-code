@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useHistoryState } from '../historyState';
-import { useIsMobile } from '@moonshot-ai/app-client/composables';
+import { useIsMobile } from '@ohippo/app-client/composables';
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, IconButton, Tooltip } from '@moonshot-ai/app-ui';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import { ResolveDetachableTaskKey } from '@moonshot-ai/app-client/contracts';
+import { Icon, IconButton, Tooltip } from '@ohippo/app-ui';
+import type { ToolCall } from '@ohippo/app-core/client/types';
+import { ResolveDetachableTaskKey } from '@ohippo/app-client/contracts';
 import { argFallbackText, parseArgRecord, str } from './toolArgs';
-import { createCodeScrollbars } from '@moonshot-ai/app-markdown/lib/codeScrollbars';
-import '@moonshot-ai/app-markdown/codeScrollbars.css';
+import { createCodeScrollbars } from '@ohippo/app-markdown/lib/codeScrollbars';
+import '@ohippo/app-markdown/codeScrollbars.css';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';
 import OutputPanel from './OutputPanel.vue';

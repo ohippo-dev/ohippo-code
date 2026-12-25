@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import type { AppModel } from '@ohippo/app-core/api';
+import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { getIcon, type IconName } from '@ohippo/app-ui/icons';
 import ModelSelectMenu from '../src/composer/ModelSelectMenu.vue';
 
 const kimiModels: AppModel[] = [

@@ -1,4 +1,4 @@
-import type { AppImportableSession, BatchSessionResponse } from '@moonshot-ai/app-core/api';
+import type { AppImportableSession, BatchSessionResponse } from '@ohippo/app-core/api';
 
 import { cliSessionImportStore } from '../stores/cliSessionImport';
 import { sessionListStore } from '../stores/sessionList';

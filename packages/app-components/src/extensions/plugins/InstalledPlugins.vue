@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { EmptyState } from '@moonshot-ai/app-ui';
-import { usePlugins, type PluginViewModel } from '@moonshot-ai/app-client/composables';
+import { EmptyState } from '@ohippo/app-ui';
+import { usePlugins, type PluginViewModel } from '@ohippo/app-client/composables';
 import PluginSectionList from './PluginSectionList.vue';
 
 const emit = defineEmits<{

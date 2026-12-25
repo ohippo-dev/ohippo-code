@@ -3,25 +3,25 @@ import { computed, inject, nextTick, onActivated, onDeactivated, onMounted, onUn
 import { useI18n } from 'vue-i18n';
 import type { ApprovalBlock } from '../../types';
 import type { ApprovalDecision } from '../../api/types';
-import { useAppearance } from '@moonshot-ai/app-core/composables';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { Badge, Button, Icon, IconButton, isImeKeyEvent, Link, openDialogCount, Spinner, Textarea, Tooltip } from '@moonshot-ai/app-ui';
+import { useAppearance } from '@ohippo/app-core/composables';
+import { Markdown } from '@ohippo/app-markdown';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { Badge, Button, Icon, IconButton, isImeKeyEvent, Link, openDialogCount, Spinner, Textarea, Tooltip } from '@ohippo/app-ui';
 import {
   browserApprovalPresentation,
   HighlightedCode,
   StatusGlyph,
   createCwdAssumedResolver,
   type StatusGlyphStatus,
-} from '@moonshot-ai/app-components';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { basename, isApplePlatform } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-components';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import { basename, isApplePlatform } from '@ohippo/app-core/lib';
 import {
   approvalDecisionName,
   type ApprovalTelemetryAction,
   type ApprovalVia,
 } from '../../lib/approvalTelemetry';
-import { track } from '@moonshot-ai/app-client/contracts';
+import { track } from '@ohippo/app-client/contracts';
 
 const props = defineProps<{
   block: ApprovalBlock;
@@ -538,7 +538,7 @@ onUpdated(updateScrollSeams);
   </div>
 </template>
 
-<style scoped src="@moonshot-ai/app-components/dock-card.css"></style>
+<style scoped src="@ohippo/app-components/dock-card.css"></style>
 <style scoped>
 .apane {
   display: flex;

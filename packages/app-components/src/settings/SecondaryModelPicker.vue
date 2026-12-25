@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Checkbox, computeSelectMenuLayout, Icon, Menu, shouldBlockBehindScroll } from '@moonshot-ai/app-ui';
-import { providerDisplayName } from '@moonshot-ai/app-core/lib';
-import { modelsStore } from '@moonshot-ai/app-client/stores';
+import { Checkbox, computeSelectMenuLayout, Icon, Menu, shouldBlockBehindScroll } from '@ohippo/app-ui';
+import { providerDisplayName } from '@ohippo/app-core/lib';
+import { modelsStore } from '@ohippo/app-client/stores';
 
 export type SecondaryModelGroup = { provider: string; options: Array<{ id: string; label: string }> };
 

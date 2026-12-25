@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Menu, MenuItem, Spinner, StatusDot } from '@moonshot-ai/app-ui';
-import { useIsMobile } from '@moonshot-ai/app-client/composables';
+import { Icon, Menu, MenuItem, Spinner, StatusDot } from '@ohippo/app-ui';
+import { useIsMobile } from '@ohippo/app-client/composables';
 import {
   deviceUrl,
   fetchRcDevices,
@@ -10,7 +10,7 @@ import {
   readRcDeviceId,
   withRcQuery,
   type RcDevice,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 
 const { t } = useI18n();
 

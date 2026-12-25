@@ -1,8 +1,8 @@
 
 import { ref, shallowRef } from 'vue';
-import type { RestAbortInfo, RestFailureInfo, RestRequestInfo, RestResponseInfo } from '@moonshot-ai/app-core/contracts';
-import { logError } from '@moonshot-ai/app-core/lib';
-import { safeGetString, safeRemove, safeSetString, STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
+import type { RestAbortInfo, RestFailureInfo, RestRequestInfo, RestResponseInfo } from '@ohippo/app-core/contracts';
+import { logError } from '@ohippo/app-core/lib';
+import { safeGetString, safeRemove, safeSetString, STORAGE_KEYS } from '@ohippo/app-core/lib';
 
 export type TraceSource = 'rest' | 'ws' | 'client';
 

@@ -1,4 +1,4 @@
-import { isDaemonNetworkError } from '@moonshot-ai/app-core/api';
+import { isDaemonNetworkError } from '@ohippo/app-core/api';
 
 const RETRY_DELAYS_MS = [500, 1500];
 

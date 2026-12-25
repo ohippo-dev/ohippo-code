@@ -1,6 +1,6 @@
 import { createApp, h, nextTick, type App, type Component, type InjectionKey, type Plugin } from 'vue';
-import { createKimiI18n, type KimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { createKimiI18n, type KimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 
 export type TextMatcher = string | RegExp | ((text: string) => boolean);
 

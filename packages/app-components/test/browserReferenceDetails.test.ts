@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { effectScope, ref } from 'vue';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import type { BrowserCapture } from '@ohippo/app-core/browser-reference';
 import { useBrowserReferenceDetails } from '../src/composer/browserReferenceDetails';
 
 function input() {

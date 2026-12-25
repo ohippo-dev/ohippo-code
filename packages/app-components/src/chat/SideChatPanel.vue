@@ -1,6 +1,6 @@
 <script lang="ts">
 import { reactive } from 'vue';
-import type { ScrollSnapshot } from '@moonshot-ai/app-core/lib';
+import type { ScrollSnapshot } from '@ohippo/app-core/lib';
 
 const sideChatInflight = reactive(new Set<string>());
 const sideChatScrollSnapshots = new Map<string, ScrollSnapshot>();
@@ -12,17 +12,17 @@ import { useI18n } from 'vue-i18n';
 import ChatPane from './ChatPane.vue';
 import Composer from '../composer/Composer.vue';
 import JumpToBottomPill from './JumpToBottomPill.vue';
-import { EmptyState, Icon } from '@moonshot-ai/app-ui';
-import { sideChatDrafts } from '@moonshot-ai/app-client/client';
-import { persistComposerDraftSnapshot } from '@moonshot-ai/app-client/lib';
-import { useEscInterrupt, usePanelScroll } from '@moonshot-ai/app-client/composables';
-import { draftAttachmentsStorageKey, draftStorageKey, safeGetJson, safeGetString, type TranscriptLayout } from '@moonshot-ai/app-core/lib';
-import { FetchTurnFileChangesKey } from '@moonshot-ai/app-client/contracts';
-import { PinScrollKey } from '@moonshot-ai/app-core/contracts';
-import type { ChatTurn, OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
-import type { PromptAttachment, SideChatTurnError } from '@moonshot-ai/app-client/client';
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import { EmptyState, Icon } from '@ohippo/app-ui';
+import { sideChatDrafts } from '@ohippo/app-client/client';
+import { persistComposerDraftSnapshot } from '@ohippo/app-client/lib';
+import { useEscInterrupt, usePanelScroll } from '@ohippo/app-client/composables';
+import { draftAttachmentsStorageKey, draftStorageKey, safeGetJson, safeGetString, type TranscriptLayout } from '@ohippo/app-core/lib';
+import { FetchTurnFileChangesKey } from '@ohippo/app-client/contracts';
+import { PinScrollKey } from '@ohippo/app-core/contracts';
+import type { ChatTurn, OpenMediaRequest } from '@ohippo/app-core/client/types';
+import type { PromptAttachment, SideChatTurnError } from '@ohippo/app-client/client';
+import type { ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
 
 const props = defineProps<{
   turns: ChatTurn[];

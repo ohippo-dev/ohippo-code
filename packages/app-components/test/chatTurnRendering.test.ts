@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ChatTurn } from '@moonshot-ai/app-core/client/types';
+import type { ChatTurn } from '@ohippo/app-core/client/types';
 
 import {
   activityRunTailIndex,

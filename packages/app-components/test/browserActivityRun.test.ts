@@ -2,14 +2,14 @@
 import { computed, createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return { Markdown: vue.defineComponent({ name: 'Markdown', props: { text: String }, setup: (props) => () => vue.h('div', { class: 'md-stub' }, props.text) }) };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { ChatTurn, ToolCall } from '@moonshot-ai/app-core/client/types';
-import { OpenSidebarBrowserUrlKey } from '@moonshot-ai/app-core/contracts';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { ChatTurn, ToolCall } from '@ohippo/app-core/client/types';
+import { OpenSidebarBrowserUrlKey } from '@ohippo/app-core/contracts';
 import { resetKimiClientDeps, setKimiClientDeps } from '../../app-client/src/client/deps';
 import type { ActivityItem } from '../src/chatTurnRendering';
 import ActivityRun from '../src/chat/ActivityRun.vue';

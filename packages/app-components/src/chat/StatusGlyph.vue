@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Icon, Spinner } from '@moonshot-ai/app-ui';
+import { Icon, Spinner } from '@ohippo/app-ui';
 
 export type StatusGlyphStatus = 'pending' | 'run' | 'done' | 'fail';
 

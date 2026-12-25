@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 import FontUiPreview from '../src/settings/FontUiPreview.vue';
 import {
   FontPreviewBrandKey,

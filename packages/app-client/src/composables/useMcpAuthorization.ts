@@ -4,7 +4,7 @@ import type {
   AppMcpAuthState,
   AppMcpAuthStatus,
   AppPluginCapabilities,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 
 export interface McpAuthorizationTarget {
   pluginId: string;

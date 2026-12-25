@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { useFontPrefs, type FontTarget } from '@moonshot-ai/app-core/composables';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { useFontPrefs, type FontTarget } from '@ohippo/app-core/composables';
 const platform = vi.hoisted(() => ({ windows: false }));
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-core/lib')>();
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-core/lib')>();
   return { ...actual, get isWindowsDesktop() { return platform.windows; } };
 });
 vi.mock('../src/settings/FontSettingsPreview.vue', () => ({

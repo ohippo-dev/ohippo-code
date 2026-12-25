@@ -1,5 +1,5 @@
-import type { ApprovalDecision, ApprovalResponse, QuestionResponse } from '@moonshot-ai/app-core/api';
-import { isDaemonApiError } from '@moonshot-ai/app-core/api';
+import type { ApprovalDecision, ApprovalResponse, QuestionResponse } from '@ohippo/app-core/api';
+import { isDaemonApiError } from '@ohippo/app-core/api';
 import { getClientApi } from '../client/api';
 import { approvalsStore } from '../stores/approvals';
 import { sessionsStore } from '../stores/sessions';

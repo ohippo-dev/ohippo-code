@@ -6,13 +6,13 @@ import type {
   ManagedWorkspace,
   ManagedWorkspacesResult,
   ManagedWorkspaceTarget,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   isBusinessMembershipRevokedCode,
   isDaemonApiError,
   SERVER_AUTH_UNAUTHORIZED_CODE,
-} from '@moonshot-ai/app-core/api';
-import { classifyConnectIssue, isFreePlan, type ConnectIssue } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/api';
+import { classifyConnectIssue, isFreePlan, type ConnectIssue } from '@ohippo/app-core/lib';
 import { track, type OperationFailureReporter } from '../contracts';
 import type { ManagedMembership } from '../client/types';
 import { clientPinia } from './pinia';

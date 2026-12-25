@@ -1,8 +1,8 @@
-import { browserReferenceNode, composerSchema, createComposerSnapshot } from '@moonshot-ai/app-composer/model';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import { browserReferenceNode, composerSchema, createComposerSnapshot } from '@ohippo/app-composer/model';
+import type { BrowserCapture } from '@ohippo/app-core/browser-reference';
 import { computed, effectScope, nextTick, watch, type EffectScope } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DaemonApiError, type AppConfig, type AppModel, type AppSession, type KimiWebApi, type ThinkingLevel } from '@moonshot-ai/app-core/api';
+import { DaemonApiError, type AppConfig, type AppModel, type AppSession, type KimiWebApi, type ThinkingLevel } from '@ohippo/app-core/api';
 import {
   useModelProviderState,
   type UseModelProviderStateDeps,
@@ -35,8 +35,8 @@ import {
   thinkingLevelFromConfig,
   thinkingLevelToConfig,
   thinkingLevelToPersist,
-} from '@moonshot-ai/app-core/lib';
-import type { ModelThinkingInfo } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
+import type { ModelThinkingInfo } from '@ohippo/app-core/lib';
 
 const apiMock = {
   updateSession: vi.fn(),

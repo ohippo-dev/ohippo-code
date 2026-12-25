@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onUnmounted, provide, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import type { FileData, FilePreviewRequest } from '@moonshot-ai/app-core/client/types';
-import { copyTextToClipboard, fileTypeIcon, pathDirname, resolveRelativePath } from '@moonshot-ai/app-core/lib';
-import { MAX_HIGHLIGHT_CHARS, FILE_PREVIEW_MAX_BYTES } from '@moonshot-ai/app-core/client';
-import { OpenFileLinkKey, OpenMarkdownImageKey, ResolveImageKey } from '@moonshot-ai/app-core/contracts';
-import { OpenInServiceKey, OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import { useIsMobile, useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { useWarningsStore } from '@moonshot-ai/app-client/stores';
-import { isOfficeDocumentPath } from '@moonshot-ai/app-core/preview';
-import { Button, Icon, IconButton, Menu, MenuItem, PanelHeader, SegmentedControl, Spinner } from '@moonshot-ai/app-ui';
+import { Markdown } from '@ohippo/app-markdown';
+import type { FileData, FilePreviewRequest } from '@ohippo/app-core/client/types';
+import { copyTextToClipboard, fileTypeIcon, pathDirname, resolveRelativePath } from '@ohippo/app-core/lib';
+import { MAX_HIGHLIGHT_CHARS, FILE_PREVIEW_MAX_BYTES } from '@ohippo/app-core/client';
+import { OpenFileLinkKey, OpenMarkdownImageKey, ResolveImageKey } from '@ohippo/app-core/contracts';
+import { OpenInServiceKey, OpenWithDefaultAppKey } from '@ohippo/app-client/contracts';
+import { useIsMobile, useWorkspaceViews } from '@ohippo/app-client/composables';
+import { useWarningsStore } from '@ohippo/app-client/stores';
+import { isOfficeDocumentPath } from '@ohippo/app-core/preview';
+import { Button, Icon, IconButton, Menu, MenuItem, PanelHeader, SegmentedControl, Spinner } from '@ohippo/app-ui';
 import { stripLeadingSlash } from './lib/displayPath';
 import HighlightedCode from './HighlightedCode.vue';
 import HtmlOpenActions from './HtmlOpenActions.vue';

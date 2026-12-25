@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { Icon, Tooltip } from '@moonshot-ai/app-ui';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { useWorkspaceViews } from '@moonshot-ai/app-client/composables';
+import { Icon, Tooltip } from '@ohippo/app-ui';
+import type { Session } from '@ohippo/app-core/client/types';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import { useWorkspaceViews } from '@ohippo/app-client/composables';
 
 defineProps<{
   sessions: Session[];

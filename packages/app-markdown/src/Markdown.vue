@@ -1,4 +1,4 @@
-<!-- @moonshot-ai/app-markdown — Markdown.vue -->
+<!-- @ohippo/app-markdown — Markdown.vue -->
 <script lang="ts">
 import { setCustomComponents } from 'markstream-vue';
 import MarkdownImage, { MarkdownImageUrlsKey } from './MarkdownImage.vue';
@@ -8,14 +8,14 @@ setCustomComponents('kimi-markdown', { image: MarkdownImage });
 
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, shallowRef, watch } from 'vue';
-import { useKimiI18n } from '@moonshot-ai/app-i18n';
+import { useKimiI18n } from '@ohippo/app-i18n';
 import { MarkdownRender, enableKatex, enableMermaid, languageMap } from 'markstream-vue';
 import { ensureMarkdownWorkers } from './lib/markdownWorkers';
-import { useIsDark } from '@moonshot-ai/app-core/composables';
-import { HistoryStateKey, OpenFileLinkKey, OpenLocalHtmlFileKey, OpenMarkdownImageKey, OpenSessionLinkKey, OpenSidebarBrowserUrlKey, PinScrollKey, ResolveImageKey } from '@moonshot-ai/app-core/contracts';
-import { fileUrlPath, hasDesktopBridge, isAbsoluteLocalPath } from '@moonshot-ai/app-core/lib';
-import { classifyMentionHref, decodeSessionMention, decodeSkillMention, mentionActionLine, mentionActionPath, mentionActionSuffix, unescapeLinkDest, unescapeRenderedLinkText } from '@moonshot-ai/app-composer/model';
-import { mentionHrefToPath, mentionIconSvg, truncateMentionName } from '@moonshot-ai/app-composer/features/mention';
+import { useIsDark } from '@ohippo/app-core/composables';
+import { HistoryStateKey, OpenFileLinkKey, OpenLocalHtmlFileKey, OpenMarkdownImageKey, OpenSessionLinkKey, OpenSidebarBrowserUrlKey, PinScrollKey, ResolveImageKey } from '@ohippo/app-core/contracts';
+import { fileUrlPath, hasDesktopBridge, isAbsoluteLocalPath } from '@ohippo/app-core/lib';
+import { classifyMentionHref, decodeSessionMention, decodeSkillMention, mentionActionLine, mentionActionPath, mentionActionSuffix, unescapeLinkDest, unescapeRenderedLinkText } from '@ohippo/app-composer/model';
+import { mentionHrefToPath, mentionIconSvg, truncateMentionName } from '@ohippo/app-composer/features/mention';
 import { collectFilePathAliases, findFilePathLinks, isRelativeLinkCandidate, type FilePathResolution } from './lib/filePathLinks';
 import { splitFrontmatter } from './lib/frontmatter';
 import Frontmatter from './Frontmatter.vue';
@@ -47,7 +47,7 @@ import {
 import { destroyTableSelections, ensureTableSelection, pruneTableSelections, tableSelectionText, type TableSelectionLabels } from './lib/tableSelection';
 import { streamingLinkAction } from './lib/streamingLinkGuard';
 import { localFilePreviewPath, localHtmlFileUrl } from './lib/localHtmlLinks';
-import { Icon, IconButton, SegmentedControl, Tooltip } from '@moonshot-ai/app-ui';
+import { Icon, IconButton, SegmentedControl, Tooltip } from '@ohippo/app-ui';
 import 'markstream-vue/index.px.css';
 import './codeScrollbars.css';
 import 'katex/dist/katex.min.css';

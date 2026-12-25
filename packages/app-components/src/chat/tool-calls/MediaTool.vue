@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { OpenMediaRequest, ToolCall } from '@moonshot-ai/app-core/client/types';
-import { Icon, Tooltip } from '@moonshot-ai/app-ui';
+import type { OpenMediaRequest, ToolCall } from '@ohippo/app-core/client/types';
+import { Icon, Tooltip } from '@ohippo/app-ui';
 import AuthMedia from '../AuthMedia.vue';
 
 const props = withDefaults(defineProps<{ tool: ToolCall; mobile?: boolean }>(), { mobile: false });

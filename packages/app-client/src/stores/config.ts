@@ -6,14 +6,14 @@ import {
   setServerHostProfile,
   setSessionMentions,
   setSidebarTabs,
-} from '@moonshot-ai/app-core/composables';
+} from '@ohippo/app-core/composables';
 import type {
   AppConfig,
   AppConfigPatch,
   ExperimentalProfile,
   ServerExperimentalBeta,
   ServerExperimentalFeature,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   STORAGE_KEYS,
   hasDesktopBridge,
@@ -21,7 +21,7 @@ import {
   safeGetString,
   safeRemove,
   safeSetString,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import type { OperationFailureReporter } from '../contracts';
 import { clientPinia } from './pinia';
 import { modelsStore } from './models';

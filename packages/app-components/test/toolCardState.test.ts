@@ -2,13 +2,13 @@
 import { createApp, h, nextTick, reactive, type App, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
-import { messages } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { HistoryStateKey } from '@moonshot-ai/app-core/contracts';
-import { resetKimiClientDeps, setKimiClientDeps } from '@moonshot-ai/app-client/client';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import type { TaskItem, ToolCall } from '@moonshot-ai/app-core/client/types';
+import { messages } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { HistoryStateKey } from '@ohippo/app-core/contracts';
+import { resetKimiClientDeps, setKimiClientDeps } from '@ohippo/app-client/client';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { ModelDisplayKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
+import type { TaskItem, ToolCall } from '@ohippo/app-core/client/types';
 import BackgroundTaskTool from '../src/chat/tool-calls/BackgroundTaskTool.vue';
 import EditTool from '../src/chat/tool-calls/EditTool.vue';
 import GenericTool from '../src/chat/tool-calls/GenericTool.vue';
@@ -22,7 +22,7 @@ import WebFetchTool from '../src/chat/tool-calls/WebFetchTool.vue';
 import SubagentGrid from '../src/chat/dock/SubagentGrid.vue';
 import TasksPane from '../src/chat/dock/TasksPane.vue';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({

@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import { followUiPreferences, loadOnboarded, saveOnboarded, UI_PREFERENCE_KEYS } from '@moonshot-ai/app-core/lib';
+import { followUiPreferences, loadOnboarded, saveOnboarded, UI_PREFERENCE_KEYS } from '@ohippo/app-core/lib';
 
 function readInjectedOnboarded(): boolean {
   if (typeof window === 'undefined') return false;

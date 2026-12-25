@@ -6,7 +6,7 @@ import {
   type AppWorktree,
   type WorktreeInspection,
   type WorktreeRemoveFailureReason,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import {
   STORAGE_KEYS,
   groupWorktreesByProject,
@@ -15,7 +15,7 @@ import {
   safeSetString,
   shouldRemindWorktreeDisk,
   type WorktreeProjectGroup,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import { getClientApi } from '../client/api';
 import { clientPinia } from './pinia';
 

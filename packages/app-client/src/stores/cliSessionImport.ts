@@ -6,8 +6,8 @@ import type {
   AppImportableSessionGroup,
   AppVisibilityClientKind,
   BatchSessionResponse,
-} from '@moonshot-ai/app-core/api';
-import { hasDesktopBridge, isDesktop, parseSessionIdOrLink } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/api';
+import { hasDesktopBridge, isDesktop, parseSessionIdOrLink } from '@ohippo/app-core/lib';
 
 import { getClientApi } from '../client/api';
 import { clientPinia } from './pinia';

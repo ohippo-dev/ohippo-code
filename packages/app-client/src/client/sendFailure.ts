@@ -1,4 +1,4 @@
-import { isDaemonApiError } from '@moonshot-ai/app-core/api';
+import { isDaemonApiError } from '@ohippo/app-core/api';
 import { AUTH_MODEL_NOT_RESOLVED_CODE, type ChatGateVerdict } from '../lib/chatGate';
 import { t } from './deps';
 import { notifySessionOccupied, notifySessionStale } from './sessionOccupancy';

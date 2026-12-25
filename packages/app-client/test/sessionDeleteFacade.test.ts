@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppSession, AppSessionWorktree } from '@moonshot-ai/app-core/api';
-import type { ToastOptions } from '@moonshot-ai/app-ui';
+import type { AppSession, AppSessionWorktree } from '@ohippo/app-core/api';
+import type { ToastOptions } from '@ohippo/app-ui';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps, type KimiClientDeps } from '../src/client/deps';

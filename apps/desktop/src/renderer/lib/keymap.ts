@@ -1,4 +1,4 @@
-import { isApplePlatform } from '@moonshot-ai/app-core/shortcut-keys';
+import { isApplePlatform } from '@ohippo/app-core/shortcut-keys';
 
 import {
   SHORTCUT_ACTION_IDS,

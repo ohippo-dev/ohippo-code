@@ -1,6 +1,6 @@
 
-import { createKimiWebApi } from '@moonshot-ai/app-core/api';
-import type { CredentialStore, Tracer } from '@moonshot-ai/app-core/contracts';
+import { createKimiWebApi } from '@ohippo/app-core/api';
+import type { CredentialStore, Tracer } from '@ohippo/app-core/contracts';
 import {
   traceRestAbort,
   traceRestFailure,
@@ -10,8 +10,8 @@ import {
   traceWsLifecycle,
   traceWsOut,
   traceKeyEvent as recordKeyEvent,
-} from '@moonshot-ai/app-client/trace';
-import { getCredential, markAuthRequired } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-client/trace';
+import { getCredential, markAuthRequired } from '@ohippo/app-core/lib';
 import { readKimiApiConfig } from './config';
 import type { KimiWebApi } from './types';
 

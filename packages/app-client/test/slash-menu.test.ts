@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { nextTick, ref, type Ref } from 'vue';
-import type { AppSkill } from '@moonshot-ai/app-core/api';
+import type { AppSkill } from '@ohippo/app-core/api';
 import { useSlashMenu } from '../src/composables';
-import type { TextFieldLike } from '@moonshot-ai/app-composer/runtime';
+import type { TextFieldLike } from '@ohippo/app-composer/runtime';
 
 interface MockEditor {
   value: string;

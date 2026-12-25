@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseHTML } from 'linkedom';
 import { EditorState } from 'prosemirror-state';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import type { BrowserCapture } from '@ohippo/app-core/browser-reference';
 import { composerSchema } from '../../src/model/schema';
 import { textToDoc } from '../../src/model/documentCodec';
 import type { ComposerDocumentSnapshot } from '../../src/model/snapshot';

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { panelApiKey } from '@ohippo/app-client/panel';
 import TurnFilesSummary from '../src/chat/TurnFilesSummary.vue';
 
 let app: App | undefined;

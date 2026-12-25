@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { computed, inject } from 'vue';
-import { Icon, Link } from '@moonshot-ai/app-ui';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import type { SessionPlan } from '@moonshot-ai/app-core/api';
-import type {  } from '@moonshot-ai/app-core/client/types';
+import { Icon, Link } from '@ohippo/app-ui';
+import { Markdown } from '@ohippo/app-markdown';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import type { SessionPlan } from '@ohippo/app-core/api';
+import type {  } from '@ohippo/app-core/client/types';
 import { createCwdAssumedResolver } from '../turnFilePathIndex';
 
 const props = defineProps<{

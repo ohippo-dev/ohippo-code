@@ -1,9 +1,9 @@
 import { v4 as randomUUID } from 'uuid';
 import { createBrowserFocusRequest } from './browserFocusRequest';
 import { onScopeDispose, readonly, ref, watch, type Ref } from 'vue';
-import { openDialogCount, registerExternalMenuSurface } from '@moonshot-ai/app-ui';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
+import { openDialogCount, registerExternalMenuSurface } from '@ohippo/app-ui';
+import type { AppModel } from '@ohippo/app-core/api';
+import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
 import type {
   BrowserOverlayAction,
   BrowserOverlayAnchor,

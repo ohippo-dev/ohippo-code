@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { LinkCardMount } from '@moonshot-ai/app-composer/transcript';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import type { LinkCardMount } from '@ohippo/app-composer/transcript';
 import LinkCardHost from '../src/composer/LinkCardHost.vue';
 import { mountLinkCard } from '../src/composer/linkCard';
 

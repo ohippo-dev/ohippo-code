@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, IconButton, Input, Tooltip, isImeKeyEvent } from '@moonshot-ai/app-ui';
-import { parseEditedLink, parseHttpUrl } from '@moonshot-ai/app-composer/features/link';
-import type { LinkCardMount } from '@moonshot-ai/app-composer/transcript';
+import { Button, Icon, IconButton, Input, Tooltip, isImeKeyEvent } from '@ohippo/app-ui';
+import { parseEditedLink, parseHttpUrl } from '@ohippo/app-composer/features/link';
+import type { LinkCardMount } from '@ohippo/app-composer/transcript';
 
 const props = defineProps<{ mount: LinkCardMount }>();
 

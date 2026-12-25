@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppMcpAuthBeginResult } from '@moonshot-ai/app-core/api';
+import type { AppMcpAuthBeginResult } from '@ohippo/app-core/api';
 import { initClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { setKimiClientDeps } from '../src/client/deps';

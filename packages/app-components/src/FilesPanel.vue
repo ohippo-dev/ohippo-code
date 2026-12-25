@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FilePreviewRequest } from '@moonshot-ai/app-core/client';
-import { isAbsoluteLocalPath, safeGetString, safeSetString } from '@moonshot-ai/app-core/lib';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { useDeviceFs, useFileDiffs, useFilePreview, useWorkspaceFiles, useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { filesStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { EmptyState, Icon, IconButton, PanelHeader } from '@moonshot-ai/app-ui';
+import type { FilePreviewRequest } from '@ohippo/app-core/client';
+import { isAbsoluteLocalPath, safeGetString, safeSetString } from '@ohippo/app-core/lib';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import { useDeviceFs, useFileDiffs, useFilePreview, useWorkspaceFiles, useWorkspaceViews } from '@ohippo/app-client/composables';
+import { filesStore, workspacesStore } from '@ohippo/app-client/stores';
+import { EmptyState, Icon, IconButton, PanelHeader } from '@ohippo/app-ui';
 import FilePreview from './FilePreview.vue';
 import FileTreePositionMenu from './FileTreePositionMenu.vue';
 import FileTreeRootSelect from './FileTreeRootSelect.vue';

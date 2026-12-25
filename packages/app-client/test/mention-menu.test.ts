@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick, ref, type Ref } from 'vue';
-import type { FileItem } from '@moonshot-ai/app-core/client';
-import type { AppSkill } from '@moonshot-ai/app-core/api';
+import type { FileItem } from '@ohippo/app-core/client';
+import type { AppSkill } from '@ohippo/app-core/api';
 import { useMentionMenu, type FileSearch } from '../src/composables';
-import type { TextFieldLike } from '@moonshot-ai/app-composer/runtime';
+import type { TextFieldLike } from '@ohippo/app-composer/runtime';
 
 interface MockEditor {
   selectionStart: number;

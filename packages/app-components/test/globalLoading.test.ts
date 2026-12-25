@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { BootStage, ConnectIssue } from '@moonshot-ai/app-core/lib';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { BootStage, ConnectIssue } from '@ohippo/app-core/lib';
 
 import GlobalLoading from '../src/GlobalLoading.vue';
 

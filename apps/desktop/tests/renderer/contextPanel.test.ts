@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
-import type { SessionContextItemSummary, SessionContextItemsResponse } from '@moonshot-ai/app-core/api';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { getIcon, type IconName } from '@ohippo/app-ui/icons';
+import type { SessionContextItemSummary, SessionContextItemsResponse } from '@ohippo/app-core/api';
 
 const TOTAL_ITEMS = 650;
 
@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   observation: { background: true, signal: new AbortController().signal },
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   getClientApi: () => ({
     getSessionContextItems: mocks.getSessionContextItems,
     getSessionContextItem: mocks.getSessionContextItem,

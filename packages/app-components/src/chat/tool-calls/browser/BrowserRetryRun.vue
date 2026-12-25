@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { HistoryStateKey } from '@moonshot-ai/app-core/contracts';
-import type { OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
+import { Icon } from '@ohippo/app-ui';
+import { HistoryStateKey } from '@ohippo/app-core/contracts';
+import type { OpenMediaRequest } from '@ohippo/app-core/client/types';
 import type { ActivityItem } from '../../../chatTurnRendering';
 import { useHistoryState } from '../../historyState';
 import HistoryRow from '../../HistoryRow.vue';

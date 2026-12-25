@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Card } from '@moonshot-ai/app-ui';
+import { Card } from '@ohippo/app-ui';
 import VirtualList from './VirtualList.vue';
-import type { ChatTurn } from '@moonshot-ai/app-core/client/types';
+import type { ChatTurn } from '@ohippo/app-core/client/types';
 
 export interface ConversationTocItem {
   id: string;

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FsEntry } from '@moonshot-ai/app-core/api';
-import type { FileItem } from '@moonshot-ai/app-core/client';
-import { fileTypeIcon, pathDirname } from '@moonshot-ai/app-core/lib';
-import { filesStore } from '@moonshot-ai/app-client/stores';
-import { useWorkspaceFiles } from '@moonshot-ai/app-client/composables';
-import { Button, Icon, IconButton, Input, MenuItem, ScrollArea, Spinner } from '@moonshot-ai/app-ui';
+import type { FsEntry } from '@ohippo/app-core/api';
+import type { FileItem } from '@ohippo/app-core/client';
+import { fileTypeIcon, pathDirname } from '@ohippo/app-core/lib';
+import { filesStore } from '@ohippo/app-client/stores';
+import { useWorkspaceFiles } from '@ohippo/app-client/composables';
+import { Button, Icon, IconButton, Input, MenuItem, ScrollArea, Spinner } from '@ohippo/app-ui';
 import FileTree from './FileTree.vue';
 import { openFileContextMenu } from './chat/fileContextMenu';
 

@@ -1,6 +1,6 @@
 import { inject, type InjectionKey, type Ref } from 'vue';
-import type { NativeMenuItem } from '@moonshot-ai/app-core/native-menu';
-import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
+import type { NativeMenuItem } from '@ohippo/app-core/native-menu';
+import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
 
 export interface ComposerNativeMenu {
   available: boolean;

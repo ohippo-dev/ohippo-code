@@ -1,4 +1,4 @@
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import { describe, expect, it } from 'vitest';
 
 import { managedWorkspaceDisplayName } from '../src/lib/managedWorkspace';

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, provide, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Spinner } from '@moonshot-ai/app-ui';
+import { Icon, Spinner } from '@ohippo/app-ui';
 
-import { usePanelScroll } from '@moonshot-ai/app-client/composables';
-import { ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { PinScrollKey } from '@moonshot-ai/app-core/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { ComposerText } from '@moonshot-ai/app-composer/transcript';
-import type { AgentMember, ChatTurn, OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
+import { usePanelScroll } from '@ohippo/app-client/composables';
+import { ModelDisplayKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
+import { PinScrollKey } from '@ohippo/app-core/contracts';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { ComposerText } from '@ohippo/app-composer/transcript';
+import type { AgentMember, ChatTurn, OpenMediaRequest } from '@ohippo/app-core/client/types';
 import ChatPane from './ChatPane.vue';
 import JumpToBottomPill from './JumpToBottomPill.vue';
 import OutputPanel from './tool-calls/OutputPanel.vue';

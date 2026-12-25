@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppHost } from '@moonshot-ai/app-core/api';
+import type { AppHost } from '@ohippo/app-core/api';
 
 import { initClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';

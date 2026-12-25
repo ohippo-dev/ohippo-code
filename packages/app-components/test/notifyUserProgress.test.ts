@@ -2,7 +2,7 @@
 import { createApp, computed, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -13,9 +13,9 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { NotifyUserEnabledKey } from '@moonshot-ai/app-client/contracts';
-import type { ToolCall as ToolCallData } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { NotifyUserEnabledKey } from '@ohippo/app-client/contracts';
+import type { ToolCall as ToolCallData } from '@ohippo/app-core/client/types';
 import ToolCall from '../src/chat/ToolCall.vue';
 
 let app: App | null = null;

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
 import { ComposerAttachmentStore } from '../src/lib/composerAttachmentStore';
 
 function entry(attId: string, overrides: Partial<AttachmentEntry> = {}): AttachmentEntry {

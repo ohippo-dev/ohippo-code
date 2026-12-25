@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { AppMessage, AppQueuedInput } from '@moonshot-ai/app-core/api';
+import type { AppMessage, AppQueuedInput } from '@ohippo/app-core/api';
 import type { PromptEnvelope } from '../src/client/types';
 import { sessionsStore } from '../src/stores/sessions';
 import { movedQueue, promptStore } from '../src/stores/prompt';

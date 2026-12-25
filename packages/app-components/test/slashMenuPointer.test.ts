@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import SlashMenu from '../src/composer/SlashMenu.vue';
 import slashMenuSource from '../src/composer/SlashMenu.vue?raw';
 import MentionMenu from '../src/composer/MentionMenu.vue';

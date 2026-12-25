@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Checkbox, Icon, IconButton, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import { WORKTREE_DISK_REMINDER_THRESHOLD_BYTES } from '@moonshot-ai/app-core/lib';
-import { useWorktreeManageDialogs } from '@moonshot-ai/app-client/composables';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { formatWorktreeSize, worktreeManageRow, type WorktreeManageRow } from '@moonshot-ai/app-client/lib';
-import { worktreesStore } from '@moonshot-ai/app-client/stores';
+import { Button, Checkbox, Icon, IconButton, Spinner, Tooltip } from '@ohippo/app-ui';
+import { WORKTREE_DISK_REMINDER_THRESHOLD_BYTES } from '@ohippo/app-core/lib';
+import { useWorktreeManageDialogs } from '@ohippo/app-client/composables';
+import { track } from '@ohippo/app-client/contracts';
+import { formatWorktreeSize, worktreeManageRow, type WorktreeManageRow } from '@ohippo/app-client/lib';
+import { worktreesStore } from '@ohippo/app-client/stores';
 import ManageWorktreeRow from '../worktree/ManageWorktreeRow.vue';
 
 const emit = defineEmits<{

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { HistoryStateKey, PinScrollKey } from '@moonshot-ai/app-core/contracts';
+import { Icon } from '@ohippo/app-ui';
+import { HistoryStateKey, PinScrollKey } from '@ohippo/app-core/contracts';
 import BlockList from './BlockList.vue';
-import { Markdown } from '@moonshot-ai/app-markdown';
+import { Markdown } from '@ohippo/app-markdown';
 import ThinkingBlock from './ThinkingBlock.vue';
 import RequestDebugRow from './RequestDebugRow.vue';
 import ActivityRun from './ActivityRun.vue';
@@ -12,11 +12,11 @@ import ToolCall from './ToolCall.vue';
 import ContextCueRow from './ContextCueRow.vue';
 import NotificationCard from './NotificationCard.vue';
 import { useAnimatedFoldBody } from './useAnimatedFoldBody';
-import { useDebugContextOverlay } from '@moonshot-ai/app-client/composables';
-import { formatDuration } from '@moonshot-ai/app-core/lib';
+import { useDebugContextOverlay } from '@ohippo/app-client/composables';
+import { formatDuration } from '@ohippo/app-core/lib';
 import { renderBlockKey, toolNoteCue, turnWorkMs, type AssistantRenderBlock } from '../chatTurnRendering';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import type { OpenMediaRequest } from '@ohippo/app-core/client/types';
 
 const props = withDefaults(
   defineProps<{

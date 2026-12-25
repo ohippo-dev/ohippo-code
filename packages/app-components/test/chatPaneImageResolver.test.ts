@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const markdownResolvers: ((src: string) => Promise<string>)[] = [];
 const resolveImageUrl = vi.fn(async (src: string) => `data:image/png;base64,${src}`);
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -21,7 +21,7 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/client', async () => {
+vi.mock('@ohippo/app-client/client', async () => {
   const vue = await import('vue');
   return {
     useKimiWebClient: () => ({
@@ -37,8 +37,8 @@ vi.mock('@moonshot-ai/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { ChatTurn, ToolCall } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { ChatTurn, ToolCall } from '@ohippo/app-core/client/types';
 import ChatPane from '../src/chat/ChatPane.vue';
 
 const read = (id: string, path: string): ToolCall => ({ id, name: 'ReadMediaFile', arg: JSON.stringify({ path }), status: 'ok', output: ['done'] });

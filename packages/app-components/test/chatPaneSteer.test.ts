@@ -6,12 +6,12 @@ const clipboard = vi.hoisted(() => ({ copy: vi.fn<(text: string) => Promise<bool
 const unqueue = vi.hoisted(() => vi.fn<(id: string) => Promise<boolean>>(async () => true));
 const cancelScheduledCompaction = vi.hoisted(() => vi.fn<() => Promise<boolean>>(() => Promise.resolve(true)));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => ({
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   copyTextToClipboard: (text: string) => clipboard.copy(text),
 }));
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -24,7 +24,7 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-composer/transcript', async () => {
+vi.mock('@ohippo/app-composer/transcript', async () => {
   const vue = await import('vue');
   return {
     ComposerText: vue.defineComponent({
@@ -37,7 +37,7 @@ vi.mock('@moonshot-ai/app-composer/transcript', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/client', async () => {
+vi.mock('@ohippo/app-client/client', async () => {
   const vue = await import('vue');
   return {
     useKimiWebClient: () => ({
@@ -53,16 +53,16 @@ vi.mock('@moonshot-ai/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { sessionWorktree } from '@moonshot-ai/app-client/testing';
-import { FetchTurnFileChangesKey, type FetchTurnFileChanges } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey, type PanelApi } from '@moonshot-ai/app-client/panel';
-import { BROWSER_TOOL_NAME } from '@moonshot-ai/app-core/lib';
-import type { AppSessionWorktree, TurnFileHistoryChange } from '@moonshot-ai/app-core/api';
-import type { ChatTurn, QueuedPromptView } from '@moonshot-ai/app-core/client/types';
-import { createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import { useConfirmDialog, useTranscriptScroll, useTurnFolding, type TranscriptScroll } from '@moonshot-ai/app-client/composables';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { sessionWorktree } from '@ohippo/app-client/testing';
+import { FetchTurnFileChangesKey, type FetchTurnFileChanges } from '@ohippo/app-client/contracts';
+import { panelApiKey, type PanelApi } from '@ohippo/app-client/panel';
+import { BROWSER_TOOL_NAME } from '@ohippo/app-core/lib';
+import type { AppSessionWorktree, TurnFileHistoryChange } from '@ohippo/app-core/api';
+import type { ChatTurn, QueuedPromptView } from '@ohippo/app-core/client/types';
+import { createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
+import { useConfirmDialog, useTranscriptScroll, useTurnFolding, type TranscriptScroll } from '@ohippo/app-client/composables';
 import ChatPane from '../src/chat/ChatPane.vue';
 import { resetInMemorySettledSteerTurnIds } from '../src/chat/steerContinuationState';
 import { forgetCreateRuns } from '../src/worktree/createBlockMemory';

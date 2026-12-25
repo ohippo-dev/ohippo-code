@@ -2,7 +2,7 @@
 import { createApp, h, nextTick, provide, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@ohippo/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -15,7 +15,7 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-composer/transcript', async () => {
+vi.mock('@ohippo/app-composer/transcript', async () => {
   const vue = await import('vue');
   return {
     ComposerText: vue.defineComponent({
@@ -28,7 +28,7 @@ vi.mock('@moonshot-ai/app-composer/transcript', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/client', async () => {
+vi.mock('@ohippo/app-client/client', async () => {
   const vue = await import('vue');
   return {
     useKimiWebClient: () => ({
@@ -42,11 +42,11 @@ vi.mock('@moonshot-ai/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { SessionRatingKey } from '@moonshot-ai/app-client/contracts';
-import type { SessionRatingBinding } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey, type PanelApi } from '@moonshot-ai/app-client/panel';
-import type { ChatTurn } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { SessionRatingKey } from '@ohippo/app-client/contracts';
+import type { SessionRatingBinding } from '@ohippo/app-client/contracts';
+import { panelApiKey, type PanelApi } from '@ohippo/app-client/panel';
+import type { ChatTurn } from '@ohippo/app-core/client/types';
 import ChatPane from '../src/chat/ChatPane.vue';
 import CompactionPanel from '../src/chat/CompactionPanel.vue';
 

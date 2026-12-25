@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App, type Component } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import type { TaskItem } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { ModelDisplayKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
+import type { TaskItem } from '@ohippo/app-core/client/types';
 import TasksPane from '../src/chat/dock/TasksPane.vue';
 import SubagentGrid from '../src/chat/dock/SubagentGrid.vue';
 

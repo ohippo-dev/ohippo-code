@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
   HistoryImageCacheKey: Symbol('HistoryImageCache'),
   createHistoryImageCache: () => ({}),
@@ -18,12 +18,12 @@ afterEach(async () => {
   app?.unmount();
   app = null;
   document.body.innerHTML = '';
-  const { useInlineSlashTrigger } = await import('@moonshot-ai/app-client/composables');
+  const { useInlineSlashTrigger } = await import('@ohippo/app-client/composables');
   useInlineSlashTrigger().setInlineSlashTrigger(true);
   localStorage.clear();
-  const { configStore } = await import('@moonshot-ai/app-client/stores');
+  const { configStore } = await import('@ohippo/app-client/stores');
   configStore().resetConfig();
-  const { resetClientApi, resetKimiClientDeps } = await import('@moonshot-ai/app-client/client');
+  const { resetClientApi, resetKimiClientDeps } = await import('@ohippo/app-client/client');
   resetClientApi();
   resetKimiClientDeps();
 });
@@ -34,10 +34,10 @@ async function flush(): Promise<void> {
 
 async function mountSettings() {
   vi.stubGlobal('kimiDesktop', undefined);
-  const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-  const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-  const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@moonshot-ai/app-client/client');
-  const { clientPinia } = await import('@moonshot-ai/app-client/stores');
+  const { IconResolverKey } = await import('@ohippo/app-ui');
+  const { KimiI18nKey } = await import('@ohippo/app-i18n');
+  const { initClientApi, setKimiClientDeps, startKimiClient } = await import('@ohippo/app-client/client');
+  const { clientPinia } = await import('@ohippo/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import(
     '../../src/renderer/components/settings/SettingsDialog.vue'

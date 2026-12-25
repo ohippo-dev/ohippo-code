@@ -1,5 +1,5 @@
 import { Type } from 'typebox';
-import type { ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
+import type { ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
 import { defineBrowserValidator } from './browser-validator';
 
 const MenuModel = Type.Object({

@@ -1,5 +1,5 @@
-import type { ConfirmOptions } from '@moonshot-ai/app-client/composables';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import type { ConfirmOptions } from '@ohippo/app-client/composables';
+import type { Translator } from '@ohippo/app-core/contracts';
 import type { TerminalActivity } from '../../shared/terminal-activity';
 
 export interface ClosingTerminalTab {

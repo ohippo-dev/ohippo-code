@@ -2,11 +2,11 @@
 import { v4 as randomUUID } from 'uuid';
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppHost, AppHostConnectFailure, AppHostDefinition, AppSshConfigHost, AppSshConfigHosts } from '@moonshot-ai/app-core/api';
-import { hostDisplayName, hostDisplayState, providerDisplayName } from '@moonshot-ai/app-core/lib';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { hostDefinition, hostsStore, type HostAccount, type HostProviderCopy, modelsStore } from '@moonshot-ai/app-client/stores';
-import { Banner, Button, Field, Icon, IconButton, Input, isImeKeyEvent, Menu, MenuItem, SegmentedControl, StatusDot, Switch, Tooltip } from '@moonshot-ai/app-ui';
+import type { AppHost, AppHostConnectFailure, AppHostDefinition, AppSshConfigHost, AppSshConfigHosts } from '@ohippo/app-core/api';
+import { hostDisplayName, hostDisplayState, providerDisplayName } from '@ohippo/app-core/lib';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
+import { hostDefinition, hostsStore, type HostAccount, type HostProviderCopy, modelsStore } from '@ohippo/app-client/stores';
+import { Banner, Button, Field, Icon, IconButton, Input, isImeKeyEvent, Menu, MenuItem, SegmentedControl, StatusDot, Switch, Tooltip } from '@ohippo/app-ui';
 import { useAnchoredMenu } from '../composables/useAnchoredMenu';
 import { useHostFailureText } from '../composables/useHostFailureText';
 import HostTestResult from './HostTestResult.vue';

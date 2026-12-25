@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Icon, Skeleton, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import { basename, summarizeGitStatus } from '@moonshot-ai/app-core/lib';
-import type { SessionFolderInfoRow } from '@moonshot-ai/app-client/stores';
-import { track } from '@moonshot-ai/app-client/contracts';
+import { Badge, Icon, Skeleton, Spinner, Tooltip } from '@ohippo/app-ui';
+import { basename, summarizeGitStatus } from '@ohippo/app-core/lib';
+import type { SessionFolderInfoRow } from '@ohippo/app-client/stores';
+import { track } from '@ohippo/app-client/contracts';
 import {
   SessionInfoPopover,
   SessionPullRequestState,
   SessionWorktreeIcon,
   pullRequestIcon,
   type SessionWorktreeDisplay,
-} from '@moonshot-ai/app-components/support';
+} from '@ohippo/app-components/support';
 
 const props = withDefaults(defineProps<{
   row: SessionFolderInfoRow;

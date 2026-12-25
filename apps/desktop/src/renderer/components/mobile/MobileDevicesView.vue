@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { RcDevice } from '@moonshot-ai/app-core/lib';
-import { deviceUrl, readDeviceIdFromLocation, withRcQuery } from '@moonshot-ai/app-core/lib';
-import { BottomSheet } from '@moonshot-ai/app-components';
-import { Button, Icon, Spinner } from '@moonshot-ai/app-ui';
+import type { RcDevice } from '@ohippo/app-core/lib';
+import { deviceUrl, readDeviceIdFromLocation, withRcQuery } from '@ohippo/app-core/lib';
+import { BottomSheet } from '@ohippo/app-components';
+import { Button, Icon, Spinner } from '@ohippo/app-ui';
 import type { RemoteControlController } from '../../composables/useRemoteControl';
 import { formatDevicePlatform } from './devicePlatform';
 

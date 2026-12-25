@@ -4,7 +4,7 @@ import type {
   KimiEventConnection,
   KimiEventHandlers,
   KimiWebApi,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import { checkOperationFailures } from '../src/testing/operationFailures';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 

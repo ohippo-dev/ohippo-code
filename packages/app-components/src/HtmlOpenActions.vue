@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, IconButton } from '@moonshot-ai/app-ui';
-import { OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import { useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { useWarningsStore } from '@moonshot-ai/app-client/stores';
-import { OpenHtmlFileInPanelKey } from '@moonshot-ai/app-core/contracts';
+import { Icon, IconButton } from '@ohippo/app-ui';
+import { OpenWithDefaultAppKey } from '@ohippo/app-client/contracts';
+import { useWorkspaceViews } from '@ohippo/app-client/composables';
+import { useWarningsStore } from '@ohippo/app-client/stores';
+import { OpenHtmlFileInPanelKey } from '@ohippo/app-core/contracts';
 
 const props = defineProps<{ path: string }>();
 

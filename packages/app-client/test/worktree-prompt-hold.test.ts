@@ -1,10 +1,10 @@
 import { computed, ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DaemonApiError } from '@moonshot-ai/app-core/api';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
-import { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } from '@moonshot-ai/app-composer/model';
-import type { AppSession, AppSessionWorktree, AppWorktreeHeldPrompt } from '@moonshot-ai/app-core/api';
+import { DaemonApiError } from '@ohippo/app-core/api';
+import type { BrowserCapture } from '@ohippo/app-core/browser-reference';
+import { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } from '@ohippo/app-composer/model';
+import type { AppSession, AppSessionWorktree, AppWorktreeHeldPrompt } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

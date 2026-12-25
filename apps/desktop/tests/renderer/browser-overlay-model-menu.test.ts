@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { AppModel } from '@moonshot-ai/app-core/api';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { AppModel } from '@ohippo/app-core/api';
 import type { BrowserOverlayConfig, BrowserOverlayShown } from '../../src/shared/browser-overlay';
 
 const modelMenuProps: { hostFrame?: { x: number; y: number; viewportWidth: number; viewportHeight: number } }[] = [];
 
-vi.mock('@moonshot-ai/app-components', async () => {
+vi.mock('@ohippo/app-components', async () => {
   const { ref } = await import('vue');
   return {
     ModelSelectMenu: defineComponent({
@@ -99,7 +99,7 @@ describe('browser overlay model menu anchoring', () => {
   });
 
   it('anchors the model menu by its bottom inset and refreshes hostFrame from live layout before the next shown IPC', async () => {
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
+    const { IconResolverKey } = await import('@ohippo/app-ui');
     const { default: BrowserOverlayMenu } = await import('../../src/renderer/components/browser-overlay/BrowserOverlayMenu.vue');
     host = document.createElement('div');
     document.body.append(host);

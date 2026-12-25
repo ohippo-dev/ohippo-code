@@ -1,11 +1,11 @@
 import { watch } from 'vue';
-import type { AppAgentState, AppAgentUsage, ThinkingLevel } from '@moonshot-ai/app-core/api';
+import type { AppAgentState, AppAgentUsage, ThinkingLevel } from '@ohippo/app-core/api';
 import {
   foldDaemonPlanMode,
   foldDaemonSwarmMode,
   foldDaemonThinkingLevel,
   foldDaemonTowerMode,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import { agentStatesStore } from '../stores/agentStates';
 import { modeStore } from '../stores/mode';
 import { permissionsStore } from '../stores/permissions';

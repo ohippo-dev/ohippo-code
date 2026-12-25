@@ -4,7 +4,7 @@ import {
   isDaemonTimeoutError,
   KIMI_AUTH_REJECTED_CODE,
   KIMI_AUTH_REQUIRED_CODE,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import { ErrorCode } from '@ohippo/kap-server/protocol/error-codes';
 import { track } from './track';
 

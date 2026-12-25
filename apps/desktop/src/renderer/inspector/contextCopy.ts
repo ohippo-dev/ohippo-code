@@ -1,4 +1,4 @@
-import type { SessionContextItemDetail, SessionContextItemPart } from '@moonshot-ai/app-core/api';
+import type { SessionContextItemDetail, SessionContextItemPart } from '@ohippo/app-core/api';
 
 function readableValue(value: unknown): string {
   if (typeof value === 'string') return value;

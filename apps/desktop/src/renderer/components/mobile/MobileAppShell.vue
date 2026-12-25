@@ -2,12 +2,12 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ConversationStatus, PermissionMode, PinnedEntry, Session, WorkspaceGroup } from '../../types';
-import type { FsBrowseResult } from '@moonshot-ai/app-core/api';
-import { copyTextToClipboard, type MainView } from '@moonshot-ai/app-core/lib';
-import { toast } from '@moonshot-ai/app-client/client';
-import { useIsWideMobile } from '@moonshot-ai/app-client/composables';
-import { AddWorkspaceDialog, BottomSheet } from '@moonshot-ai/app-components';
-import { Avatar, Button, Icon, Input } from '@moonshot-ai/app-ui';
+import type { FsBrowseResult } from '@ohippo/app-core/api';
+import { copyTextToClipboard, type MainView } from '@ohippo/app-core/lib';
+import { toast } from '@ohippo/app-client/client';
+import { useIsWideMobile } from '@ohippo/app-client/composables';
+import { AddWorkspaceDialog, BottomSheet } from '@ohippo/app-components';
+import { Avatar, Button, Icon, Input } from '@ohippo/app-ui';
 import { useRemoteControl } from '../../composables/useRemoteControl';
 import MobileTabBar, { type MobileTabKey } from './MobileTabBar.vue';
 import MobileSessionListView from './MobileSessionListView.vue';

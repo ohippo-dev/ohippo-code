@@ -1,5 +1,5 @@
 import { effectScope, watch } from 'vue';
-import { anyMenuOpen, ensurePointerTracking } from '@moonshot-ai/app-ui';
+import { anyMenuOpen, ensurePointerTracking } from '@ohippo/app-ui';
 
 export function mountTooltipSurface(options: {
   started: boolean;

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { AppSessionRatingResponse, AppSessionRatingView } from '@moonshot-ai/app-core/api';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { AppSessionRatingResponse, AppSessionRatingView } from '@ohippo/app-core/api';
 import SessionRatingRow from '../src/chat/SessionRatingRow.vue';
 
 type RatingView = Exclude<AppSessionRatingView, { phase: 'closed' }>;

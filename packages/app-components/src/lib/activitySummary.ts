@@ -4,9 +4,9 @@ import {
   type ActivitySummary,
   type ActivitySummaryItem,
   type LiveSummary,
-} from '@moonshot-ai/app-core/lib';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+} from '@ohippo/app-core/lib';
+import type { ToolCall } from '@ohippo/app-core/client/types';
+import type { Translator } from '@ohippo/app-core/contracts';
 import { browserClauseProvider } from '../chat/tool-calls/browserActivity';
 import type { BrowserToolContext } from '../chat/tool-calls/browserToolPresentation';
 
@@ -18,7 +18,7 @@ export type {
   SummaryClause,
   SummaryFragment,
   SummaryTone,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 
 export interface ActivityBrowserOptions {
   contextOf?: (tool: ToolCall) => BrowserToolContext | undefined;

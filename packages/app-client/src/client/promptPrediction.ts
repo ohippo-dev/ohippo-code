@@ -1,6 +1,6 @@
 import { v4 as randomUUID } from 'uuid';
 import { ref, shallowRef, triggerRef } from 'vue';
-import type { KimiWebApi } from '@moonshot-ai/app-core/api';
+import type { KimiWebApi } from '@ohippo/app-core/api';
 import { track } from '../contracts';
 
 export interface PromptPredictionSuggestion {

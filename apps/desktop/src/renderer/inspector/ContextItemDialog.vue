@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Button, Dialog, EmptyState, Icon, IconButton, Link, ScrollArea, SegmentedControl, Spinner } from '@moonshot-ai/app-ui';
-import { getClientApi } from '@moonshot-ai/app-client/client';
-import { copyTextToClipboard, formatTokens } from '@moonshot-ai/app-core/lib';
-import type { SessionContextItemDetail, SessionContextItemSummary } from '@moonshot-ai/app-core/api';
+import { Badge, Button, Dialog, EmptyState, Icon, IconButton, Link, ScrollArea, SegmentedControl, Spinner } from '@ohippo/app-ui';
+import { getClientApi } from '@ohippo/app-client/client';
+import { copyTextToClipboard, formatTokens } from '@ohippo/app-core/lib';
+import type { SessionContextItemDetail, SessionContextItemSummary } from '@ohippo/app-core/api';
 import ContextPartView from './ContextPartView.vue';
 import JsonTree from './JsonTree.vue';
 import { contextItemText } from './contextCopy';

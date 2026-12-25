@@ -5,14 +5,14 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const lib = vi.hoisted(() => ({ copy: vi.fn<(text: string) => Promise<boolean>>() }));
 const workspaceLocation = vi.hoisted(() => ({ local: { value: true }, visibleWorkspace: null as { hostId?: string } | null, getFsHome: vi.fn() }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => ({
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   copyTextToClipboard: (text: string) => lib.copy(text),
 }));
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@ohippo/app-client/stores', () => ({
   useWarningsStore: () => ({ pushWarning: vi.fn() }),
 }));
-vi.mock('@moonshot-ai/app-client/composables', async () => {
+vi.mock('@ohippo/app-client/composables', async () => {
   const { toRef } = await import('vue');
   return {
     useDeviceFs: () => ({ getFsHome: workspaceLocation.getFsHome }),
@@ -23,8 +23,8 @@ vi.mock('@moonshot-ai/app-client/composables', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { OpenInServiceKey, OpenWithDefaultAppKey, RevealInFolderKey, type OpenInService } from '@moonshot-ai/app-client/contracts';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { OpenInServiceKey, OpenWithDefaultAppKey, RevealInFolderKey, type OpenInService } from '@ohippo/app-client/contracts';
 import FileContextMenuHost from '../src/chat/FileContextMenuHost.vue';
 import {
   closeFileContextMenu,

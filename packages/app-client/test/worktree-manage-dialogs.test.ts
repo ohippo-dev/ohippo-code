@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
-import type { AppWorktree, RemoveWorktreeResult, WorktreeInspection } from '@moonshot-ai/app-core/api';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { ToastOptions } from '@moonshot-ai/app-ui';
+import type { AppWorktree, RemoveWorktreeResult, WorktreeInspection } from '@ohippo/app-core/api';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { ToastOptions } from '@ohippo/app-ui';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

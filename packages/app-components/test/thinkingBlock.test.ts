@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { shallowRef } from 'vue';
-import { createConversationProjector, type ConversationProjector, type TurnBlock } from '@moonshot-ai/app-core/client';
-import type { ConversationTurn, ReasoningItem } from '@moonshot-ai/app-core/conversation';
+import { createConversationProjector, type ConversationProjector, type TurnBlock } from '@ohippo/app-core/client';
+import type { ConversationTurn, ReasoningItem } from '@ohippo/app-core/conversation';
 import ThinkingBlock from '../src/chat/ThinkingBlock.vue';
 import { cleanup, render } from './helpers/dom';
 

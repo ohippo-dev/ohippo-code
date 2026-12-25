@@ -2,8 +2,8 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { PermissionMode } from '../../types';
-import { BottomSheet } from '@moonshot-ai/app-components';
-import { Button, Icon, IconButton, Input } from '@moonshot-ai/app-ui';
+import { BottomSheet } from '@ohippo/app-components';
+import { Button, Icon, IconButton, Input } from '@ohippo/app-ui';
 
 const props = withDefaults(
   defineProps<{

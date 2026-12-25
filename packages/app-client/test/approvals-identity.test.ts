@@ -10,7 +10,7 @@ beforeEach(() => {
   });
 });
 
-import type { AppApprovalRequest, AppQuestionRequest } from '@moonshot-ai/app-core/api';
+import type { AppApprovalRequest, AppQuestionRequest } from '@ohippo/app-core/api';
 import { approvalsStore } from '../src/stores/approvals';
 import { sessionViewsStore } from '../src/stores/sessionViews';
 import { useSessionViews } from '../src/composables/useSessionViews';

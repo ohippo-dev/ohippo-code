@@ -1,17 +1,17 @@
 import { ref } from 'vue';
 import { defineStore } from 'pinia';
-import type { AppNotice, AppWarning } from '@moonshot-ai/app-core/api';
-import type { AppNoticeDetail } from '@moonshot-ai/app-core/contracts';
-import type { ConnectionState } from '@moonshot-ai/app-core/client/types';
-import { isDaemonApiError, isDaemonNetworkError, isDaemonTimeoutError } from '@moonshot-ai/app-core/api';
+import type { AppNotice, AppWarning } from '@ohippo/app-core/api';
+import type { AppNoticeDetail } from '@ohippo/app-core/contracts';
+import type { ConnectionState } from '@ohippo/app-core/client/types';
+import { isDaemonApiError, isDaemonNetworkError, isDaemonTimeoutError } from '@ohippo/app-core/api';
 import {
   errorInfo,
   errorStack,
   formatDetailValue,
   formatDuration,
   formatTimestamp,
-} from '@moonshot-ai/app-core/client';
-import { logError } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/client';
+import { logError } from '@ohippo/app-core/lib';
 import { t } from '../client/deps';
 import type { OperationFailureOptions } from '../contracts';
 import { traceKeyEvent } from '../lib/trace';

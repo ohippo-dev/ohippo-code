@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { OpenInServiceKey, OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import type { FileData } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { OpenInServiceKey, OpenWithDefaultAppKey } from '@ohippo/app-client/contracts';
+import type { FileData } from '@ohippo/app-core/client/types';
 import FilePreview from '../src/FilePreview.vue';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: { template: '<div />' },
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({ useWarningsStore: () => ({ pushWarning: () => {} }) }));
+vi.mock('@ohippo/app-client/stores', () => ({ useWarningsStore: () => ({ pushWarning: () => {} }) }));
 
 let app: App | null = null;
 let host: HTMLDivElement;

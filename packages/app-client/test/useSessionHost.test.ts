@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { MANAGED_KIMI_CODE_PROVIDER_ID } from '@moonshot-ai/app-core/api';
+import { MANAGED_KIMI_CODE_PROVIDER_ID } from '@ohippo/app-core/api';
 import { useSessionHost } from '../src/composables/useSessionHost';
 import { authStore } from '../src/stores/auth';
 import { modelsStore } from '../src/stores/models';

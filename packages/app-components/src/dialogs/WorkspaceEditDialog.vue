@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppHost } from '@moonshot-ai/app-core/api';
-import { basename, hostDisplayName, hostDisplayState, isHostBlocked, nativePath, workspaceRootKey } from '@moonshot-ai/app-core/lib';
-import { Badge, Banner, Button, Dialog, Field, Icon, IconButton, Input, isImeKeyEvent, Select, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import type { AppHost } from '@ohippo/app-core/api';
+import { basename, hostDisplayName, hostDisplayState, isHostBlocked, nativePath, workspaceRootKey } from '@ohippo/app-core/lib';
+import { Badge, Banner, Button, Dialog, Field, Icon, IconButton, Input, isImeKeyEvent, Select, Spinner, Tooltip } from '@ohippo/app-ui';
+import { hostsStore } from '@ohippo/app-client/stores';
 
 const LOCAL_SOURCE = '';
 const MANAGE_HOSTS = '__manage__';

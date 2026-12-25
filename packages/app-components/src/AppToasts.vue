@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppNotice } from '@moonshot-ai/app-core/api';
-import { dismissToastByKey, onToast, type ToastEvent } from '@moonshot-ai/app-client/client';
-import { warningsStore, warningKey } from '@moonshot-ai/app-client/stores';
-import { dockHeightPx } from '@moonshot-ai/app-client/lib';
-import { Toast, type ToastOptions, type ToastPosition, type ToastVariant } from '@moonshot-ai/app-ui';
+import type { AppNotice } from '@ohippo/app-core/api';
+import { dismissToastByKey, onToast, type ToastEvent } from '@ohippo/app-client/client';
+import { warningsStore, warningKey } from '@ohippo/app-client/stores';
+import { dockHeightPx } from '@ohippo/app-client/lib';
+import { Toast, type ToastOptions, type ToastPosition, type ToastVariant } from '@ohippo/app-ui';
 
 const { t } = useI18n();
 

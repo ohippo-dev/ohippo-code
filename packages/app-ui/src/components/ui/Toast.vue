@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue';
-import { useKimiI18n } from '@moonshot-ai/app-i18n';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
+import { useKimiI18n } from '@ohippo/app-i18n';
+import { copyTextToClipboard } from '@ohippo/app-core/lib';
 import IconButton from './IconButton.vue';
 import Icon from './Icon.vue';
 import Spinner from './Spinner.vue';

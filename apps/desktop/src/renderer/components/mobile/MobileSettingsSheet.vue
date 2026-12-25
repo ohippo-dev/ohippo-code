@@ -4,20 +4,20 @@ import { useI18n } from 'vue-i18n';
 import type { ConversationStatus, PermissionMode } from '../../types';
 import type { ManagedUserInfo, ManagedWorkspace, ThinkingLevel } from '../../api/types';
 import { showWorkspaceSwitchFailureToast } from '../../lib/workspaceSwitchToast';
-import type { ColorScheme, FontScale } from '@moonshot-ai/app-client/client';
-import { toast, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { effortSwitchStore } from '@moonshot-ai/app-client/stores';
-import { runningSendModeOptions, useActivityRunFolding, useBrowserTabTitle, useConfirmDialog, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@moonshot-ai/app-client/composables';
+import type { ColorScheme, FontScale } from '@ohippo/app-client/client';
+import { toast, useKimiWebClient } from '@ohippo/app-client/client';
+import { effortSwitchStore } from '@ohippo/app-client/stores';
+import { runningSendModeOptions, useActivityRunFolding, useBrowserTabTitle, useConfirmDialog, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@ohippo/app-client/composables';
 import {
   isRcLocation,
   managedWorkspaceDisplayName,
   quotaUsageRows,
   usagePercent,
-} from '@moonshot-ai/app-core/lib';
-import { BottomSheet, BrowserTabTitleSetting, KimiCodeWordmark, ProvidersPanel } from '@moonshot-ai/app-components';
+} from '@ohippo/app-core/lib';
+import { BottomSheet, BrowserTabTitleSetting, KimiCodeWordmark, ProvidersPanel } from '@ohippo/app-components';
 import LanguageSwitcher from '../settings/LanguageSwitcher.vue';
 import PlanUsageCard from '../settings/PlanUsageCard.vue';
-import { Avatar, Button, Icon, Spinner, Switch } from '@moonshot-ai/app-ui';
+import { Avatar, Button, Icon, Spinner, Switch } from '@ohippo/app-ui';
 
 const { t } = useI18n();
 const { isConfirmOpen } = useConfirmDialog();

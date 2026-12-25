@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { nativePath } from '@moonshot-ai/app-core/lib';
-import { useSessionViews, useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import type { WorkspaceView } from '@ohippo/app-core/client/types';
+import { nativePath } from '@ohippo/app-core/lib';
+import { useSessionViews, useWorkspaceViews } from '@ohippo/app-client/composables';
+import { hostsStore } from '@ohippo/app-client/stores';
 import WorkspaceIcon from '../WorkspaceIcon.vue';
 import { useWorkspaceRename } from './useWorkspaceRename';
-import { Icon, IconButton, isImeKeyEvent } from '@moonshot-ai/app-ui';
+import { Icon, IconButton, isImeKeyEvent } from '@ohippo/app-ui';
 
 const { t } = useI18n();
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { conversationToTurns } from '@moonshot-ai/app-core/client';
-import type { ConversationItem, ConversationTurn, UserMessageItem } from '@moonshot-ai/app-core/conversation';
-import { splitAssistantFold } from '@moonshot-ai/app-components/support';
+import { conversationToTurns } from '@ohippo/app-core/client';
+import type { ConversationItem, ConversationTurn, UserMessageItem } from '@ohippo/app-core/conversation';
+import { splitAssistantFold } from '@ohippo/app-components/support';
 
 describe('conversationToTurns final answer rounds', () => {
   const at = '2026-01-01T00:00:00.000Z';

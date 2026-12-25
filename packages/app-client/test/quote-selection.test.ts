@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { serializeQuote } from '@moonshot-ai/app-composer/model';
+import { serializeQuote } from '@ohippo/app-composer/model';
 import { buildQuoteBlock, buildQuoteLines, buildQuotePrompt, captureQuoteSource, clampOverlayAxis, constrainOverlayViewport, nextMenuIndex, partitionPendingQuotes, rewriteQuoteLinks, selectionOwnedByRoot, selectionQuoteAnchor, sharedQuoteContainer, sweepPendingQuotes } from '../src/lib/quoteSelection';
 
 describe('quoteSelection', () => {

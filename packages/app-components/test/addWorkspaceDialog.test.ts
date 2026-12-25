@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import {
   DaemonApiError,
   FS_ALREADY_EXISTS_CODE,
@@ -9,7 +9,7 @@ import {
   FS_PERMISSION_DENIED_CODE,
   FS_VALIDATION_FAILED_CODE,
   type FsBrowseResult,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import AddWorkspaceDialog from '../src/dialogs/AddWorkspaceDialog.vue';
 
 let app: App | null = null;

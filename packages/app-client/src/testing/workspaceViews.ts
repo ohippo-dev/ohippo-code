@@ -1,4 +1,4 @@
-import type { AppWorkspace } from '@moonshot-ai/app-core/api';
+import type { AppWorkspace } from '@ohippo/app-core/api';
 import { workspacesStore } from '../stores/workspaces';
 import { appWorkspace } from './worktreeFixtures';
 

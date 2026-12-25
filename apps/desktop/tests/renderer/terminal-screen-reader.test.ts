@@ -2,17 +2,17 @@
 import type { ITerminalOptions } from '@xterm/xterm';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
-import { initClientApi, resetClientApi, startKimiClient } from '@moonshot-ai/app-client/client';
-import { clientPinia } from '@moonshot-ai/app-client/stores';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { createKimiI18n, KimiI18nKey } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { initClientApi, resetClientApi, startKimiClient } from '@ohippo/app-client/client';
+import { clientPinia } from '@ohippo/app-client/stores';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
+import { createKimiI18n, KimiI18nKey } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
 import SettingsDialog from '../../src/renderer/components/settings/SettingsDialog.vue';
 import TerminalView from '../../src/renderer/components/terminal/TerminalView.vue';
 
 const terminals = vi.hoisted(() => [] as ITerminalOptions[]);
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
   HistoryImageCacheKey: Symbol('HistoryImageCache'),
   createHistoryImageCache: () => ({}),

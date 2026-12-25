@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { nextTick, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ToastOptions } from '@moonshot-ai/app-ui';
-import type { AppWorkspace, WorkspaceGitBranches } from '@moonshot-ai/app-core/api';
-import { initClientApi, onToast, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@moonshot-ai/app-client/client';
-import { registerWorktreeSettingsOpener, useNewSessionEnvironment } from '@moonshot-ai/app-client/composables';
-import { noopProductTracker, setProductTracker } from '@moonshot-ai/app-client/contracts';
-import { workspacesStore, worktreesStore } from '@moonshot-ai/app-client/stores';
-import { createFakeKimiWebApi, memoryStorage } from '@moonshot-ai/app-client/testing';
+import type { ToastOptions } from '@ohippo/app-ui';
+import type { AppWorkspace, WorkspaceGitBranches } from '@ohippo/app-core/api';
+import { initClientApi, onToast, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@ohippo/app-client/client';
+import { registerWorktreeSettingsOpener, useNewSessionEnvironment } from '@ohippo/app-client/composables';
+import { noopProductTracker, setProductTracker } from '@ohippo/app-client/contracts';
+import { workspacesStore, worktreesStore } from '@ohippo/app-client/stores';
+import { createFakeKimiWebApi, memoryStorage } from '@ohippo/app-client/testing';
 import CreateEnvironmentPicker from '../src/worktree/CreateEnvironmentPicker.vue';
 import CreateSourceBranchPicker from '../src/worktree/CreateSourceBranchPicker.vue';
 import { accessibleName, cleanup, containing, msg, pointerDown, press, render, screen, settle, textOf, typeInto, within, type Rendered } from './helpers/dom';

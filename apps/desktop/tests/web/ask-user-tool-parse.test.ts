@@ -4,7 +4,7 @@ import {
   parseAskInput,
   parseAskOutput,
   resolveAnswer,
-} from '@moonshot-ai/app-components';
+} from '@ohippo/app-components';
 
 const ARG = JSON.stringify({
   questions: [

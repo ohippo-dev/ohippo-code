@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { nextTick, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { setCredential } from '@moonshot-ai/app-core/lib';
-import { Button, Dialog, Input } from '@moonshot-ai/app-ui';
+import { setCredential } from '@ohippo/app-core/lib';
+import { Button, Dialog, Input } from '@ohippo/app-ui';
 
 const { t } = useI18n();
 

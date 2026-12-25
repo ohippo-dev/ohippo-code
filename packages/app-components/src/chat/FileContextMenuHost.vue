@@ -7,11 +7,11 @@ import {
   OpenWithDefaultAppKey,
   RevealInFolderKey,
   type OpenInAppEntry,
-} from '@moonshot-ai/app-client/contracts';
-import { useDeviceFs, useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { useWarningsStore } from '@moonshot-ai/app-client/stores';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import { Icon, Menu, MenuItem } from '@moonshot-ai/app-ui';
+} from '@ohippo/app-client/contracts';
+import { useDeviceFs, useWorkspaceViews } from '@ohippo/app-client/composables';
+import { useWarningsStore } from '@ohippo/app-client/stores';
+import { copyTextToClipboard } from '@ohippo/app-core/lib';
+import { Icon, Menu, MenuItem } from '@ohippo/app-ui';
 import {
   closeFileContextMenu,
   isAbsoluteFilePath,

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { nextTick } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppWorktree, AppWorktreeRisk, RemoveWorktreeResult } from '@moonshot-ai/app-core/api';
-import { initClientApi, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@moonshot-ai/app-client/client';
-import { resetWorktreeManageDialogs, useWorktreeManageDialogs } from '@moonshot-ai/app-client/composables';
-import { worktreesStore } from '@moonshot-ai/app-client/stores';
+import type { AppWorktree, AppWorktreeRisk, RemoveWorktreeResult } from '@ohippo/app-core/api';
+import { initClientApi, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@ohippo/app-client/client';
+import { resetWorktreeManageDialogs, useWorktreeManageDialogs } from '@ohippo/app-client/composables';
+import { worktreesStore } from '@ohippo/app-client/stores';
 import {
   createFakeKimiWebApi,
   appWorktree,
@@ -13,7 +13,7 @@ import {
   worktreeManageApi,
   worktreeRemoveFailed,
   worktreeRisk,
-} from '@moonshot-ai/app-client/testing';
+} from '@ohippo/app-client/testing';
 import ManageDialogHost from '../src/worktree/ManageDialogHost.vue';
 import { cleanup, msg, render, screen, textOf, within } from './helpers/dom';
 

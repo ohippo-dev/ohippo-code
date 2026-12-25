@@ -2,9 +2,9 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import type { RcDevice } from '@moonshot-ai/app-core/lib';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { Button, Dialog, Icon, Switch } from '@moonshot-ai/app-ui';
+import type { RcDevice } from '@ohippo/app-core/lib';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
+import { Button, Dialog, Icon, Switch } from '@ohippo/app-ui';
 
 import {
   remoteControlErrorText,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
-import { Icon, Spinner } from '@moonshot-ai/app-ui';
-import type { WorktreeDeleteListItem } from '@moonshot-ai/app-client/lib';
+import { Icon, Spinner } from '@ohippo/app-ui';
+import type { WorktreeDeleteListItem } from '@ohippo/app-client/lib';
 import { MANAGE_DELETE_LIST_NATURAL_ROWS } from './manageDeleteList';
 
 const props = defineProps<{

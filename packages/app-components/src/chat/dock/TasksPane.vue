@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import type { TaskItem } from '@moonshot-ai/app-core/client/types';
-import { Icon, IconButton, Spinner, StatusDot, Tooltip } from '@moonshot-ai/app-ui';
+import type { TaskItem } from '@ohippo/app-core/client/types';
+import { Icon, IconButton, Spinner, StatusDot, Tooltip } from '@ohippo/app-ui';
 import { useTaskList, type TaskListEmits, type TaskListProps } from './useTaskList';
 
 const props = defineProps<TaskListProps>();

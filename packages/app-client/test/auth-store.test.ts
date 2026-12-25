@@ -4,8 +4,8 @@ import type {
   ManagedUserInfoResult,
   ManagedWorkspacesResult,
   ManagedWorkspaceSwitchResult,
-} from '@moonshot-ai/app-core/api';
-import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE, DaemonApiError } from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
+import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE, DaemonApiError } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

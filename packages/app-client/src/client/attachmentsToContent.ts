@@ -1,6 +1,6 @@
 
-import type { AppMessageContent, AppSkillAttachment, KimiWebApi } from '@moonshot-ai/app-core/api';
-import type { TurnAttachment } from '@moonshot-ai/app-core/client';
+import type { AppMessageContent, AppSkillAttachment, KimiWebApi } from '@ohippo/app-core/api';
+import type { TurnAttachment } from '@ohippo/app-core/client';
 import type { PromptAttachment } from './types';
 
 export function promptAttachmentToTurnAttachment(

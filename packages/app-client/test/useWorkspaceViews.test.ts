@@ -1,6 +1,6 @@
 import { effectScope } from 'vue';
 import { describe, expect, it } from 'vitest';
-import type { AppWorkspace } from '@moonshot-ai/app-core/api';
+import type { AppWorkspace } from '@ohippo/app-core/api';
 
 import { useWorkspaceViews } from '../src/composables/useWorkspaceViews';
 import { workspacesStore } from '../src/stores/workspaces';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useKimiI18n } from '@moonshot-ai/app-i18n';
+import { useKimiI18n } from '@ohippo/app-i18n';
 import Icon from './Icon.vue';
 import TooltipBubble from './TooltipBubble.vue';
 

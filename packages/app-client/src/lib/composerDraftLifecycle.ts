@@ -6,16 +6,16 @@ import {
   safeRemove,
   safeSetJson,
   safeSetString,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import { sessionListStore } from '../stores/sessionList';
 import { composerAttachmentStore } from './composerAttachmentStore';
 import {
   isDraftEntryRecoverable,
   serializableAttachmentEntry,
   type AttachmentEntry,
-} from '@moonshot-ai/app-composer/features/attachment';
-import { composerSnapshotDocument, docToText, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import { discardStashedEditorState } from '@moonshot-ai/app-composer/runtime';
+} from '@ohippo/app-composer/features/attachment';
+import { composerSnapshotDocument, docToText, type ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
+import { discardStashedEditorState } from '@ohippo/app-composer/runtime';
 
 export interface ComposerDispatchResetEffects {
   setText(value: string): void;

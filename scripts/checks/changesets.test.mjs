@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { changesetProblems, main } from './changesets.mjs';
 
-const config = { ignore: ['@moonshot-ai/app-components', '@moonshot-ai/app-ui'] };
+const config = { ignore: ['@ohippo/app-components', '@ohippo/app-ui'] };
 
 await test('changesetProblems accepts product, library and empty frontmatter changesets', () => {
   const files = [
@@ -17,8 +17,8 @@ await test('changesetProblems accepts product, library and empty frontmatter cha
 
 await test('changesetProblems rejects changesets that reference ignored packages, alone or mixed', () => {
   for (const text of [
-    '---\n"@moonshot-ai/app-components": patch\n---\n\nInternal UI change.\n',
-    '---\n"@moonshot-ai/app-ui": patch\n"@moonshot-ai/kimi-code": patch\n---\n\nMixed change.\n',
+    '---\n"@ohippo/app-components": patch\n---\n\nInternal UI change.\n',
+    '---\n"@ohippo/app-ui": patch\n"@moonshot-ai/kimi-code": patch\n---\n\nMixed change.\n',
   ]) {
     const problems = changesetProblems(config, [{ file: '.changeset/ui.md', text }]);
     assert.equal(problems.length, 1);

@@ -1,5 +1,5 @@
 import type { Node as PMNode } from 'prosemirror-model';
-import { placeholderHtml } from '@moonshot-ai/app-core/lib';
+import { placeholderHtml } from '@ohippo/app-core/lib';
 
 export interface ComposerPlaceholderRect {
   left: number;

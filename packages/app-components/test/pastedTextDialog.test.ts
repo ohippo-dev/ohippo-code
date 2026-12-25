@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import ConfirmDialogHost from '../src/dialogs/ConfirmDialogHost.vue';
 import PastedTextDialog from '../src/dialogs/PastedTextDialog.vue';
 import { closePastedTextDialog, openPastedTextDialog } from '../src/dialogs/pastedTextDialog';

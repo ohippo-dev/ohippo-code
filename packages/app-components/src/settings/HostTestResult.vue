@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppHostConnectFailure } from '@moonshot-ai/app-core/api';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import { Icon, Spinner, Tooltip } from '@moonshot-ai/app-ui';
+import type { AppHostConnectFailure } from '@ohippo/app-core/api';
+import { copyTextToClipboard } from '@ohippo/app-core/lib';
+import { Icon, Spinner, Tooltip } from '@ohippo/app-ui';
 
 const UPDATE_COMMAND = 'kimi upgrade';
 const INSTALL_COMMAND = 'curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash';

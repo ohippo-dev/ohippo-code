@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppCatalogProvider, AppProvider } from '@moonshot-ai/app-core/api';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { useConfirmDialog, useProviderRegistryActions } from '@moonshot-ai/app-client/composables';
+import type { AppCatalogProvider, AppProvider } from '@ohippo/app-core/api';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import { useConfirmDialog, useProviderRegistryActions } from '@ohippo/app-client/composables';
 import {
   adaptBaseUrlForType,
   applyCatalogDefaults,
@@ -30,8 +30,8 @@ import {
   validateProviderForm,
   type ProviderFormState,
   type ProviderPreset,
-} from '@moonshot-ai/app-core/lib';
-import { Badge, Banner, Button, Icon, IconButton, Input, Link, Select, Spinner } from '@moonshot-ai/app-ui';
+} from '@ohippo/app-core/lib';
+import { Badge, Banner, Button, Icon, IconButton, Input, Link, Select, Spinner } from '@ohippo/app-ui';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
 import ProviderIdField from './ProviderIdField.vue';
 import ProviderModelTable from './ProviderModelTable.vue';

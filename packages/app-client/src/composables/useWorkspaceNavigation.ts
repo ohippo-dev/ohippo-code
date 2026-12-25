@@ -1,5 +1,5 @@
-import type { AppWorkspace } from '@moonshot-ai/app-core/api';
-import { sortWorkspacesByRecent, workspaceRootKey } from '@moonshot-ai/app-core/lib';
+import type { AppWorkspace } from '@ohippo/app-core/api';
+import { sortWorkspacesByRecent, workspaceRootKey } from '@ohippo/app-core/lib';
 import { hostsStore } from '../stores/hosts';
 import { sessionsStore } from '../stores/sessions';
 import { workspacesStore } from '../stores/workspaces';

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { workspaceFolders } from '@moonshot-ai/app-core/client';
-import { nativePath } from '@moonshot-ai/app-core/lib';
-import { Icon, Menu } from '@moonshot-ai/app-ui';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import type { WorkspaceView } from '@ohippo/app-core/client/types';
+import { workspaceFolders } from '@ohippo/app-core/client';
+import { nativePath } from '@ohippo/app-core/lib';
+import { Icon, Menu } from '@ohippo/app-ui';
+import { hostsStore } from '@ohippo/app-client/stores';
 import WorkspaceIcon from '../WorkspaceIcon.vue';
 import { useHostFailureText } from '../composables/useHostFailureText';
 

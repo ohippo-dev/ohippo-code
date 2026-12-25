@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-markdown",
+  "name": "@ohippo/app-markdown",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,10 +11,10 @@
     "./lib/tableWide": "./src/lib/tableWide.ts"
   },
   "dependencies": {
-    "@moonshot-ai/app-composer": "workspace:^",
-    "@moonshot-ai/app-core": "workspace:*",
-    "@moonshot-ai/app-i18n": "workspace:*",
-    "@moonshot-ai/app-ui": "workspace:*",
+    "@ohippo/app-composer": "workspace:^",
+    "@ohippo/app-core": "workspace:*",
+    "@ohippo/app-i18n": "workspace:*",
+    "@ohippo/app-ui": "workspace:*",
     "katex": "^0.17.0",
     "markstream-vue": "2.0.19",
     "stream-diffs": "0.0.2",

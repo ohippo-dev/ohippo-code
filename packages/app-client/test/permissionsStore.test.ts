@@ -11,7 +11,7 @@ beforeEach(() => {
   });
 });
 
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
+import { STORAGE_KEYS } from '@ohippo/app-core/lib';
 import { permissionsStore } from '../src/stores/permissions';
 import { sessionsStore } from '../src/stores/sessions';
 

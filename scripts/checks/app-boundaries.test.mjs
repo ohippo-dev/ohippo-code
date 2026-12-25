@@ -109,7 +109,7 @@ await test('packageOfFile recognizes app-i18n and enforces its upward boundary w
   const file = 'packages/app-i18n/src/createKimiI18n.ts';
   assert.equal(packageOfFile(file), 'app-i18n');
   const counts = measure({
-    [file]: 'import { sessionsStore } from "@moonshot-ai/app-client/stores";\nimport { zh } from "@moonshot-ai/app-i18n";',
+    [file]: 'import { sessionsStore } from "@ohippo/app-client/stores";\nimport { zh } from "@ohippo/app-i18n";',
   });
   assert.deepEqual(counts, {
     'upward-package-import': { [file]: 1 },
@@ -119,15 +119,15 @@ await test('packageOfFile recognizes app-i18n and enforces its upward boundary w
 await test('createDiskResolver resolves package roots and ./subpath exports from real manifests', () => {
   const root = resolve(import.meta.dirname, '../..');
   const resolveTarget = createDiskResolver(root);
-  assert.deepEqual(resolveTarget('@moonshot-ai/app-client/stores', CHAT_PANE), {
+  assert.deepEqual(resolveTarget('@ohippo/app-client/stores', CHAT_PANE), {
     targetFile: 'packages/app-client/src/stores/index.ts',
     targetPkg: 'app-client',
   });
-  assert.deepEqual(resolveTarget('@moonshot-ai/app-core/lib', CHAT_PANE), {
+  assert.deepEqual(resolveTarget('@ohippo/app-core/lib', CHAT_PANE), {
     targetFile: 'packages/app-core/src/lib/index.ts',
     targetPkg: 'app-core',
   });
-  assert.deepEqual(resolveTarget('@moonshot-ai/app-markdown', CHAT_PANE), {
+  assert.deepEqual(resolveTarget('@ohippo/app-markdown', CHAT_PANE), {
     targetFile: 'packages/app-markdown/src/index.ts',
     targetPkg: 'app-markdown',
   });
@@ -151,7 +151,7 @@ await test('extractImports reads every Vue script block and ignores template tex
 
 await test('self-package imports and intra-package barrel cycles are allowed', () => {
   const counts = measure({
-    [CHAT_PANE]: '<script setup lang="ts">import { helper } from "@moonshot-ai/app-components";</script>',
+    [CHAT_PANE]: '<script setup lang="ts">import { helper } from "@ohippo/app-components";</script>',
     'packages/app-components/src/index.ts': 'export { helper } from "./chat/helper";\nexport { default as ChatPane } from "./chat/ChatPane.vue";',
     'packages/app-components/src/chat/helper.ts': 'export const helper = 1;',
   });
@@ -160,11 +160,11 @@ await test('self-package imports and intra-package barrel cycles are allowed', (
 
 await test('lower-level packages and main/shared processes cannot import upper-level packages', () => {
   const counts = measure({
-    [MARKDOWN]: '<script setup lang="ts">import { overlayScrollbarThumb } from "@moonshot-ai/app-client/composables";\nimport { Icon } from "@moonshot-ai/app-ui";</script>',
-    [TOAST_TYPES]: 'import type { AppNoticeDetail } from "@moonshot-ai/app-core/api";\nimport { copyTextToClipboard } from "@moonshot-ai/app-core/lib";',
-    [MENU]: 'import { Composer } from "@moonshot-ai/app-components";',
-    'apps/desktop/src/shared/browser-panel-state.ts': 'import type { BrowserPanelSession } from "@moonshot-ai/app-core/browser-panel-state";',
-    [CHAT_PANE]: '<script setup lang="ts">import { useKimiWebClient } from "@moonshot-ai/app-client/client";\nimport { formatTokens } from "@moonshot-ai/app-core/lib";</script>',
+    [MARKDOWN]: '<script setup lang="ts">import { overlayScrollbarThumb } from "@ohippo/app-client/composables";\nimport { Icon } from "@ohippo/app-ui";</script>',
+    [TOAST_TYPES]: 'import type { AppNoticeDetail } from "@ohippo/app-core/api";\nimport { copyTextToClipboard } from "@ohippo/app-core/lib";',
+    [MENU]: 'import { Composer } from "@ohippo/app-components";',
+    'apps/desktop/src/shared/browser-panel-state.ts': 'import type { BrowserPanelSession } from "@ohippo/app-core/browser-panel-state";',
+    [CHAT_PANE]: '<script setup lang="ts">import { useKimiWebClient } from "@ohippo/app-client/client";\nimport { formatTokens } from "@ohippo/app-core/lib";</script>',
   });
   assert.deepEqual(counts, {
     'upward-package-import': {
@@ -228,10 +228,10 @@ await test('runtime cycles only count cross-package cycles and ignore type-only 
   assert.deepEqual(intraPackage, {});
 
   const cyclic = measure({
-    'packages/app-core/src/lib/a.ts': 'import { b } from "@moonshot-ai/app-client/client"; export const a = () => b();',
+    'packages/app-core/src/lib/a.ts': 'import { b } from "@ohippo/app-client/client"; export const a = () => b();',
     'packages/app-client/src/client/index.ts': 'export { b } from "./b";',
-    'packages/app-client/src/client/b.ts': 'import { ChatPane } from "@moonshot-ai/app-components"; export const b = () => ChatPane;',
-    'packages/app-components/src/index.ts': 'export { a as ChatPane } from "@moonshot-ai/app-core/lib/a";',
+    'packages/app-client/src/client/b.ts': 'import { ChatPane } from "@ohippo/app-components"; export const b = () => ChatPane;',
+    'packages/app-components/src/index.ts': 'export { a as ChatPane } from "@ohippo/app-core/lib/a";',
   });
   assert.deepEqual(cyclic, {
     'runtime-cycle': {
@@ -243,14 +243,14 @@ await test('runtime cycles only count cross-package cycles and ignore type-only 
   });
 
   const typeOnly = measure({
-    'packages/app-core/src/lib/a.ts': 'import { b } from "@moonshot-ai/app-client/client"; export const a = () => b();',
-    'packages/app-client/src/client/index.ts': 'import type { a } from "@moonshot-ai/app-core/lib/a"; export const b = () => 1;',
+    'packages/app-core/src/lib/a.ts': 'import { b } from "@ohippo/app-client/client"; export const a = () => b();',
+    'packages/app-client/src/client/index.ts': 'import type { a } from "@ohippo/app-core/lib/a"; export const b = () => 1;',
   });
   assert.deepEqual(typeOnly, {});
 
   const typeStar = measure({
-    'packages/app-core/src/lib/a.ts': 'import { b } from "@moonshot-ai/app-client/client"; export const a = () => b();',
-    'packages/app-client/src/client/index.ts': 'export type * from "@moonshot-ai/app-core/lib/a"; export const b = () => 1;',
+    'packages/app-core/src/lib/a.ts': 'import { b } from "@ohippo/app-client/client"; export const a = () => b();',
+    'packages/app-client/src/client/index.ts': 'export type * from "@ohippo/app-core/lib/a"; export const b = () => 1;',
   });
   assert.deepEqual(typeStar, {});
 });

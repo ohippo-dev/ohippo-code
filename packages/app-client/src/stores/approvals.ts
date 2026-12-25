@@ -1,7 +1,7 @@
 import { ref, toRaw } from 'vue';
 import { defineStore } from 'pinia';
-import type { AppApprovalRequest, AppQuestionRequest } from '@moonshot-ai/app-core/api';
-import { applyRecordDiff } from '@moonshot-ai/app-core/client';
+import type { AppApprovalRequest, AppQuestionRequest } from '@ohippo/app-core/api';
+import { applyRecordDiff } from '@ohippo/app-core/client';
 import { clientPinia } from './pinia';
 
 export const useApprovalsStore = defineStore('kimi.approvals', () => {

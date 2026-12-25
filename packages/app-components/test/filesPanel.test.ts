@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, ref, type App, type Ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 
 const fakes = vi.hoisted(() => ({
   client: null as unknown as {
@@ -33,17 +33,17 @@ const fakes = vi.hoisted(() => ({
   staleness: null as unknown as Record<string, unknown>,
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   useKimiWebClient: () => fakes.client,
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@ohippo/app-client/stores', () => ({
   filesStore: () => fakes.files,
   workspacesStore: () => fakes.workspaces,
 }));
 
-vi.mock('@moonshot-ai/app-client/contracts', () => ({ track: vi.fn() }));
-vi.mock('@moonshot-ai/app-client/composables', async () => {
+vi.mock('@ohippo/app-client/contracts', () => ({ track: vi.fn() }));
+vi.mock('@ohippo/app-client/composables', async () => {
   const { toRef } = await import('vue');
   return {
     useWorkspaceViews: () => ({
@@ -60,7 +60,7 @@ vi.mock('@moonshot-ai/app-client/composables', async () => {
     },
   };
 });
-vi.mock('@moonshot-ai/app-ui', () => ({
+vi.mock('@ohippo/app-ui', () => ({
   EmptyState: { render: () => null },
   Icon: { render: () => null },
   IconButton: { render: () => null },

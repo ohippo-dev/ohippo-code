@@ -1,7 +1,7 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { openWorktreeSettings } from '@moonshot-ai/app-client/composables';
+import { useKimiWebClient } from '@ohippo/app-client/client';
+import { openWorktreeSettings } from '@ohippo/app-client/composables';
 import {
   createDecisionCardView,
   createInvalidCardView,

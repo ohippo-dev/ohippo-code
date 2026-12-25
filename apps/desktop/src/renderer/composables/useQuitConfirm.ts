@@ -3,8 +3,8 @@ import type {
   ConfirmCheckboxResult,
   ConfirmMessageBlock,
   ConfirmOptions,
-} from '@moonshot-ai/app-client/composables';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+} from '@ohippo/app-client/composables';
+import type { Translator } from '@ohippo/app-core/contracts';
 import {
   updateRestartContent,
   updateRestartMessage,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, isImeKeyEvent, Menu, MenuItem } from '@moonshot-ai/app-ui';
+import { Icon, isImeKeyEvent, Menu, MenuItem } from '@ohippo/app-ui';
 import {
   EMOJI_ENTRIES,
   EMOJI_GROUPS,
@@ -12,7 +12,7 @@ import {
   searchEmojis,
   UI_PREFERENCE_KEYS,
   type EmojiGroup,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 
 const { t } = useI18n();
 

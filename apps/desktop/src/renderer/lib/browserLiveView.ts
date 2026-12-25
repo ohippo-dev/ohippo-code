@@ -1,6 +1,6 @@
-import type { BrowserLiveView } from '@moonshot-ai/app-components';
-import type { usePanelTabs } from '@moonshot-ai/app-client/composables';
-import type { BrowserTabPayload } from '@moonshot-ai/app-client/panel';
+import type { BrowserLiveView } from '@ohippo/app-components';
+import type { usePanelTabs } from '@ohippo/app-client/composables';
+import type { BrowserTabPayload } from '@ohippo/app-client/panel';
 
 type LivePanel = Pick<ReturnType<typeof usePanelTabs>, 'panelVisible' | 'activeTab' | 'sessionBrowserTabs' | 'activateTab'>;
 

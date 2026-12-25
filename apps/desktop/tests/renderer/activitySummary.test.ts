@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import type { Translator } from '@ohippo/app-core/contracts';
 import { i18n } from '../../src/renderer/i18n';
 import {
   summarizeActivity,
   summarizeLive,
   type ActivitySummaryItem,
   type SummaryClause,
-} from '@moonshot-ai/app-components/support';
+} from '@ohippo/app-components/support';
 
 function tool(name: string, over: Partial<{ arg: string; status: 'ok' | 'running' | 'error' }> = {}): ActivitySummaryItem {
   return { kind: 'tool', tool: { name, arg: over.arg ?? '{}', status: over.status ?? 'ok' } };

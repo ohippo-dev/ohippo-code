@@ -5,8 +5,8 @@ import BrowserAddressBar from '../../src/renderer/components/browser/BrowserAddr
 const mocks = vi.hoisted(() => ({ getData: vi.fn(), open: vi.fn(), close: vi.fn() }));
 vi.mock('../../src/renderer/lib/nativeBrowser', () => ({ getNativeBrowserBridge: () => ({ browserGetData: mocks.getData }) }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-vi.mock('@moonshot-ai/app-core/lib', () => ({ isMacosDesktop: true }));
-vi.mock('@moonshot-ai/app-ui', async () => ({
+vi.mock('@ohippo/app-core/lib', () => ({ isMacosDesktop: true }));
+vi.mock('@ohippo/app-ui', async () => ({
   Input: (await import('../../../../packages/app-ui/src/components/ui/Input.vue')).default,
   Icon: { render: () => null },
   openDialogCount: (await import('vue')).ref(0),

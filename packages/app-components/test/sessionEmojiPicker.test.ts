@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { STORAGE_KEYS, UI_PREFERENCE_KEYS, uiPreferences } from '@moonshot-ai/app-core/lib';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { STORAGE_KEYS, UI_PREFERENCE_KEYS, uiPreferences } from '@ohippo/app-core/lib';
 import SessionEmojiPicker from '../src/SessionEmojiPicker.vue';
 
 const SERVER = 'http://127.0.0.1:59994';

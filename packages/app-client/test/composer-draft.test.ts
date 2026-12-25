@@ -3,8 +3,8 @@ import { nextTick, ref } from 'vue';
 import { sessionListStore } from '../src/stores/sessionList';
 import { persistComposerDraftSnapshot } from '../src/lib/composerDraftLifecycle';
 import { useComposerDraft } from '../src/composables';
-import { draftSnapshotStorageKey, draftStorageKey } from '@moonshot-ai/app-core/lib';
-import { attachmentNode, composerSchema, composerSnapshotDocument, createComposerSnapshot, quoteNode } from '@moonshot-ai/app-composer/model';
+import { draftSnapshotStorageKey, draftStorageKey } from '@ohippo/app-core/lib';
+import { attachmentNode, composerSchema, composerSnapshotDocument, createComposerSnapshot, quoteNode } from '@ohippo/app-composer/model';
 
 function memoryStorage(): Storage {
   const map = new Map<string, string>();

@@ -1,4 +1,4 @@
-import type { HostRoutingControls, KimiWebApi } from '@moonshot-ai/app-core/api';
+import type { HostRoutingControls, KimiWebApi } from '@ohippo/app-core/api';
 import { resetObservationScopes } from './observationScope';
 
 let currentApi: KimiWebApi | null = null;
@@ -14,7 +14,7 @@ export function resetClientApi(): void {
 
 export function getClientApi(): KimiWebApi {
   if (currentApi === null) {
-    throw new Error('[@moonshot-ai/app-client] client api not initialized — call initClientApi() at app bootstrap');
+    throw new Error('[@ohippo/app-client] client api not initialized — call initClientApi() at app bootstrap');
   }
   return currentApi;
 }

@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import type { AppSession, AppSkill, ReadRequestOptions, SessionGroupsPage } from '@moonshot-ai/app-core/api';
+import type { AppSession, AppSkill, ReadRequestOptions, SessionGroupsPage } from '@ohippo/app-core/api';
 
 function deferred<T>() {
   let resolve!: (value: T) => void;

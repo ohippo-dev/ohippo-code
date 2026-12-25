@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey, NumberInput } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey, NumberInput } from '@ohippo/app-ui';
+import { getIcon, type IconName } from '@ohippo/app-ui/icons';
 
 let app: App | null = null;
 let host: HTMLDivElement | null = null;

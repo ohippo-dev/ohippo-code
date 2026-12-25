@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildAgentErrorNotice, createInitialState, reduceAppEvent } from '@moonshot-ai/app-core/api';
+import { buildAgentErrorNotice, createInitialState, reduceAppEvent } from '@ohippo/app-core/api';
 import type { AppNotice, AppSession } from '../../src/renderer/api/types';
 import { i18n } from '../../src/renderer/i18n';
 

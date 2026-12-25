@@ -1,6 +1,6 @@
-import { createComposerSnapshot, mergeComposerSnapshots, parseBrowserReferenceLinks, parseComposerSnapshot, serializeBrowserReference, textToDoc, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+import { createComposerSnapshot, mergeComposerSnapshots, parseBrowserReferenceLinks, parseComposerSnapshot, serializeBrowserReference, textToDoc, type ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
 import type { PromptEnvelope } from '../client/types';
-import type { TurnAttachment } from '@moonshot-ai/app-core/client';
+import type { TurnAttachment } from '@ohippo/app-core/client';
 
 export function composerSnapshotFromMetadata(metadata: unknown): ComposerDocumentSnapshot | null {
   if (!Array.isArray(metadata)) return null;

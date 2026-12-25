@@ -1,6 +1,6 @@
-import { fileUrlPath } from '@moonshot-ai/app-core/lib';
-import type { FilePreviewRequest } from '@moonshot-ai/app-core/client';
-import type { ResolveOpenLocalHtmlFile } from '@moonshot-ai/app-core/contracts';
+import { fileUrlPath } from '@ohippo/app-core/lib';
+import type { FilePreviewRequest } from '@ohippo/app-core/client';
+import type { ResolveOpenLocalHtmlFile } from '@ohippo/app-core/contracts';
 import { readonly, ref, type Ref } from 'vue';
 import { createBrowserId, type BrowserId } from '../../shared/browser';
 import type { LocalFileBrowserBridge } from './nativeBrowser';

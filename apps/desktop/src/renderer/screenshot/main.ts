@@ -1,8 +1,8 @@
 import { createApp } from 'vue';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
-import '@moonshot-ai/app-ui/style.css';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { getIcon, type IconName } from '@ohippo/app-ui/icons';
+import '@ohippo/app-ui/style.css';
 import './screenshot.css';
 import ScreenshotOverlay from './ScreenshotOverlay.vue';
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Kbd, MenuItem } from '@moonshot-ai/app-ui';
-import type { PanelLauncherType } from '@moonshot-ai/app-client/panel';
-import { useIsMobile } from '@moonshot-ai/app-client/composables';
+import { Icon, Kbd, MenuItem } from '@ohippo/app-ui';
+import type { PanelLauncherType } from '@ohippo/app-client/panel';
+import { useIsMobile } from '@ohippo/app-client/composables';
 import { panelLauncherItems } from '../../lib/panelLauncher';
 
 const props = defineProps<{

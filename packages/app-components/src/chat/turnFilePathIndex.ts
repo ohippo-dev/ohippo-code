@@ -1,6 +1,6 @@
 
-import type { ChatTurn, ToolCall } from '@moonshot-ai/app-core/client/types';
-import { isAbsoluteLocalPath, pathRelativeTo } from '@moonshot-ai/app-core/lib';
+import type { ChatTurn, ToolCall } from '@ohippo/app-core/client/types';
+import { isAbsoluteLocalPath, pathRelativeTo } from '@ohippo/app-core/lib';
 import { argFilePath, parseArgRecord } from './tool-calls/toolArgs';
 
 export interface FilePathResolution {

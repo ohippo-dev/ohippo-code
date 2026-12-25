@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { WorkspaceView } from '@ohippo/app-core/client/types';
+import { hostsStore } from '@ohippo/app-client/stores';
 
 import WorkspaceHoverCard from '../src/sidebar/WorkspaceHoverCard.vue';
 import { useWorkspaceHoverCard } from '../src/sidebar/useWorkspaceHoverCard';

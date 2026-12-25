@@ -1,5 +1,5 @@
 import { shallowRef } from 'vue';
-import type { ReadRequestOptions } from '@moonshot-ai/app-core/api';
+import type { ReadRequestOptions } from '@ohippo/app-core/api';
 
 export function createObservationScope() {
   const current = shallowRef<{ key: string; controller: AbortController }>();

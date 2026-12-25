@@ -4,7 +4,7 @@ import { asBrowserFavicon } from './browser';
 import { asBrowserBounds, BrowserBoundsSchema } from './browser-bounds';
 import { parseBrowserAnnotationDetails, type BrowserAnnotationDetails } from './browser-annotation-details';
 import { BrowserRequestIdSchema } from './browser-schema';
-import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
+import type { ModelSelectMenuAction, ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
 import { asModelSelectMenuPayload } from './browser-overlay-model';
 
 export const BROWSER_OVERLAY_GUTTER = 12;

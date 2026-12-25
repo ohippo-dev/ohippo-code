@@ -1,6 +1,6 @@
 import { Point, type FabricObject, type TPointerEventInfo } from 'fabric';
-import { createComposerEditor, runComposerMenuEdit } from '@moonshot-ai/app-composer/runtime';
-import { parseAttachmentLinks } from '@moonshot-ai/app-composer/model';
+import { createComposerEditor, runComposerMenuEdit } from '@ohippo/app-composer/runtime';
+import { parseAttachmentLinks } from '@ohippo/app-composer/model';
 import { ScreenshotEditor } from '../../src/renderer/screenshot/editor';
 import { exportScreenshot } from '../../src/renderer/screenshot/export';
 import type { ScreenshotTool, ScreenshotToolStyle } from '../../src/renderer/screenshot/types';

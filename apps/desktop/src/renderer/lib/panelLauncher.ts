@@ -1,9 +1,9 @@
 
-import type { Translator } from '@moonshot-ai/app-core/contracts';
-import { hasDesktopBridge } from '@moonshot-ai/app-core/lib';
-import { panelLauncherOrder, panelRegistry, type PanelLauncherType } from '@moonshot-ai/app-client/panel';
+import type { Translator } from '@ohippo/app-core/contracts';
+import { hasDesktopBridge } from '@ohippo/app-core/lib';
+import { panelLauncherOrder, panelRegistry, type PanelLauncherType } from '@ohippo/app-client/panel';
 import { resolvedBindingKeys } from '../composables/useShortcuts';
-import { isDebugModeEnabled } from '@moonshot-ai/app-client/trace';
+import { isDebugModeEnabled } from '@ohippo/app-client/trace';
 
 export function panelLauncherShortcutKeys(type: PanelLauncherType): string[] {
   switch (type) {

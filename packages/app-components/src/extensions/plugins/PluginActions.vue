@@ -9,7 +9,7 @@ import {
   MenuItem,
   Switch,
   menuNavigationIndex,
-} from '@moonshot-ai/app-ui';
+} from '@ohippo/app-ui';
 import {
   isMembershipCreditPlugin,
   pluginRowShowsInstall,
@@ -18,8 +18,8 @@ import {
   useMcpAuthorization,
   type PluginRowAction,
   type PluginViewModel,
-} from '@moonshot-ai/app-client/composables';
-import { openUpgrade } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-client/composables';
+import { openUpgrade } from '@ohippo/app-core/lib';
 import { useAnchoredMenu } from '../../composables/useAnchoredMenu';
 import ConfirmDialog from '../../dialogs/ConfirmDialog.vue';
 import PluginIcon from './PluginIcon.vue';

@@ -1,6 +1,6 @@
 
 import { ref, type Ref } from 'vue';
-import { safeGetString, safeRemove, safeSetString, STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
+import { safeGetString, safeRemove, safeSetString, STORAGE_KEYS } from '@ohippo/app-core/lib';
 
 export function loadDefaultOpenInTarget(): string | null {
   const value = safeGetString(STORAGE_KEYS.openInDefaultTarget);

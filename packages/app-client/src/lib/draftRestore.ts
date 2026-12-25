@@ -1,6 +1,6 @@
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import { draftAttachmentsStorageKey, draftSnapshotStorageKey, draftStorageKey, safeGetJson, safeGetString } from '@moonshot-ai/app-core/lib';
+import type { ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
+import { draftAttachmentsStorageKey, draftSnapshotStorageKey, draftStorageKey, safeGetJson, safeGetString } from '@ohippo/app-core/lib';
 import { persistComposerDraftSnapshot } from './composerDraftLifecycle';
 import type { PromptAttachment } from '../client/types';
 

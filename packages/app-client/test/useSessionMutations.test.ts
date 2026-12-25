@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { AppSession } from '@moonshot-ai/app-core/api';
+import type { AppSession } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { getDraftPromotion, markDraftPromotion, resetDraftPromotion } from '../src/client/draftPromotion';
 import { resetObservationScopes, sessionReadScope } from '../src/client/observationScope';

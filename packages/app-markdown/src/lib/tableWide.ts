@@ -1,5 +1,5 @@
 
-import { iconSvg } from '@moonshot-ai/app-ui/icons';
+import { iconSvg } from '@ohippo/app-ui/icons';
 import { copyTextToClipboard } from './clipboard';
 import { CODE_TIP_ATTR } from './codeTooltip';
 

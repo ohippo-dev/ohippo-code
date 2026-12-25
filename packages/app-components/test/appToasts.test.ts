@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { dismissToastByKey, onToast, toast } from '@moonshot-ai/app-client/client';
-import { warningsStore } from '@moonshot-ai/app-client/stores';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { dismissToastByKey, onToast, toast } from '@ohippo/app-client/client';
+import { warningsStore } from '@ohippo/app-client/stores';
 import AppToasts from '../src/AppToasts.vue';
 
 let app: App | null = null;

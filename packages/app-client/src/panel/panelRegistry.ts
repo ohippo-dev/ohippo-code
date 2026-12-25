@@ -1,6 +1,6 @@
 
-import type { Translator } from '@moonshot-ai/app-core/contracts';
-import type { FilePreviewRequest, TurnFileChange } from '@moonshot-ai/app-core/client';
+import type { Translator } from '@ohippo/app-core/contracts';
+import type { FilePreviewRequest, TurnFileChange } from '@ohippo/app-core/client';
 
 export type PanelTabType =
   | 'file'

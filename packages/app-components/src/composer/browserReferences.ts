@@ -1,6 +1,6 @@
 import { inject, type InjectionKey } from 'vue';
-import type { BrowserCapture, BrowserCaptureRect, BrowserReference } from '@moonshot-ai/app-core/browser-reference';
-import type { ComposerEditorApi } from '@moonshot-ai/app-composer/runtime';
+import type { BrowserCapture, BrowserCaptureRect, BrowserReference } from '@ohippo/app-core/browser-reference';
+import type { ComposerEditorApi } from '@ohippo/app-composer/runtime';
 
 export interface BrowserCaptureResource {
   capture: BrowserCapture;
@@ -62,4 +62,4 @@ export function restoreBrowserCaptureBookmark(editor: ComposerEditorApi, bookmar
   return true;
 }
 
-export { removedBrowserCaptureBindings } from '@moonshot-ai/app-core/browser-reference';
+export { removedBrowserCaptureBindings } from '@ohippo/app-core/browser-reference';

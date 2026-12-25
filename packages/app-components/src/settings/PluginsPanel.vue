@@ -7,10 +7,10 @@ import {
   Input,
   SegmentedControl,
   Spinner,
-} from '@moonshot-ai/app-ui';
-import { usePlugins } from '@moonshot-ai/app-client/composables';
-import { connectEventsIfNeeded } from '@moonshot-ai/app-client/client';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+} from '@ohippo/app-ui';
+import { usePlugins } from '@ohippo/app-client/composables';
+import { connectEventsIfNeeded } from '@ohippo/app-client/client';
+import { hostsStore } from '@ohippo/app-client/stores';
 import AddPluginDialog from '../extensions/plugins/AddPluginDialog.vue';
 import InstalledPlugins from '../extensions/plugins/InstalledPlugins.vue';
 import PluginDetails from '../extensions/plugins/PluginDetails.vue';

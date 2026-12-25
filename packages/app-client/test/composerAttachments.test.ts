@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import type { TurnAttachment } from '@moonshot-ai/app-core/client';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
+import type { TurnAttachment } from '@ohippo/app-core/client';
 import {
   applyEntryPatch,
   attachmentKind,

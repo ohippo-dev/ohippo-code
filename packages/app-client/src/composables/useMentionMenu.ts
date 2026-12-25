@@ -1,9 +1,9 @@
 import { computed, getCurrentScope, nextTick, onScopeDispose, ref, watch, type Ref } from 'vue';
-import type { FileItem } from '@moonshot-ai/app-core/client';
-import type { AppSkill } from '@moonshot-ai/app-core/api';
-import { skillDirectoryName, skillIdentity, skillSourceKind, type SkillSourceKind } from '@moonshot-ai/app-core/lib';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import type { TextFieldLike } from '@moonshot-ai/app-composer/runtime';
+import type { FileItem } from '@ohippo/app-core/client';
+import type { AppSkill } from '@ohippo/app-core/api';
+import { skillDirectoryName, skillIdentity, skillSourceKind, type SkillSourceKind } from '@ohippo/app-core/lib';
+import type { AttachmentEntry } from '@ohippo/app-composer/features/attachment';
+import type { TextFieldLike } from '@ohippo/app-composer/runtime';
 import type { SessionMentionCandidate } from '../lib/sessionReferences';
 
 export interface AttachmentMentionCandidate {

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import type { Session } from '@ohippo/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
 
-vi.mock('@moonshot-ai/app-components', () => ({
+vi.mock('@ohippo/app-components', () => ({
   BottomSheet: {
     render(this: { $slots: { default?: () => ReturnType<typeof h>[] } }) {
       return h('div', this.$slots.default?.());

@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
-import { basename, sessionDisplayStatus, sessionEnvironmentTag } from '@moonshot-ai/app-core/lib';
-import type { Session } from '@moonshot-ai/app-core/client/types';
+import { basename, sessionDisplayStatus, sessionEnvironmentTag } from '@ohippo/app-core/lib';
+import type { Session } from '@ohippo/app-core/client/types';
 import { t } from '../client/deps';
 import { FLAT_SESSIONS_PAGE_SIZE, sessionListStore } from '../stores/sessionList';
 import { formatTime, sessionViewsStore } from '../stores/sessionViews';

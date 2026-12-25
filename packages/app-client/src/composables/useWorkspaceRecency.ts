@@ -4,7 +4,7 @@ import {
   pruneRecencyFloor,
   reconcileRecencyFloor,
   reconcileWorkspaceOrder,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import { sessionsStore } from '../stores/sessions';
 import { workspacesStore } from '../stores/workspaces';
 import { useWorkspaceViews } from './useWorkspaceViews';

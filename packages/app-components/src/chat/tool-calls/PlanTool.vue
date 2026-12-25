@@ -2,10 +2,10 @@
 import { useHistoryState } from '../historyState';
 import { computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { Tooltip } from '@moonshot-ai/app-ui';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
+import { Markdown } from '@ohippo/app-markdown';
+import { Tooltip } from '@ohippo/app-ui';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import type { ToolCall } from '@ohippo/app-core/client/types';
 import { toolGlyph, toolLabel } from '../../lib/toolMeta';
 import OutputPanel from './OutputPanel.vue';
 import ToolDisclosure from './ToolDisclosure.vue';

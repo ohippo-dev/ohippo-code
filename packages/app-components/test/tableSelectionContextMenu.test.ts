@@ -7,16 +7,16 @@ const lib = vi.hoisted(() => ({
   warning: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => ({
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   copyTextToClipboard: (text: string) => lib.copy(text),
 }));
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@ohippo/app-client/stores', () => ({
   useWarningsStore: () => ({ pushWarning: lib.warning }),
 }));
-vi.mock('@moonshot-ai/app-markdown', async () => await import('../../app-markdown/src/lib/tableSelection'));
+vi.mock('@ohippo/app-markdown', async () => await import('../../app-markdown/src/lib/tableSelection'));
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import { destroyTableSelections, ensureTableSelection } from '../../app-markdown/src/lib/tableSelection';
 import TableSelectionContextMenu from '../src/chat/TableSelectionContextMenu.vue';
 

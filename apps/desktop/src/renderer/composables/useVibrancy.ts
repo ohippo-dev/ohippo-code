@@ -1,7 +1,7 @@
 
 import { readonly, ref, type Ref } from 'vue';
 
-import { isMacosDesktop } from '@moonshot-ai/app-core/lib';
+import { isMacosDesktop } from '@ohippo/app-core/lib';
 
 interface VibrancyBridge {
   getVibrancy: () => Promise<boolean>;

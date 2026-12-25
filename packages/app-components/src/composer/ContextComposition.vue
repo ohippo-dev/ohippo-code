@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Tooltip } from '@moonshot-ai/app-ui';
-import type { SessionContextGroup, SessionContextSummary } from '@moonshot-ai/app-core/api';
-import { formatTokenEstimate, formatTokens, formatTokenShare } from '@moonshot-ai/app-core/lib';
+import { Tooltip } from '@ohippo/app-ui';
+import type { SessionContextGroup, SessionContextSummary } from '@ohippo/app-core/api';
+import { formatTokenEstimate, formatTokens, formatTokenShare } from '@ohippo/app-core/lib';
 
 const props = withDefaults(defineProps<{
   snapshot: SessionContextSummary | null;

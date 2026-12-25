@@ -2,10 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick, ref, type Ref } from 'vue';
 import { useComposerDraft, useInputHistory, forgetInputHistory, settleDraftInputHistory } from '../src/composables';
 import { markDraftPromotion, resetDraftPromotion } from '../src/client/draftPromotion';
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import type { TextFieldLike } from '@moonshot-ai/app-composer/runtime';
-import { browserReferenceNode, composerSchema, createComposerSnapshot, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import { STORAGE_KEYS } from '@ohippo/app-core/lib';
+import type { TextFieldLike } from '@ohippo/app-composer/runtime';
+import { browserReferenceNode, composerSchema, createComposerSnapshot, type ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
+import type { BrowserCapture } from '@ohippo/app-core/browser-reference';
 
 interface MockEditor {
   value: string;

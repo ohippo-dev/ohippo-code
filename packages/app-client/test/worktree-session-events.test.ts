@@ -6,7 +6,7 @@ import type {
   KimiEventHandlers,
   KimiWebApi,
   PromptSubmission,
-} from '@moonshot-ai/app-core/api';
+} from '@ohippo/app-core/api';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
 import {
   appSession,

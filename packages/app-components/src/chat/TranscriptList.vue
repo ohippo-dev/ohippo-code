@@ -1,9 +1,9 @@
 <script setup lang="ts" generic="T">
 import { inject, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button } from '@moonshot-ai/app-ui';
-import { TranscriptScrollKey, type TranscriptListHandle, type TranscriptRefreshSource } from '@moonshot-ai/app-core/contracts';
-import type { AnchorPath } from '@moonshot-ai/app-core/lib';
+import { Button } from '@ohippo/app-ui';
+import { TranscriptScrollKey, type TranscriptListHandle, type TranscriptRefreshSource } from '@ohippo/app-core/contracts';
+import type { AnchorPath } from '@ohippo/app-core/lib';
 import HistoryRow from './HistoryRow.vue';
 
 const props = withDefaults(defineProps<{

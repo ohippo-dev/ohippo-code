@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { AppSession } from '@moonshot-ai/app-core/api';
+import type { AppSession } from '@ohippo/app-core/api';
 import { useSidebarSessionLists } from '../src/composables/useSidebarSessionLists';
 import { sessionListStore } from '../src/stores/sessionList';
 import { sessionsStore } from '../src/stores/sessions';

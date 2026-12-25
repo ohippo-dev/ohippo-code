@@ -2,8 +2,8 @@ import {
   ensureAttachmentMediaOrdinal,
   normalizeAttachmentMediaOrdinals,
   type AttachmentEntry,
-} from '@moonshot-ai/app-composer/features/attachment';
-import { onStashedStateDropped } from '@moonshot-ai/app-composer/runtime';
+} from '@ohippo/app-composer/features/attachment';
+import { onStashedStateDropped } from '@ohippo/app-composer/runtime';
 
 interface StoredAttachmentAsset {
   entry: AttachmentEntry;

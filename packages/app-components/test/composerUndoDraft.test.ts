@@ -6,7 +6,7 @@ const clientState = vi.hoisted(() => ({
   activeSessionId: null as null | { value: string | null },
 }));
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
+vi.mock('@ohippo/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   const vue = await import('vue');
   clientState.activeSessionId = vue.ref<string | null>(null);
@@ -52,11 +52,11 @@ vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { initClientApi, resetClientApi } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi, showOnlyWorkspace } from '@moonshot-ai/app-client/testing';
-import { composerSchema, createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import { createComposerEditor } from '@moonshot-ai/app-composer/runtime';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { initClientApi, resetClientApi } from '@ohippo/app-client/client';
+import { createFakeKimiWebApi, showOnlyWorkspace } from '@ohippo/app-client/testing';
+import { composerSchema, createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@ohippo/app-composer/model';
+import { createComposerEditor } from '@ohippo/app-composer/runtime';
 import Composer from '../src/composer/Composer.vue';
 
 const LONG_TEXT = '撤回后必须保留的大段输入\n'.repeat(200);

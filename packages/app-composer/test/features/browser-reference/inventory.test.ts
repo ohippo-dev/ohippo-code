@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EditorState } from 'prosemirror-state';
 import { Slice } from 'prosemirror-model';
 import { closeHistory, undo, redo } from 'prosemirror-history';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import type { BrowserCapture } from '@ohippo/app-core/browser-reference';
 import { composerSchema, docToText, textToDoc } from '../../../src/model';
 import { composerPlugins } from '../../../src/runtime/plugins';
 import { createComposerEditor } from '../../../src/runtime/createEditor';

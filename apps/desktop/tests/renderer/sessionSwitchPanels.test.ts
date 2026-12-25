@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { buildWholeFileDiffLines, type ChatTurn, type QueuedPromptView } from '@moonshot-ai/app-core/client';
-import { draftStorageKey } from '@moonshot-ai/app-core/lib';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { buildWholeFileDiffLines, type ChatTurn, type QueuedPromptView } from '@ohippo/app-core/client';
+import { draftStorageKey } from '@ohippo/app-core/lib';
 import { deferred } from '@moonshot-ai/testkit/fixtures';
-import { FetchTurnFileContentKey, ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { usePanelTabs } from '@moonshot-ai/app-client/composables';
-import { sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { showOnlyWorkspace } from '@moonshot-ai/app-client/testing';
+import { FetchTurnFileContentKey, ModelDisplayKey, SubagentEffortKey } from '@ohippo/app-client/contracts';
+import { panelApiKey } from '@ohippo/app-client/panel';
+import { usePanelTabs } from '@ohippo/app-client/composables';
+import { sessionsStore, workspacesStore } from '@ohippo/app-client/stores';
+import { showOnlyWorkspace } from '@ohippo/app-client/testing';
 
 interface QueueActions {
   queued?: QueuedPromptView[];
@@ -24,7 +24,7 @@ const mocks = vi.hoisted(() => ({
   syncBounds: (() => {}) as () => void,
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@ohippo/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
   useKimiWebClient: () => mocks.client,
@@ -66,14 +66,14 @@ vi.mock('../../src/renderer/components/browser/PanelBrowserTab.vue', async () =>
   };
 });
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@ohippo/app-markdown', () => ({
   Markdown: { render: () => null },
 }));
 
-vi.mock('@moonshot-ai/app-components', async (importOriginal) => {
+vi.mock('@ohippo/app-components', async (importOriginal) => {
   const { h, onMounted, ref } = await import('vue');
   return {
-  ...(await importOriginal<typeof import('@moonshot-ai/app-components')>()),
+  ...(await importOriginal<typeof import('@ohippo/app-components')>()),
   AgentPanel: {
     setup() {
       onMounted(() => { mocks.agentMounts += 1; });
@@ -101,8 +101,8 @@ vi.mock('@moonshot-ai/app-components', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/composables')>()),
+vi.mock('@ohippo/app-client/composables', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@ohippo/app-client/composables')>()),
   useComposerAutoFocus: vi.fn(),
   useEscInterrupt: () => ({ armed: ref(false), press: vi.fn(), reset: vi.fn() }),
   useWorkspaceTrust: () => ({

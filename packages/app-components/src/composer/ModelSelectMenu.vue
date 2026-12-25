@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { ModelSelectMenuOption, ModelSelectMenuPayload } from '@moonshot-ai/app-core/model-select-menu';
-import { commitLevel, effectiveThinkingLevel, effortLabel, modelThinkingAvailability, providerDisplayName, segmentsFor } from '@moonshot-ai/app-core/lib';
-import { searchModelsForMenu } from '@moonshot-ai/app-client/lib';
-import { Icon, isImeKeyEvent, Tooltip } from '@moonshot-ai/app-ui';
+import type { AppModel } from '@ohippo/app-core/api';
+import type { ModelSelectMenuOption, ModelSelectMenuPayload } from '@ohippo/app-core/model-select-menu';
+import { commitLevel, effectiveThinkingLevel, effortLabel, modelThinkingAvailability, providerDisplayName, segmentsFor } from '@ohippo/app-core/lib';
+import { searchModelsForMenu } from '@ohippo/app-client/lib';
+import { Icon, isImeKeyEvent, Tooltip } from '@ohippo/app-ui';
 import ModelCapabilityInfo from './ModelCapabilityInfo.vue';
 import ModelMenuOptionRow from './ModelMenuOptionRow.vue';
 import ModelMenuScrollThumb from './ModelMenuScrollThumb.vue';

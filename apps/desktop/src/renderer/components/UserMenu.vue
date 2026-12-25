@@ -5,8 +5,8 @@ import FeedbackIcon from '~icons/kimi/feedback';
 import UserMenuWorkspaceItem from './UserMenuWorkspaceItem.vue';
 import type { ManagedQuotaResult, ManagedWorkspace } from '../api/types';
 import { showWorkspaceSwitchFailureToast } from '../lib/workspaceSwitchToast';
-import { toast, useKimiWebClient, type ColorScheme } from '@moonshot-ai/app-client/client';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
+import { toast, useKimiWebClient, type ColorScheme } from '@ohippo/app-client/client';
+import { useConfirmDialog } from '@ohippo/app-client/composables';
 import { availableLocales, setLocale, type LocaleCode } from '../i18n';
 import { resolvedBindingKeys } from '../composables/useShortcuts';
 import {
@@ -18,9 +18,9 @@ import {
   resolveSubmenuPlacement,
   shouldShowUpgrade,
   usagePercent,
-} from '@moonshot-ai/app-core/lib';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { openUpgrade } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
+import { track } from '@ohippo/app-client/contracts';
+import { openUpgrade } from '@ohippo/app-core/lib';
 import {
   Avatar,
   Badge,
@@ -33,7 +33,7 @@ import {
   MenuSearch,
   ScrollArea,
   Spinner,
-} from '@moonshot-ai/app-ui';
+} from '@ohippo/app-ui';
 
 const INLINE_WORKSPACE_LIMIT = 3;
 
@@ -920,4 +920,4 @@ html.macos-desktop.vibrancy .user-menu-trigger :deep(.ui-avatar) {
 }
 </style>
 
-<style scoped src="@moonshot-ai/app-components/sidebar-row-button.css"></style>
+<style scoped src="@ohippo/app-components/sidebar-row-button.css"></style>

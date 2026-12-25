@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useFontMetadata } from '@moonshot-ai/app-client/composables';
-import { loadBundledFont, quoteFontFamily } from '@moonshot-ai/app-core/composables';
-import { fontMetadataText, getBundledFont } from '@moonshot-ai/app-core/lib';
+import { useFontMetadata } from '@ohippo/app-client/composables';
+import { loadBundledFont, quoteFontFamily } from '@ohippo/app-core/composables';
+import { fontMetadataText, getBundledFont } from '@ohippo/app-core/lib';
 
 const props = defineProps<{ family: string; label?: string }>();
 const { locale } = useI18n();

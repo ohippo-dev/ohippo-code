@@ -1,7 +1,7 @@
 import { onScopeDispose, ref, watch } from 'vue';
-import type { FetchTurnFileChanges } from '@moonshot-ai/app-client/contracts';
-import type { TurnFileHistoryChange } from '@moonshot-ai/app-core/api';
-import { logWarn } from '@moonshot-ai/app-core/lib';
+import type { FetchTurnFileChanges } from '@ohippo/app-client/contracts';
+import type { TurnFileHistoryChange } from '@ohippo/app-core/api';
+import { logWarn } from '@ohippo/app-core/lib';
 
 type FileStats = readonly TurnFileHistoryChange[] | 'pending' | 'cancelled' | 'failed' | 'hidden';
 

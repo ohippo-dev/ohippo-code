@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useContextInspector } from '@moonshot-ai/app-core/composables';
-import { sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { sessionWorktreeDisplay, type CompactPhase } from '@moonshot-ai/app-components/support';
-import { useSessionInfo, useWorkspaceViews, type PanelTab } from '@moonshot-ai/app-client/composables';
-import type { PanelLauncherType } from '@moonshot-ai/app-client/panel';
+import { useContextInspector } from '@ohippo/app-core/composables';
+import { sessionsStore, workspacesStore } from '@ohippo/app-client/stores';
+import { sessionWorktreeDisplay, type CompactPhase } from '@ohippo/app-components/support';
+import { useSessionInfo, useWorkspaceViews, type PanelTab } from '@ohippo/app-client/composables';
+import type { PanelLauncherType } from '@ohippo/app-client/panel';
 import SessionInfoContext from './SessionInfoContext.vue';
 import SessionInfoFolder from './SessionInfoFolder.vue';
 import SessionInfoTabs from './SessionInfoTabs.vue';

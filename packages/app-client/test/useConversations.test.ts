@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { DaemonApiError, type KimiEventConnection } from '@moonshot-ai/app-core/api';
+import { DaemonApiError, type KimiEventConnection } from '@ohippo/app-core/api';
 import { setConversationHooks, useConversations } from '../src/composables/useConversations';
 import { warningsStore } from '../src/stores/warnings';
 
 const logs = vi.hoisted(() => ({ error: vi.fn() }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-core/lib')>();
+vi.mock('@ohippo/app-core/lib', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/app-core/lib')>();
   return { ...actual, logError: logs.error };
 });
 

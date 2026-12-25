@@ -2,14 +2,14 @@
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AuthMedia from './AuthMedia.vue';
-import { Icon, IconButton, Menu, MenuItem, Tooltip, openDialogCount } from '@moonshot-ai/app-ui';
-import { openImagePreview, type ImagePreviewHandle } from '@moonshot-ai/app-client/lib';
-import { getClientApi } from '@moonshot-ai/app-client/client';
-import { OpenWithDefaultAppKey, RevealInFolderKey } from '@moonshot-ai/app-client/contracts';
-import { useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { useWarningsStore } from '@moonshot-ai/app-client/stores';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import type { ToolMedia } from '@moonshot-ai/app-core/client/types';
+import { Icon, IconButton, Menu, MenuItem, Tooltip, openDialogCount } from '@ohippo/app-ui';
+import { openImagePreview, type ImagePreviewHandle } from '@ohippo/app-client/lib';
+import { getClientApi } from '@ohippo/app-client/client';
+import { OpenWithDefaultAppKey, RevealInFolderKey } from '@ohippo/app-client/contracts';
+import { useWorkspaceViews } from '@ohippo/app-client/composables';
+import { useWarningsStore } from '@ohippo/app-client/stores';
+import { copyTextToClipboard } from '@ohippo/app-core/lib';
+import type { ToolMedia } from '@ohippo/app-core/client/types';
 
 const props = defineProps<{
   media: ToolMedia;

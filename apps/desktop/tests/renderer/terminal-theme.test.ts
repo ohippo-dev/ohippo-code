@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { TERMINAL_ANSI_SLOTS, TERMINAL_MINIMUM_CONTRAST_RATIO } from '@moonshot-ai/app-ui';
+import { TERMINAL_ANSI_SLOTS, TERMINAL_MINIMUM_CONTRAST_RATIO } from '@ohippo/app-ui';
 import type { ITerminalOptions, ITheme } from '@xterm/xterm';
 
 const mocks = vi.hoisted(() => ({
@@ -64,7 +64,7 @@ vi.mock('@xterm/addon-webgl', () => ({
   },
 }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-vi.mock('@moonshot-ai/app-core/composables', () => ({
+vi.mock('@ohippo/app-core/composables', () => ({
   useIsDark: () => {
     mocks.isDark ??= ref(false);
     return mocks.isDark;
@@ -73,10 +73,10 @@ vi.mock('@moonshot-ai/app-core/composables', () => ({
   effectiveFontPrefs: () => ({ families: [], size: 13 }),
   quoteFontFamily: (family: string) => family,
 }));
-vi.mock('@moonshot-ai/app-core/lib', () => ({
+vi.mock('@ohippo/app-core/lib', () => ({
   copyTextToClipboard: vi.fn(),
 }));
-vi.mock('@moonshot-ai/app-components', () => ({
+vi.mock('@ohippo/app-components', () => ({
   SelectionActionBubble: { template: '<div />' },
 }));
 vi.mock('../../src/renderer/composables/useNativeTerminal', () => ({

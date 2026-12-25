@@ -1,8 +1,8 @@
 import { computed, nextTick, ref } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
-import { workspacesStore } from '@moonshot-ai/app-client/stores';
-import { initClientApi } from '@moonshot-ai/app-client/client';
-import { appWorkspace, createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { workspacesStore } from '@ohippo/app-client/stores';
+import { initClientApi } from '@ohippo/app-client/client';
+import { appWorkspace, createFakeKimiWebApi } from '@ohippo/app-client/testing';
 
 import {
   createJumpListReporter,

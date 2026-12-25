@@ -6,9 +6,9 @@ import {
 } from '../../shared/terminal-activity';
 
 import { computed, reactive, ref, type ComputedRef, type Ref } from 'vue';
-import { reorderedPanelTabs } from '@moonshot-ai/app-client/lib';
-import { useWorkspaceViews } from '@moonshot-ai/app-client/composables';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import { reorderedPanelTabs } from '@ohippo/app-client/lib';
+import { useWorkspaceViews } from '@ohippo/app-client/composables';
+import { hostsStore } from '@ohippo/app-client/stores';
 import { prepareTerminal } from './terminalStartup';
 import { markTerminalInstanceMoving, prepareTerminalInstance, takePreparedTerminal } from './terminalInstances';
 

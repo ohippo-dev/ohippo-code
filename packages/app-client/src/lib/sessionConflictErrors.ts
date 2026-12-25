@@ -2,8 +2,8 @@ import {
   isSessionOccupiedError,
   isSessionStaleError,
   sessionOccupiedHolderDisplayName,
-} from '@moonshot-ai/app-core/api';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+} from '@ohippo/app-core/api';
+import type { Translator } from '@ohippo/app-core/contracts';
 
 export function sessionOccupiedMessage(t: Translator, err: unknown): string {
   const client = sessionOccupiedHolderDisplayName(err);

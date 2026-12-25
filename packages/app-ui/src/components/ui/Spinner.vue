@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { useKimiI18n } from '@moonshot-ai/app-i18n';
+import { useKimiI18n } from '@ohippo/app-i18n';
 
 withDefaults(defineProps<{
   size?: 'xs' | 'sm' | 'md' | 'lg';

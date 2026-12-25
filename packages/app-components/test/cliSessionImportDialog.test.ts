@@ -9,11 +9,11 @@ import type {
   AppVisibilityClientKind,
   AppWorkspace,
   ListSessionsInput,
-} from '@moonshot-ai/app-core/api';
-import { initClientApi, resetClientApi, startKimiClient } from '@moonshot-ai/app-client/client';
-import { cliSessionImportStore, sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+} from '@ohippo/app-core/api';
+import { initClientApi, resetClientApi, startKimiClient } from '@ohippo/app-client/client';
+import { cliSessionImportStore, sessionsStore, workspacesStore } from '@ohippo/app-client/stores';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import { deferred } from '@moonshot-ai/testkit/fixtures';
 
 const { selectSession, toastSpy } = vi.hoisted(() => ({
@@ -21,8 +21,8 @@ const { selectSession, toastSpy } = vi.hoisted(() => ({
   toastSpy: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/client')>()),
+vi.mock('@ohippo/app-client/client', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@ohippo/app-client/client')>()),
   useKimiWebClient: () => ({ selectSession }),
   toast: toastSpy,
 }));

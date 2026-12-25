@@ -112,7 +112,7 @@ await test('imports: anything outside the allowlist is rejected, including produ
     '@ohippo/klient',
     '@ohippo/agent-core-v2',
     '@ohippo/acp-server',
-    '@moonshot-ai/app-core',
+    '@ohippo/app-core',
     '@moonshot-ai/testkit/kap',
     '@moonshot-ai/testkit/vitest',
     '@moonshot-ai/testkit',

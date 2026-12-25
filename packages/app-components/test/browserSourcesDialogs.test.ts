@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { ChatTurn, ToolCall } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import type { ChatTurn, ToolCall } from '@ohippo/app-core/client/types';
 import BrowserSources from '../src/chat/tool-calls/browser/BrowserSources.vue';
 import { browserHandledDialogs } from '../src/chat/tool-calls/browserActivity';
 

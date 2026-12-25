@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, isImeKeyEvent, Kbd, Menu, MenuItem } from '@moonshot-ai/app-ui';
-import { clampOverlayAxis, constrainOverlayViewport, isContextClick, nextMenuIndex, selectionHitByPointer, type SelectionActionKind, type SelectionActionPayload } from '@moonshot-ai/app-client/lib';
-import { resolveComposerBinding } from '@moonshot-ai/app-client/contracts';
-import { isApplePlatform, isSelectAllKeyEvent } from '@moonshot-ai/app-core/lib';
-import { useIsMobile } from '@moonshot-ai/app-client/composables';
+import { Button, Icon, isImeKeyEvent, Kbd, Menu, MenuItem } from '@ohippo/app-ui';
+import { clampOverlayAxis, constrainOverlayViewport, isContextClick, nextMenuIndex, selectionHitByPointer, type SelectionActionKind, type SelectionActionPayload } from '@ohippo/app-client/lib';
+import { resolveComposerBinding } from '@ohippo/app-client/contracts';
+import { isApplePlatform, isSelectAllKeyEvent } from '@ohippo/app-core/lib';
+import { useIsMobile } from '@ohippo/app-client/composables';
 
 const props = defineProps<{
   visible: boolean;

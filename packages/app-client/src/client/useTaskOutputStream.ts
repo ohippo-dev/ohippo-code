@@ -1,6 +1,6 @@
 import { shallowRef, triggerRef } from 'vue';
-import type { KimiEventConnection } from '@moonshot-ai/app-core/api';
-import { applyTaskOutputChunk, type TaskOutputBuffer } from '@moonshot-ai/app-core/lib';
+import type { KimiEventConnection } from '@ohippo/app-core/api';
+import { applyTaskOutputChunk, type TaskOutputBuffer } from '@ohippo/app-core/lib';
 
 export type TaskOutputState =
   | { readonly status: 'loading' }

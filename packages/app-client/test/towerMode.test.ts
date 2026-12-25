@@ -3,7 +3,7 @@ import {
   ackTowerPending,
   foldDaemonTowerMode,
   markTowerPending,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 
 describe('towerMode pending marks', () => {
   function state() {

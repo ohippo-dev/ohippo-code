@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Spinner } from '@moonshot-ai/app-ui';
-import type { BootStage, ConnectIssue } from '@moonshot-ai/app-core/lib';
+import { Spinner } from '@ohippo/app-ui';
+import type { BootStage, ConnectIssue } from '@ohippo/app-core/lib';
 
 const props = defineProps<{
   stage?: BootStage;

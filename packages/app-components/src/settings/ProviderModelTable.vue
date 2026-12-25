@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppCatalogModel } from '@moonshot-ai/app-core/api';
+import type { AppCatalogModel } from '@ohippo/app-core/api';
 import {
   applyCatalogDefaults,
   emptyModelRow,
   findCatalogModel,
   type ModelRow,
-} from '@moonshot-ai/app-core/lib';
-import { Button, Icon, IconButton, Input } from '@moonshot-ai/app-ui';
+} from '@ohippo/app-core/lib';
+import { Button, Icon, IconButton, Input } from '@ohippo/app-ui';
 import ProviderModelAdvancedDialog from './ProviderModelAdvancedDialog.vue';
 
 const CATALOG_FILL_DELAY_MS = 300;

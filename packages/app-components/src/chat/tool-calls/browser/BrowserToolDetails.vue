@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import type { OpenMediaRequest, ToolCall } from '@moonshot-ai/app-core/client/types';
+import { Icon } from '@ohippo/app-ui';
+import type { OpenMediaRequest, ToolCall } from '@ohippo/app-core/client/types';
 import type { BrowserFact, BrowserSection, BrowserToolView } from '../browserToolView';
 import ToolPanel from '../ToolPanel.vue';
 import OutputPanel from '../OutputPanel.vue';

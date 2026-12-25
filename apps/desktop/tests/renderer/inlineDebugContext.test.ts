@@ -2,17 +2,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, type App, type VNode } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
-import type { KimiWebApi } from '@moonshot-ai/app-core/api';
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { conversationToTurns } from '@moonshot-ai/app-core/client';
-import type { ConversationTurn, ModelContextSnapshot } from '@moonshot-ai/app-core/conversation';
-import { initClientApi, resetClientApi, startKimiClient } from '@moonshot-ai/app-client/client';
-import { debugModeLockSource, isTraceEnabled, setDebugModeEnabled } from '@moonshot-ai/app-client/trace';
-import { useDebugContextOverlay } from '@moonshot-ai/app-client/composables';
-import { ChatPane } from '@moonshot-ai/app-components';
+import { createKimiI18n } from '@ohippo/app-i18n';
+import { IconResolverKey } from '@ohippo/app-ui';
+import { getIcon, type IconName } from '@ohippo/app-ui/icons';
+import type { KimiWebApi } from '@ohippo/app-core/api';
+import { STORAGE_KEYS } from '@ohippo/app-core/lib';
+import { conversationToTurns } from '@ohippo/app-core/client';
+import type { ConversationTurn, ModelContextSnapshot } from '@ohippo/app-core/conversation';
+import { initClientApi, resetClientApi, startKimiClient } from '@ohippo/app-client/client';
+import { debugModeLockSource, isTraceEnabled, setDebugModeEnabled } from '@ohippo/app-client/trace';
+import { useDebugContextOverlay } from '@ohippo/app-client/composables';
+import { ChatPane } from '@ohippo/app-components';
 
 const AT = '2026-01-01T00:00:00.000Z';
 const NOTE = '<system-reminder>Output truncated to 100 lines.</system-reminder>';
@@ -350,7 +350,7 @@ describe('ChatPane in debug mode', () => {
     window.history.replaceState(null, '', '/?kimi_debug=1');
     try {
       vi.resetModules();
-      const trace = await import('@moonshot-ai/app-client/trace');
+      const trace = await import('@ohippo/app-client/trace');
       window.history.replaceState(null, '', '/sessions/s_debug');
       expect(trace.debugModeLockSource()).toBe('KIMI_CODE_DEBUG');
       expect(trace.isDebugModeEnabled()).toBe(true);

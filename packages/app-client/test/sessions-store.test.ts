@@ -11,8 +11,8 @@ beforeEach(() => {
   });
 });
 
-import type { AppSession } from '@moonshot-ai/app-core/api';
-import { loadPinnedSessions } from '@moonshot-ai/app-core/lib';
+import type { AppSession } from '@ohippo/app-core/api';
+import { loadPinnedSessions } from '@ohippo/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

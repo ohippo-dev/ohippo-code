@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { effectScope, nextTick, ref } from 'vue';
-import { usePanelTabs } from '@moonshot-ai/app-client/composables';
-import { initClientApi } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi, showOnlyWorkspace } from '@moonshot-ai/app-client/testing';
+import { usePanelTabs } from '@ohippo/app-client/composables';
+import { initClientApi } from '@ohippo/app-client/client';
+import { createFakeKimiWebApi, showOnlyWorkspace } from '@ohippo/app-client/testing';
 
 import { panelDock, useLayoutMotion } from '../../src/renderer/composables/useLayoutMotion';
 

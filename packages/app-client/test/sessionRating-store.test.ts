@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi, type AppSession, type AppSessionRatingOffer, type KimiWebApi } from '@moonshot-ai/app-core/api';
+import { DaemonKimiWebApi, type AppSession, type AppSessionRatingOffer, type KimiWebApi } from '@ohippo/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

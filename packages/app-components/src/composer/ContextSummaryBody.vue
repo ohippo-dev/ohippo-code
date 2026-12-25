@@ -14,8 +14,8 @@ export function resolveCompactPhase(
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, Spinner } from '@moonshot-ai/app-ui';
-import type { SessionContextSummary } from '@moonshot-ai/app-core/api';
+import { Button, Icon, Spinner } from '@ohippo/app-ui';
+import type { SessionContextSummary } from '@ohippo/app-core/api';
 import ContextComposition from './ContextComposition.vue';
 
 const props = withDefaults(defineProps<{

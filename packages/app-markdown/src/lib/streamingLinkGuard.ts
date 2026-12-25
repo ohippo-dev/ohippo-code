@@ -1,4 +1,4 @@
-import { classifyMentionHref, mentionActionLine, mentionActionPath, mentionActionSuffix, unescapeLinkDest } from '@moonshot-ai/app-composer/model';
+import { classifyMentionHref, mentionActionLine, mentionActionPath, mentionActionSuffix, unescapeLinkDest } from '@ohippo/app-composer/model';
 
 export type StreamingLinkAction =
   | { type: 'open-file'; path: string; line?: number; urlSuffix?: string }

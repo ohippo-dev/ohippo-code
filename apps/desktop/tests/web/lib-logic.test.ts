@@ -3,22 +3,22 @@ import {
   collectFilePathAliases,
   findFilePathLinks,
   parseFilePathLinkCandidate,
-} from '@moonshot-ai/app-markdown/lib/filePathLinks';
-import { parseDiff } from '@moonshot-ai/app-core/client';
-import { buildDiffLines, buildWholeFileDiffLines, buildVerbatimDiffLines, splitLines } from '@moonshot-ai/app-core/client';
-import { buildEditDiffLines, buildWriteContent, toolFilePath } from '@moonshot-ai/app-core/client';
-import { parseReadOutput } from '@moonshot-ai/app-core/lib';
-import { codeLanguageFromPath } from '@moonshot-ai/app-core/lib';
-import { createCoalescedAsyncRunner } from '@moonshot-ai/app-core/lib';
-import { normalizeToolName, toolSummary } from '@moonshot-ai/app-components';
-import { collapsePrompt } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-markdown/lib/filePathLinks';
+import { parseDiff } from '@ohippo/app-core/client';
+import { buildDiffLines, buildWholeFileDiffLines, buildVerbatimDiffLines, splitLines } from '@ohippo/app-core/client';
+import { buildEditDiffLines, buildWriteContent, toolFilePath } from '@ohippo/app-core/client';
+import { parseReadOutput } from '@ohippo/app-core/lib';
+import { codeLanguageFromPath } from '@ohippo/app-core/lib';
+import { createCoalescedAsyncRunner } from '@ohippo/app-core/lib';
+import { normalizeToolName, toolSummary } from '@ohippo/app-components';
+import { collapsePrompt } from '@ohippo/app-core/lib';
 import {
   currentValidatedWorkspacePath,
   isWorkspacePathInput,
   joinWorkspacePathCandidate,
   parseWorkspacePathInput,
-} from '@moonshot-ai/app-core/lib';
-import { normalizeRelativePath, pathRelativeTo } from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
+import { normalizeRelativePath, pathRelativeTo } from '@ohippo/app-core/lib';
 import {
   commitLevel,
   defaultThinkingLevelFor,
@@ -28,16 +28,16 @@ import {
   segmentsFor,
   thinkingLevelFromConfig,
   thinkingLevelToConfig,
-} from '@moonshot-ai/app-core/lib';
+} from '@ohippo/app-core/lib';
 import type { AppModel } from '../../src/renderer/api/types';
-import { resolveToolRenderer } from '@moonshot-ai/app-components';
-import { AgentTool } from '@moonshot-ai/app-components';
-import { BashTool } from '@moonshot-ai/app-components';
-import { CronTool } from '@moonshot-ai/app-components';
-import { EditTool } from '@moonshot-ai/app-components';
-import { GenericTool } from '@moonshot-ai/app-components';
-import { ReadTool } from '@moonshot-ai/app-components';
-import { SelectToolsTool } from '@moonshot-ai/app-components';
+import { resolveToolRenderer } from '@ohippo/app-components';
+import { AgentTool } from '@ohippo/app-components';
+import { BashTool } from '@ohippo/app-components';
+import { CronTool } from '@ohippo/app-components';
+import { EditTool } from '@ohippo/app-components';
+import { GenericTool } from '@ohippo/app-components';
+import { ReadTool } from '@ohippo/app-components';
+import { SelectToolsTool } from '@ohippo/app-components';
 import type { ToolCall } from '../../src/renderer/types';
 import {
   clearTrace,
@@ -51,7 +51,7 @@ import {
   traceRestRequest,
   traceToJsonl,
   traceWsIn,
-} from '@moonshot-ai/app-client/trace';
+} from '@ohippo/app-client/trace';
 
 describe('bounded Web trace', () => {
   beforeEach(() => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@ohippo/app-i18n';
 import {
   onToast,
   resetKimiClientDeps,
@@ -10,9 +10,9 @@ import {
   toast,
   useKimiWebClient,
   type ToastEvent, initClientApi, resetClientApi,
-} from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { warningsStore } from '@moonshot-ai/app-client/stores';
+} from '@ohippo/app-client/client';
+import { createFakeKimiWebApi } from '@ohippo/app-client/testing';
+import { warningsStore } from '@ohippo/app-client/stores';
 import AppToasts from '../src/AppToasts.vue';
 
 const clientApiMock: Record<string, unknown> = {};

@@ -6,7 +6,7 @@ import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
 import { filesStore } from '../src/stores/files';
 import { sessionsStore } from '../src/stores/sessions';
 import { useWorkspaceFiles } from '../src/composables/useWorkspaceFiles';
-import type { AppSession } from '@moonshot-ai/app-core/api';
+import type { AppSession } from '@ohippo/app-core/api';
 
 const { loadGitStatus } = useWorkspaceFiles();
 

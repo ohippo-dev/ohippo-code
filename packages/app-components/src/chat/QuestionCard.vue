@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { UIQuestion } from '@moonshot-ai/app-core/client/types';
-import type { QuestionAnswer, QuestionResponse } from '@moonshot-ai/app-core/api';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { Button, Icon, IconButton, isImeKeyEvent, openDialogCount } from '@moonshot-ai/app-ui';
+import type { UIQuestion } from '@ohippo/app-core/client/types';
+import type { QuestionAnswer, QuestionResponse } from '@ohippo/app-core/api';
+import { Markdown } from '@ohippo/app-markdown';
+import { Button, Icon, IconButton, isImeKeyEvent, openDialogCount } from '@ohippo/app-ui';
 
 const props = defineProps<{
   question: UIQuestion;

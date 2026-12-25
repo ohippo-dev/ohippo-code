@@ -117,7 +117,7 @@ describe('useRunningSendMode', () => {
   it('waits for server preference sync and stays hidden when the server already dismissed the tip', async () => {
     stubStorage();
     const [{ uiPreferences, UI_PREFERENCE_KEYS }, { initClientApi, resetClientApi }, { createFakeKimiWebApi }, { uiPreferencesStore }] = await Promise.all([
-      import('@moonshot-ai/app-core/lib'),
+      import('@ohippo/app-core/lib'),
       import('../src/client/api'),
       import('../src/testing/fakeKimiWebApi'),
       import('../src/stores/uiPreferences'),
@@ -160,7 +160,7 @@ describe('useRunningSendMode', () => {
   it('shows the tip once server sync confirms it is unseen and persists dismissal to uiPreferences', async () => {
     const map = stubStorage();
     const [{ uiPreferences, UI_PREFERENCE_KEYS }, { initClientApi, resetClientApi }, { createFakeKimiWebApi }, { uiPreferencesStore }] = await Promise.all([
-      import('@moonshot-ai/app-core/lib'),
+      import('@ohippo/app-core/lib'),
       import('../src/client/api'),
       import('../src/testing/fakeKimiWebApi'),
       import('../src/stores/uiPreferences'),
@@ -199,7 +199,7 @@ describe('useRunningSendMode', () => {
       [`kimi-web.ui-preferences-imported:${server}`]: '2',
     });
     const [{ uiPreferences, UI_PREFERENCE_KEYS }, { initClientApi, resetClientApi }, { createFakeKimiWebApi }, { uiPreferencesStore }] = await Promise.all([
-      import('@moonshot-ai/app-core/lib'),
+      import('@ohippo/app-core/lib'),
       import('../src/client/api'),
       import('../src/testing/fakeKimiWebApi'),
       import('../src/stores/uiPreferences'),

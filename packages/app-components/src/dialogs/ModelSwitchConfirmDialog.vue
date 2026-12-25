@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { Button, Dialog } from '@moonshot-ai/app-ui';
-import type { ModelSwitchAction } from '@moonshot-ai/app-core/lib';
+import { Button, Dialog } from '@ohippo/app-ui';
+import type { ModelSwitchAction } from '@ohippo/app-core/lib';
 
 const props = defineProps<{
   open: boolean;
