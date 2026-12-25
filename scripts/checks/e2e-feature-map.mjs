@@ -32,12 +32,12 @@ const SKILLS = { file: 'packages/agent-core-v2/src/features/skill/catalog/builti
 const ACP_SERVER = 'packages/acp-server/src/server.ts';
 const ACP_CODE = /^packages\/acp-server\/src\//;
 const ACP_CLIENT_CALL = /\bmethods\.client\.([\w.]+)/g;
-const CLI_CODE = /^apps\/kimi-code\/src\//;
+const CLI_CODE = /^apps\/ohippo-code\/src\//;
 const CLI_COMMAND = /\.command\(\s*(?:(['"`])([^'"`]*)\1|([A-Za-z_$][\w$]*))\s*(,\s*\{[^}]*\})?/g;
 const CLI_OPTION = /(?:\.option|\.requiredOption|new Option)\(\s*(['"`])([^'"`]*)\1/g;
 const CLI_OPTION_END = /\.(?:option|requiredOption|addOption|command|action|argument|arguments)\(|;/;
 const CLI_UNDER_HIDDEN = new Map([
-  ['kill', 'kimi server kill: registerWebCommand in apps/kimi-code/src/cli/sub/web/index.ts adds it under the hidden server command'],
+  ['kill', 'kimi server kill: registerWebCommand in apps/ohippo-code/src/cli/sub/web/index.ts adds it under the hidden server command'],
   ['--open', 'only the hidden kimi server command (defaultOpen: false) takes --open; kimi web and kimi rc take --no-open'],
 ]);
 const SOURCE_SURFACES = {
@@ -203,7 +203,7 @@ function cliEntries(files, readText, problems) {
       if (!visible.has('--version')) visible.set('--version', { file, aliases: ['--version'] });
     }
   }
-  if (visible.size === 0) problems.push('cannot find any commander command or option in apps/kimi-code/src');
+  if (visible.size === 0) problems.push('cannot find any commander command or option in apps/ohippo-code/src');
   for (const name of CLI_UNDER_HIDDEN.keys()) {
     if (!names.has(name)) problems.push(`CLI_UNDER_HIDDEN in scripts/checks/e2e-feature-map.mjs lists ${name}, which the CLI no longer defines; remove it`);
     visible.delete(name);
@@ -439,7 +439,7 @@ function sourceProblems(key, feature, name, { known, kinds, cli, verbs, run, con
     tokens.forEach((token) => claimed.add(`cli:${token}`));
     const missing = tokens.filter((token) => !cli.has(token));
     if (tokens.length === 0) problems.push(`${name}: source ${key} must name a CLI command or option`);
-    else if (missing.length > 0) problems.push(`${name}: source ${key} names ${missing.join(', ')}, which the CLI in apps/kimi-code/src no longer defines; remove it or correct its name`);
+    else if (missing.length > 0) problems.push(`${name}: source ${key} names ${missing.join(', ')}, which the CLI in apps/ohippo-code/src no longer defines; remove it or correct its name`);
   } else if (kind === 'verb') {
     claimedVerbs.add(value);
     const on = verbs.get(value);
@@ -698,7 +698,7 @@ export function main(args) {
   if (write) {
     for (const { file, document } of map.documents) writeFileSync(join(ROOT, file), mapLayout(file, document));
   }
-  const code = codeEntries(trackedFiles(ROOT, isProductCode, ['packages/agent-core-v2/src', 'packages/kap-server/src', 'packages/acp-server/src', 'apps/kimi-code/src']), readText);
+  const code = codeEntries(trackedFiles(ROOT, isProductCode, ['packages/agent-core-v2/src', 'packages/kap-server/src', 'packages/acp-server/src', 'apps/ohippo-code/src']), readText);
   const { entries } = code;
   const problems = [
     ...map.problems,

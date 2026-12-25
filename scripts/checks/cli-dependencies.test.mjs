@@ -11,7 +11,7 @@ void test('allows absent or empty dependencies alongside bundled and optional pa
 
 void test('reports each required CLI dependency and how to bundle it', () => {
   const error = lintCliDependencies({ dependencies: { ws: '^8', chokidar: '^4' } });
-  assert.match(error, /apps\/kimi-code\/package\.json/);
+  assert.match(error, /apps\/ohippo-code\/package\.json/);
   assert.match(error, /ws/);
   assert.match(error, /chokidar/);
   assert.match(error, /devDependencies/);

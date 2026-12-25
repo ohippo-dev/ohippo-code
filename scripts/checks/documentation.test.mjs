@@ -4,8 +4,8 @@ import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { darkColors, lightColors } from '../../apps/kimi-code/src/tui/theme/colors.ts';
-import { contrastRatio } from '../../apps/kimi-code/src/tui/theme/color-mix.ts';
+import { darkColors, lightColors } from '../../apps/ohippo-code/src/tui/theme/colors.ts';
+import { contrastRatio } from '../../apps/ohippo-code/src/tui/theme/color-mix.ts';
 
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -20,7 +20,7 @@ await test('every published Markdown page has a counterpart at the same path in 
 await test('the custom theme schema, built-in skill and localized references expose the palette', () => {
   const byName = (a, b) => a.localeCompare(b);
   const tokens = Object.keys(darkColors).toSorted(byName);
-  const schema = JSON.parse(read('apps/kimi-code/src/tui/theme/theme-schema.json'));
+  const schema = JSON.parse(read('apps/ohippo-code/src/tui/theme/theme-schema.json'));
   assert.deepEqual(Object.keys(schema.properties.colors.properties).toSorted(byName), tokens);
   const skill = read('packages/agent-core-v2/src/features/skill/catalog/builtin/custom-theme.md');
   const listed = [...skill.matchAll(/^\|\s*`(\w+)`\s*\|/gm)].map((match) => match[1]);

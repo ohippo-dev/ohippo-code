@@ -11,10 +11,10 @@ import { parse } from 'yaml';
 import { markdown, preview, targetCases, targetProblems } from '../e2e-targets.mjs';
 import { select } from '../test-infra/select.mjs';
 
-const goal = 'apps/kimi-code/src/tui/commands/goal.ts';
-const config = 'apps/kimi-code/src/tui/commands/config.ts';
-const menu = 'apps/kimi-code/src/tui/components/editor/completion-menu.ts';
-const editor = 'apps/kimi-code/src/tui/components/editor/custom-editor.ts';
+const goal = 'apps/ohippo-code/src/tui/commands/goal.ts';
+const config = 'apps/ohippo-code/src/tui/commands/config.ts';
+const menu = 'apps/ohippo-code/src/tui/components/editor/completion-menu.ts';
+const editor = 'apps/ohippo-code/src/tui/components/editor/custom-editor.ts';
 const picker = 'packages/app-components/src/settings/SecondaryModelPicker.vue';
 const settings = 'packages/app-components/src/settings/SecondaryModelSettings.vue';
 const workflow = parse(readFileSync(new URL('../../.github/workflows/e2e.yml', import.meta.url), 'utf8'));

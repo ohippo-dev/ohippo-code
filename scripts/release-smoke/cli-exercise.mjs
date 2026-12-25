@@ -22,7 +22,7 @@ export function exerciseInstalled(work, entry) {
   const print = join(output, 'print.json');
   const web = join(output, 'web.json');
   const cases = [
-    { kind: 'print', dir: 'apps/kimi-code', file: print, args: ['vitest', 'run', 'test/cli/print-output.test.ts', '-t', 'kimi -p frames text replies', '--retry=0', '--reporter=json', '--outputFile', print] },
+    { kind: 'print', dir: 'apps/ohippo-code', file: print, args: ['vitest', 'run', 'test/cli/print-output.test.ts', '-t', 'kimi -p frames text replies', '--retry=0', '--reporter=json', '--outputFile', print] },
     { kind: 'web', dir: 'tests/e2e', file: web, args: ['playwright', 'test', 'scenarios/conversation/chinese-prompt-and-reply.spec.ts', '--project=web', '--workers=1', '--retries=0', '--reporter=json', '--output', join(output, 'browser')] },
   ];
   return cases.map(({ kind, dir, file, args }) => {

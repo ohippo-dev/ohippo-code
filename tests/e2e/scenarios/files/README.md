@@ -24,10 +24,10 @@
 
 - 批准之前文件不变、拒绝之后文件不变：`approval/`。
 - 整文件 Write 的覆盖语义与按原格式精确替换的 Edit 分开验证。
-- TUI 补全菜单的排序、同名文件显示完整路径、带空格的路径加引号、没有 `fd` 时的文件系统回退：`apps/kimi-code/test/tui/components/editor/file-mention-provider.test.ts`。
+- TUI 补全菜单的排序、同名文件显示完整路径、带空格的路径加引号、没有 `fd` 时的文件系统回退：`apps/ohippo-code/test/tui/components/editor/file-mention-provider.test.ts`。
 - Desktop 和 Web 的提及标签怎么写进消息：`packages/app-composer/test/model/mention-matrix.test.ts`。
 - ACP 的 `resource_link` 和内嵌资源怎么变成模型看到的文字：`packages/acp-server/test/convert.test.ts`。
-- 粘贴一大段文字后折叠成占位、发送时展开：没有场景。Desktop 和 Web 的折叠只在浏览器的粘贴事件里发生，驱动只按键和点击，造不出这个事件；两边的折叠和展开由 `packages/app-composer/test/runtime/pasted-text-paste.test.ts` 和 `apps/kimi-code/test/tui/components/editor/custom-editor.test.ts` 覆盖。
+- 粘贴一大段文字后折叠成占位、发送时展开：没有场景。Desktop 和 Web 的折叠只在浏览器的粘贴事件里发生，驱动只按键和点击，造不出这个事件；两边的折叠和展开由 `packages/app-composer/test/runtime/pasted-text-paste.test.ts` 和 `apps/ohippo-code/test/tui/components/editor/custom-editor.test.ts` 覆盖。
 - 模型没声明能看图时图片怎么处理：没有场景。现状是 TUI、Desktop、Web 的图片被引擎换成「不支持图片」的文字，ACP 的图片照样发给模型，两边不一致，等产品给出结论再定契约。
 
 ## 红了先看
@@ -36,4 +36,4 @@
 - 只有 ACP 红：ACP 上读写文件走编辑器的 `fs/read_text_file`、`fs/write_text_file`，是另一条实现。
 - 模型按提到或附上的路径读文件失败：先看请求里的用户消息，路径是不是和前面的文字粘在了一起，或者只剩文件名没有目录。
 - 图片场景里请求的图片数是 0：先看用户消息里是不是 `[image omitted: …]`，再看场景有没有给假模型声明 `image_in`。
-- 只有 TUI 粘贴图片失败、输入框里没出现 `[image #…]`：先看产品读剪贴板的命令有没有变（`apps/kimi-code/src/utils/clipboard/clipboard-image.ts`），驱动的替身只接管 Linux 的 `wl-paste` 和 macOS 的 `osascript`。
+- 只有 TUI 粘贴图片失败、输入框里没出现 `[image #…]`：先看产品读剪贴板的命令有没有变（`apps/ohippo-code/src/utils/clipboard/clipboard-image.ts`），驱动的替身只接管 Linux 的 `wl-paste` 和 macOS 的 `osascript`。

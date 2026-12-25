@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
-import { SUPPORTED_TARGETS } from '../apps/kimi-code/scripts/native/native-deps.mjs';
+import { SUPPORTED_TARGETS } from '../apps/ohippo-code/scripts/native/native-deps.mjs';
 
 const command = process.argv[2];
 const repo = process.env.GITHUB_REPOSITORY;

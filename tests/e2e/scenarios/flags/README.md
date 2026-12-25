@@ -14,8 +14,8 @@
 
 ## 不在这里
 
-- 参数解析：`-y`、`--yolo` 和隐藏别名都解析成 yolo，`--yolo`、`--plan` 和 `-p` 一起用时报错，和 `--continue`、`--session` 一起用时放行：`apps/kimi-code/test/cli/options.test.ts`。
-- `--auto`：和 `--yolo` 走同一处新建会话的参数（`kimi-tui.ts` 的 `createSessionOptions`），这里只放 `--yolo` 一条代表。恢复会话时（`--continue`）给 `--auto`、`--yolo`、`--plan`：`apps/kimi-code/test/tui/kimi-tui-startup.test.ts`。
+- 参数解析：`-y`、`--yolo` 和隐藏别名都解析成 yolo，`--yolo`、`--plan` 和 `-p` 一起用时报错，和 `--continue`、`--session` 一起用时放行：`apps/ohippo-code/test/cli/options.test.ts`。
+- `--auto`：和 `--yolo` 走同一处新建会话的参数（`kimi-tui.ts` 的 `createSessionOptions`），这里只放 `--yolo` 一条代表。恢复会话时（`--continue`）给 `--auto`、`--yolo`、`--plan`：`apps/ohippo-code/test/tui/kimi-tui-startup.test.ts`。
 - 会话进行中切换权限模式和计划模式：`approval/permission-mode-changes-what-asks`、`cache/plan-mode-keeps-the-prefix`。
 
 ## 红了先看

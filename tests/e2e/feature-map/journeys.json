@@ -523,7 +523,7 @@
           ]
         }
       ],
-      "note": "不开界面的另外两种用法不是 E2E 的面：kimi -p 和 stream-json 由 apps/kimi-code/test/cli/v2-run-print.test.ts 测，SDK 由 packages/node-sdk/test 测"
+      "note": "不开界面的另外两种用法不是 E2E 的面：kimi -p 和 stream-json 由 apps/ohippo-code/test/cli/v2-run-print.test.ts 测，SDK 由 packages/node-sdk/test 测"
     },
     {
       "id": "J9",

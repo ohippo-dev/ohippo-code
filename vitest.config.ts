@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import { kimiCodeProjects } from './apps/kimi-code/vitest.projects';
+import { kimiCodeProjects } from './apps/ohippo-code/vitest.projects';
 import { vscodeProjects } from './apps/vscode/vitest.projects';
 import { TimedSequencer } from './scripts/vitest-shards.mjs';
 

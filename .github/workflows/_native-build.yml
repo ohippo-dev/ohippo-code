@@ -96,7 +96,7 @@ jobs:
       - name: Override CLI version
         if: inputs.version != ''
         shell: bash
-        working-directory: apps/kimi-code
+        working-directory: apps/ohippo-code
         env:
           VERSION: ${{ inputs.version }}
         run: npm pkg set version="$VERSION"
@@ -118,7 +118,7 @@ jobs:
         shell: bash
         run: |
           CATALOG_FILE="$RUNNER_TEMP/ohippo-built-in-catalog.json"
-          node apps/kimi-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
+          node apps/ohippo-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
           echo "KIMI_CODE_BUILT_IN_CATALOG_FILE=$CATALOG_FILE" >> "$GITHUB_ENV"
 
       - name: Download prebuilt CLI Web assets
@@ -128,14 +128,14 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.web-ci-run-id }}
           name: cli-web-${{ inputs.sha || github.sha }}
-          path: apps/kimi-code/web-dist
+          path: apps/ohippo-code/web-dist
 
       - name: Build Ohippo web assets
         if: inputs.web-ci-run-id == ''
-        run: node apps/kimi-code/scripts/sync-web-dist.mjs
+        run: node apps/ohippo-code/scripts/sync-web-dist.mjs
 
       - name: Verify CLI Web assets before embedding
-        run: node apps/kimi-code/scripts/check-web-assets.mjs
+        run: node apps/ohippo-code/scripts/check-web-assets.mjs
 
       - name: Build native executable (release profile, macOS signed)
         if: runner.os == 'macOS' && inputs.sign-macos
@@ -157,7 +157,7 @@ jobs:
         if: runner.os == 'macOS' && inputs.sign-macos
         uses: ./.github/actions/macos-notarize
         with:
-          binary-path: ${{ github.workspace }}/apps/kimi-code/dist-native/bin/${{ matrix.target }}/ohippo
+          binary-path: ${{ github.workspace }}/apps/ohippo-code/dist-native/bin/${{ matrix.target }}/ohippo
           notarization-key-p8: ${{ secrets.APPLE_NOTARIZATION_KEY_P8 }}
           notarization-key-id: ${{ secrets.APPLE_NOTARIZATION_KEY_ID }}
           notarization-issuer-id: ${{ secrets.APPLE_NOTARIZATION_ISSUER_ID }}
@@ -178,6 +178,6 @@ jobs:
           name: ${{ inputs.upload-artifact-prefix }}-${{ matrix.target }}
           retention-days: ${{ inputs.retention-days }}
           path: |
-            apps/kimi-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
-            apps/kimi-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip.sha256
+            apps/ohippo-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
+            apps/ohippo-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip.sha256
           if-no-files-found: ignore

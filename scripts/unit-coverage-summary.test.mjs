@@ -56,9 +56,9 @@ await test('reads the test counts from a Vitest JSON report, and none from anyth
 
 await test('the control must contain the same test on all original projects before a failure can be attributed', async () => {
   const { compareFailures, failedFiles } = await import('./unit-coverage-control.mjs');
-  const file = status => ({ name: join(process.cwd(), 'apps/kimi-code/test/cli/login.test.ts'), status, assertionResults: [{ fullName: 'same test', status }] });
+  const file = status => ({ name: join(process.cwd(), 'apps/ohippo-code/test/cli/login.test.ts'), status, assertionResults: [{ fullName: 'same test', status }] });
   const original = { testResults: [file('failed'), file('passed')] };
-  assert.deepEqual(failedFiles(original), ['apps/kimi-code/test/cli/login.test.ts']);
+  assert.deepEqual(failedFiles(original), ['apps/ohippo-code/test/cli/login.test.ts']);
   assert.deepEqual(compareFailures(original, { testResults: [file('passed')] }), { passed: 0, failed: 0, unknown: 1 });
   assert.deepEqual(compareFailures(original, { testResults: [file('passed'), file('passed')] }), { passed: 1, failed: 0, unknown: 0 });
   assert.deepEqual(compareFailures(original, original), { passed: 0, failed: 0, unknown: 1 });

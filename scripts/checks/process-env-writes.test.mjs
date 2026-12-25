@@ -11,7 +11,7 @@ function reportFor(text, file = FILE) {
 
 await test('isCheckedFile looks at Vitest test sources and skips suites that run elsewhere', () => {
   assert.equal(isCheckedFile(FILE), true);
-  assert.equal(isCheckedFile('apps/kimi-code/test/tui/helpers/env.ts'), true);
+  assert.equal(isCheckedFile('apps/ohippo-code/test/tui/helpers/env.ts'), true);
   assert.equal(isCheckedFile('apps/desktop/src/renderer/api/config.test.ts'), true);
   assert.equal(isCheckedFile('packages/testkit/test/fixtures.test.ts'), true);
   assert.equal(isCheckedFile('packages/testkit/src/vitest/index.ts'), false);
@@ -79,7 +79,7 @@ await test('any direct write in a Vitest test fails with its location and vi.stu
 });
 
 await test('replacing process.env is named in the report, and files outside the Vitest suites are not read', () => {
-  const report = reportFor('process.env = { ...saved };', 'apps/kimi-code/test/new-feature.test.ts');
+  const report = reportFor('process.env = { ...saved };', 'apps/ohippo-code/test/new-feature.test.ts');
   assert.match(report, /1 direct process\.env write in Vitest tests/);
   assert.match(report, /new-feature\.test\.ts:1 {2}process\.env = \{ \.\.\.saved \}; {2}\(replaces process\.env\)/);
   assert.equal(reportFor("process.env['KIMI_CODE_HOME'] = home;", 'packages/pi-tui/test/a.test.ts'), '');

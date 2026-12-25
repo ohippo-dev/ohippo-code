@@ -32,7 +32,7 @@ describe('renderHeaderContent', () => {
 
   it('cuts the middle from its end and still shows the tail on a narrow row', () => {
     const command =
-      'git log --oneline -5 origin/main -- apps/kimi-code/test/tui/kimi-tui-message-flow.test.ts';
+      'git log --oneline -5 origin/main -- apps/ohippo-code/test/tui/kimi-tui-message-flow.test.ts';
     const line = strip(renderHeaderContent(segments(command, 'head'), 60));
     expect(visibleWidth(line)).toBeLessThanOrEqual(60);
     expect(line.startsWith('● Ran a command · $ git log')).toBe(true);
@@ -120,7 +120,7 @@ describe('TruncatedHeaderLine', () => {
 
   it('reports whether the last render cut the row', () => {
     const command =
-      'git log --oneline -5 origin/main -- apps/kimi-code/test/tui/kimi-tui-message-flow.test.ts';
+      'git log --oneline -5 origin/main -- apps/ohippo-code/test/tui/kimi-tui-message-flow.test.ts';
     const line = new TruncatedHeaderLine(segments(command, 'head'));
     expect(line.wasTruncated()).toBe(false);
     line.render(160);

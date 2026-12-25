@@ -33,7 +33,7 @@ jobs:
             --clobber
 
       - name: Generate CLI update manifest and zstd artifacts
-        run: node apps/kimi-code/scripts/native/produce-update-manifest.mjs dist "${{ inputs.tag }}"
+        run: node apps/ohippo-code/scripts/native/produce-update-manifest.mjs dist "${{ inputs.tag }}"
 
       - name: Upload CLI update manifest and zstd artifacts
         env:

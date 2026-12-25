@@ -78,7 +78,7 @@
     {
       "run": "node scripts/checks/e2e-feature-map.mjs",
       "in": "package.json#scripts.lint",
-      "why": "tests/e2e/feature-map lists what the product lets users do, which scenarios cover each feature and which journeys matter most, and the nightly E2E coverage report counts against it; this check fails when a slash command, settings tab, built-in tool or skill, config section, KAP operation, ACP method or experimental flag in the code has no feature, when a feature names an entry point the code no longer has or a test that does not exist, or when a scenario is not indexed. CLI commands and options are checked by apps/kimi-code/test/cli/feature-map.test.ts, which reads them from the Commander program."
+      "why": "tests/e2e/feature-map lists what the product lets users do, which scenarios cover each feature and which journeys matter most, and the nightly E2E coverage report counts against it; this check fails when a slash command, settings tab, built-in tool or skill, config section, KAP operation, ACP method or experimental flag in the code has no feature, when a feature names an entry point the code no longer has or a test that does not exist, or when a scenario is not indexed. CLI commands and options are checked by apps/ohippo-code/test/cli/feature-map.test.ts, which reads them from the Commander program."
     },
     {
       "run": "node scripts/checks/e2e-readme.mjs",

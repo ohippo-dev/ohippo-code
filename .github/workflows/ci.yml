@@ -53,7 +53,7 @@ jobs:
             exit 1
           fi
       - name: Smoke test CLI bundle
-        run: pnpm -C apps/kimi-code run smoke
+        run: pnpm -C apps/ohippo-code run smoke
       - name: Pack the CLI, install it outside the repository and globally, and smoke test the installed copies
         run: node scripts/release-smoke/cli.mjs --work "$RUNNER_TEMP/ohippo-cli" --global
       - name: Check npm 12 installation and recovery on installer PRs
@@ -62,9 +62,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          changed=$(git diff --name-only --no-renames HEAD^ HEAD -- apps/kimi-code/scripts/postinstall{.mjs,/} \
-            apps/kimi-code/src/cli/sub/doctor{,-path}.ts apps/kimi-code/src/cli/update/{npm-install,preflight,source}.ts \
-            apps/kimi-code/README.md docs/{en,zh}/guides/{getting-started,migration}.md \
+          changed=$(git diff --name-only --no-renames HEAD^ HEAD -- apps/ohippo-code/scripts/postinstall{.mjs,/} \
+            apps/ohippo-code/src/cli/sub/doctor{,-path}.ts apps/ohippo-code/src/cli/update/{npm-install,preflight,source}.ts \
+            apps/ohippo-code/README.md docs/{en,zh}/guides/{getting-started,migration}.md \
             scripts/release-smoke/{cli.mjs,install-path.mjs,install-path.test.mjs,observe-npm.sh} .github/workflows/release-artifacts.yml)
           if [[ -n "$changed" ]]; then bash scripts/release-smoke/observe-npm.sh; fi
       - name: Test automatic reconnect on the built CLI
@@ -76,7 +76,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cli-web-${{ github.sha }}
-          path: apps/kimi-code/web-dist/
+          path: apps/ohippo-code/web-dist/
           if-no-files-found: error
           retention-days: 7
           overwrite: true
@@ -259,7 +259,7 @@ jobs:
         run: |
           pnpm exec tsc --version
           failed=()
-          for config in packages/*/tsconfig.json apps/kimi-code/tsconfig.json tests/scenarios/tsconfig.json tests/e2e/tsconfig.json; do
+          for config in packages/*/tsconfig.json apps/ohippo-code/tsconfig.json tests/scenarios/tsconfig.json tests/e2e/tsconfig.json; do
             # Source-only app packages are typechecked through the desktop
             # renderer program below, not standalone under the root tsc setup.
             case "${config}" in

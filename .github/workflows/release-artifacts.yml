@@ -70,7 +70,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: e2e-cli
-          path: apps/kimi-code
+          path: apps/ohippo-code
       # Keeps TEMP on the runner's local disk, as the Windows E2E jobs do: on
       # C: the scenarios' homes and browser profiles stall for seconds.
       - name: Keep temporary files on the local disk

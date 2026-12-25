@@ -20,10 +20,10 @@ function map({ golden = [GOLDEN] } = {}) {
   return {
     features: [
       feature('T01', 'P0'),
-      feature('T02', 'P0', { tests: ['apps/kimi-code/test/a.test.ts'] }),
+      feature('T02', 'P0', { tests: ['apps/ohippo-code/test/a.test.ts'] }),
       feature('T03', 'P0'),
       feature('T04', 'P2', { flag: 'tower' }),
-      feature('T05', 'P1', { tests: ['apps/kimi-code/test/b.test.ts'] }),
+      feature('T05', 'P1', { tests: ['apps/ohippo-code/test/b.test.ts'] }),
     ],
     scenarios: [{ file: GOLDEN, features: ['T01'] }],
     journeys: [

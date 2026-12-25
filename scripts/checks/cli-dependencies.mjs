@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const manifestPath = 'apps/kimi-code/package.json';
+const manifestPath = 'apps/ohippo-code/package.json';
 
 export function lintCliDependencies(manifest) {
   const packages = Object.keys(manifest.dependencies ?? {});

@@ -29,7 +29,7 @@
 
 - 3 次和 npm 上最新的正式版（2.9.1）比，看不同机器的噪声；1 次同一个构建自己和自己比。
 - 3 次各植入一种回归：
-  - 启动多等 300 ms（`apps/kimi-code/src/main.ts`）；
+  - 启动多等 300 ms（`apps/ohippo-code/src/main.ts`）；
   - 请求构建随历史条数的平方变慢（在 `packages/agent-core-v2/src/agent/loop/projection.ts` 里忙等，400 轮时约 100 ms）；
   - 重开随会话长度的平方变慢（`packages/agent-core-v2/src/wire/wireService.ts` 读每条记录时按序号多等一点，400 轮会话的重开多约 0.9 秒）。
 - 第一轮还没有重开的回注，只有 6 个作业。
@@ -64,7 +64,7 @@ PERF_RELEASE_ENTRY=/tmp/kimi-perf-release/node_modules/@moonshot-ai/kimi-code/di
 pnpm exec vitest run --config tests/scenarios/perf/vitest.config.ts
 ```
 
-- `PERF_RELEASE_ENTRY` 是要比的正式版 `dist/main.mjs` 的绝对路径，版本号从它上两层的 `package.json` 读。指向当前构建自己的 `apps/kimi-code/dist/main.mjs`，就是同一个构建自己和自己比，可以看本机的噪声。
+- `PERF_RELEASE_ENTRY` 是要比的正式版 `dist/main.mjs` 的绝对路径，版本号从它上两层的 `package.json` 读。指向当前构建自己的 `apps/ohippo-code/dist/main.mjs`，就是同一个构建自己和自己比，可以看本机的噪声。
 - `PERF_STARTUP_ROUNDS` 默认 5，每晚 15。长会话固定跑 `TURNS` 轮，不能用环境变量改。
 - 设了 `PERF_METRICS_DIR`，每个文件再写一份 schema 1 的指标文件，`commit` 取 `GITHUB_SHA`，没有就取本地的 `git rev-parse HEAD`。
 - 只跑一个文件，就在命令后面加 `startup` 或 `long-session`。

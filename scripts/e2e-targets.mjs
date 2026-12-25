@@ -9,17 +9,17 @@ const rules = [
   {
     project: 'tui-regular',
     file: 'scenarios/goal/goal-runs-until-the-agent-completes-it.spec.ts',
-    paths: ['apps/kimi-code/src/tui/commands/goal.ts'],
+    paths: ['apps/ohippo-code/src/tui/commands/goal.ts'],
   },
   {
     project: 'tui-dom',
     file: 'scenarios/files/mentioned-file-reaches-the-model.spec.ts',
     paths: [
-      'apps/kimi-code/src/tui/components/editor/completion-menu.ts',
-      'apps/kimi-code/src/tui/components/editor/custom-editor.ts',
+      'apps/ohippo-code/src/tui/components/editor/completion-menu.ts',
+      'apps/ohippo-code/src/tui/components/editor/custom-editor.ts',
     ],
   },
-  { project: 'tui-regular', file: model, paths: ['apps/kimi-code/src/tui/commands/config.ts'] },
+  { project: 'tui-regular', file: model, paths: ['apps/ohippo-code/src/tui/commands/config.ts'] },
   {
     project: 'web',
     file: model,

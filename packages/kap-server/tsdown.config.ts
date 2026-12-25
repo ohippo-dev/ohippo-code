@@ -3,7 +3,7 @@ import { defineConfig } from 'tsdown';
 import {
   BUILT_IN_CATALOG_DEFINE,
   builtInCatalogDefine,
-} from '../../apps/kimi-code/scripts/built-in-catalog.mjs';
+} from '../../apps/ohippo-code/scripts/built-in-catalog.mjs';
 import { rawTextPlugin } from '../../build/raw-text-plugin.mjs';
 
 export default defineConfig({

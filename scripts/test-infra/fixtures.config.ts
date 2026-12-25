@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 
 import { defineConfig } from 'vitest/config';
 
-import { kimiCodeProjects } from '../../apps/kimi-code/vitest.projects';
+import { kimiCodeProjects } from '../../apps/ohippo-code/vitest.projects';
 
 export default defineConfig({
   test: {

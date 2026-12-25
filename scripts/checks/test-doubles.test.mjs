@@ -75,7 +75,7 @@ await test('a hand-written config service counts unless the file is a listed cli
   const counts = countLegacyDoubles([
     { file: 'packages/kap-server/test/clientConfigs.test.ts', text: stub },
     { file: 'packages/product/test/client-configs.test.ts', text: stub },
-    { file: 'apps/kimi-code/test/utils/recommended-effort-config.test.ts', text: stub },
+    { file: 'apps/ohippo-code/test/utils/recommended-effort-config.test.ts', text: stub },
     {
       file: 'packages/kap-server/test/openapi.test.ts',
       text: "expect(docPaths['/api/v1/client_configs']).toBeUndefined();\nenv: { KIMI_CODE_BASE_URL: services.baseUrl },\nvi.stubEnv('KIMI_CODE_BASE_URL', `${services.origin}/coding/v1`);",
@@ -153,9 +153,9 @@ await test('a hand-written plugin marketplace catalog counts unless the file is 
   const counts = countLegacyDoubles([
     { file: 'packages/kap-server/test/plugins.test.ts', text: stub },
     { file: 'packages/agent-core-v2/test/features/plugin/app/manager.test.ts', text: stub },
-    { file: 'apps/kimi-code/test/utils/plugin-marketplace.test.ts', text: stub },
+    { file: 'apps/ohippo-code/test/utils/plugin-marketplace.test.ts', text: stub },
     {
-      file: 'apps/kimi-code/test/tui/commands/plugins-capability.test.ts',
+      file: 'apps/ohippo-code/test/tui/commands/plugins-capability.test.ts',
       text: "services.pluginMarketplace({ plugins: [entry] });\nawait writeFile(path, JSON.stringify({ plugins: [entry] }));\nreturn new Response(JSON.stringify(CATALOG));",
     },
   ]);
@@ -193,7 +193,7 @@ await test('a hand-built response counts in a test that feeds the models.dev ups
     { file: 'packages/agent-core-v2/test/features/providerCatalog/config/modelsDevImport.test.ts', text: stub },
     { file: 'packages/node-sdk/test/catalog.test.ts', text: "const fetchMock = vi.fn(async () => new Response(JSON.stringify(body)));" },
     {
-      file: 'apps/kimi-code/test/cli/provider.test.ts',
+      file: 'apps/ohippo-code/test/cli/provider.test.ts',
       text: "const catalog = createModelCatalog();\nsetModelsDevUpstreamForTest({ fetchImpl: catalog.fetch });\nsetModelsDevUpstreamForTest({ fetchImpl: (async () => { throw new Error('offline'); }) as never });",
     },
   ]);

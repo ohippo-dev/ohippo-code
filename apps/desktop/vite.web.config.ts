@@ -60,7 +60,7 @@ function readCliVersion(): string {
     ) as { version: string };
     return pkg.version;
   } catch {
-    throw new Error('读取 CLI 版本失败：未找到 apps/kimi-code/package.json。');
+    throw new Error('读取 CLI 版本失败：未找到 apps/ohippo-code/package.json。');
   }
 }
 

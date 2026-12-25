@@ -34,7 +34,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          number=$(node -p "require('./apps/kimi-code/package.json').version")
+          number=$(node -p "require('./apps/ohippo-code/package.json').version")
           pending=$(find .changeset -name '*.md' ! -name README.md | wc -l)
           version=false
           publish=false
@@ -121,7 +121,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node apps/kimi-code/scripts/sync-web-dist.mjs
+      - run: node apps/ohippo-code/scripts/sync-web-dist.mjs
       - run: pnpm --filter ohippo run build:native:sea
       - run: pnpm --filter ohippo run test:native:smoke
         continue-on-error: true
@@ -130,7 +130,7 @@ jobs:
         with:
           name: cli-${{ matrix.target }}
           if-no-files-found: error
-          path: apps/kimi-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
+          path: apps/ohippo-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
 
   publish:
     name: Publish npm and GitHub release
@@ -155,7 +155,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build the npm package
         run: |
-          node apps/kimi-code/scripts/sync-web-dist.mjs
+          node apps/ohippo-code/scripts/sync-web-dist.mjs
           pnpm --filter 'ohippo...' run build
       - uses: actions/download-artifact@v8
         with:
@@ -164,7 +164,7 @@ jobs:
           path: release-assets
       - name: Create the draft release and upload binaries
         run: |
-          node apps/kimi-code/scripts/native/produce-update-manifest.mjs release-assets "$TAG"
+          node apps/ohippo-code/scripts/native/produce-update-manifest.mjs release-assets "$TAG"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --draft --target "$GITHUB_SHA" \
               --title "Ohippo CLI $NUMBER" \
@@ -176,7 +176,7 @@ jobs:
           if npm view "ohippo@$NUMBER" version >/dev/null 2>&1; then
             echo "ohippo@$NUMBER is already on npm"
           else
-            (cd apps/kimi-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+            (cd apps/ohippo-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
             npm publish "$RUNNER_TEMP"/pack/*.tgz --access public
           fi
       - name: Make the release public

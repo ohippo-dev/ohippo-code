@@ -46,7 +46,7 @@ describe('startup performance against the last release', () => {
       throw new Error('PERF_RELEASE_ENTRY must be the absolute path to an installed release dist/main.mjs');
     }
     const currentEntry = repoPath('apps', 'kimi-code', 'dist', 'main.mjs');
-    if (!existsSync(currentEntry)) throw new Error('Missing apps/kimi-code/dist/main.mjs; build it with pnpm --filter @moonshot-ai/kimi-code build');
+    if (!existsSync(currentEntry)) throw new Error('Missing apps/ohippo-code/dist/main.mjs; build it with pnpm --filter @moonshot-ai/kimi-code build');
     const manifest = JSON.parse(await readFile(join(dirname(dirname(entry)), 'package.json'), 'utf8')) as { readonly version?: unknown };
     if (typeof manifest.version !== 'string' || manifest.version.trim() === '') throw new Error(`The release package.json has no version: ${entry}`);
     releaseVersion = manifest.version;

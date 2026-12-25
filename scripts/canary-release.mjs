@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 export const PACKAGE_NAME = '@moonshot-ai/kimi-code';
 const TAG_PREFIX = `${PACKAGE_NAME}@`;
-const CLI_PACKAGE_JSON = new URL('../apps/kimi-code/package.json', import.meta.url);
+const CLI_PACKAGE_JSON = new URL('../apps/ohippo-code/package.json', import.meta.url);
 const BASE_RE = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
 const CANARY_RE = /^((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))-canary\.(\d{14})-([0-9a-f]{7})$/;
 const COMMIT_RE = /^[0-9a-f]{40}$/;

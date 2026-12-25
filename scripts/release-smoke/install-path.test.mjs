@@ -6,7 +6,7 @@ import { delimiter, dirname, join } from 'node:path';
 import { test } from 'node:test';
 
 import { parse } from 'yaml';
-import { NPM_PATH_REPAIR } from '../../apps/kimi-code/scripts/postinstall/takeover.mjs';
+import { NPM_PATH_REPAIR } from '../../apps/ohippo-code/scripts/postinstall/takeover.mjs';
 import { globalInstallProblem, installedBin, installedPackageDir, POSTINSTALL_WARNING } from './cli.mjs';
 import { installEnvironment, legacyBackup, legacyCommand, observationExitCode, resolveCommand, verificationExitCode } from './install-path.mjs';
 
@@ -83,7 +83,7 @@ await test('npm stays a single command and only the recovery guide runs the veri
       .filter(command => /npm install -g |doctor path --fix/.test(command));
   };
   const install = 'npm install -g @moonshot-ai/kimi-code';
-  assert.deepEqual(snippets('apps/kimi-code/README.md'), [install]);
+  assert.deepEqual(snippets('apps/ohippo-code/README.md'), [install]);
   for (const locale of ['en', 'zh']) {
     assert.deepEqual(snippets(`docs/${locale}/guides/getting-started.md`), [install, install + '@latest', NPM_PATH_REPAIR]);
     assert.deepEqual(snippets(`docs/${locale}/guides/migration.md`), []);

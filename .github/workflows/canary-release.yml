@@ -108,7 +108,7 @@ jobs:
           path: dist-canary
           merge-multiple: true
       - name: Produce manifest.json
-        run: node apps/kimi-code/scripts/native/produce-manifest.mjs dist-canary "$CANARY_TAG"
+        run: node apps/ohippo-code/scripts/native/produce-manifest.mjs dist-canary "$CANARY_TAG"
       - name: Write canary.json
         run: |
           mkdir -p "$RUNNER_TEMP/canary-release"
@@ -130,12 +130,12 @@ jobs:
           fi
           npm install -g npm@11
           pnpm install --frozen-lockfile
-          (cd apps/kimi-code && npm pkg set version="$CANARY_VERSION")
+          (cd apps/ohippo-code && npm pkg set version="$CANARY_VERSION")
           CATALOG_FILE="$RUNNER_TEMP/ohippo-built-in-catalog.json"
-          node apps/kimi-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
+          node apps/ohippo-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
           export KIMI_CODE_BUILT_IN_CATALOG_FILE="$CATALOG_FILE"
           pnpm build
-          cd apps/kimi-code
+          cd apps/ohippo-code
           pnpm publish --tag canary --access public --no-git-checks
       - name: Publish GitHub prerelease
         env:

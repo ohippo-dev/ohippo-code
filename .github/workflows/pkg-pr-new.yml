@@ -134,7 +134,7 @@ jobs:
         shell: bash
         run: |
           CATALOG_FILE="$RUNNER_TEMP/ohippo-built-in-catalog.json"
-          node apps/kimi-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
+          node apps/ohippo-code/scripts/update-catalog.mjs --out "$CATALOG_FILE"
           echo "KIMI_CODE_BUILT_IN_CATALOG_FILE=$CATALOG_FILE" >> "$GITHUB_ENV"
 
       - name: Build Ohippo package
@@ -184,5 +184,5 @@ jobs:
           --commentWithSha
           --packageManager=pnpm,npm
           --no-template
-          './apps/kimi-code'
+          './apps/ohippo-code'
           './apps/desktop/dist-app/pr-preview-pkg'

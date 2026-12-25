@@ -12,7 +12,7 @@ const jobsOf = file => parse(readFileSync(new URL(`../.github/workflows/${file}`
 function typecheck(t, broken) {
   const root = mkdtempSync(join(tmpdir(), 'ci-typecheck-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const folder of ['packages/alpha', 'packages/app-ui', 'packages/beta', 'apps/kimi-code', 'tests/scenarios', 'tests/e2e']) {
+  for (const folder of ['packages/alpha', 'packages/app-ui', 'packages/beta', 'apps/ohippo-code', 'tests/scenarios', 'tests/e2e']) {
     mkdirSync(join(root, folder), { recursive: true });
     writeFileSync(join(root, folder, 'tsconfig.json'), '{}');
   }
@@ -24,7 +24,7 @@ function typecheck(t, broken) {
 }
 
 await test('typecheck goes through every program and then names each one with type errors', t => {
-  const programs = ['packages/alpha', 'packages/beta', 'apps/kimi-code', 'tests/scenarios', 'tests/e2e'].map(folder => `${folder}/tsconfig.json`);
+  const programs = ['packages/alpha', 'packages/beta', 'apps/ohippo-code', 'tests/scenarios', 'tests/e2e'].map(folder => `${folder}/tsconfig.json`);
   assert.deepEqual(typecheck(t, []), { status: 0, checked: programs, broken: [] });
   const broken = [programs[0], programs[3]];
   assert.deepEqual(typecheck(t, broken), { status: 1, checked: programs, broken });

@@ -12,7 +12,7 @@
 
 ## 不在这里
 
-- TUI 退出时问要不要删 worktree：[`worktree-exit.test.ts`](../../../../apps/kimi-code/test/tui/controllers/worktree-exit.test.ts)。
+- TUI 退出时问要不要删 worktree：[`worktree-exit.test.ts`](../../../../apps/ohippo-code/test/tui/controllers/worktree-exit.test.ts)。
 - 连分支一起删、批量删除、删除进度和失败重试的对话框：[`worktreeManageDialogs.test.ts`](../../../../packages/app-components/test/worktreeManageDialogs.test.ts)。
 - 删除会丢什么、会话正忙时拒绝删除、目录已经没了的清理：[`worktreeInventory.test.ts`](../../../../packages/kap-server/test/worktreeInventory.test.ts)。
 

@@ -42,7 +42,7 @@ jobs:
       - name: Check that the tag matches the CLI version
         shell: bash
         run: |
-          PKG=$(node -p "require('./apps/kimi-code/package.json').version")
+          PKG=$(node -p "require('./apps/ohippo-code/package.json').version")
           if [ "cli-v$PKG" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME does not match CLI version $PKG"
             exit 1
@@ -74,7 +74,7 @@ jobs:
           echo "KIMI_CODE_NODE_BINARY=$RUNNER_TEMP/mac-node/package/bin/node" >> "$GITHUB_ENV"
           echo "KIMI_CODE_BUILD_TARGET=${{ matrix.target }}" >> "$GITHUB_ENV"
 
-      - run: node apps/kimi-code/scripts/sync-web-dist.mjs
+      - run: node apps/ohippo-code/scripts/sync-web-dist.mjs
 
       - run: pnpm --filter ohippo run build:native:sea
 
@@ -88,7 +88,7 @@ jobs:
         with:
           name: cli-${{ matrix.target }}
           if-no-files-found: error
-          path: apps/kimi-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
+          path: apps/ohippo-code/dist-native/artifacts/ohippo-${{ matrix.target }}.zip
 
   release:
     needs: build
@@ -113,7 +113,7 @@ jobs:
 
       - name: Build the npm package
         run: |
-          node apps/kimi-code/scripts/sync-web-dist.mjs
+          node apps/ohippo-code/scripts/sync-web-dist.mjs
           pnpm --filter 'ohippo...' run build
 
       - uses: actions/download-artifact@v4
@@ -138,7 +138,7 @@ jobs:
           exit "$missing"
 
       - name: Generate CLI update manifest and zstd artifacts
-        run: node apps/kimi-code/scripts/native/produce-update-manifest.mjs dist "$GITHUB_REF_NAME"
+        run: node apps/ohippo-code/scripts/native/produce-update-manifest.mjs dist "$GITHUB_REF_NAME"
 
       - name: Publish the GitHub release
         run: |
@@ -160,7 +160,7 @@ jobs:
             echo "ohippo@$version is already on npm"
           else
             mkdir -p "$RUNNER_TEMP/pack"
-            (cd apps/kimi-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+            (cd apps/ohippo-code && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
             npm publish "$RUNNER_TEMP"/pack/*.tgz --access public
           fi
         env:

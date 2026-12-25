@@ -21,7 +21,7 @@ import {
 const lines = (...rows) => rows.join('\n');
 const byText = (a, b) => a.localeCompare(b);
 const [TUI, APP, ACP] = COMMAND_TABLES.map(({ file }) => file);
-const CLI = 'apps/kimi-code/src/cli/commands.ts';
+const CLI = 'apps/ohippo-code/src/cli/commands.ts';
 const EDITOR_CALLS = 'packages/acp-server/src/acp-client.ts';
 
 const repo = {
@@ -145,7 +145,7 @@ const PROJECTS = new Map([
 function validMap() {
   return {
     features: [
-      feature('T01', { surfaces: ['tui', 'cli'], sources: ['tui-command:model', 'cli:--model', 'verb:switchModel'], tests: ['apps/kimi-code/test/model.test.ts'] }),
+      feature('T01', { surfaces: ['tui', 'cli'], sources: ['tui-command:model', 'cli:--model', 'verb:switchModel'], tests: ['apps/ohippo-code/test/model.test.ts'] }),
       feature('T02', {
         surfaces: ['tui', 'desktop', 'web', 'acp', 'cli', 'kap'],
         sources: [...ALL_ENTRIES.filter((key) => key !== 'tui-command:model' && !key.startsWith('flag:')), 'verb:pinSession', 'setup:mcp', 'setup:config.providers', 'lane:compaction', 'request:failed'],
@@ -186,7 +186,7 @@ function validMap() {
 
 function problemsOf(map, projects = PROJECTS, texts = repo) {
   const { entries, cli, verbs, run } = codeEntries(Object.keys(texts), (file) => texts[file]);
-  return mapProblems({ map, entries, cli, verbs, run, specs: SPECS, exists: (file) => file === 'apps/kimi-code/test/model.test.ts', projects });
+  return mapProblems({ map, entries, cli, verbs, run, specs: SPECS, exists: (file) => file === 'apps/ohippo-code/test/model.test.ts', projects });
 }
 
 await test('reads every kind of entry point from the code, the way the product registers it', () => {
@@ -235,7 +235,7 @@ await test('reports editor calls, a CLI or a verb table it cannot find instead o
   const bare = Object.fromEntries(Object.entries(repo).filter(([file]) => ![EDITOR_CALLS, CLI, VERBS_FILE].includes(file)));
   assert.deepEqual(codeEntries(Object.keys(bare), (file) => bare[file]).problems, [
     'cannot find any methods.client call in packages/acp-server/src',
-    'cannot find any commander command or option in apps/kimi-code/src',
+    'cannot find any commander command or option in apps/ohippo-code/src',
     'CLI_UNDER_HIDDEN in scripts/checks/e2e-feature-map.mjs lists kill, which the CLI no longer defines; remove it',
     'CLI_UNDER_HIDDEN in scripts/checks/e2e-feature-map.mjs lists --open, which the CLI no longer defines; remove it',
     `cannot read VERBS and SURFACES in ${VERBS_FILE}`,
@@ -277,17 +277,17 @@ await test('names a new slash command that has no feature, and a source that lef
   map.features[0].feature.sources = ['tui-command:models', 'verb:switchModel'];
   assert.deepEqual(problemsOf(map), [
     'T01: source tui-command:models is no longer in the code; remove it or correct its name',
-    'tui-command:model (from apps/kimi-code/src/tui/commands/registry.ts) has no feature in tests/e2e/feature-map/features: add one with "sources": ["tui-command:model"], and leave "tests" empty if nothing tests it yet',
+    'tui-command:model (from apps/ohippo-code/src/tui/commands/registry.ts) has no feature in tests/e2e/feature-map/features: add one with "sources": ["tui-command:model"], and leave "tests" empty if nothing tests it yet',
   ]);
 });
 
 await test('rejects a source of an unknown kind and tests that do not exist', () => {
   const map = validMap();
   map.features[0].feature.sources = ['tui-command:model', 'cli:--model', 'verb:switchModel', 'slash:model'];
-  map.features[0].feature.tests = ['apps/kimi-code/test/gone.test.ts', 'tests/e2e/scenarios/model/switch.spec.ts'];
+  map.features[0].feature.tests = ['apps/ohippo-code/test/gone.test.ts', 'tests/e2e/scenarios/model/switch.spec.ts'];
   assert.deepEqual(problemsOf(map), [
     `T01: source slash:model is not one of tui-command, app-command, acp-command, settings-tab, tool, skill, config, acp-method, acp-client, kap, kap-ws, flag, cli, verb, setup, lane, request`,
-    'T01: tests lists apps/kimi-code/test/gone.test.ts, which does not exist',
+    'T01: tests lists apps/ohippo-code/test/gone.test.ts, which does not exist',
     'T01: tests lists tests/e2e/scenarios/model/switch.spec.ts; E2E scenarios are linked to features in tests/e2e/feature-map/scenarios.json',
   ]);
 });
@@ -298,7 +298,7 @@ await test('checks each word of a cli: source against what the CLI defines, hidd
   map.features[1].feature.sources = [...sources.map((key) => (key === 'cli:--remote-control' ? 'cli:--rc' : key)), 'cli:server --open'];
   assert.deepEqual(problemsOf(map), []);
   map.features[1].feature.sources = sources.map((key) => (key === 'cli:vis' ? 'cli:vis --nope' : key));
-  assert.deepEqual(problemsOf(map), ['T02: source cli:vis --nope names --nope, which the CLI in apps/kimi-code/src no longer defines; remove it or correct its name']);
+  assert.deepEqual(problemsOf(map), ['T02: source cli:vis --nope names --nope, which the CLI in apps/ohippo-code/src no longer defines; remove it or correct its name']);
   map.features[1].feature.sources = sources.filter((key) => key !== 'cli:vis');
   assert.deepEqual(problemsOf(map), [
     `cli:vis (from ${CLI}) has no feature in tests/e2e/feature-map/features: add one with "sources": ["cli:vis"], and leave "tests" empty if nothing tests it yet`,
@@ -408,7 +408,7 @@ await test('accepts lower-layer coverage of a journey dimension only with a reas
   const map = validMap();
   const dimension = map.journeys[0].dimensions.find(item => item.dimension === 'bad-config');
   delete dimension.gap;
-  dimension.lowerLayer = { reason: '由配置解析测试守', tests: ['apps/kimi-code/test/model.test.ts'] };
+  dimension.lowerLayer = { reason: '由配置解析测试守', tests: ['apps/ohippo-code/test/model.test.ts'] };
   assert.deepEqual(problemsOf(map), []);
   dimension.lowerLayer = { reason: '', tests: ['tests/e2e/scenarios/model/switch.spec.ts', 'missing.test.ts'] };
   const where = 'tests/e2e/feature-map/journeys.json: J1: dimension bad-config lowerLayer';
@@ -443,10 +443,10 @@ await test('rejects fields the map does not define and a flag that is not regist
 
 await test('accepts lowerLayer only on a feature that names its lower-layer tests, is not blocked and no scenario covers', () => {
   const map = validMap();
-  map.features.push(feature('T03', { tests: ['apps/kimi-code/test/model.test.ts'], lowerLayer: '外部客户端才调这个路由，由协议层测试守' }));
+  map.features.push(feature('T03', { tests: ['apps/ohippo-code/test/model.test.ts'], lowerLayer: '外部客户端才调这个路由，由协议层测试守' }));
   map.capabilities[0].features.push('T03');
   assert.deepEqual(problemsOf(map), []);
-  map.features.push(feature('T04', { lowerLayer: '低层就够' }), feature('T05', { tests: ['apps/kimi-code/test/model.test.ts'], blocked: '要系统辅助技术', lowerLayer: '低层就够' }), feature('T06', { lowerLayer: ' ' }));
+  map.features.push(feature('T04', { lowerLayer: '低层就够' }), feature('T05', { tests: ['apps/ohippo-code/test/model.test.ts'], blocked: '要系统辅助技术', lowerLayer: '低层就够' }), feature('T06', { lowerLayer: ' ' }));
   map.capabilities[0].features.push('T04', 'T05', 'T06');
   map.features[0].feature.lowerLayer = '低层就够';
   assert.deepEqual(problemsOf(map), [

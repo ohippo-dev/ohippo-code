@@ -16,7 +16,7 @@ const sha = 'a'.repeat(40);
 const otherSha = 'b'.repeat(40);
 const branch = 'release/test';
 const name = desktop ? 'kimi-code-app' : '@moonshot-ai/kimi-code';
-const path = desktop ? 'apps/desktop' : 'apps/kimi-code';
+const path = desktop ? 'apps/desktop' : 'apps/ohippo-code';
 const tag = desktop ? `kimi-code-desktop@1.0.1` : `${name}@1.0.1`;
 
 function fixture(overrides = {}) {
@@ -156,7 +156,7 @@ test('prepares a draft and retries an interrupted release from the same SHA', ()
 });
 
 function addCliToPlan(f) {
-  const cli = { name: '@moonshot-ai/kimi-code', path: 'apps/kimi-code', version: '2.0.0', private: false };
+  const cli = { name: '@moonshot-ai/kimi-code', path: 'apps/ohippo-code', version: '2.0.0', private: false };
   mkdirSync(join(f.dir, cli.path), { recursive: true });
   writeFileSync(join(f.dir, cli.path, 'package.json'), JSON.stringify(cli));
   writeFileSync(join(f.dir, cli.path, 'CHANGELOG.md'), '# Changelog\n\n## 2.0.0\n\nCLI notes.\n\n## 1.9.0\n\nOlder CLI notes.\n');

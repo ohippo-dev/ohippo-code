@@ -5,7 +5,7 @@ import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 
-import { NPM_PATH_REPAIR } from '../../apps/kimi-code/scripts/postinstall/takeover.mjs';
+import { NPM_PATH_REPAIR } from '../../apps/ohippo-code/scripts/postinstall/takeover.mjs';
 import { globalBinDir, installedBin, installedPackageDir, PACKAGE } from './cli.mjs';
 
 export const legacyCommand = '#!/usr/bin/python3\nimport sys\nfrom kimi_cli.__main__ import main\nsys.exit(main())\n';

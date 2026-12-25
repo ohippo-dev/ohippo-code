@@ -117,8 +117,8 @@ await test('CLI-only #4983 does not block nightly', () => {
     prs: [pr],
     files: { [pr.number]: [
       { filename: '.changeset/calm-pandas-resume.md' },
-      { filename: 'apps/kimi-code/CHANGELOG.md' },
-      { filename: 'apps/kimi-code/package.json' },
+      { filename: 'apps/ohippo-code/CHANGELOG.md' },
+      { filename: 'apps/ohippo-code/package.json' },
       { filename: 'packages/node-sdk/CHANGELOG.md' },
       { filename: 'packages/node-sdk/package.json' },
     ] },
@@ -134,13 +134,13 @@ await test('mixed CLI and Desktop version PR skips nightly', () => {
   const result = run({
     prs: [pr],
     files: { [pr.number]: [
-      { filename: 'apps/kimi-code/package.json' },
+      { filename: 'apps/ohippo-code/package.json' },
       { filename: 'apps/desktop/package.json' },
       { filename: 'apps/desktop/CHANGELOG.md' },
       { filename: '.changeset/release-plan.json' },
     ] },
     contents: desktopFixtures(pr, [
-      { name: '@moonshot-ai/kimi-code', path: 'apps/kimi-code', version: '2.6.3', private: false },
+      { name: '@moonshot-ai/kimi-code', path: 'apps/ohippo-code', version: '2.6.3', private: false },
       { name: 'kimi-code-app', path: 'apps/desktop', version: '1.4.1', private: true },
     ]),
   });

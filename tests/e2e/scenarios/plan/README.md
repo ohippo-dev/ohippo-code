@@ -22,6 +22,6 @@
 
 ## 红了先看
 
-- 只有 TUI 的 `approvePlan()` 等不到 `Current plan · Approved`：全屏模式下这一行是原地改的，驱动看的是最新一个 `Current plan` 标题；先看标题文字有没有变（`apps/kimi-code/src/tui/components/messages/tool-call.ts`）。
+- 只有 TUI 的 `approvePlan()` 等不到 `Current plan · Approved`：全屏模式下这一行是原地改的，驱动看的是最新一个 `Current plan` 标题；先看标题文字有没有变（`apps/ohippo-code/src/tui/components/messages/tool-call.ts`）。
 - 剧本里的 `writePlan()` 报找不到 `Plan file:`：先看场景有没有先打开计划模式，再看计划模式提醒的格式有没有变（`packages/agent-core-v2/src/features/plan/injection/planModeInjection.ts`）。
 - 拒绝之后请求数比预期多：先看引擎在拒绝后还停不停回合（`planService.ts` 里的 `plan-rejection-stop`），再看剧本有没有把 `exitPlanMode()` 和别的工具放在同一次回复里。

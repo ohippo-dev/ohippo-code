@@ -27,7 +27,7 @@
 ## 不在这里
 
 - 权限规则的匹配和取值边界：引擎的单元测试（`packages/agent-core-v2/test/agent/permissionRules/`）。这里每种配置只守一条代表性路径，证明它从文件一路接到了 agent。
-- 用 `kimi -p`（print 模式）时的配置：不在新 E2E 里，在 `apps/kimi-code/test/cli`。
+- 用 `kimi -p`（print 模式）时的配置：不在新 E2E 里，在 `apps/ohippo-code/test/cli`。
 - MCP 工具在会话中途变化：`conversation/compact-after-an-mcp-server-added-a-tool` 和 `cache/` 下的 MCP 场景。
 
 ## 红了先看

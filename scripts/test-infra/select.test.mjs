@@ -9,7 +9,7 @@ import { pullRequestFiles, select } from './select.mjs';
 
 await test('production code, docs and generic lockfile changes do not schedule an infrastructure job', () => {
   assert.equal(select([]), null);
-  assert.equal(select(['apps/kimi-code/src/tui/kimi-tui.ts', 'packages/app-client/src/chat.ts', 'docs/tests/README.md',
+  assert.equal(select(['apps/ohippo-code/src/tui/kimi-tui.ts', 'packages/app-client/src/chat.ts', 'docs/tests/README.md',
     'tests/e2e/README.md', 'packages/testkit/README.md', 'pnpm-lock.yaml', 'package.json', '.github/workflows/release.yml']), null);
 });
 
@@ -26,7 +26,7 @@ await test('selects the changed test layer, including test-specific metadata and
   assert.equal(select(['packages/testkit/src/fixtures/home.ts']).native, true);
   assert.equal(select(['packages/testkit/test-fixtures/a.json']).model, true);
   assert.equal(select(['scripts/test-infra/select.mjs']).drivers, true);
-  assert.equal(select(['apps/kimi-code/test/cli/login.test.ts']).fixtures, true);
+  assert.equal(select(['apps/ohippo-code/test/cli/login.test.ts']).fixtures, true);
   assert.equal(select(['.github/workflows/test-infra.yml']).fixtures, true);
 });
 

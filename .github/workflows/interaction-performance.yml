@@ -71,7 +71,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: e2e-cli
-          path: apps/kimi-code
+          path: apps/ohippo-code
       - if: inputs.day != '' && matrix.desktop
         uses: actions/download-artifact@v8
         with:
@@ -98,9 +98,9 @@ jobs:
         with:
           key: interaction-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.desktop }}-${{ env.REFERENCE_COMMIT }}-${{ hashFiles('.nvmrc') }}
           path: |
-            .tmp/ref/apps/kimi-code/dist
-            .tmp/ref/apps/kimi-code/web-dist
-            .tmp/ref/apps/kimi-code/native
+            .tmp/ref/apps/ohippo-code/dist
+            .tmp/ref/apps/ohippo-code/web-dist
+            .tmp/ref/apps/ohippo-code/native
             .tmp/ref/apps/desktop/out
             .tmp/ref/apps/desktop/desktop-dist
       - name: Install dependencies and build missing reference assets
@@ -114,9 +114,9 @@ jobs:
             pnpm --filter ohippo run build
             if [[ "$PROFILE" == desktop ]]; then pnpm --filter ohippo-desktop run build; fi
           fi
-          test -s apps/kimi-code/dist/main.mjs
-          test -s apps/kimi-code/web-dist/index.html
-          node -p "'PERF_REFERENCE_ENTRY='+require('node:path').resolve('apps/kimi-code/dist/main.mjs')" >> "$GITHUB_ENV"
+          test -s apps/ohippo-code/dist/main.mjs
+          test -s apps/ohippo-code/web-dist/index.html
+          node -p "'PERF_REFERENCE_ENTRY='+require('node:path').resolve('apps/ohippo-code/dist/main.mjs')" >> "$GITHUB_ENV"
       - if: matrix.browser
         run: |
           node -p "'PLAYWRIGHT_BROWSERS_PATH='+require('node:path').join(process.env.RUNNER_TEMP,'browsers')" >> "$GITHUB_ENV"
