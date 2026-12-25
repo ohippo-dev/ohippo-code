@@ -1,5 +1,5 @@
 
-import { UI_PREFERENCE_KEYS, type UiPreferenceKey } from '@moonshot-ai/kimi-code-product/ui-preferences';
+import { UI_PREFERENCE_KEYS, type UiPreferenceKey } from '@ohippo/kimi-code-product/ui-preferences';
 
 import type { WorkspaceSortMode } from './workspaceOrder';
 import { workspaceRootKey } from './rootKey';

@@ -35,7 +35,7 @@ import {
   type ManagedWorkspacesResult,
   type OAuthRefreshOutcome,
   type WorkspaceTarget,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 
 import { mapOAuthTokenError } from '#/oauth-error';
 import type { TelemetryClient, TelemetryIdentity } from '#/telemetry';

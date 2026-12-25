@@ -3,8 +3,8 @@ import { IBootstrapService, IConfigService, ITelemetryService, type Scope } from
 import { FiberState } from '@ohippo/agent-core-v2/_base/di/fiber';
 import { IFeatureManager } from '@ohippo/agent-core-v2/app/feature/featureManager';
 import { IFlagService } from '@ohippo/agent-core-v2/app/flag/flag';
-import type { KimiHostIdentity } from '@moonshot-ai/kimi-code-account';
-import type { SessionRatingHost } from '@moonshot-ai/kimi-code-product/session-rating/node';
+import type { KimiHostIdentity } from '@ohippo/kimi-code-account';
+import type { SessionRatingHost } from '@ohippo/kimi-code-product/session-rating/node';
 import { ulid } from 'ulid';
 
 import { okEnvelope } from '../envelope';

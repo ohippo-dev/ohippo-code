@@ -38,7 +38,7 @@ import {
   createKimiDefaultHeaders,
   KIMI_CODE_PROVIDER_NAME,
   type KimiHostIdentity,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import type { ServiceClassRecipe } from '@ohippo/agent-core-v2/_base/di/fiber';
 import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 import { createAsyncApiDocument } from './protocol/asyncapi';
@@ -102,7 +102,7 @@ import { createAuthFailureLimiter } from './middleware/rateLimit';
 import {
   createRemoteControlManager,
   RemoteControlDeviceClient,
-} from '@moonshot-ai/remote-control';
+} from '@ohippo/remote-control';
 
 import { createAuthTokenService, type IAuthTokenService } from './services/auth/authTokenService';
 import { createCredentialValidator } from './services/auth/credentials';

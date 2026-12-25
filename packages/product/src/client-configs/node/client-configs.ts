@@ -4,4 +4,4 @@ export {
   ClientConfigClient,
   type ClientConfigEnvironment,
   type ClientConfigFetchOptions,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';

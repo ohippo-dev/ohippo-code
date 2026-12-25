@@ -4,7 +4,7 @@ import {
   type ManagedKimiOAuthRef,
   type RefreshProviderHost,
   type RefreshResult,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import { Disposable } from '#/_base/di/lifecycle';
 import { ILogService } from '#/_base/log/log';
 import { Emitter, type Event } from '#/_base/event';

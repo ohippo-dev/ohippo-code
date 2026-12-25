@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/kimi-code-account",
+  "name": "@ohippo/kimi-code-account",
   "version": "0.6.2",
   "private": true,
   "description": "Kimi OAuth toolkit for managed Kimi Code authentication",

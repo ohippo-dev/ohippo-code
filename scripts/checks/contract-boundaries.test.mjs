@@ -17,7 +17,7 @@ void test('contract closure accepts zod and local modules while rejecting engine
     ].join('\n'),
     'packages/kap-server/src/protocol/session.ts': [
       "import { z } from 'zod';",
-      "import { UI_PREFERENCE_KEY_PATTERN } from '@moonshot-ai/kimi-code-product/ui-preferences';",
+      "import { UI_PREFERENCE_KEY_PATTERN } from '@ohippo/kimi-code-product/ui-preferences';",
       'export const s = z.string().regex(UI_PREFERENCE_KEY_PATTERN);',
     ].join('\n'),
     'packages/kap-server/src/protocol/pure.ts': "import { z } from 'zod'; export const p = z.string();",

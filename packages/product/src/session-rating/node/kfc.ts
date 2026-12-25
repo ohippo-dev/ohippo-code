@@ -1,4 +1,4 @@
-import { isManagedKimiCodeBaseUrl } from '@moonshot-ai/kimi-code-account';
+import { isManagedKimiCodeBaseUrl } from '@ohippo/kimi-code-account';
 
 export interface RatingModelRoute {
   readonly modelId: string | undefined;

@@ -10,14 +10,14 @@ import {
   KIMI_CODE_PROVIDER_NAME,
   resolveKimiTokenStorageName,
   type TokenInfo,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import {
   acquireRemoteControlLock,
   remoteControlLockPath,
   RemoteControlAlreadyRunningError,
   type RemoteControlDeviceClient,
   type RemoteControlManager,
-} from '@moonshot-ai/remote-control';
+} from '@ohippo/remote-control';
 import { IOAuthService, type ITelemetryService, type Scope } from '@ohippo/agent-core-v2';
 import {
   serviceError,

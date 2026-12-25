@@ -9,9 +9,9 @@ import {
   SessionRatingLedger,
   type ResumedAgentSeed,
   type SessionRatingMount,
-} from '@moonshot-ai/kimi-code-product/session-rating/node';
-import type { RatingOffer, RatingResponse } from '@moonshot-ai/kimi-code-product/session-rating';
-import { isTelemetryDisabledByEnv } from '@moonshot-ai/kimi-telemetry';
+} from '@ohippo/kimi-code-product/session-rating/node';
+import type { RatingOffer, RatingResponse } from '@ohippo/kimi-code-product/session-rating';
+import { isTelemetryDisabledByEnv } from '@ohippo/kimi-telemetry';
 import { Key, matchesKey, Spacer } from '@ohippo/pi-tui';
 
 import { clientConfigs } from '#/utils/client-configs';

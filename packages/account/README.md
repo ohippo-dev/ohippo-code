@@ -1,4 +1,4 @@
-# @moonshot-ai/kimi-code-account
+# @ohippo/kimi-code-account
 
 OAuth toolkit for Kimi Code managed authentication.
 

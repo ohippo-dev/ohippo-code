@@ -56,7 +56,7 @@ vi.mock("vscode", () => ({
   },
 }));
 
-vi.mock("@moonshot-ai/kimi-telemetry", () => ({
+vi.mock("@ohippo/kimi-telemetry", () => ({
   initializeTelemetry: host.initializeTelemetry,
   setTelemetryEnabled: host.setTelemetryEnabled,
   shouldEnableTelemetry: host.shouldEnableTelemetry,
@@ -65,7 +65,7 @@ vi.mock("@moonshot-ai/kimi-telemetry", () => ({
   installCrashHandlers: host.installCrashHandlers,
 }));
 
-vi.mock("@moonshot-ai/kimi-code-account", () => ({
+vi.mock("@ohippo/kimi-code-account", () => ({
   createKimiDeviceId: host.createKimiDeviceId,
   KIMI_CODE_PROVIDER_NAME: "managed:kimi-code",
   KIMI_REGION_PROFILES: {

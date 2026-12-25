@@ -4,7 +4,7 @@ import {
   createKimiDeviceId,
   KIMI_CODE_PROVIDER_NAME,
   KIMI_REGION_PROFILES,
-} from "@moonshot-ai/kimi-code-account";
+} from "@ohippo/kimi-code-account";
 import {
   KimiAuthFacade,
   loadRuntimeConfigSafe,
@@ -18,7 +18,7 @@ import {
   shouldEnableTelemetry,
   shutdownTelemetry,
   track,
-} from "@moonshot-ai/kimi-telemetry";
+} from "@ohippo/kimi-telemetry";
 
 import { resolveExtensionRegion } from "./utils/region";
 

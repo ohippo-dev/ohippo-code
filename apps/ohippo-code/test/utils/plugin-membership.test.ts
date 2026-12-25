@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { KimiOAuthToolkit, OAuthUnauthorizedError } from '@moonshot-ai/kimi-code-account';
+import { KimiOAuthToolkit, OAuthUnauthorizedError } from '@ohippo/kimi-code-account';
 
 import {
   isCodeMembershipPlan,

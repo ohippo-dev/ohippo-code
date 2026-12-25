@@ -2,7 +2,7 @@ import {
   isManagedKimiCodeBaseUrl,
   KIMI_CODE_PLATFORM_ID,
   KIMI_CODE_PROVIDER_NAME,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import { z } from 'zod';
 
 import { Service } from '#/_base/di/service';

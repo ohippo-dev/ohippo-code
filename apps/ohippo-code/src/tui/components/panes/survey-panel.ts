@@ -1,4 +1,4 @@
-import type { RatingResponse } from '@moonshot-ai/kimi-code-product/session-rating';
+import type { RatingResponse } from '@ohippo/kimi-code-product/session-rating';
 import type { Component } from '@ohippo/pi-tui';
 import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from '@ohippo/pi-tui';
 

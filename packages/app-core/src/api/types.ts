@@ -6,15 +6,15 @@ import type { RcDeviceList } from '../lib/rcDevicesApi';
 import type {
   FetchProviderModelsInput,
   FetchProviderModelsResult,
-} from '@moonshot-ai/kimi-code-product/provider-models';
-import type { UiPreferenceOperation } from '@moonshot-ai/kimi-code-product/ui-preferences';
+} from '@ohippo/kimi-code-product/provider-models';
+import type { UiPreferenceOperation } from '@ohippo/kimi-code-product/ui-preferences';
 
 export type {
   FetchedProviderModel,
   FetchModelsErrorKind,
   FetchProviderModelsInput,
   FetchProviderModelsResult,
-} from '@moonshot-ai/kimi-code-product/provider-models';
+} from '@ohippo/kimi-code-product/provider-models';
 
 export interface AppUiPreferences {
   readonly revision: number;

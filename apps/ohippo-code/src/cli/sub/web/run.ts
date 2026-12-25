@@ -9,7 +9,7 @@ import {
   type IAuthTokenService,
   type ServerLogger,
 } from '@moonshot-ai/kap-server';
-import { shutdownTelemetry, track } from '@moonshot-ai/kimi-telemetry';
+import { shutdownTelemetry, track } from '@ohippo/kimi-telemetry';
 import chalk from 'chalk';
 import { type Command, Option } from 'commander';
 

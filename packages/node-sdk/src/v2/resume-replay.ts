@@ -12,7 +12,7 @@ import {
 import { fromCoreMessage } from '@ohippo/agent-core-v2/human/message';
 import { fromPersistentWireRecord } from '@ohippo/agent-core-v2/wire/wireService';
 
-import { SurveyTurnCounter } from '@moonshot-ai/kimi-code-product/session-rating/node';
+import { SurveyTurnCounter } from '@ohippo/kimi-code-product/session-rating/node';
 
 import type { ContextMessage } from '#/context';
 import {

@@ -1,5 +1,5 @@
 import { getLlmHeadersTimeoutDispatcher } from '@ohippo/core/llm/transport/headers-timeout';
-import { parseKimiCodeCustomHeaders } from '@moonshot-ai/kimi-code-account';
+import { parseKimiCodeCustomHeaders } from '@ohippo/kimi-code-account';
 import {
   buildModelsRequestHeaders,
   buildModelsUrlCandidates,
@@ -14,7 +14,7 @@ import {
   sensitiveModelsHeaderValues,
   withoutCredentialHeaders,
   type FetchProviderModelsResult,
-} from '@moonshot-ai/kimi-code-product/provider-models';
+} from '@ohippo/kimi-code-product/provider-models';
 
 type LlmDispatcher = ReturnType<typeof getLlmHeadersTimeoutDispatcher>;
 

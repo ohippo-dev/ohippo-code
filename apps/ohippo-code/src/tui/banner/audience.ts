@@ -1,4 +1,4 @@
-import { fetchManagedUserInfo, type ManagedUserInfo } from '@moonshot-ai/kimi-code-account';
+import { fetchManagedUserInfo, type ManagedUserInfo } from '@ohippo/kimi-code-account';
 
 import { currentKimiProfile } from '#/utils/region';
 

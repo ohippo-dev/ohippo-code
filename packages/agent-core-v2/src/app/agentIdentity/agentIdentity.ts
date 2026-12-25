@@ -1,4 +1,4 @@
-import { replaceUserAgentProduct } from '@moonshot-ai/kimi-code-account';
+import { replaceUserAgentProduct } from '@ohippo/kimi-code-account';
 
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 

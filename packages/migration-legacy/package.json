@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/migration-legacy",
+  "name": "@ohippo/migration-legacy",
   "version": "0.1.22",
   "description": "Migrate kimi-cli (~/.kimi/) data into kimi-code (~/.ohippo/).",
   "license": "MIT",

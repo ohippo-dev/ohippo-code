@@ -4,13 +4,13 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { buildRestUrl, buildWsUrl } from '../config';
 import { noopTracer } from '../../contracts';
 import type { ClientIdentity, CredentialStore, Tracer } from '../../contracts';
-import type { UiPreferenceOperation } from '@moonshot-ai/kimi-code-product/ui-preferences';
+import type { UiPreferenceOperation } from '@ohippo/kimi-code-product/ui-preferences';
 import {
   FETCH_MODELS_MAX_TIMEOUT_MS,
   FETCH_MODELS_TIMEOUT_MS,
   type FetchProviderModelsInput,
   type FetchProviderModelsResult,
-} from '@moonshot-ai/kimi-code-product/provider-models';
+} from '@ohippo/kimi-code-product/provider-models';
 import type {
   AddProviderInput,
   AddProviderModelInput,

@@ -81,7 +81,7 @@ describe('product entry points', () => {
     ['session-rating/node', 'session-rating/node/index.ts'],
     ['skill-menu', 'skill-menu/common/index.ts'],
   ])('resolves the %s public entry', (subpath, source) => {
-    expect(resolve(`@moonshot-ai/kimi-code-product/${subpath}`)).toBe(join(sourceRoot, source));
+    expect(resolve(`@ohippo/kimi-code-product/${subpath}`)).toBe(join(sourceRoot, source));
   });
 
   it('typechecks the public contract and all common modules without Node types', { timeout: 60_000 }, () => {
@@ -89,7 +89,7 @@ describe('product entry points', () => {
     writeFileSync(consumerPath, `
       import type {
         RatingOffer, RatingReport, RatingResponse, SurveyKind, SurveyResponse,
-      } from '@moonshot-ai/kimi-code-product/session-rating';
+      } from '@ohippo/kimi-code-product/session-rating';
       const survey: SurveyKind = 'session';
       const response: RatingResponse = 'good';
       export const dismissed: SurveyResponse = 'dismissed';

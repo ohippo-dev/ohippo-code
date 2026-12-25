@@ -1,4 +1,4 @@
-import type { KimiRegion } from '@moonshot-ai/kimi-code-account';
+import type { KimiRegion } from '@ohippo/kimi-code-account';
 
 export type OAuthFlowStatus =
   | 'pending'
@@ -125,4 +125,4 @@ export {
   type ManagedUsageResult,
   managedUserInfoResultSchema,
   type ManagedUserInfoResult,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';

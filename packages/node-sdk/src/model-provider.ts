@@ -2,7 +2,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 import type { GoogleGenAI as GenAIClient } from '@google/genai';
 import type OpenAI from 'openai';
 
-import type { BearerTokenProvider } from '@moonshot-ai/kimi-code-account';
+import type { BearerTokenProvider } from '@ohippo/kimi-code-account';
 import type { ChatProviderError, ModelCapability } from '@ohippo/agent-core-v2';
 
 import type { ModelAlias, OAuthRef, ProviderType } from '#/config/index';

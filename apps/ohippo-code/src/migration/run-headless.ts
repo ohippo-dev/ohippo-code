@@ -7,7 +7,7 @@ import {
   type MigrationPlan,
   type MigrationReport,
   type MigrationScope,
-} from '@moonshot-ai/migration-legacy';
+} from '@ohippo/migration-legacy';
 
 import { detectPendingMigration } from './detect-pending';
 import { resolveLegacySourceHome, sameLegacyPath } from './legacy-source';

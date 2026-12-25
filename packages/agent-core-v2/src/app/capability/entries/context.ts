@@ -1,4 +1,4 @@
-import type { KimiRegion } from '@moonshot-ai/kimi-code-account';
+import type { KimiRegion } from '@ohippo/kimi-code-account';
 
 import type { IPluginService } from '#/features/plugin/app/plugin';
 import type { IPluginMarketplaceService } from '#/features/plugin/app/marketplaceService';

@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { createKimiDeviceId as createKimiDeviceIdFn } from '@moonshot-ai/kimi-code-account';
+import type { createKimiDeviceId as createKimiDeviceIdFn } from '@ohippo/kimi-code-account';
 import { normalize } from 'pathe';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
@@ -127,9 +127,9 @@ vi.mock('@moonshot-ai/kimi-code-sdk/lite', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-account', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-code-account')>(
-    '@moonshot-ai/kimi-code-account',
+vi.mock('@ohippo/kimi-code-account', async () => {
+  const actual = await vi.importActual<typeof import('@ohippo/kimi-code-account')>(
+    '@ohippo/kimi-code-account',
   );
   return {
     ...actual,
@@ -138,7 +138,7 @@ vi.mock('@moonshot-ai/kimi-code-account', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', () => ({
+vi.mock('@ohippo/kimi-telemetry', () => ({
   initializeTelemetry: mocks.initializeTelemetry,
   setCrashPhase: mocks.setCrashPhase,
   flushTelemetry: mocks.flushTelemetry,

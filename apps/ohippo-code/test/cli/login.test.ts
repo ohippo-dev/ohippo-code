@@ -1,7 +1,7 @@
 import { Command } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { KIMI_REGION_PROFILES, OAuthAccessDeniedError } from '@moonshot-ai/kimi-code-account';
+import { KIMI_REGION_PROFILES, OAuthAccessDeniedError } from '@ohippo/kimi-code-account';
 
 import { restoreProcessListenersAfterTest } from '../helpers/process';
 
@@ -25,9 +25,9 @@ vi.mock('@moonshot-ai/kimi-code-sdk', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-telemetry')>(
-    '@moonshot-ai/kimi-telemetry',
+vi.mock('@ohippo/kimi-telemetry', async () => {
+  const actual = await vi.importActual<typeof import('@ohippo/kimi-telemetry')>(
+    '@ohippo/kimi-telemetry',
   );
   return {
     ...actual,
@@ -43,7 +43,7 @@ vi.mock('#/cli/headless-exit', () => ({
 }));
 
 import { createKimiHarness, type ManagedWorkspace } from '@moonshot-ai/kimi-code-sdk';
-import { flushTelemetry, initializeTelemetry } from '@moonshot-ai/kimi-telemetry';
+import { flushTelemetry, initializeTelemetry } from '@ohippo/kimi-telemetry';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { registerLoginCommand } from '#/cli/sub/login';

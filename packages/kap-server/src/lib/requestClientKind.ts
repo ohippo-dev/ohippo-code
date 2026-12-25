@@ -5,7 +5,7 @@ import {
   type ClientKind,
   type Scope,
 } from '@ohippo/agent-core-v2';
-import { REMOTE_CONTROL_ACCESS_HEADER } from '@moonshot-ai/remote-control';
+import { REMOTE_CONTROL_ACCESS_HEADER } from '@ohippo/remote-control';
 
 export const CALLER_CLIENT_KIND_HEADER = 'x-kimi-caller-client-kind';
 

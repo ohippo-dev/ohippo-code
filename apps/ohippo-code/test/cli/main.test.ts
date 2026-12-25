@@ -56,7 +56,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', () => ({
+vi.mock('@ohippo/kimi-telemetry', () => ({
   installCrashHandlers: mocks.installCrashHandlers,
   flushTelemetry: vi.fn(async () => {}),
   track: mocks.track,

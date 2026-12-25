@@ -63,7 +63,7 @@ import type { ISessionWorkdir } from '#/session/workdir/workdir';
 import type { IEventDispatcher } from '#/state/eventDispatcher';
 import type { Message, ToolCall } from '@ohippo/core/llm/message';
 import type { ThinkingEffort } from '@ohippo/core/llm/request';
-import { ClientConfigClient } from '@moonshot-ai/kimi-code-account';
+import { ClientConfigClient } from '@ohippo/kimi-code-account';
 import { call, createFakeModel, say, type FakeModel, type ScriptedStep } from '@moonshot-ai/testkit/model';
 import { serviceError, startKimiServices } from '@moonshot-ai/testkit/services';
 

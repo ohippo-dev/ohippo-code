@@ -11,7 +11,7 @@ import {
   sensitiveModelsHeaderValues,
   type FetchProviderModelsInput,
   type FetchProviderModelsResult,
-} from '@moonshot-ai/kimi-code-product/provider-models';
+} from '@ohippo/kimi-code-product/provider-models';
 import { isDaemonApiError, isDaemonTimeoutError } from '../api/errors';
 
 export {
@@ -24,7 +24,7 @@ export {
   type FetchModelsErrorKind,
   type FetchProviderModelsInput,
   type FetchProviderModelsResult,
-} from '@moonshot-ai/kimi-code-product/provider-models';
+} from '@ohippo/kimi-code-product/provider-models';
 
 export type ModelsFetchImpl = (req: {
   url: string;

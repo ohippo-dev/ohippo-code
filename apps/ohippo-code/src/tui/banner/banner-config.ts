@@ -1,4 +1,4 @@
-import { RESOURCE_CONFIGS_PATH, type ClientConfigFetchOptions } from '@moonshot-ai/kimi-code-product/client-configs/node';
+import { RESOURCE_CONFIGS_PATH, type ClientConfigFetchOptions } from '@ohippo/kimi-code-product/client-configs/node';
 import { z } from 'zod';
 
 import { ohippoUpdatesBaseUrl } from '#/constant/app';

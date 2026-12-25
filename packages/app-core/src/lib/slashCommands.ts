@@ -197,7 +197,7 @@ export function buildSlashItems(
   return [...builtins, ...(opts?.extraBuiltins ?? []), ...skillItems];
 }
 
-export { sortSkillsForMenu } from '@moonshot-ai/kimi-code-product/skill-menu';
+export { sortSkillsForMenu } from '@ohippo/kimi-code-product/skill-menu';
 
 interface DescPinyin {
   full: string;

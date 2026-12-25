@@ -1,4 +1,4 @@
-import { BusinessMembershipRevokedError } from '@moonshot-ai/kimi-code-account';
+import { BusinessMembershipRevokedError } from '@ohippo/kimi-code-account';
 
 import { Error2 } from '#/_base/errors/errors';
 import type { ErrorCode } from '#/errors';

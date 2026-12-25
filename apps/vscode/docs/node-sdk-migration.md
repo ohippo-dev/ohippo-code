@@ -234,7 +234,7 @@ and may require authorization after upgrade.
 
 ## Legacy migration
 
-Migration is opt-in and uses `@moonshot-ai/migration-legacy` for detection and
+Migration is opt-in and uses `@ohippo/migration-legacy` for detection and
 translation. The extension coordinates prompts and reports but does not
 maintain another config/session translator.
 

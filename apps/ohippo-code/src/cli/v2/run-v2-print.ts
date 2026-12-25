@@ -53,7 +53,7 @@ import {
 import {
   createKimiDeviceId,
   KIMI_CODE_PROVIDER_NAME,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import { SDKRpcClientV2, type CreatedWorktree, type WorkspaceTrustMcpServerInfo } from '@moonshot-ai/kimi-code-sdk';
 import {
   initializeTelemetry,
@@ -62,7 +62,7 @@ import {
   setTelemetryModel,
   shouldEnableTelemetry,
   shutdownTelemetry,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@ohippo/kimi-telemetry';
 import type { GoalUpdated } from '@ohippo/agent-core-v2/features/goal/goalOps';
 import type { PermissionMode } from '@ohippo/agent-core-v2/agent/permissionPolicy/types';
 import type { WarningIssued } from '@ohippo/agent-core-v2/agent/profile/profileOps';

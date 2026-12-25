@@ -88,9 +88,9 @@ vi.mock('@ohippo/agent-core-v2', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-account', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-code-account')>(
-    '@moonshot-ai/kimi-code-account',
+vi.mock('@ohippo/kimi-code-account', async () => {
+  const actual = await vi.importActual<typeof import('@ohippo/kimi-code-account')>(
+    '@ohippo/kimi-code-account',
   );
   return {
     ...actual,
@@ -107,8 +107,8 @@ vi.mock('@moonshot-ai/kimi-code-sdk/lite', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-telemetry')>();
+vi.mock('@ohippo/kimi-telemetry', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-telemetry')>();
   return {
     ...actual,
     initializeTelemetry: mocks.initializeTelemetry,

@@ -1,4 +1,4 @@
-# @moonshot-ai/kimi-telemetry
+# @ohippo/kimi-telemetry
 
 Shared telemetry infrastructure for Kimi Code.
 

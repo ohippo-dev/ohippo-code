@@ -14,7 +14,7 @@ import {
   type Prompt1Choice,
   type Prompt2Choice,
   type RunMigrationInput,
-} from '@moonshot-ai/migration-legacy';
+} from '@ohippo/migration-legacy';
 
 type Phase = 'ask1' | 'ask2' | 'progress' | 'result';
 

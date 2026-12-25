@@ -1,4 +1,4 @@
-import { type ManagedQuota, type ManagedQuotaEntry } from '@moonshot-ai/kimi-code-account';
+import { type ManagedQuota, type ManagedQuotaEntry } from '@ohippo/kimi-code-account';
 
 export function formatTokenCount(n: number): string {
   if (!Number.isFinite(n) || n < 0) return '0';

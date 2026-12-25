@@ -3,8 +3,8 @@ import {
   findProviderRegistryId,
   isReservedProviderId,
   withProviderRegistryCredential,
-} from '@moonshot-ai/kimi-code-account';
-import { nonEmptyString } from '@moonshot-ai/kimi-code-account/provider-credential';
+} from '@ohippo/kimi-code-account';
+import { nonEmptyString } from '@ohippo/kimi-code-account/provider-credential';
 
 import { type ILogService } from '#/_base/log/log';
 import { type IConfigService } from '#/app/config/config';

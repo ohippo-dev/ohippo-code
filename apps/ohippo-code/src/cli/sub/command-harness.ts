@@ -5,7 +5,7 @@ import {
   shutdownTelemetry,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@ohippo/kimi-telemetry';
 import { createKimiHarness, type KimiHarness, type TelemetryClient } from '@moonshot-ai/kimi-code-sdk';
 
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE } from '#/constant/app';

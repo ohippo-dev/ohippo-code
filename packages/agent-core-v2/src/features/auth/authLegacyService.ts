@@ -1,4 +1,4 @@
-import { KIMI_CODE_PROVIDER_NAME } from '@moonshot-ai/kimi-code-account';
+import { KIMI_CODE_PROVIDER_NAME } from '@ohippo/kimi-code-account';
 import type { AuthSummary } from './authLegacy';
 import { IOAuthService } from './auth';
 import { IConfigService } from '#/app/config/config';

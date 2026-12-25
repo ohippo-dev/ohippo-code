@@ -17,7 +17,7 @@ import {
   shutdownTelemetry,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@ohippo/kimi-telemetry';
 import { takeProgramResumeToken } from '@ohippo/pi-tui';
 
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE, PROCESS_NAME } from '#/constant/app';

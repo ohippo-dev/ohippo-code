@@ -91,7 +91,7 @@ import { ContextAppendMessage } from '@ohippo/agent-core-v2/agent/contextMemory/
 import type { PromptOrigin } from '@ohippo/agent-core-v2/agent/contextMemory/types';
 import { historyEntryFromContext } from '@ohippo/agent-core-v2/agent/loop/history';
 import type { ConversationItem, ConversationTurnsPage } from '../src/protocol/conversation';
-import { REMOTE_CONTROL_ACCESS_HEADER } from '@moonshot-ai/remote-control';
+import { REMOTE_CONTROL_ACCESS_HEADER } from '@ohippo/remote-control';
 import { EnvironmentSetBinding } from '@ohippo/agent-core-v2/agent/environmentBinding/environmentBindingOps';
 import { sessionWarningsResponseSchema } from '../src/protocol/session-profile';
 import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';

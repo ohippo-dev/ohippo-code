@@ -1,4 +1,4 @@
-import { flushTelemetry, setTelemetryContext, setTelemetryIdentity, track, withTelemetryContext } from '@moonshot-ai/kimi-telemetry';
+import { flushTelemetry, setTelemetryContext, setTelemetryIdentity, track, withTelemetryContext } from '@ohippo/kimi-telemetry';
 import {
   createKimiHarness,
   type KimiHarness,

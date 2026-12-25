@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 
 import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { createKimiHarness, type KimiHarness } from '@moonshot-ai/kimi-code-sdk';
-import { importedSessionDir } from '@moonshot-ai/migration-legacy';
+import { importedSessionDir } from '@ohippo/migration-legacy';
 import { createGitWorktree, slashPathOf } from '@moonshot-ai/testkit/fixtures';
 import { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -184,8 +184,8 @@ describe('importing sessions', () => {
   it('turns unreliable conversions into skip reasons and failures', async () => {
     const { project, kimiHome, harness } = await setup();
     vi.resetModules();
-    vi.doMock('@moonshot-ai/session-import', async (importOriginal) => ({
-      ...(await importOriginal<typeof import('@moonshot-ai/session-import')>()),
+    vi.doMock('@ohippo/session-import', async (importOriginal) => ({
+      ...(await importOriginal<typeof import('@ohippo/session-import')>()),
       convertSession: async ({ sourcePath }: { sourcePath: string }) => {
         const code = sourcePath.slice(sourcePath.lastIndexOf('/') + 1, -'.jsonl'.length);
         return { status: 'unreliable', error: { code, message: `${code} message` }, issues: [] };
@@ -213,7 +213,7 @@ describe('importing sessions', () => {
       });
       expect(await readdir(join(kimiHome, 'sessions')).catch(() => [])).toEqual([]);
     } finally {
-      vi.doUnmock('@moonshot-ai/session-import');
+      vi.doUnmock('@ohippo/session-import');
       vi.resetModules();
     }
   });

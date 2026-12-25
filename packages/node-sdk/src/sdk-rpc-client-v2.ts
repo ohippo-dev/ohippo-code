@@ -272,7 +272,7 @@ import {
 } from '@moonshot-ai/klient';
 import { RegistryImportError } from '#/catalog';
 import { createKlient } from '@moonshot-ai/klient/memory';
-import { assertKimiHostIdentity, createKimiDefaultHeaders } from '@moonshot-ai/kimi-code-account';
+import { assertKimiHostIdentity, createKimiDefaultHeaders } from '@ohippo/kimi-code-account';
 import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 
 import type { FeedbackSubmitInput } from '@ohippo/agent-core-v2/features/feedback/feedback';

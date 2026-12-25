@@ -6,7 +6,7 @@ import {
 import {
   OAuthAccessDeniedError,
   type KimiRegion,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import {
   flushTelemetry,
   initializeTelemetry,
@@ -14,7 +14,7 @@ import {
   setTelemetryIdentity,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@ohippo/kimi-telemetry';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { createKimiCodeHostIdentity } from '#/cli/host-identity';

@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/kimi-code-product",
+  "name": "@ohippo/kimi-code-product",
   "version": "0.2.0",
   "private": true,
   "description": "Kimi Code product logic shared by clients and hosts.",
@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "@ohippo/agent-core-v2": "workspace:^",
-    "@moonshot-ai/kimi-code-account": "workspace:^",
+    "@ohippo/kimi-code-account": "workspace:^",
     "semver": "^7.7.4",
     "zod": "catalog:"
   }

@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/remote-control",
+  "name": "@ohippo/remote-control",
   "version": "0.0.6",
   "private": true,
   "description": "Kimi Remote Control tunnel client: registers this machine with the relay and forwards HTTP/WebSocket traffic to the local server.",
@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@ohippo/agent-core-v2": "workspace:^",
-    "@moonshot-ai/kimi-code-account": "workspace:^",
+    "@ohippo/kimi-code-account": "workspace:^",
     "https-proxy-agent": "^7.0.6",
     "ws": "^8.18.0"
   },

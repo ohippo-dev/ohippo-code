@@ -12,7 +12,7 @@ import {
   type SlashCommand,
 } from '@ohippo/pi-tui';
 import type { SkillSummary } from '@moonshot-ai/kimi-code-sdk';
-import { sortSkillsForMenu } from '@moonshot-ai/kimi-code-product/skill-menu';
+import { sortSkillsForMenu } from '@ohippo/kimi-code-product/skill-menu';
 
 import { findInlineSkillTokens } from '../../utils/inline-skill-tokens';
 import { skillSourceLabel } from '../../commands/skills';

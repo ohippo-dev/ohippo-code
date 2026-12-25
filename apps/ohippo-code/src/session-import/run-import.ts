@@ -4,8 +4,8 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { effectiveModelAlias, type KimiConfig, type KimiHarness } from '@moonshot-ai/kimi-code-sdk/lite';
-import { importedSessionDir, isSessionImported, writeImportedSession } from '@moonshot-ai/migration-legacy';
-import { convertSession, DEFAULT_IMPORT_RATIO, findSessions, type SessionCandidate } from '@moonshot-ai/session-import';
+import { importedSessionDir, isSessionImported, writeImportedSession } from '@ohippo/migration-legacy';
+import { convertSession, DEFAULT_IMPORT_RATIO, findSessions, type SessionCandidate } from '@ohippo/session-import';
 
 import { isDirectory } from '#/utils/session-directory';
 

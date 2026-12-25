@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { OAuthUnauthorizedError } from '@moonshot-ai/kimi-code-account';
+import { OAuthUnauthorizedError } from '@ohippo/kimi-code-account';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { KIMI_REGION_MARKER_FILENAME } from '@moonshot-ai/kimi-code-account';
+import { KIMI_REGION_MARKER_FILENAME } from '@ohippo/kimi-code-account';
 import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
 import { expect, test as base } from 'vitest';
 

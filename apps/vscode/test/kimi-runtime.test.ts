@@ -14,7 +14,7 @@ import type {
   SessionSummary,
   ThinkingEffort,
 } from "@moonshot-ai/kimi-code-sdk";
-import { setTelemetryContext, track, withTelemetryContext } from "@moonshot-ai/kimi-telemetry";
+import { setTelemetryContext, track, withTelemetryContext } from "@ohippo/kimi-telemetry";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Events } from "../shared/bridge";

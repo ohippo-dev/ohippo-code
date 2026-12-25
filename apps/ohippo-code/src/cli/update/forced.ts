@@ -1,10 +1,10 @@
-import type { TelemetryProperties } from '@moonshot-ai/kimi-telemetry';
+import type { TelemetryProperties } from '@ohippo/kimi-telemetry';
 import {
   CLIENT_UPGRADE_POLICY_CONFIG_NAME,
   clientUpgradePolicySchema,
   isUpgradeRequired,
   resolveUpgradeMinimumVersion,
-} from '@moonshot-ai/kimi-code-product/client-configs/node';
+} from '@ohippo/kimi-code-product/client-configs/node';
 
 import { INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS, NPM_PACKAGE_NAME } from '#/constant/app';
 import { clientConfigs } from '#/utils/client-configs';

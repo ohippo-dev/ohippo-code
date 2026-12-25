@@ -11,8 +11,8 @@ export default defineConfig({
   plugins: [rawTextPlugin()],
   deps: {
     neverBundle: [
-      '@moonshot-ai/kimi-code-account',
-      '@moonshot-ai/kimi-telemetry',
+      '@ohippo/kimi-code-account',
+      '@ohippo/kimi-telemetry',
     ],
   },
 });

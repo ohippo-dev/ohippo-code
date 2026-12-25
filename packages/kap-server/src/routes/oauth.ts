@@ -6,12 +6,12 @@ import {
 import {
   isBusinessMembershipRevokedCode,
   KIMI_CODE_PROVIDER_NAME,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import {
   inspectRemoteControlLock,
   type RemoteControlDeviceClient,
   type RemoteControlManager,
-} from '@moonshot-ai/remote-control';
+} from '@ohippo/remote-control';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

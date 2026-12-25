@@ -11,7 +11,7 @@ import {
   BUSINESS_WORKSPACE_DISABLED_MESSAGE,
   BusinessMembershipRevokedError,
   OAuthWorkspaceSwitchError,
-} from "@moonshot-ai/kimi-code-account";
+} from "@ohippo/kimi-code-account";
 import { KimiError, type Event } from "@moonshot-ai/kimi-code-sdk";
 import { Events, Methods } from "../shared/bridge";
 import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from "../shared/errors";
@@ -93,8 +93,8 @@ vi.mock("vscode", () => ({
   window: { showWarningMessage: host.showWarningMessage },
 }));
 
-vi.mock("@moonshot-ai/kimi-telemetry", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@moonshot-ai/kimi-telemetry")>();
+vi.mock("@ohippo/kimi-telemetry", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@ohippo/kimi-telemetry")>();
   return {
     ...original,
     track: host.track,
@@ -705,7 +705,7 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
 });
 
 describe("Enterprise workspace RPC and membership revocation", () => {
-  it("keeps shared BUSINESS_MEMBERSHIP_REVOKED_MESSAGE identical to @moonshot-ai/kimi-code-account", () => {
+  it("keeps shared BUSINESS_MEMBERSHIP_REVOKED_MESSAGE identical to @ohippo/kimi-code-account", () => {
     expect(BUSINESS_MEMBERSHIP_REVOKED_MESSAGE).toBe(OAUTH_REVOKED_MESSAGE);
   });
 

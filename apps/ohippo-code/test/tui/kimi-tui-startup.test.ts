@@ -15,8 +15,8 @@ import {
   type WorktreeListing,
   type WorktreeRemovalCheck,
 } from '@moonshot-ai/kimi-code-sdk/lite';
-import { fetchOpenPlatformModels } from '@moonshot-ai/kimi-code-account';
-import type { MigrationPlan } from '@moonshot-ai/migration-legacy';
+import { fetchOpenPlatformModels } from '@ohippo/kimi-code-account';
+import type { MigrationPlan } from '@ohippo/migration-legacy';
 import type { Component, Focusable, ProgramStatus } from '@ohippo/pi-tui';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { useKimiServices } from '@moonshot-ai/testkit/vitest';
@@ -62,8 +62,8 @@ import {
 
 import { decodeOsc7577Writes } from '../helpers/osc7577';
 
-vi.mock('@moonshot-ai/kimi-code-account', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-account')>();
+vi.mock('@ohippo/kimi-code-account', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-account')>();
   return { ...actual, fetchOpenPlatformModels: vi.fn() };
 });
 vi.mock('#/tui/commands/prompts', async (importOriginal) => {

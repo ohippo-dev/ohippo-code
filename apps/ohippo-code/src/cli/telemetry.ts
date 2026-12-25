@@ -1,7 +1,7 @@
 import {
   createKimiDeviceId,
   KIMI_CODE_PROVIDER_NAME,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 import {
   KimiAuthFacade,
   loadRuntimeConfigSafe,
@@ -20,7 +20,7 @@ import {
   setTelemetryIdentity,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@ohippo/kimi-telemetry';
 
 import { CLI_USER_AGENT_PRODUCT, WEB_UI_MODE, ohippoTelemetryEndpoint } from '#/constant/app';
 import {

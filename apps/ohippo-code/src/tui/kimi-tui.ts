@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type { DeviceAuthorization } from '@moonshot-ai/kimi-code-account';
+import type { DeviceAuthorization } from '@ohippo/kimi-code-account';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   ErrorCodes,
@@ -31,8 +31,8 @@ import type {
   Unsubscribe,
   WorkspaceTrustInfo,
 } from '@moonshot-ai/kimi-code-sdk';
-import { isTelemetryDisabledByEnv } from '@moonshot-ai/kimi-telemetry';
-import type { MigrationPlan } from '@moonshot-ai/migration-legacy';
+import { isTelemetryDisabledByEnv } from '@ohippo/kimi-telemetry';
+import type { MigrationPlan } from '@ohippo/migration-legacy';
 import {
   deleteAllKittyImages,
   type Component,

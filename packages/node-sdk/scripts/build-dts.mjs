@@ -16,7 +16,7 @@ const packageDirs = new Set(['agent-core-v2', 'account', 'core', 'klient', 'node
 const workspacePackages = new Map([
   ['@ohippo/agent-core-v2', 'agent-core-v2'],
   ['@ohippo/core', 'core'],
-  ['@moonshot-ai/kimi-code-account', 'account'],
+  ['@ohippo/kimi-code-account', 'account'],
   ['@moonshot-ai/klient', 'klient'],
 ]);
 

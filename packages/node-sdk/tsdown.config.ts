@@ -22,10 +22,10 @@ export default defineConfig({
   },
   alias: {
     ...esmEntryAlias,
-    '@moonshot-ai/kimi-code-account/provider-credential': fileURLToPath(
+    '@ohippo/kimi-code-account/provider-credential': fileURLToPath(
       new URL('../account/src/provider-credential.ts', import.meta.url),
     ),
-    '@moonshot-ai/kimi-code-account': fileURLToPath(new URL('../account/src/index.ts', import.meta.url)),
+    '@ohippo/kimi-code-account': fileURLToPath(new URL('../account/src/index.ts', import.meta.url)),
   },
   deps: {
     alwaysBundle: [/^@moonshot-ai\//],

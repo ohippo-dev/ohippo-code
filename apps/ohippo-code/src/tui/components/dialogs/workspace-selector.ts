@@ -1,4 +1,4 @@
-import { formatBusinessWorkspaceName } from '@moonshot-ai/kimi-code-account';
+import { formatBusinessWorkspaceName } from '@ohippo/kimi-code-account';
 import type { ManagedWorkspace } from '@moonshot-ai/kimi-code-sdk';
 import {
   Key,

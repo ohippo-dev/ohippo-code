@@ -9,11 +9,11 @@ import {
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { capabilitiesForModel } from '@moonshot-ai/kimi-code-account';
+import { capabilitiesForModel } from '@ohippo/kimi-code-account';
 import type {
   ManagedKimiCodeModelInfo,
   OpenPlatformDefinition,
-} from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/kimi-code-account';
 
 import { ApiKeyInputDialogComponent, type ApiKeyInputResult } from '../components/dialogs/api-key-input-dialog';
 import {

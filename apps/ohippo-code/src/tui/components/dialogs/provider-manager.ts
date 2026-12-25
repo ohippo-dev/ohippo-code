@@ -1,5 +1,5 @@
 import type { ProviderConfig } from '@moonshot-ai/kimi-code-sdk';
-import { getOpenPlatformById, isOpenPlatformId } from '@moonshot-ai/kimi-code-account';
+import { getOpenPlatformById, isOpenPlatformId } from '@ohippo/kimi-code-account';
 import {
   Container,
   Key,

@@ -11,8 +11,8 @@ import {
   type CustomRegistryProviderEntry,
   type CustomRegistryTarget,
   type ManagedKimiConfigShape,
-} from '@moonshot-ai/kimi-code-account';
-import { nonEmptyString } from '@moonshot-ai/kimi-code-account/provider-credential';
+} from '@ohippo/kimi-code-account';
+import { nonEmptyString } from '@ohippo/kimi-code-account/provider-credential';
 import { Error2 } from '#/_base/errors/errors';
 import { IAgentIdentity } from '#/app/agentIdentity/agentIdentity';
 import { IConfigService } from '#/app/config/config';

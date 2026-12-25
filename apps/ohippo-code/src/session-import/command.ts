@@ -1,4 +1,4 @@
-import { setTelemetryContext, track, withTelemetryContext } from '@moonshot-ai/kimi-telemetry';
+import { setTelemetryContext, track, withTelemetryContext } from '@ohippo/kimi-telemetry';
 import { createKimiHarness, type TelemetryClient } from '@moonshot-ai/kimi-code-sdk';
 import { ProcessTerminal, TuiMainScreen } from '@ohippo/pi-tui';
 import type { Command } from 'commander';

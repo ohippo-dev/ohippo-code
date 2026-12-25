@@ -1,8 +1,8 @@
-import { KIMI_REGION_PROFILES, type KimiRegion } from '@moonshot-ai/kimi-code-account';
+import { KIMI_REGION_PROFILES, type KimiRegion } from '@ohippo/kimi-code-account';
 import {
   CLIENT_UPGRADE_POLICY_CONFIG_NAME,
   clientUpgradePolicySchema,
-} from '@moonshot-ai/kimi-code-product/client-configs/node';
+} from '@ohippo/kimi-code-product/client-configs/node';
 import { z } from 'zod';
 import { FEEDBACK_FORM_CONFIG_NAME, feedbackFormSchema } from '../protocol/feedback-reasons';
 

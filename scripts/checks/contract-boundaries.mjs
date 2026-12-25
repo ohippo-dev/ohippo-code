@@ -21,7 +21,7 @@ const TYPE_ONLY_CONSUMER_MANIFESTS = [
 ];
 const ALLOWED_CONTRACT_EXTERNALS = new Set([
   'zod',
-  '@moonshot-ai/kimi-code-product/ui-preferences',
+  '@ohippo/kimi-code-product/ui-preferences',
 ]);
 
 function resolveLocalImport(fromFile, specifier) {

@@ -3,7 +3,7 @@ import chalk from 'chalk';
 import { getVersion } from '../../version';
 import { darkColors } from '../../../tui/theme/colors';
 import { supportsHyperlinks, toTerminalHyperlink } from '../../../utils/terminal-hyperlink';
-import type { RemoteControlStatus } from '@moonshot-ai/remote-control';
+import type { RemoteControlStatus } from '@ohippo/remote-control';
 import { buildOpenableUrl, splitTokenFragment } from './access-urls';
 
 export {
@@ -20,7 +20,7 @@ export {
   resolveRemoteControlRelayOrigin,
   rewriteRemoteControlResponse,
   startRemoteControl,
-} from '@moonshot-ai/remote-control';
+} from '@ohippo/remote-control';
 export type {
   ParsedRawHttpRequest,
   RemoteControlCloseReason,
@@ -29,7 +29,7 @@ export type {
   RemoteControlLockInfo,
   RemoteControlOptions,
   RemoteControlStatus,
-} from '@moonshot-ai/remote-control';
+} from '@ohippo/remote-control';
 
 export interface RemoteControlOutputOptions {
   readonly url: string;

@@ -7,8 +7,8 @@ import {
   type RemoteControlLock,
   type RemoteControlManager,
   type RemoteControlStatusInfo,
-} from '@moonshot-ai/remote-control';
-import { createKimiDeviceId } from '@moonshot-ai/kimi-code-account';
+} from '@ohippo/remote-control';
+import { createKimiDeviceId } from '@ohippo/kimi-code-account';
 
 import type { ITelemetryService } from '@ohippo/agent-core-v2';
 

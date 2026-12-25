@@ -1,7 +1,7 @@
 import { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiRegionProfile } from '@moonshot-ai/kimi-code-account';
+import type { KimiRegionProfile } from '@ohippo/kimi-code-account';
 
 import { registerInstallDesktopCommand } from '#/cli/sub/install-desktop';
 

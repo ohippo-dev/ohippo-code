@@ -10,9 +10,9 @@ import {
   OAuthWorkspaceSwitchError,
   type KimiRegion,
   type ManagedAccountProfile,
-} from "@moonshot-ai/kimi-code-account";
+} from "@ohippo/kimi-code-account";
 import { resolveKimiHome } from "@moonshot-ai/kimi-code-sdk";
-import { track } from "@moonshot-ai/kimi-telemetry";
+import { track } from "@ohippo/kimi-telemetry";
 
 import { Events, Methods } from "../../shared/bridge";
 import { isBusinessMembershipRevoked } from "../../shared/errors";

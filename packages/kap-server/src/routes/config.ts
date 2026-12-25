@@ -4,7 +4,7 @@ import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/provider
 import { PROVIDER_REGISTRIES_SECTION } from '@ohippo/agent-core-v2/features/providerCatalog/config/configSection';
 import { IKosongConfigService } from '@ohippo/agent-core-v2/features/providerCatalog/config/kosongConfig';
 import { secondaryModelConfigSavedProperties } from '@ohippo/agent-core-v2/features/subagent/session/secondaryModelTelemetry';
-import { declaredProviderCredential } from '@moonshot-ai/kimi-code-account/provider-credential';
+import { declaredProviderCredential } from '@ohippo/kimi-code-account/provider-credential';
 
 import { errEnvelope, okEnvelope } from '../envelope';
 import { requestLog } from '../lib/requestLog';

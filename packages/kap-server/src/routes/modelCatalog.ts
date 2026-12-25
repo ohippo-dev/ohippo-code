@@ -13,14 +13,14 @@ import {
   type ProvidersSection,
   type Scope,
 } from '@ohippo/agent-core-v2';
-import { syncProviderRegistryCredential } from '@moonshot-ai/kimi-code-account';
+import { syncProviderRegistryCredential } from '@ohippo/kimi-code-account';
 import {
   apiKeyEnvMissingMessage,
   declaredProviderCredential,
   nonEmptyString,
   reconcileProviderCredentialUpdate,
-} from '@moonshot-ai/kimi-code-account/provider-credential';
-import type { FetchProviderModelsResult } from '@moonshot-ai/kimi-code-product/provider-models';
+} from '@ohippo/kimi-code-account/provider-credential';
+import type { FetchProviderModelsResult } from '@ohippo/kimi-code-product/provider-models';
 import {
   DEFAULT_MODEL_SECTION,
   DEFAULT_PROVIDER_SECTION,

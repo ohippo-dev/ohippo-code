@@ -1,4 +1,4 @@
-import type { KimiRegion, KimiRegionResolution } from '@moonshot-ai/kimi-code-account';
+import type { KimiRegion, KimiRegionResolution } from '@ohippo/kimi-code-account';
 
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 

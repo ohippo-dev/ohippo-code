@@ -11,7 +11,7 @@ import {
   isError2,
   type Scope,
 } from '@ohippo/agent-core-v2';
-import type { KimiHostIdentity } from '@moonshot-ai/kimi-code-account';
+import type { KimiHostIdentity } from '@ohippo/kimi-code-account';
 
 import { requestLog } from '../lib/requestLog';
 import { defineRoute } from '../middleware/defineRoute';

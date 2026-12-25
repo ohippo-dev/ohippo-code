@@ -5,7 +5,7 @@ import {
   UI_PREFERENCE_VALUE_MAX_BYTES,
   UI_PREFERENCES_DOCUMENT_MAX_BYTES,
   uiPreferenceDefinition,
-} from '@moonshot-ai/kimi-code-product/ui-preferences';
+} from '@ohippo/kimi-code-product/ui-preferences';
 
 import { ErrorCode } from '../../protocol/error-codes';
 import type { UiPreferenceOp } from '../../protocol/rest-ui-preferences';
