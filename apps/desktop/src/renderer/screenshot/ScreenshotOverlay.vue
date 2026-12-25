@@ -41,7 +41,7 @@ const STRINGS = {
     writeComment: '写评论',
     close: '退出截图',
     move: '移动选区',
-    comment: '补充希望 Kimi 关注的内容（可选）',
+    comment: '补充希望 Ohippo 关注的内容（可选）',
     add: '添加到对话',
     addHint: 'Enter 添加 · Shift+Enter 换行',
     copy: '复制',
