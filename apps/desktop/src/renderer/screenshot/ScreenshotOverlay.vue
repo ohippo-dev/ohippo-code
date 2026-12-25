@@ -72,7 +72,7 @@ const STRINGS = {
     writeComment: 'Add comment',
     close: 'Cancel screenshot',
     move: 'Move selection',
-    comment: 'Add what Kimi should focus on (optional)',
+    comment: 'Add what Ohippo should focus on (optional)',
     add: 'Add to conversation',
     addHint: 'Enter to add · Shift+Enter for new line',
     copy: 'Copy',
