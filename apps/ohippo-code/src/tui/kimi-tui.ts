@@ -1539,12 +1539,7 @@ export class KimiTUI {
   private registerSignalHandlers(): void {
     this.unregisterSignalHandlers();
 
-    const signals: NodeJS.Signals[] = ['SIGTERM', 'SIGINT'];
-    if (process.platform !== 'win32') {
-      signals.push('SIGHUP');
-    }
-
-    for (const signal of signals) {
+    for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP'] as const) {
       const exitCode = signalExitCode(signal);
       const handler = (): void => {
         if (this.isShuttingDown) {
