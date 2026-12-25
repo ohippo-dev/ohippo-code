@@ -15,6 +15,7 @@ coverage/
 .claude
 .conductor
 .kimi-stash-dir
+.ohippo-stash-dir
 plugins/cdn/
 .worktrees/
 .ohippo/local.toml
