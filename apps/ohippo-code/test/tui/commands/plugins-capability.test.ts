@@ -9,7 +9,7 @@ import {
   type PluginSummary,
 } from '@moonshot-ai/kimi-code-sdk/lite';
 import { startKimiServices } from '@moonshot-ai/testkit/services';
-import { resetCapabilitiesCache, setCapabilities, type Component } from '@moonshot-ai/pi-tui';
+import { resetCapabilitiesCache, setCapabilities, type Component } from '@ohippo/pi-tui';
 
 import { __pluginsCommandInternals } from '#/tui/commands/plugins';
 import { NoticeMessageComponent } from '#/tui/components/messages/status-message';

@@ -6,7 +6,7 @@ import {
   truncateToWidth,
   visibleWidth,
   type Focusable,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   marketplaceEntryVisibleOnHost,
   type CapabilityStatus,

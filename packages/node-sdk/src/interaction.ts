@@ -1,14 +1,14 @@
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
-import type { ContentPart } from '@moonshot-ai/agent-core-v2';
-import type { ApprovalReviewDetail } from '@moonshot-ai/agent-core-v2/features/interaction/approval';
-import type { QuestionRequest as CoreQuestionRequest } from '@moonshot-ai/agent-core-v2/features/interaction/question';
+import type { ToolInputDisplay } from '@ohippo/agent-core-v2/tool/toolInputDisplay';
+import type { ContentPart } from '@ohippo/agent-core-v2';
+import type { ApprovalReviewDetail } from '@ohippo/agent-core-v2/features/interaction/approval';
+import type { QuestionRequest as CoreQuestionRequest } from '@ohippo/agent-core-v2/features/interaction/question';
 
 export {
   formatApprovalReviewTitle,
   type ApprovalDecision,
   type ApprovalResponse,
   type ApprovalReviewDetail,
-} from '@moonshot-ai/agent-core-v2/features/interaction/approval';
+} from '@ohippo/agent-core-v2/features/interaction/approval';
 export type {
   QuestionAnswerMethod,
   QuestionAnswers,
@@ -16,7 +16,7 @@ export type {
   QuestionOption,
   QuestionResponse,
   QuestionResult,
-} from '@moonshot-ai/agent-core-v2/features/interaction/question';
+} from '@ohippo/agent-core-v2/features/interaction/question';
 
 export type ApprovalScope = 'session';
 

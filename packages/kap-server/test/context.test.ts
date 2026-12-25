@@ -13,12 +13,12 @@ import {
   type ContextMessage,
   type IAgentScopeHandle,
   type ScopeSeed,
-} from '@moonshot-ai/agent-core-v2';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@ohippo/agent-core-v2';
+import { historyEntryFromContext } from '@ohippo/agent-core-v2/agent/loop/history';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 import { fakeModelCatalog } from './helpers/fakeModelCatalog';
-import { estimateTextTokens as estimateTokens } from '@moonshot-ai/core/llm/context-usage';
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
+import { estimateTextTokens as estimateTokens } from '@ohippo/core/llm/context-usage';
+import type { ToolCall } from '@ohippo/core/llm/message';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 

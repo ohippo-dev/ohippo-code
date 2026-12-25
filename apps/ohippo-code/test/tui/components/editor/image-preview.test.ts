@@ -6,8 +6,8 @@ import {
   setCellDimensions,
   Text,
   type Terminal,
-} from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+} from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { previewedMarker } from '#/tui/components/editor/image-preview';

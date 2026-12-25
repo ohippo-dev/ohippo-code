@@ -7,7 +7,7 @@ import {
   IFileService,
   ISessionManager,
   ISessionMediaStore,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

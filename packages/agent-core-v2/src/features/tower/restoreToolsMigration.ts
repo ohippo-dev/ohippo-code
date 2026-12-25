@@ -1,4 +1,4 @@
-import type { ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
+import type { ToolDescription as Tool } from '@ohippo/core/llm/message';
 
 import type { ToolInfo } from '#/tool/toolContract';
 

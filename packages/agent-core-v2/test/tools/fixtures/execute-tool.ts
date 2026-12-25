@@ -1,5 +1,5 @@
-import type { ContentPart, ToolCall } from '@moonshot-ai/core/llm/message';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
+import type { ContentPart, ToolCall } from '@ohippo/core/llm/message';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
 import type {
   ExecutableTool as CoreExecutableTool,
   ToolExecuteContext,
@@ -9,7 +9,7 @@ import type {
   ToolResult,
   ToolReturn,
   ToolStoppingContext,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import type {
   AgentCoreTool,
   AgentToolContext,

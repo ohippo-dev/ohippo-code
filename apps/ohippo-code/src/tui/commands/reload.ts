@@ -1,5 +1,5 @@
 import type { KimiConfig } from '@moonshot-ai/kimi-code-sdk';
-import { isViewportTUI } from '@moonshot-ai/pi-tui';
+import { isViewportTUI } from '@ohippo/pi-tui';
 
 import { currentTheme, lightColors } from '#/tui/theme';
 import {

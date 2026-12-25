@@ -1,7 +1,7 @@
 import { realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
 import { describe, expect, it, vi } from 'vitest';
 

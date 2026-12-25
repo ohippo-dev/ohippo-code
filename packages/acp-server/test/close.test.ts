@@ -14,8 +14,8 @@ import {
   IAgentToolRegistryService,
   IEnvironmentService,
   ISessionManager,
-} from '@moonshot-ai/agent-core-v2';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
+} from '@ohippo/agent-core-v2';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
 import { removeDirectory, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
 import { call, createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';

@@ -3,14 +3,14 @@ import {
   matchSingleMediaPathTag,
   parseDaemonFileUrl,
   type PromptOrigin,
-} from '@moonshot-ai/agent-core-v2';
-import type { LoopRecordedEvent } from '@moonshot-ai/agent-core-v2/agent/contextMemory/loopEventFold';
+} from '@ohippo/agent-core-v2';
+import type { LoopRecordedEvent } from '@ohippo/agent-core-v2/agent/contextMemory/loopEventFold';
 import {
   isMediaPart,
   mediaKindOfPart,
   type ContentPart,
   type MediaPart,
-} from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/message';
 
 import type {
   AgentRef,

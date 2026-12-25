@@ -1,4 +1,4 @@
-import { truncateToWidth, visibleWidth } from '@moonshot-ai/pi-tui';
+import { truncateToWidth, visibleWidth } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 
 import { contrastingTextColor } from '#/tui/theme/color-mix';

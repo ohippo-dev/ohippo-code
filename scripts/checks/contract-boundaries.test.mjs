@@ -12,7 +12,7 @@ void test('contract closure accepts zod and local modules while rejecting engine
     'packages/kap-server/src/contract.ts': [
       "export * from './protocol/session';",
       "export * from './protocol/pure';",
-      "import type { ClientKind } from '@moonshot-ai/agent-core-v2';",
+      "import type { ClientKind } from '@ohippo/agent-core-v2';",
       'export type Anchor = ClientKind;',
     ].join('\n'),
     'packages/kap-server/src/protocol/session.ts': [
@@ -32,7 +32,7 @@ void test('contract closure accepts zod and local modules while rejecting engine
   const dirty = checkContractClosure({
     readText: (file) =>
       file.endsWith('session.ts')
-        ? "import { isoDateTimeSchema } from '@moonshot-ai/agent-core-v2/_base/utils/isoDateTime'; export const s = isoDateTimeSchema;"
+        ? "import { isoDateTimeSchema } from '@ohippo/agent-core-v2/_base/utils/isoDateTime'; export const s = isoDateTimeSchema;"
         : sources[file],
     resolveLocal: (_from, specifier) => `packages/kap-server/src/${specifier.slice(2)}.ts`,
   });

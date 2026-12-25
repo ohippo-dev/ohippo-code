@@ -10,7 +10,7 @@ import { sliceOnCodePointBoundary } from '#/_base/text/code-points';
 import { Error2, ErrorCodes, isError2 } from '#/errors';
 import { REPEAT_BREAKER_STOP_REASON } from '#/agent/toolDedupe/toolDedupe';
 import type { AgentTaskInfo } from '#/features/task/agent/types';
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
 import type {
   ToolExecuteContext,
   ToolPrepareContext,
@@ -18,7 +18,7 @@ import type {
   ToolReturn,
   ToolStoppingContext,
   ToolView,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import { toInputJsonSchema } from '#/tool/input-schema';
 import { matchesGlobRuleSubject } from '#/tool/rule-match';
 import type { AgentToolContext, AgentToolFields } from '#/agent/toolExecutor/toolExecutor';
@@ -31,7 +31,7 @@ import {
   type AgentToolPrepared,
 } from '#/agent/toolExecutor/toolPrepared';
 import { resolveAgentTaskConfig } from '#/features/task/agent/configSection';
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { ModelCapability } from '@ohippo/core/llm/request';
 import {
   isToolActive as evaluateToolActive,
   resolveActiveToolNames,
@@ -94,7 +94,7 @@ import {
   USER_INTERRUPTED_SUBAGENT_MESSAGE,
   type SubagentToolInput,
 } from './agent';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { TokenUsage } from '@ohippo/core/llm/usage';
 
 export const PARTIAL_OUTPUT_NOTICE =
   '[partial output] The subagent did not finish this run. Below is the text it wrote before it ended; it is incomplete and unverified.';

@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { createAssistantMessage, createUserMessage } from '@moonshot-ai/core/llm/message';
-import { createPolicyRegistry } from '@moonshot-ai/core/llm/policy/registry';
-import type { LlmOutcome } from '@moonshot-ai/core/llm/response';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
-import { abortedToolOutcome } from '@moonshot-ai/core/loop/tool/outcome';
+import { createAssistantMessage, createUserMessage } from '@ohippo/core/llm/message';
+import { createPolicyRegistry } from '@ohippo/core/llm/policy/registry';
+import type { LlmOutcome } from '@ohippo/core/llm/response';
+import { emptyUsage } from '@ohippo/core/llm/usage';
+import { abortedToolOutcome } from '@ohippo/core/loop/tool/outcome';
 import {
   createTurn,
   type FullLoopLlmRequester,
   type LoopEmitted,
   type TurnEmitted,
   type TurnRuntime,
-} from '@moonshot-ai/core/loop/index';
-import { requesterContents } from '@moonshot-ai/core/llm/requester';
+} from '@ohippo/core/loop/index';
+import { requesterContents } from '@ohippo/core/llm/requester';
 import { held, say, type Step } from '@moonshot-ai/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop } from './factory';

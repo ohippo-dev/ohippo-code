@@ -1,7 +1,7 @@
 import { toDisposable, type IDisposable } from '#/_base/di/lifecycle';
 import { Service } from "#/_base/di/service";
 import { defineState } from '#/state/state';
-import { estimateMessageTokens } from '@moonshot-ai/core/llm/context-usage';
+import { estimateMessageTokens } from '@ohippo/core/llm/context-usage';
 import { AgentStatusUpdated } from '#/features/usage/agent/usageEvents';
 import { buildCompactionSummaryText, buildContextCompactionShape, compactionProtectedTailStart, isRealUserInput } from '#/agent/contextMemory/compactionHandoff';
 import { ContextApplyCompaction } from '#/agent/contextMemory/contextEvents';
@@ -9,11 +9,11 @@ import { contextFromHistoryEntry, historyFromContextPreservingToolNotes } from '
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { ISessionTokenCountingService } from '#/features/tokenCounting/session/sessionTokenCounting';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
-import { llmErrorName, llmErrorRequestId, type LlmOutcome } from '@moonshot-ai/core/llm/response';
+import { llmErrorName, llmErrorRequestId, type LlmOutcome } from '@ohippo/core/llm/response';
 import { retryBackoffDelay, sleepForRetry } from '#/_base/utils/retry';
 import { IAgentLoopService, type LoopSuspensionBarrier } from '#/agent/loop/loop';
 import { newMessageId } from '#/agent/contextMemory/messageId';
-import type { StepStoppingEvent, StepStoppingVerdict } from '@moonshot-ai/core/loop/index';
+import type { StepStoppingEvent, StepStoppingVerdict } from '@ohippo/core/loop/index';
 import { onCoreTurnLifecycle } from '#/agent/loop/coreLoopEvent';
 import { isAbortError } from '#/_base/utils/abort';
 import type { ProfileModelContext } from '#/agent/profile/profile';
@@ -34,8 +34,8 @@ import {
   isLlmErrorMessage,
   isRetryableGenerateError,
 } from '#/features/providerCatalog/catalog/errors';
-import { createToolMessage, createUserMessage, type Message, type ToolMessage } from '@moonshot-ai/core/llm/message';
-import { grandTotal, inputTotal, usageSourceOf, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { createToolMessage, createUserMessage, type Message, type ToolMessage } from '@ohippo/core/llm/message';
+import { grandTotal, inputTotal, usageSourceOf, type TokenUsage } from '@ohippo/core/llm/usage';
 import { IEventBus } from '#/app/event/eventBus';
 import type { CompactionFailedEvent, CompactionFinishedEvent } from '#/app/telemetry/events';
 import { ITelemetryService } from '#/app/telemetry/telemetry';

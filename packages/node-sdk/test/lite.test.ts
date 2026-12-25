@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/agent-core-v2', () => {
+vi.mock('@ohippo/agent-core-v2', () => {
   throw new Error('@moonshot-ai/kimi-code-sdk/lite loaded the agent-core-v2 root entry');
 });
 
@@ -14,8 +14,8 @@ it('registers no config sections or events, so loading it before the engine root
   vi.resetModules();
   await import('#/lite');
   const [{ getConfigSectionContributions }, { EVENT2_REGISTRY }] = await Promise.all([
-    import('@moonshot-ai/agent-core-v2/app/config/configSectionContributions'),
-    import('@moonshot-ai/agent-core-v2/app/event/event2'),
+    import('@ohippo/agent-core-v2/app/config/configSectionContributions'),
+    import('@ohippo/agent-core-v2/app/event/event2'),
   ]);
   expect(getConfigSectionContributions()).toEqual([]);
   expect(EVENT2_REGISTRY.size).toBe(0);

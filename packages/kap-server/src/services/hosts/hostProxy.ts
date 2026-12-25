@@ -10,7 +10,7 @@ import {
   visibilityClientKind,
   type ClientKind,
   type VisibilityClientKind,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import { errEnvelope } from '../../envelope';
 import { CALLER_CLIENT_KIND_HEADER } from '../../lib/requestClientKind';

@@ -6,7 +6,7 @@ import type {
   PermissionOption,
   RequestPermissionResponse,
 } from '@agentclientprotocol/sdk';
-import type { QuestionAnswers, QuestionItem } from '@moonshot-ai/agent-core-v2';
+import type { QuestionAnswers, QuestionItem } from '@ohippo/agent-core-v2';
 
 function optOptionId(questionIndex: number, optionIndex: number): string {
   return `q${questionIndex}_opt_${optionIndex}`;

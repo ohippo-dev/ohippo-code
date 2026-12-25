@@ -10,7 +10,7 @@ import {
   TuiAltScreen,
   TuiMainScreen,
   type WheelScrollLines,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { currentTuiConfig, showSettingsSelector } from '#/tui/commands/config';

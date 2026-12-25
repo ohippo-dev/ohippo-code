@@ -1,4 +1,4 @@
-import { FileStorageService as CoreFileStorageService } from '@moonshot-ai/core/store/backend/node';
+import { FileStorageService as CoreFileStorageService } from '@ohippo/core/store/backend/node';
 
 import { IFileSystemStorageService, toStorageIoError } from '#/persistence/interface/storage';
 

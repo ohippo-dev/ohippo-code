@@ -1,7 +1,7 @@
 import type { Readable } from 'node:stream';
 
-import { HostProcessService, type IHostProcess } from '@moonshot-ai/agent-core-v2';
-import { resolveProgramPath } from '@moonshot-ai/agent-core-v2/environment/programPath';
+import { HostProcessService, type IHostProcess } from '@ohippo/agent-core-v2';
+import { resolveProgramPath } from '@ohippo/agent-core-v2/environment/programPath';
 
 export const COMMAND_OUTPUT_TAIL_CHARS = 16_384;
 const COMMAND_STDOUT_MAX_CHARS = 16 * 1024 * 1024;

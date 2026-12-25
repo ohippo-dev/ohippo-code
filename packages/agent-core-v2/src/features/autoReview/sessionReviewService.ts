@@ -28,18 +28,18 @@ import { ISessionContext } from '#/session/sessionContext/sessionContext';
 import { ISessionInstructionsProvider } from '#/session/sessionInstructions/instructionsProvider';
 import { assertModelSupportsConfiguredEffort } from '#/features/subagent/session/configSection';
 import { ISessionUsageService } from '#/features/usage/session/sessionUsage';
-import { credentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
-import { createLlmRequesterExecution } from '@moonshot-ai/core/llm/policy/policy';
-import { isRetryableError, readRetryAfterMs, retryBackoffDelay } from '@moonshot-ai/core/llm/policy/retry';
-import type { LlmModelSpec, ThinkingEffort } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
-import type { LlmOutcome } from '@moonshot-ai/core/llm/response';
+import { credentialRecovery } from '@ohippo/core/llm/policy/credentials';
+import { createLlmRequesterExecution } from '@ohippo/core/llm/policy/policy';
+import { isRetryableError, readRetryAfterMs, retryBackoffDelay } from '@ohippo/core/llm/policy/retry';
+import type { LlmModelSpec, ThinkingEffort } from '@ohippo/core/llm/request';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
+import type { LlmOutcome } from '@ohippo/core/llm/response';
 import {
   modelSupportsThinking,
   modelSupportsThinkingEffort,
   normalizeRequestedThinkingEffort,
   resolveThinkingEffortForModel,
-} from '@moonshot-ai/core/llm/thinking';
+} from '@ohippo/core/llm/thinking';
 
 import REVIEW_POLICY from './auto-review-policy.md?raw';
 import {

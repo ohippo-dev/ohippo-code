@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createUserMessage, extractText, type ToolCall, type ToolMessage } from '@moonshot-ai/core/llm/message';
+import { createUserMessage, extractText, type ToolCall, type ToolMessage } from '@ohippo/core/llm/message';
 import { batch, call, held, say, type Step } from '@moonshot-ai/testkit/model';
 import type {
   Loop,
@@ -9,12 +9,12 @@ import type {
   StepStartingEvent,
   ToolBatchStartingEvent,
   TurnHooks,
-} from '@moonshot-ai/core/loop/index';
-import { createTurnHookRegistry } from '@moonshot-ai/core/loop/index';
+} from '@ohippo/core/loop/index';
+import { createTurnHookRegistry } from '@ohippo/core/loop/index';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop, loopHookRegistry } from './factory';
-import type { LoopToolContext } from '@moonshot-ai/core/loop/create-loop';
-import type { ToolExecuteContext, ToolExecutorHook, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { LoopToolContext } from '@ohippo/core/loop/create-loop';
+import type { ToolExecuteContext, ToolExecutorHook, ToolReturn } from '@ohippo/core/tool/types';
 import { executorFrom, successfulExecutor } from './executor';
 
 const newModel = useTestkitModels({ checkCalls: false });

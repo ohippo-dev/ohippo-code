@@ -1,4 +1,4 @@
-import { defineTelemetryEvent } from '@moonshot-ai/agent-core-v2';
+import { defineTelemetryEvent } from '@ohippo/agent-core-v2';
 
 import type { SurveyEventType, SurveyKind, SurveyResponse } from '../common/types';
 import type { SurveyPopupConfig } from '../common/survey-popup-config';

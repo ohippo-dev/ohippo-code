@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { skillActivationPart } from '@moonshot-ai/core/llm/origin';
+import { skillActivationPart } from '@ohippo/core/llm/origin';
 import { USER_PROMPT_SUBMIT_HOOK_SOURCE } from '#/agent/contextMemory/hookParts';
 import {
   lastPromptMetadataText,

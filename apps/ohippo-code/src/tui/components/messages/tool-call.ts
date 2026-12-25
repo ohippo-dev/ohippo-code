@@ -10,8 +10,8 @@ import {
   truncateToWidth,
   visibleWidth,
   wrapTextWithAnsi,
-} from '@moonshot-ai/pi-tui';
-import type { Component, TUI } from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
+import type { Component, TUI } from '@ohippo/pi-tui';
 import { Markdown } from '#/tui/components/markdown/markdown';
 import { highlightLines, langFromPath } from '#/tui/components/media/code-highlight';
 import { renderDiffLinesClustered } from '#/tui/components/media/diff-preview';

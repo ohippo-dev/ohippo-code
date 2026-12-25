@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { ProtocolName } from '@moonshot-ai/core/llm/protocol/protocol';
+import type { ProtocolName } from '@ohippo/core/llm/protocol/protocol';
 
 export const ProtocolSchema = z.enum(['anthropic', 'openai', 'openai_responses', 'google-genai']);
 

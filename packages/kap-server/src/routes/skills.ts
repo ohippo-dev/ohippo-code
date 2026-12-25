@@ -22,9 +22,9 @@ import {
   type Scope,
   type SkillEntry,
   IAgentLoopService,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { join } from 'node:path';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

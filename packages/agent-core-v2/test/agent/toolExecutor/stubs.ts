@@ -1,9 +1,9 @@
 import { type IWaitUntilData } from '#/_base/event';
 import { toDisposable } from '#/_base/di/lifecycle';
-import { BugIndicatingError } from '@moonshot-ai/core/hook';
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolResult, ToolReturn } from '@moonshot-ai/core/tool/types';
+import { BugIndicatingError } from '@ohippo/core/hook';
+import type { ToolCall } from '@ohippo/core/llm/message';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
+import type { ToolResult, ToolReturn } from '@ohippo/core/tool/types';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import type {
   PermissionPolicyContext,

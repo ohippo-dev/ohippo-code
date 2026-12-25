@@ -1,7 +1,7 @@
-import { IHostFileSystem, IProjectService, visibilityClientKind, type Scope } from '@moonshot-ai/agent-core-v2';
-import { sameDir, toAbsoluteDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { locateCheckout } from '@moonshot-ai/agent-core-v2/app/git/workTree';
-import { canonicalPath } from '@moonshot-ai/agent-core-v2/features/worktree/app/worktreeCheckout';
+import { IHostFileSystem, IProjectService, visibilityClientKind, type Scope } from '@ohippo/agent-core-v2';
+import { sameDir, toAbsoluteDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
+import { locateCheckout } from '@ohippo/agent-core-v2/app/git/workTree';
+import { canonicalPath } from '@ohippo/agent-core-v2/features/worktree/app/worktreeCheckout';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

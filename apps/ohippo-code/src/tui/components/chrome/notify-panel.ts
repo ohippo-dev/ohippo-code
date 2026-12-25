@@ -7,7 +7,7 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import { Markdown } from '#/tui/components/markdown/markdown';
 

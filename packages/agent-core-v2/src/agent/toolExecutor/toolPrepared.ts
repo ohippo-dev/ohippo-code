@@ -1,5 +1,5 @@
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import type {
   AfterExecuteHookContext,
   ToolExecutionSnapshot,
@@ -8,7 +8,7 @@ import type {
   ToolReturn,
   ToolStoppingContext,
   ToolView,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import type { ToolAccesses, ToolResultSpill } from '#/tool/toolContract';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 

@@ -10,8 +10,8 @@ import {
   resolveForcedThinkingEffort,
   resolveThinkingEffortForModel,
   resolveThinkingKeep,
-} from '@moonshot-ai/core/llm/thinking';
-import type { LlmModelSpec } from '@moonshot-ai/core/llm/request';
+} from '@ohippo/core/llm/thinking';
+import type { LlmModelSpec } from '@ohippo/core/llm/request';
 import { ProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 
 const registry = new ProviderCatalogService();

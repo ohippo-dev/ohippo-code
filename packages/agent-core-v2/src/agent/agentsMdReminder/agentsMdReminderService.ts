@@ -45,7 +45,7 @@ import {
 } from '#/agent/toolExecutor/toolResult';
 import type { AgentToolPreparation } from '#/agent/toolExecutor/toolPrepared';
 import { IEventDispatcher } from '#/state/eventDispatcher';
-import type { ToolExecutionEvent } from '@moonshot-ai/core/tool/types';
+import type { ToolExecutionEvent } from '@ohippo/core/tool/types';
 
 import { IAgentAgentsMdReminderService } from './agentsMdReminder';
 import { extractBashTargetDirs } from './bashTargets';

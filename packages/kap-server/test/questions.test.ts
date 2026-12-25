@@ -11,7 +11,7 @@ import {
   type InteractionTags,
   type QuestionRequest,
   type QuestionResult,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 

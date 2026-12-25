@@ -1,4 +1,4 @@
-import type { HostEntry } from '@moonshot-ai/agent-core-v2';
+import type { HostEntry } from '@ohippo/agent-core-v2';
 import type { z } from 'zod';
 
 import { hostWireObjectSchema } from '../../protocol/rest-hosts';

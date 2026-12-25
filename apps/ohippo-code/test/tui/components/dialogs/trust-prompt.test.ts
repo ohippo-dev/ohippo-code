@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import type { TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import type { TuiMouseEvent } from '@ohippo/pi-tui';
 import type { WorkspaceTrustInfo } from '@moonshot-ai/kimi-code-sdk';
 import { TrustPromptComponent } from '#/tui/components/dialogs/trust-prompt';
 

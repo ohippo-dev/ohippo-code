@@ -2,7 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { EVENT2_REGISTRY } from '@moonshot-ai/agent-core-v2/app/event/event2';
+import { EVENT2_REGISTRY } from '@ohippo/agent-core-v2/app/event/event2';
 import { Command } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

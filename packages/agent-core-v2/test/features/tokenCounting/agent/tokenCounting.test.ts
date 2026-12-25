@@ -5,8 +5,8 @@ import { IAgentLoopService, WIRE_PROTOCOL_VERSION } from '#/index';
 import {
   estimateMessagesTokens,
   estimateTextTokens,
-} from '@moonshot-ai/core/llm/context-usage';
-import { grandTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/context-usage';
+import { grandTotal, type TokenUsage } from '@ohippo/core/llm/usage';
 import { IWireService } from '#/wire/wire';
 
 import { appendContext, compactContext } from '../../../agent/contextMemory/stubs';

@@ -1,10 +1,10 @@
-import { Container } from '@moonshot-ai/pi-tui';
+import { Container } from '@ohippo/pi-tui';
 import type {
   Component,
   TuiMouseDispatchResult,
   TuiMouseEvent,
   TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   AnsiComponentElement,
   Box,
@@ -12,7 +12,7 @@ import {
   type DomComponent,
   type Element,
   type UserSelect,
-} from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui/dom';
 
 import { prefixPreservingOsc133Zone } from '#/tui/utils/osc133';
 import { isRenderCacheEnabled } from '#/tui/utils/render-cache';

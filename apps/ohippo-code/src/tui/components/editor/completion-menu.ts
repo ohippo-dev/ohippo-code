@@ -5,7 +5,7 @@ import {
   type SelectItem,
   type SelectListTheme,
   type TuiDomScreen,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   Box,
   Popover,
@@ -13,7 +13,7 @@ import {
   spansFromAnsi,
   TextBlock,
   type TextBlockStyle,
-} from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui/dom';
 
 import { currentTheme } from '#/tui/theme';
 

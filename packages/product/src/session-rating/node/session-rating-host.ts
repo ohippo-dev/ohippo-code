@@ -28,11 +28,11 @@ import {
   type IDisposable,
   type ISessionScopeHandle,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   ToolCallStarted,
   ToolResultEvent,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+} from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
 
 import { ClientConfigClient } from '#/client-configs/node/client-configs';
 import {
@@ -55,7 +55,7 @@ import {
   DEFAULT_SURVEY_POPUP_PAYLOAD,
   type SurveyPopupPayload,
 } from '#/session-rating/common/survey-popup-config';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 export const SESSION_RATING_PREVIEW_ENV = 'KIMI_CODE_SESSION_RATING_PREVIEW';
 

@@ -1,4 +1,4 @@
-import { decodeKittyPrintable } from '@moonshot-ai/pi-tui';
+import { decodeKittyPrintable } from '@ohippo/pi-tui';
 
 export function printableChar(data: string): string {
   return decodeKittyPrintable(data) ?? data;

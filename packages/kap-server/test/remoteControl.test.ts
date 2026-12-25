@@ -18,7 +18,7 @@ import {
   type RemoteControlDeviceClient,
   type RemoteControlManager,
 } from '@moonshot-ai/remote-control';
-import { IOAuthService, type ITelemetryService, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IOAuthService, type ITelemetryService, type Scope } from '@ohippo/agent-core-v2';
 import {
   serviceError,
   startRemoteControlRelay,

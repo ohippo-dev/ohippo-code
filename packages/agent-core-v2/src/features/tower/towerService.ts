@@ -1,6 +1,6 @@
 import { isAbsolute, join, resolve } from 'node:path';
 
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
 
 import { ref, type LiveRef } from '#/_base/di/instantiation';
 import { Disposable, toDisposable } from '#/_base/di/lifecycle';
@@ -25,7 +25,7 @@ import { IAgentToolPolicyService } from '#/agent/toolPolicy/toolPolicy';
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';
 import type { AgentTaskInfo } from '#/features/task/agent/types';
 import { TaskTerminatedNotice } from '#/features/task/agent/taskOps';
-import type { ToolCallRejection } from '@moonshot-ai/core/tool/types';
+import type { ToolCallRejection } from '@ohippo/core/tool/types';
 import { IAgentToolExecutorService, type AgentToolDecisionContext } from '#/agent/toolExecutor/toolExecutor';
 import { rejectToolCall } from '#/agent/toolExecutor/toolResult';
 import { toolExecutionMetadata } from '#/agent/toolExecutor/toolPrepared';

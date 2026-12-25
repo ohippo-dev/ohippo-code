@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
 import { access, link, lstat, open, rename, unlink } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { sha256Hex } from '@moonshot-ai/core/utils/hash';
+import { sha256Hex } from '@ohippo/core/utils/hash';
 import lockfile from 'proper-lockfile';
 import { ErrorCode } from '../protocol/error-codes';
 

@@ -1,4 +1,4 @@
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { ModelCapability } from '@ohippo/core/llm/request';
 import { call, reply, say } from '@moonshot-ai/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

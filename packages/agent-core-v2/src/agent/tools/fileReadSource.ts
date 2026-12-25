@@ -1,4 +1,4 @@
-import type { ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolReturn } from '@ohippo/core/tool/types';
 import { readUtf8Lines } from '#/_base/execEnv/decodeText';
 import type { HostFileHead, HostFileStat, IHostFileSystem } from '#/os/interface/hostFileSystem';
 import { parseDaemonFileUrl } from '#/agent/media/mediaRef';

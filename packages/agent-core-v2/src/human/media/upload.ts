@@ -1,5 +1,5 @@
-import type { ImageURLPart, VideoURLPart } from '@moonshot-ai/core/llm/message';
-import type { LlmModelSpec } from '@moonshot-ai/core/llm/request';
+import type { ImageURLPart, VideoURLPart } from '@ohippo/core/llm/message';
+import type { LlmModelSpec } from '@ohippo/core/llm/request';
 
 export interface VideoUploadInput {
   readonly data: Uint8Array;

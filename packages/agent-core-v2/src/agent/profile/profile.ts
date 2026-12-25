@@ -3,9 +3,9 @@ import type {
   AgentProfileContext,
   EnvironmentDisclosureSnapshot,
 } from '#/app/agentProfileCatalog/agentProfileCatalog';
-import type { LlmModelSpec, ThinkingEffort } from '@moonshot-ai/core/llm/request';
+import type { LlmModelSpec, ThinkingEffort } from '@ohippo/core/llm/request';
 import type { ModelCapability } from '#/features/providerCatalog/catalog/capability';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
 
 import { createDecorator } from "#/_base/di/instantiation";
 import type { ErrorCode } from '#/errors';

@@ -1,7 +1,7 @@
 import type { IEventDispatcher } from '#/state/eventDispatcher';
 import type { ContextMessage, PromptOrigin } from '#/agent/contextMemory/types';
-import { stripBundledSkillBlocks } from '@moonshot-ai/core/llm/origin';
-import type { Message, UserMessage } from '@moonshot-ai/core/llm/message';
+import { stripBundledSkillBlocks } from '@ohippo/core/llm/origin';
+import type { Message, UserMessage } from '@ohippo/core/llm/message';
 import { newMessageId } from '#/agent/contextMemory/messageId';
 import {
   PromptAborted,
@@ -11,7 +11,7 @@ import {
   PromptSteered,
   PromptSubmitted,
 } from '#/agent/prompt/promptEvents';
-import type { LoopEmitted, TurnStartingEvent, TurnTrigger } from '@moonshot-ai/core/loop/index';
+import type { LoopEmitted, TurnStartingEvent, TurnTrigger } from '@ohippo/core/loop/index';
 import type {
   PromptCompletion,
   PromptSnapshot,

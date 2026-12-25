@@ -10,7 +10,7 @@ import { IFlagService } from '#/app/flag/flag';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IAgentPlanService } from '#/features/plan/plan';
 import { SessionPromptPredictionService } from '#/features/promptPrediction/promptPredictionService';
-import type { LlmOutcome } from '@moonshot-ai/core/llm/response';
+import type { LlmOutcome } from '@ohippo/core/llm/response';
 import {
   contentsOf,
   createRequester,
@@ -18,8 +18,8 @@ import {
   type LlmDimension,
   type LlmRequestPart,
   type LlmRequester,
-} from '@moonshot-ai/core/llm/requester';
-import type { FullLoopLlmRequester } from '@moonshot-ai/core/loop/request';
+} from '@ohippo/core/llm/requester';
+import type { FullLoopLlmRequester } from '@ohippo/core/loop/request';
 import { IAgentLifecycleService, MAIN_AGENT_ID } from '#/session/agentLifecycle/agentLifecycle';
 import {
   ISessionActivityView,

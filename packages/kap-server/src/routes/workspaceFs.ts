@@ -12,13 +12,13 @@ import {
   isError2,
   type HostFileStat,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   buildEtag,
   FS_BINARY_SAMPLE_BYTES,
   guessMime,
-} from '@moonshot-ai/agent-core-v2/_base/utils/fileMeta';
-import { classifyTextSample } from '@moonshot-ai/agent-core-v2/_base/text/encoding';
+} from '@ohippo/agent-core-v2/_base/utils/fileMeta';
+import { classifyTextSample } from '@ohippo/agent-core-v2/_base/text/encoding';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

@@ -5,7 +5,7 @@ import type {
   TokenCountingRequest,
   TokenCountingStrategy,
 } from '../agent/tokenCounting';
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
+import type { Message, ToolDescription as Tool } from '@ohippo/core/llm/message';
 
 export interface ISessionTokenCountingService {
   readonly _serviceBrand: undefined;

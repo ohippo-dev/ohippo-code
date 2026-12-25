@@ -41,7 +41,7 @@ export const clipboard: ClipboardModule | null = native && process.platform === 
   ? {
       ...native,
       async getBitmap() {
-        const { getNativeClipboard } = await import('@moonshot-ai/pi-tui');
+        const { getNativeClipboard } = await import('@ohippo/pi-tui');
         return getNativeClipboard()?.getImage();
       },
     }

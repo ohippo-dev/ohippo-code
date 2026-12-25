@@ -1,13 +1,13 @@
 import { toDisposable } from '#/_base/di/lifecycle';
 import type { IAgentLoopService, LoopNotify, LoopNotifyMessage, PromptPayload, PromptSnapshot, PromptWaitMode, Turn, TurnResult } from '#/agent/loop/loop';
 import { PromptSubmitHookSlot } from '#/agent/loop/promptSubmitHooks';
-import { createLoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
-import { runStepStarting } from '@moonshot-ai/core/hook/loop/run';
-import type { LoopState } from '@moonshot-ai/core/loop/index';
-import type { LoopHooks } from '@moonshot-ai/core/loop/contract/hook';
-import { createPolicyRegistry } from '@moonshot-ai/core/llm/policy/registry';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
-import type { Message, UserMessage } from '@moonshot-ai/core/llm/message';
+import { createLoopHookRegistry } from '@ohippo/core/hook/loop/registry';
+import { runStepStarting } from '@ohippo/core/hook/loop/run';
+import type { LoopState } from '@ohippo/core/loop/index';
+import type { LoopHooks } from '@ohippo/core/loop/contract/hook';
+import { createPolicyRegistry } from '@ohippo/core/llm/policy/registry';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
+import type { Message, UserMessage } from '@ohippo/core/llm/message';
 import { contextFromHistoryEntry, historyEntryFromContext } from '#/agent/loop/history';
 import { UNKNOWN_CAPABILITY, type ModelCapability } from '#/features/providerCatalog/catalog/capability';
 

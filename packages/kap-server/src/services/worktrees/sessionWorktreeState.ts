@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 
-import { patchSessionMetadata, type Scope } from '@moonshot-ai/agent-core-v2';
+import { patchSessionMetadata, type Scope } from '@ohippo/agent-core-v2';
 import { z } from 'zod';
 
 import { clientKindSchema } from '../../protocol/workspace';

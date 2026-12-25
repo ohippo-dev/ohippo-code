@@ -1,4 +1,4 @@
-import type { Component } from '@moonshot-ai/pi-tui';
+import type { Component } from '@ohippo/pi-tui';
 
 import type { TranscriptEntry } from '../types';
 

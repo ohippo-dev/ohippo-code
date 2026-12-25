@@ -1,7 +1,7 @@
-import { createDecorator, type ServiceIdentifier } from '@moonshot-ai/agent-core-v2/_base/di/instantiation';
-import type { IDisposable } from '@moonshot-ai/agent-core-v2/_base/di/lifecycle';
-import type { Event } from '@moonshot-ai/agent-core-v2/_base/event';
-import type { MCPContentBlock } from '@moonshot-ai/agent-core-v2/mcpCore/types';
+import { createDecorator, type ServiceIdentifier } from '@ohippo/agent-core-v2/_base/di/instantiation';
+import type { IDisposable } from '@ohippo/agent-core-v2/_base/di/lifecycle';
+import type { Event } from '@ohippo/agent-core-v2/_base/event';
+import type { MCPContentBlock } from '@ohippo/agent-core-v2/mcpCore/types';
 
 export interface HostBrowserToolDefinition {
   readonly name: string;

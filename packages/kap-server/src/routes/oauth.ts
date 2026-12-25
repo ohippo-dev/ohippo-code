@@ -1,8 +1,8 @@
-import { IOAuthService, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IOAuthService, type Scope } from '@ohippo/agent-core-v2';
 import {
   managedUsageResultSchema,
   managedUserInfoResultSchema,
-} from '@moonshot-ai/agent-core-v2/features/auth/oauthProtocol';
+} from '@ohippo/agent-core-v2/features/auth/oauthProtocol';
 import {
   isBusinessMembershipRevokedCode,
   KIMI_CODE_PROVIDER_NAME,

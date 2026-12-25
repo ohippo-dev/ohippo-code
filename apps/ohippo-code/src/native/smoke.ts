@@ -10,7 +10,7 @@ import {
   type NativeAssetManifest,
 } from './native-assets';
 
-const smokePackages = ['@mariozechner/clipboard', '@moonshot-ai/pi-tui'];
+const smokePackages = ['@mariozechner/clipboard', '@ohippo/pi-tui'];
 
 function smokePiTuiNativeLoad(): void {
   const platform = process.platform;

@@ -1,4 +1,4 @@
-import type { ToolPreparation } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation } from '@ohippo/core/tool/types';
 import type { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import { syntheticToolFailure } from '#/agent/toolExecutor/toolPrepared';
 import { MAIN_AGENT_ID } from '#/session/agentLifecycle/agentLifecycle';

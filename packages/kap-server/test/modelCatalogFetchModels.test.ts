@@ -3,7 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { IConfigService } from '@moonshot-ai/agent-core-v2';
+import { IConfigService } from '@ohippo/agent-core-v2';
 import { FETCH_MODELS_MAX_BODY_BYTES } from '@moonshot-ai/kimi-code-product/provider-models';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

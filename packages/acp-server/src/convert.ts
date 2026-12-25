@@ -6,9 +6,9 @@ import {
   type ContentPart,
   type ISessionMediaStore,
   type McpServerConfig,
-} from '@moonshot-ai/agent-core-v2';
-import type { ToolResultEvent } from '@moonshot-ai/agent-core-v2/events';
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
+} from '@ohippo/agent-core-v2';
+import type { ToolResultEvent } from '@ohippo/agent-core-v2/events';
+import type { ToolInputDisplay } from '@ohippo/agent-core-v2/tool/toolInputDisplay';
 
 import { log } from './log';
 import { isHideOutputMarker } from './marker';

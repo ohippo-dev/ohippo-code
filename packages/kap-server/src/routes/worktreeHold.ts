@@ -1,4 +1,4 @@
-import { IFileService, ISessionIndex, type ClientKind, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IFileService, ISessionIndex, type ClientKind, type Scope } from '@ohippo/agent-core-v2';
 
 import { assertPromptFileRefs, assertPromptPathRefs } from '../lib/promptMedia';
 import type { PromptItem, PromptSubmission } from '../protocol/rest-prompt';

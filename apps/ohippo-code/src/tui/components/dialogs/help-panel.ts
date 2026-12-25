@@ -6,7 +6,7 @@ import {
   type Focusable,
   type TuiMode,
   truncateToWidth,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   DEFAULT_FOLLOW_UP_BEHAVIOR,
   FOLLOW_UP_KEYMAP,

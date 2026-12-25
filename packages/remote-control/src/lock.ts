@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import {
   currentProcessLiveness,
   processStampAlive,
-} from '@moonshot-ai/agent-core-v2/_base/utils/processLiveness';
+} from '@ohippo/agent-core-v2/_base/utils/processLiveness';
 
 export interface RemoteControlLockInfo {
   readonly pid: number;

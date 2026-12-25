@@ -44,7 +44,7 @@ export const nativeDeps = Object.freeze([
   },
   {
     id: 'pi-tui',
-    name: () => '@moonshot-ai/pi-tui',
+    name: () => '@ohippo/pi-tui',
     collect: 'native-file-only',
     parent: null,
     nativeFileRelatives: (target) => piTuiNativeFileByTarget[target] ?? [],

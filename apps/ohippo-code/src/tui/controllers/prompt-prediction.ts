@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { Key, matchesKey } from '@moonshot-ai/pi-tui';
+import { Key, matchesKey } from '@ohippo/pi-tui';
 import type { Session, TurnEndedEvent } from '@moonshot-ai/kimi-code-sdk';
 
 import { isExperimentalFlagEnabled } from '../commands/experimental-flags';

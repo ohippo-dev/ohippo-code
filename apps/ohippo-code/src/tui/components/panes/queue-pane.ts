@@ -1,4 +1,4 @@
-import { truncateToWidth, visibleWidth } from '@moonshot-ai/pi-tui';
+import { truncateToWidth, visibleWidth } from '@ohippo/pi-tui';
 import type { ModelAlias } from '@moonshot-ai/kimi-code-sdk';
 
 import { SELECT_POINTER } from '../../constant/symbols';

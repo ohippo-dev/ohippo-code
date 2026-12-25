@@ -1,5 +1,5 @@
-import type { Color } from '@moonshot-ai/pi-tui';
-import { spansFromAnsi } from '@moonshot-ai/pi-tui/dom';
+import type { Color } from '@ohippo/pi-tui';
+import { spansFromAnsi } from '@ohippo/pi-tui/dom';
 
 import { currentTheme, type ColorToken } from './theme';
 

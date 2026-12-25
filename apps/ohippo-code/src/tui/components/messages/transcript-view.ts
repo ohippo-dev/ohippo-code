@@ -1,5 +1,5 @@
-import { ScrollView, VStack, type Component, type TuiMouseEvent } from '@moonshot-ai/pi-tui';
-import { Box, DOM_ELEMENT, type DomComponent, setLegacyUserSelect } from '@moonshot-ai/pi-tui/dom';
+import { ScrollView, VStack, type Component, type TuiMouseEvent } from '@ohippo/pi-tui';
+import { Box, DOM_ELEMENT, type DomComponent, setLegacyUserSelect } from '@ohippo/pi-tui/dom';
 
 import { UserSelectGutter } from '#/tui/components/chrome/gutter-container';
 import { StickyUserMessageComponent } from '#/tui/components/messages/sticky-user-message';

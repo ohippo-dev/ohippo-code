@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import type { IImageLimitsService } from '@moonshot-ai/agent-core-v2/agent/media/imageLimits';
+import type { IImageLimitsService } from '@ohippo/agent-core-v2/agent/media/imageLimits';
 import type { DesktopBrowserHost } from './browser-host';
 
 export interface BrowserTestEndpoint {

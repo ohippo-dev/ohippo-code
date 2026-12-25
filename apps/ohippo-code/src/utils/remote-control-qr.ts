@@ -6,7 +6,7 @@ import {
   getCellDimensions,
   getPngDimensions,
   renderImage,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import * as QRCode from 'qrcode';
 
 const TERMINAL_QR_MARGIN = 2;

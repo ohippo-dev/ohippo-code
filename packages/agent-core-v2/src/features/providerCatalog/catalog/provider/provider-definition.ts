@@ -3,7 +3,7 @@ import {
   resolveEndpointDeclaration,
   type LlmEndpointDeclaration,
   type ResolvedLlmEndpointDeclaration,
-} from '@moonshot-ai/core/llm/endpoint';
+} from '@ohippo/core/llm/endpoint';
 import {
   anthropicEndpoint,
   bedrockEndpoint,
@@ -11,20 +11,20 @@ import {
   kimiEndpoint,
   openAIEndpoint,
   vertexEndpoint,
-} from '@moonshot-ai/core/llm/builtin/provider/endpoints';
+} from '@ohippo/core/llm/builtin/provider/endpoints';
 import {
   anthropicRequester,
   googleGenAIRequester,
   googleVertexRequester,
   openAIRequester,
   openAIResponsesRequester,
-} from '@moonshot-ai/core/llm/builtin/provider/index';
-import { bedrockAnthropicRequester } from '@moonshot-ai/core/llm/builtin/provider/bedrock/anthropic';
-import { bedrockModelCapability } from '@moonshot-ai/core/llm/builtin/provider/bedrock/routing';
-import { KIMI_IMAGE_POLICY, kimiRequesters } from '@moonshot-ai/core/llm/builtin/provider/kimi/index';
-import type { ProviderImagePolicy } from '@moonshot-ai/core/llm/protocol/kit/media';
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
-import type { LlmRequester } from '@moonshot-ai/core/llm/requester';
+} from '@ohippo/core/llm/builtin/provider/index';
+import { bedrockAnthropicRequester } from '@ohippo/core/llm/builtin/provider/bedrock/anthropic';
+import { bedrockModelCapability } from '@ohippo/core/llm/builtin/provider/bedrock/routing';
+import { KIMI_IMAGE_POLICY, kimiRequesters } from '@ohippo/core/llm/builtin/provider/kimi/index';
+import type { ProviderImagePolicy } from '@ohippo/core/llm/protocol/kit/media';
+import type { ModelCapability } from '@ohippo/core/llm/request';
+import type { LlmRequester } from '@ohippo/core/llm/requester';
 
 import type { Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';
 import type { ModelSource } from './provider';

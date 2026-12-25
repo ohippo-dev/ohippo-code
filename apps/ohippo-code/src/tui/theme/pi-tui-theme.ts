@@ -1,4 +1,4 @@
-import type { MarkdownTheme, EditorTheme } from '@moonshot-ai/pi-tui';
+import type { MarkdownTheme, EditorTheme } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { highlight, supportsLanguage } from 'cli-highlight';
 

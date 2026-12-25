@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { IPluginMarketplaceService, IPluginService } from '@moonshot-ai/agent-core-v2';
+import { IPluginMarketplaceService, IPluginService } from '@ohippo/agent-core-v2';
 import {
   KIMI_CODE_PROVIDER_NAME,
   KIMI_REGION_PROFILES,

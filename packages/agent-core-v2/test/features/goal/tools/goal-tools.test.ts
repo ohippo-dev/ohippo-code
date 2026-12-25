@@ -27,7 +27,7 @@ import {
   type TestAgentContext,
 } from '../../../harness';
 import { stubLoopHookRegistry, stubLoopWithHooks } from '../../../agent/loop/stubs';
-import { runStepStarting } from '@moonshot-ai/core/hook/loop/run';
+import { runStepStarting } from '@ohippo/core/hook/loop/run';
 import { stubAgentSwarm } from '../stubs';
 import { stubAgentContext } from '../../../agent/agentContext/stubs';
 import { executeAgentTool, type ExecutedAgentToolResult } from '../../../agent/toolExecutor/execute';

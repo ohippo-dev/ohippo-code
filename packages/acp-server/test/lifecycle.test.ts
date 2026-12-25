@@ -18,7 +18,7 @@ import {
   IProjectInstanceManager,
   ITelemetryService,
   SyncDescriptor,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

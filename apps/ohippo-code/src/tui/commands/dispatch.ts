@@ -1,4 +1,4 @@
-import { isViewportTUI, type Component, type Focusable } from '@moonshot-ai/pi-tui';
+import { isViewportTUI, type Component, type Focusable } from '@ohippo/pi-tui';
 import type { DeviceAuthorization } from '@moonshot-ai/kimi-code-account';
 import type { ReverseRpcModalOwner } from '../reverse-rpc/modal-coordinator';
 

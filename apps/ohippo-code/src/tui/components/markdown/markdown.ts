@@ -9,8 +9,8 @@ import {
   type MarkdownTheme,
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
-import { AnsiComponentElement, Box, DOM_ELEMENT, type DomComponent, type Element } from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui';
+import { AnsiComponentElement, Box, DOM_ELEMENT, type DomComponent, type Element } from '@ohippo/pi-tui/dom';
 
 import type { KimiMarkdownTheme } from '#/tui/theme/pi-tui-theme';
 import { getMarkdownMermaidMode, type MermaidRenderMode } from '#/tui/utils/markdown-options';

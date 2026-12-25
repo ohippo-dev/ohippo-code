@@ -1,5 +1,5 @@
-import { Text, visibleWidth } from '@moonshot-ai/pi-tui';
-import type { TUI } from '@moonshot-ai/pi-tui';
+import { Text, visibleWidth } from '@ohippo/pi-tui';
+import type { TUI } from '@ohippo/pi-tui';
 
 import { BRAILLE_SPINNER_FRAMES, MOON_LOADER_FRAME_MS, MOON_SPINNER_FRAMES } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';

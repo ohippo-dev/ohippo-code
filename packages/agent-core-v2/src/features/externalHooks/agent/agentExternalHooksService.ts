@@ -19,8 +19,8 @@ import {
   type CoreTurnStart,
 } from '#/agent/loop/coreLoopEvent';
 import { IAgentLoopService, type PromptSubmitContext } from '#/agent/loop/loop';
-import type { FinishReason } from '@moonshot-ai/core/llm/response';
-import { emptyUsage, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { FinishReason } from '@ohippo/core/llm/response';
+import { emptyUsage, type TokenUsage } from '@ohippo/core/llm/usage';
 import { PromptQueued } from '#/agent/prompt/promptEvents';
 import type { AgentTaskInfo } from '#/features/task/agent/task';
 import { TaskStarted } from '#/features/task/agent/taskOps';
@@ -30,8 +30,8 @@ import {
 } from '#/agent/toolApproval/toolApprovalService';
 import { IEventBus } from '#/app/event/eventBus';
 import { AgentEvent2 } from '#/app/event/event2';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { ToolDecision, ToolPrepareContext } from '@moonshot-ai/core/tool/types';
+import type { ContentPart } from '@ohippo/core/llm/message';
+import type { ToolDecision, ToolPrepareContext } from '@ohippo/core/tool/types';
 import { denyToolExecution } from '#/agent/toolApproval/toolApproval';
 import { IAgentToolExecutorService, type AgentToolContext } from '#/agent/toolExecutor/toolExecutor';
 import {

@@ -7,7 +7,7 @@ import {
   type Component,
   type Focusable,
   type TerminalColorScheme,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import {

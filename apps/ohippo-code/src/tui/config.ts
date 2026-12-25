@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
-import { MAX_ANIMATION_FRAME_RATE, type WheelScrollLines } from '@moonshot-ai/pi-tui';
+import { MAX_ANIMATION_FRAME_RATE, type WheelScrollLines } from '@ohippo/pi-tui';
 import { parse as parseToml } from 'smol-toml';
 import { z } from 'zod';
 

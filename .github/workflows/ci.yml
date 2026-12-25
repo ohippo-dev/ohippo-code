@@ -159,7 +159,7 @@ jobs:
       # pi-tui's suite runs on node:test (not vitest), so the root
       # `pnpm run test` does not execute it.
       - name: pi-tui (node:test)
-        run: pnpm --filter @moonshot-ai/pi-tui test
+        run: pnpm --filter @ohippo/pi-tui test
 
   lint:
     runs-on: ubuntu-latest

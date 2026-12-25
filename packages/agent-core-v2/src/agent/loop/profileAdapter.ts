@@ -3,9 +3,9 @@ import type { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import type { ITelemetryService } from '#/app/telemetry/telemetry';
 import type { IProviderDiscoveryService } from '#/features/providerCatalog/config/discovery';
 import type { ISessionAgentProfileCatalog } from '#/session/sessionAgentProfileCatalog/sessionAgentProfileCatalog';
-import type { ThinkingEffort } from '@moonshot-ai/core/llm/request';
+import type { ThinkingEffort } from '@ohippo/core/llm/request';
 import type { ModelCapability } from '#/features/providerCatalog/catalog/capability';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
 import { DEFAULT_AGENT_PROFILE_NAME } from '#/app/agentProfileCatalog/agentProfileCatalog';
 import {
   EMPTY_LOOP_PROFILE,

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, utimes, writeFil
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { createKimiHarness, type KimiHarness } from '@moonshot-ai/kimi-code-sdk';
 import { importedSessionDir } from '@moonshot-ai/migration-legacy';
 import { createGitWorktree, slashPathOf } from '@moonshot-ai/testkit/fixtures';

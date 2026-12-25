@@ -63,17 +63,17 @@ export {
   PLUGIN_MARKETPLACE_TIERS,
   readPluginMarketplace,
   withLatestVersions,
-} from '@moonshot-ai/agent-core-v2/features/plugin/app/marketplace';
-export { PluginAvailabilityStore } from '@moonshot-ai/agent-core-v2/features/plugin/app/availability';
-export { resolveConfigPath, resolveKimiHome } from '@moonshot-ai/agent-core-v2/app/bootstrap/bootstrap';
-export { formatApprovalReviewTitle } from '@moonshot-ai/agent-core-v2/features/interaction/approval';
-export { sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+} from '@ohippo/agent-core-v2/features/plugin/app/marketplace';
+export { PluginAvailabilityStore } from '@ohippo/agent-core-v2/features/plugin/app/availability';
+export { resolveConfigPath, resolveKimiHome } from '@ohippo/agent-core-v2/app/bootstrap/bootstrap';
+export { formatApprovalReviewTitle } from '@ohippo/agent-core-v2/features/interaction/approval';
+export { sameDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 export type { LogContext, LogLevel, LogPayload, Logger } from '#/logging/index';
 
 export { effectiveModelAlias, loadRuntimeConfigSafe } from '#/config/index';
 export { limitAgentReplayByTurns } from '#/replay';
-export { parseAgentFileText } from '@moonshot-ai/agent-core-v2/project/projectAgentProfileLoader/internal/agentFile';
-export { resolveAgentPath } from '@moonshot-ai/agent-core-v2/project/projectAgentProfileLoader/internal/paths';
+export { parseAgentFileText } from '@ohippo/agent-core-v2/project/projectAgentProfileLoader/internal/agentFile';
+export { resolveAgentPath } from '@ohippo/agent-core-v2/project/projectAgentProfileLoader/internal/paths';
 
 export { installGlobalProxyDispatcher } from '#/proxy';
 
@@ -83,13 +83,13 @@ export {
   IMAGE_BYTE_BUDGET,
   IMAGE_COMPRESSION_CAPTION_OPENING,
   MAX_IMAGE_EDGE_PX,
-} from '@moonshot-ai/agent-core-v2/agent/media/image-compress';
+} from '@ohippo/agent-core-v2/agent/media/image-compress';
 export {
   buildUnsupportedImageNotice,
   isModelAcceptedImageMime,
   normalizeImageMime,
   parseImageDataUrl,
-} from '@moonshot-ai/agent-core-v2/agent/media/image-format-policy';
+} from '@ohippo/agent-core-v2/agent/media/image-format-policy';
 export { compressBase64ForModel, compressImageForModel } from '#/image';
 export type {
   CompressImageOptions,
@@ -138,11 +138,11 @@ export {
   isDaemonFileUrl,
   matchSingleMediaPathTag,
   parseDaemonFileUrl,
-} from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
+} from '@ohippo/agent-core-v2/agent/media/mediaRef';
 export type {
   DaemonFileRef,
   MediaKind,
-} from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
+} from '@ohippo/agent-core-v2/agent/media/mediaRef';
 
 export type {
   FeedbackAttachmentLevel,
@@ -150,7 +150,7 @@ export type {
   FeedbackSessionPreview,
   FeedbackSubmitInput,
   FeedbackSubmitResult,
-} from '@moonshot-ai/agent-core-v2/features/feedback/feedback';
+} from '@ohippo/agent-core-v2/features/feedback/feedback';
 export type {
   KimiAuthLoginResult,
   KimiAuthLogoutResult,

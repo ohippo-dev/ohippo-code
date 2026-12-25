@@ -1,7 +1,7 @@
 import {
   createDecorator,
   type ServiceIdentifier,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 export interface IAcpFsClient {
   readTextFile(params: {

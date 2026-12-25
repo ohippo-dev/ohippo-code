@@ -2,7 +2,7 @@ import { execFile, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ensureFdPath as locateFdPath } from '@moonshot-ai/agent-core-v2/os/backends/node-local/tools/fdLocator';
+import { ensureFdPath as locateFdPath } from '@ohippo/agent-core-v2/os/backends/node-local/tools/fdLocator';
 
 import { getBinDir, getDataDir } from '#/utils/paths';
 import { resolveCommandPath } from '#/utils/process/resolve-command';
@@ -11,7 +11,7 @@ import { currentKimiRegion } from '#/utils/region';
 export {
   fdArchiveUrl,
   getFdAssetName,
-} from '@moonshot-ai/agent-core-v2/os/backends/node-local/tools/fdLocator';
+} from '@ohippo/agent-core-v2/os/backends/node-local/tools/fdLocator';
 
 const CANDIDATES = ['fd', 'fdfind'];
 const PROBE_TIMEOUT_MS = 10_000;

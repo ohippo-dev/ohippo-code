@@ -19,14 +19,14 @@ import {
   SubagentSpawned,
   type CompactionResult,
   type TelemetryAppenderRecord,
-} from '@moonshot-ai/agent-core-v2';
-import { ContextAppendMessage } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import { CoreLoopEvent } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
-import { TurnEnded, TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
+} from '@ohippo/agent-core-v2';
+import { ContextAppendMessage } from '@ohippo/agent-core-v2/agent/contextMemory/contextEvents';
+import { CoreLoopEvent } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
+import { TurnEnded, TurnPrompt } from '@ohippo/agent-core-v2/agent/loop/turnOps';
 import {
   ToolCallStarted,
   ToolResultEvent,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+} from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
 import { startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import type { SessionRatingResult } from '../src/protocol/rest-session-rating';

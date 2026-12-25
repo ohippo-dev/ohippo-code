@@ -8,7 +8,7 @@ import {
   formatApprovalReviewTitle,
   type SessionApprovalRequest as ApprovalRequest,
   type SessionApprovalResponse as ApprovalResponse,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import { displayBlockToAcpContent } from './convert';
 import { acpToolCallId, toolCallLocations } from './events-map';

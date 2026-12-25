@@ -1,4 +1,4 @@
-import { MAIN_AGENT_ID } from '@moonshot-ai/agent-core-v2';
+import { MAIN_AGENT_ID } from '@ohippo/agent-core-v2';
 import { subscribeMessageSchema, unsubscribeMessageSchema } from '../../../protocol/ws-control';
 import { ulid } from 'ulid';
 import type { RawData, WebSocket } from 'ws';

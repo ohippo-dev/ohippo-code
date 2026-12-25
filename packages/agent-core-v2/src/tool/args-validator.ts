@@ -1,1 +1,1 @@
-export * from '@moonshot-ai/core/tool/args';
+export * from '@ohippo/core/tool/args';

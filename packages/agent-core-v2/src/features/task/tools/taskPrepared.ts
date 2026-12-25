@@ -1,4 +1,4 @@
-import type { ToolPreparation } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation } from '@ohippo/core/tool/types';
 import type { AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
 import { matchesGlobRuleSubject } from '#/tool/rule-match';
 

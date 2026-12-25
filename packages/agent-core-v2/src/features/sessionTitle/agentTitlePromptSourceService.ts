@@ -1,12 +1,12 @@
 import type { ContextMessage, PromptOrigin } from '#/agent/contextMemory/types';
 import { isUserPromptSubmitHookPart } from '#/agent/contextMemory/hookParts';
-import { annotateBundledSkillParts, isSkillActivationPart } from '@moonshot-ai/core/llm/origin';
+import { annotateBundledSkillParts, isSkillActivationPart } from '@ohippo/core/llm/origin';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import {
   promptMetadataTextFromContentParts,
   promptMetadataTextFromText,
 } from '#/agent/prompt/promptMetadataText';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import {
   promptMetadataTextFromSkill,
   skillCommandLabel,

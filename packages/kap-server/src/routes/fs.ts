@@ -18,11 +18,11 @@ import {
   ITelemetryService,
   type Scope,
   type Project,
-} from '@moonshot-ai/agent-core-v2';
-import { Event } from '@moonshot-ai/agent-core-v2/_base/event';
-import { IGitService } from '@moonshot-ai/agent-core-v2/app/git/git';
-import { encodeWorkDirKey, sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { isNonDirectory } from '@moonshot-ai/agent-core-v2/app/project/implicitProject';
+} from '@ohippo/agent-core-v2';
+import { Event } from '@ohippo/agent-core-v2/_base/event';
+import { IGitService } from '@ohippo/agent-core-v2/app/git/git';
+import { encodeWorkDirKey, sameDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
+import { isNonDirectory } from '@ohippo/agent-core-v2/app/project/implicitProject';
 import {
   fsDiffRequestSchema,
   fsGitStatusRequestSchema,
@@ -43,7 +43,7 @@ import {
   fsSuggestResponseSchema,
   type FsSuggestRequest,
 } from '../protocol/project-fs';
-import type { EnvironmentCapability, EnvironmentLease } from '@moonshot-ai/agent-core-v2/environment/environment';
+import type { EnvironmentCapability, EnvironmentLease } from '@ohippo/agent-core-v2/environment/environment';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

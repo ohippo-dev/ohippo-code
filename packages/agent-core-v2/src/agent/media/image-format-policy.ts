@@ -1,4 +1,4 @@
-import { BASELINE_IMAGE_POLICY, type ProviderImagePolicy } from '@moonshot-ai/core/llm/protocol/kit/media';
+import { BASELINE_IMAGE_POLICY, type ProviderImagePolicy } from '@ohippo/core/llm/protocol/kit/media';
 
 import { getProviderDefinition } from '#/features/providerCatalog/catalog/provider/provider-definition';
 import { IMAGE_MIME_BY_SUFFIX, sniffMediaFromMagic } from './file-type';

@@ -14,7 +14,7 @@ import {
   type TUI,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import { normalizeCapsLockedCtrl } from '#/tui/components/editor/custom-editor';
 import { currentTheme } from '#/tui/theme';
 import { createEditorTheme } from '#/tui/theme/pi-tui-theme';

@@ -2,8 +2,8 @@ import { existsSync, readdirSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { sessionIndexLine } from '@moonshot-ai/agent-core-v2/app/project/projectAlias';
-import { SESSION_META_VERSION } from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadata';
+import { sessionIndexLine } from '@ohippo/agent-core-v2/app/project/projectAlias';
+import { SESSION_META_VERSION } from '@ohippo/agent-core-v2/session/sessionMetadata/sessionMetadata';
 
 import { targetSessionsDir } from './paths.js';
 import { ensureSessionIndexEntry } from './session-index.js';

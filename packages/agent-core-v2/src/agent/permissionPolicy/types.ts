@@ -1,4 +1,4 @@
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
+import type { ToolCall } from '@ohippo/core/llm/message';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import type { PermissionRule } from '#/agent/permissionRules/permissionRules';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';

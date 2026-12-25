@@ -3,16 +3,16 @@ import { produce } from 'immer';
 
 import { DisposableStore, toDisposable, type IDisposable } from '#/_base/di/lifecycle';
 import { createServices, type ServiceRegistration, type TestInstantiationService } from '#/_base/di/test';
-import { createLoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
-import { runStepStarting } from '@moonshot-ai/core/hook/loop/run';
-import type { HookImplementerRegistration, HookRegistration } from '@moonshot-ai/core/hook/registry';
-import type { LoopHooks } from '@moonshot-ai/core/loop/contract/hook';
+import { createLoopHookRegistry } from '@ohippo/core/hook/loop/registry';
+import { runStepStarting } from '@ohippo/core/hook/loop/run';
+import type { HookImplementerRegistration, HookRegistration } from '@ohippo/core/hook/registry';
+import type { LoopHooks } from '@ohippo/core/loop/contract/hook';
 import { PromptSubmitHookSlot } from '#/agent/loop/promptSubmitHooks';
 import { IEventBus } from '#/app/event/eventBus';
 import type { Event2, Event2Class } from '#/app/event/event2';
-import type { LlmRequest, ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { LlmRequest, ModelCapability } from '@ohippo/core/llm/request';
 import { fromLlmModelSpec, type ModelCapability as LegacyModelCapability } from '#/features/providerCatalog/catalog/capability';
-import type { Message, ToolCall, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
+import type { Message, ToolCall, ToolDescription as Tool } from '@ohippo/core/llm/message';
 import { IAgentMcpService } from '#/features/mcp/agent/mcp';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';
 import type { ContextMessage } from '#/agent/contextMemory/types';
@@ -29,7 +29,7 @@ import {
 } from '#/agent/loop/loop';
 import { createToolSelectResolver } from '#/features/toolSelect/toolSelectPolicy';
 import { toActiveToolDescriptions } from '#/agent/toolActivation/toolActivationService';
-import { createPolicyRegistry } from '@moonshot-ai/core/llm/policy/registry';
+import { createPolicyRegistry } from '@ohippo/core/llm/policy/registry';
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';
 import { StubEffectiveProfileReader, stubToolExecutor, stubWire } from '../../agent/loop/stubs';
 import { IAgentStateService } from '#/agent/state/agentState';
@@ -38,7 +38,7 @@ import { IAgentScopeContext, makeAgentScopeContext } from '#/agent/scopeContext/
 import type { ToolDisclosure } from '#/tool/toolContract';
 import type { AgentCoreTool } from '#/agent/toolExecutor/toolExecutor';
 import { textToolReturn, type AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
-import type { ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import { runNativeTool, stubNativeTool } from '../../tools/fixtures/execute-tool';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { executeAgentTool, type ExecutedAgentToolResult } from '../../agent/toolExecutor/execute';
@@ -48,7 +48,7 @@ import { AgentToolResultPipelineService } from '#/agent/toolExecutor/toolResultP
 import { IAgentToolDedupeService } from '#/agent/toolDedupe/toolDedupe';
 import { IAgentExternalHooksService } from '#/features/externalHooks/agent/agentExternalHooks';
 import { IAgentTaskOutputService } from '#/features/task/agent/taskOutput';
-import { memoryOutputStore } from '@moonshot-ai/core/tool/output-store';
+import { memoryOutputStore } from '@ohippo/core/tool/output-store';
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';
 import { AgentToolRegistryService } from '#/agent/toolRegistry/toolRegistryService';
 import { DYNAMIC_TOOL_SCHEMA_VARIANT, LOADABLE_TOOLS_VARIANT } from '#/features/toolSelect/dynamicTools';
@@ -66,7 +66,7 @@ import {
   toolSelectKey,
 } from '#/features/toolSelect/toolSelectOps';
 import { SelectToolsTool } from '#/features/toolSelect/tools/select-tools/selectToolsTool';
-import { kimiOpenAIProtocol } from '@moonshot-ai/core/llm/builtin/provider/kimi/protocol';
+import { kimiOpenAIProtocol } from '@ohippo/core/llm/builtin/provider/kimi/protocol';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IWireService } from '#/wire/wire';
 import { IEventDispatcher } from '#/state/eventDispatcher';

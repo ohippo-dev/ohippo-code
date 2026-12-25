@@ -10,7 +10,7 @@ const proxyMocks = vi.hoisted(() => ({
   ),
 }));
 
-vi.mock('@moonshot-ai/agent-core-v2/_base/utils/proxy', () => ({
+vi.mock('@ohippo/agent-core-v2/_base/utils/proxy', () => ({
   createPacProxyDispatcher: proxyMocks.createPacProxyDispatcher,
 }));
 

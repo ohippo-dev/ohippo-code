@@ -10,7 +10,7 @@ await test('changesetProblems accepts product, library and empty frontmatter cha
     { file: '.changeset/product.md', text: '---\n"@moonshot-ai/kimi-code": patch\n"kimi-code-app": minor\n---\n\nFix a bug.\n' },
     { file: '.changeset/crlf.md', text: '---\r\n"kimi-code": major\r\n---\r\nWindows fix.\r\n' },
     { file: '.changeset/empty.md', text: '---\n---\n' },
-    { file: '.changeset/no-trailing-newline.md', text: '---\n"@moonshot-ai/agent-core-v2": patch\n---' },
+    { file: '.changeset/no-trailing-newline.md', text: '---\n"@ohippo/agent-core-v2": patch\n---' },
   ];
   assert.deepEqual(changesetProblems(config, files), []);
 });

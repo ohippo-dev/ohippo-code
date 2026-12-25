@@ -1,8 +1,8 @@
 import { APIError as RawOpenAISDKAPIError } from 'openai/error';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { contentsOf } from '@moonshot-ai/core/llm/requester';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
+import { contentsOf } from '@ohippo/core/llm/requester';
+import { streamLlmRequest } from '@ohippo/core/llm/stream';
 import { supportsLlmUpload } from '#/features/providerCatalog/catalog/model/media';
 import type { Model } from '#/features/providerCatalog/catalog/model/catalog';
 import {

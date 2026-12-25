@@ -5,8 +5,8 @@ import {
   TuiDomScreen,
   type AutocompleteProvider,
   type Terminal,
-} from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+} from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import chalk from 'chalk';
 import { describe, expect, it } from 'vitest';
 

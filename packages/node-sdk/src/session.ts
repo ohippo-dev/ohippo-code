@@ -1,5 +1,5 @@
-import type { PromptPredictionCancelReason } from '@moonshot-ai/agent-core-v2/features/promptPrediction/promptPrediction';
-import type { SwarmModeTrigger } from '@moonshot-ai/agent-core-v2/features/swarm/agent/swarm';
+import type { PromptPredictionCancelReason } from '@ohippo/agent-core-v2/features/promptPrediction/promptPrediction';
+import type { SwarmModeTrigger } from '@ohippo/agent-core-v2/features/swarm/agent/swarm';
 
 import type { AgentContextData } from '#/context';
 import { ErrorCodes, KimiError, type KimiErrorCode } from '#/errors';

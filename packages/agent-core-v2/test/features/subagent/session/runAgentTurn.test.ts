@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { createControlledPromise } from '@antfu/utils';
-import type { UserMessage } from '@moonshot-ai/core/llm/message';
+import type { UserMessage } from '@ohippo/core/llm/message';
 import { nodeShellCommand, until } from '@moonshot-ai/testkit/fixtures';
 import { bash, held, say, type FakeModel } from '@moonshot-ai/testkit/model';
 import { describe, expect, it, vi, type TestContext } from 'vitest';

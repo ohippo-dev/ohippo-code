@@ -1,6 +1,6 @@
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 import { type FlagDefinitionInput, registerFlagDefinition } from '#/app/flag/flagRegistry';
-import type { ResponseFormat } from '@moonshot-ai/core/llm/request';
+import type { ResponseFormat } from '@ohippo/core/llm/request';
 
 export const PROMPT_PREDICTION_FLAG_ID = 'prompt_prediction';
 export const PROMPT_PREDICTION_FLAG_ENV = 'KIMI_CODE_EXPERIMENTAL_PROMPT_PREDICTION';

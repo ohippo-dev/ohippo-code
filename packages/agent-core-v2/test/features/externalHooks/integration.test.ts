@@ -31,7 +31,7 @@ import {
   IAgentScopeContext,
   makeAgentScopeContext,
 } from '#/agent/scopeContext/scopeContext';
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
+import type { TurnOutcome } from '@ohippo/core/loop/index';
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { IAgentPermissionGate } from '#/agent/permissionGate/permissionGate';
@@ -85,7 +85,7 @@ import { openTestAgent, testkitAgentFixtures, useTestkitModel, type TestkitAgent
 import { stubBootstrap } from '../../app/bootstrap/stubs';
 import { registerLogServices } from '../../_base/log/stubs';
 import { stubLoopHookRegistry, stubLoopWithHooks, stubToolExecutor } from '../../agent/loop/stubs';
-import { runStepEnding } from '@moonshot-ai/core/hook/loop/run';
+import { runStepEnding } from '@ohippo/core/hook/loop/run';
 import { registerStateServices } from '../../state/stubs';
 import { registerTestAgentWireServices, stubAgentWire } from '../../wire/stubs';
 import { IWireService } from '#/wire/wire';

@@ -1,4 +1,4 @@
-import { createUserMessage, type ContentPart, type TextPart, type ToolCall, type ToolMessage } from '@moonshot-ai/core/llm/message';
+import { createUserMessage, type ContentPart, type TextPart, type ToolCall, type ToolMessage } from '@ohippo/core/llm/message';
 import { codePointBoundaryStart, sliceOnCodePointBoundary } from '#/_base/text/code-points';
 import { isUserPromptSubmitHookPart } from '#/agent/contextMemory/hookParts';
 import type { ContextMessage } from '#/agent/contextMemory/types';

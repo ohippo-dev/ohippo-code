@@ -10,7 +10,7 @@ import type { AgentToolResultData } from '#/agent/toolExecutor/toolResult';
 import { IAgentToolResultTruncationService } from '#/agent/toolResultTruncation/toolResultTruncation';
 import { ToolResultTruncationService } from '#/agent/toolResultTruncation/toolResultTruncationService';
 import { IBootstrapService } from '#/app/bootstrap/bootstrap';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { FileStorageService } from '#/persistence/backends/node-fs/fileStorageService';
 import { IFileSystemStorageService } from '#/persistence/interface/storage';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

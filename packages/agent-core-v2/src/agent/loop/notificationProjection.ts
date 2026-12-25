@@ -1,4 +1,4 @@
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
 
 interface NotificationState {
   readonly onConsume?: () => void;

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
+import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import { CoreErrors } from '#/_base/errors/codes';
 import { Error2 } from '#/_base/errors/errors';

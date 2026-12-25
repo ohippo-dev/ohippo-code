@@ -1,14 +1,14 @@
 import { open, stat, type FileHandle } from 'node:fs/promises';
 import type { Readable } from 'node:stream';
 
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
 import type {
   ToolExecuteContext,
   ToolPrepareContext,
   ToolPreparation,
   ToolReturn,
   ToolStoppingContext,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import {
   type AgentToolContext,
   type AgentToolFields,

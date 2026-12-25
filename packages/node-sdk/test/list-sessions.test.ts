@@ -15,7 +15,7 @@ import {
   ISessionManager,
   IProjectService,
   SESSION_INDEX_STORE_FILE,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import { createKimiHarness, SDKRpcClientV2 } from '#/index';
 import type { KimiError } from '#/index';

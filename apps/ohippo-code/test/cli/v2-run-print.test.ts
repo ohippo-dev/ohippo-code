@@ -50,7 +50,7 @@ import {
   resolveKimiHome,
   type BootstrapInput,
   type Event2,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import {
   KimiError,
@@ -64,7 +64,7 @@ import { CLI_SHUTDOWN_TIMEOUT_MS, CLI_USER_AGENT_PRODUCT } from '#/constant/app'
 
 import { runV2Print } from '../../src/cli/v2/run-v2-print';
 import { resetKimiRegionCache } from '../../src/utils/region';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 const mocks = vi.hoisted(() => ({
   bootstrap: vi.fn(),
@@ -79,8 +79,8 @@ const mocks = vi.hoisted(() => ({
   shutdownTelemetry: vi.fn(async () => {}),
 }));
 
-vi.mock('@moonshot-ai/agent-core-v2', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/agent-core-v2')>();
+vi.mock('@ohippo/agent-core-v2', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/agent-core-v2')>();
   return {
     ...actual,
     bootstrap: mocks.bootstrap,

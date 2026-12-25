@@ -4,7 +4,7 @@ import {
   ServiceCollection,
   SyncDescriptor,
   type ServiceIdentifier,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { describe, expect, it } from 'vitest';
 
 interface IShadowProbe {

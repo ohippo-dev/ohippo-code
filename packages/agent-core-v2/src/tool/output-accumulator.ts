@@ -1,5 +1,5 @@
 import { sliceOnCodePointBoundary } from '#/_base/text/code-points';
-import type { ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolReturn } from '@ohippo/core/tool/types';
 import {
   failedToolReturn,
   textToolReturn,

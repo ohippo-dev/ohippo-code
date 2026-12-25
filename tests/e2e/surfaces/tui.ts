@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, delimiter, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import {
   kimiCliCommand,
   NETWORK_GUARD_PRELOAD,

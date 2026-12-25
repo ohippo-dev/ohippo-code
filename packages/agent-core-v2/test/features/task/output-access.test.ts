@@ -8,7 +8,7 @@ import { IAgentEnvironmentService } from '#/agent/environmentBinding/agentEnviro
 import { IReadTool } from '#/agent/tools/os/read/read';
 import { IHostFileSystem } from '#/os/interface/hostFileSystem';
 import { ISessionContext } from '#/session/sessionContext/sessionContext';
-import { ExternalFileBody } from '@moonshot-ai/core/tool/output-store';
+import { ExternalFileBody } from '@ohippo/core/tool/output-store';
 import { createMapFs, stubPlanEnvironment } from '../../features/plan/stubs';
 import { IAgentTaskService, type AgentTaskInfo } from '#/features/task/agent/task';
 import { TaskOutputTool } from '#/features/task/tools/task-output/taskOutputTool';

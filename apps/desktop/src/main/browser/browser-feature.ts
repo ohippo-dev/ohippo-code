@@ -1,6 +1,6 @@
-import { ScopeActivation } from '@moonshot-ai/agent-core-v2/_base/di/instantiation';
-import { LifecycleScope } from '@moonshot-ai/agent-core-v2/app/scopes';
-import { Feature } from '@moonshot-ai/agent-core-v2/features/feature';
+import { ScopeActivation } from '@ohippo/agent-core-v2/_base/di/instantiation';
+import { LifecycleScope } from '@ohippo/agent-core-v2/app/scopes';
+import { Feature } from '@ohippo/agent-core-v2/features/feature';
 
 import { IAgentHostBrowserService, ISessionHostBrowserService } from './browser-host-contract';
 import { AgentHostBrowserService } from './browser-agent-service';

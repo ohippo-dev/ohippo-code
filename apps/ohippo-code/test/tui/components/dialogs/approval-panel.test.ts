@@ -1,4 +1,4 @@
-import { CURSOR_MARKER, type Component, type TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import { CURSOR_MARKER, type Component, type TuiMouseEvent } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 

@@ -24,14 +24,14 @@ import type {
   StepStartingEvent,
   StepStoppingEvent,
   StepStoppingVerdict,
-} from '@moonshot-ai/core/loop/index';
+} from '@ohippo/core/loop/index';
 import {
   lastUserMessage,
   onCoreTurnLifecycle,
   turnOutcomeResult,
   type CoreTurnEndResult,
 } from '#/agent/loop/coreLoopEvent';
-import type { ToolCallRejection } from '@moonshot-ai/core/tool/types';
+import type { ToolCallRejection } from '@ohippo/core/tool/types';
 import {
   IAgentPermissionGate,
   type ToolAuthorizationDecision,

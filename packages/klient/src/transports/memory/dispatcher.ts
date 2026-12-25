@@ -8,49 +8,49 @@ import {
   type IAgentScopeHandle,
   type ResolvedRouteScope,
   type ServiceIdentifier,
-} from '@moonshot-ai/agent-core-v2';
-import { agentContextOf } from '@moonshot-ai/agent-core-v2/agent/scopeContext/scopeContext';
+} from '@ohippo/agent-core-v2';
+import { agentContextOf } from '@ohippo/agent-core-v2/agent/scopeContext/scopeContext';
 import {
   INTERACTION_TAG_AGENT_ID,
   INTERACTION_TAG_SESSION_ID,
   type Interaction,
   type InteractionKind,
   type InteractionRequest,
-} from '@moonshot-ai/agent-core-v2/human/interaction/interaction';
-import { interactions } from '@moonshot-ai/agent-core-v2/human/interaction/facade';
-import { IAgentLoopService, type LoopNotifyMessage, type PromptPayload } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { CoreLoopEvent, lastUserMessage } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
-import { subscribeLegacyTurnEvents } from '@moonshot-ai/agent-core-v2/agent/loop/legacyTurnEventProjector';
-import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
-import { credentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
+} from '@ohippo/agent-core-v2/human/interaction/interaction';
+import { interactions } from '@ohippo/agent-core-v2/human/interaction/facade';
+import { IAgentLoopService, type LoopNotifyMessage, type PromptPayload } from '@ohippo/agent-core-v2/agent/loop/loop';
+import { CoreLoopEvent, lastUserMessage } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
+import { subscribeLegacyTurnEvents } from '@ohippo/agent-core-v2/agent/loop/legacyTurnEventProjector';
+import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@ohippo/core/llm/request';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
+import { streamLlmRequest } from '@ohippo/core/llm/stream';
+import { credentialRecovery } from '@ohippo/core/llm/policy/credentials';
 import {
   fromCoreToolOutput,
   toCorePart,
   type ContentPart as LegacyContentPart,
-} from '@moonshot-ai/agent-core-v2/human/message';
-import type { SkillActivationOrigin } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { ITelemetryService } from '@moonshot-ai/agent-core-v2/app/telemetry/telemetry';
+} from '@ohippo/agent-core-v2/human/message';
+import type { SkillActivationOrigin } from '@ohippo/agent-core-v2/agent/contextMemory/types';
+import { ITelemetryService } from '@ohippo/agent-core-v2/app/telemetry/telemetry';
 import type {
   PromptWithSkillsInput,
   SkillActivationInput,
-} from '@moonshot-ai/agent-core-v2/features/skill/skill';
-import { IAgentSkillService } from '@moonshot-ai/agent-core-v2/features/skill/skillService';
-import { IEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
+} from '@ohippo/agent-core-v2/features/skill/skill';
+import { IAgentSkillService } from '@ohippo/agent-core-v2/features/skill/skillService';
+import { IEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
 import type {
   FileMeta,
   GetResult,
   SaveOptions,
-} from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import { FileErrors } from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import { Error2, ErrorCodes } from '@moonshot-ai/agent-core-v2/errors';
+} from '@ohippo/agent-core-v2/app/file/fileService';
+import { FileErrors } from '@ohippo/agent-core-v2/app/file/fileService';
+import { Error2, ErrorCodes } from '@ohippo/agent-core-v2/errors';
 
 import { Readable } from 'node:stream';
 
 import type { EventSourceRef, IDisposable, ScopeRef } from '../../core/channel.js';
 import { RPCError } from '../../core/errors.js';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 const providerCatalogRoutes: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   modelService: {

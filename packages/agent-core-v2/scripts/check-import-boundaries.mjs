@@ -22,7 +22,7 @@ const REMOTE_ROOT = join(SRC_ROOT, 'remote');
 const REMOTE_DECLARATION_ROOT = join(SRC_ROOT, 'remote/declaration');
 const REMOTE_CLIENT_ROOT = join(SRC_ROOT, 'remote/client');
 
-const SELF_PACKAGE_PREFIX = '@moonshot-ai/agent-core-v2/';
+const SELF_PACKAGE_PREFIX = '@ohippo/agent-core-v2/';
 const KOSONG_PATH_RE = /(?:^|\/)kosong(?:\/|$)/;
 const RETIRED_TOOL_LAYER_PATH_RE =
   /(?:^|\/)(?:tool\/executor(?:\/|$)|agent\/toolExecutor\/(?:legacyHooks|toolHooks)(?:\.ts)?$|tool\/executor\/legacy-adapter(?:\.ts)?$)/;
@@ -132,8 +132,8 @@ function humanSubpathOf(specifier) {
   if (specifier.startsWith(`${SELF_PACKAGE_PREFIX}human/`)) {
     return specifier.slice(`${SELF_PACKAGE_PREFIX}human/`.length);
   }
-  if (specifier.startsWith('@moonshot-ai/core/llm/builtin/')) {
-    return specifier.slice('@moonshot-ai/core/'.length);
+  if (specifier.startsWith('@ohippo/core/llm/builtin/')) {
+    return specifier.slice('@ohippo/core/'.length);
   }
   return undefined;
 }
@@ -171,7 +171,7 @@ function retiredToolContractViolation(source, absFile) {
   return {
     file: absFile,
     line,
-    message: `the legacy tool contract is deleted ('${match[0]}') — tools implement the native @moonshot-ai/core/tool contract (prepare/execute) and settle results through agent/toolExecutor/toolResult`,
+    message: `the legacy tool contract is deleted ('${match[0]}') — tools implement the native @ohippo/core/tool contract (prepare/execute) and settle results through agent/toolExecutor/toolResult`,
   };
 }
 
@@ -206,7 +206,7 @@ export function checkSource(source, absFile) {
       violations.push({
         file: absFile,
         line,
-        message: `the legacy tool executor layer is deleted ('${specifier}') — import tool runtime primitives from @moonshot-ai/core/tool/* and agent result conversions from agent/toolExecutor/toolResult`,
+        message: `the legacy tool executor layer is deleted ('${specifier}') — import tool runtime primitives from @ohippo/core/tool/* and agent result conversions from agent/toolExecutor/toolResult`,
       });
       continue;
     }

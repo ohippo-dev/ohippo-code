@@ -1,4 +1,4 @@
-import { Markdown as PiMarkdown, visibleWidth, type TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import { Markdown as PiMarkdown, visibleWidth, type TuiMouseEvent } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { render as renderMermaidSource } from 'lovely-mermaid';
 import { afterEach, describe, expect, it, vi } from 'vitest';

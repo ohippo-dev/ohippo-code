@@ -24,7 +24,7 @@ const {
 
 vi.mock('electron', () => ({ nativeTheme: nativeThemeMock }));
 vi.mock('@moonshot-ai/kimi-code-sdk', () => ({ resolveKimiHome: resolveKimiHomeMock }));
-vi.mock('@moonshot-ai/agent-core-v2', () => ({
+vi.mock('@ohippo/agent-core-v2', () => ({
   createCloudAppender: createCloudAppenderMock,
   IConfigService: 'IConfigService',
   IOAuthService: 'IOAuthService',

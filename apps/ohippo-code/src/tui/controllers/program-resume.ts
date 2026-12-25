@@ -3,7 +3,7 @@ import { isAbsolute } from 'node:path';
 import {
   formatProgramResume,
   formatProgramResumeClear,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import { detectNativeInstall } from '#/cli/update/source';
 import { CLI_COMMAND_NAME } from '#/constant/app';

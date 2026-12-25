@@ -1,6 +1,6 @@
 import { say } from '@moonshot-ai/testkit/model';
-import type { LoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
-import { runStepStarting } from '@moonshot-ai/core/hook/loop/run';
+import type { LoopHookRegistry } from '@ohippo/core/hook/loop/registry';
+import { runStepStarting } from '@ohippo/core/hook/loop/run';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';

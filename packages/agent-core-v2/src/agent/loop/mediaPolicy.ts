@@ -1,7 +1,7 @@
-import { createMediaDegradeRecovery } from '@moonshot-ai/core/llm/builtin/policy/media-degrade';
-import { isMediaPart, type Message, type ToolMessage, type UserMessage } from '@moonshot-ai/core/llm/message';
-import type { PolicyRegistry } from '@moonshot-ai/core/llm/policy/registry';
-import type { LlmErrorMessage } from '@moonshot-ai/core/llm/response';
+import { createMediaDegradeRecovery } from '@ohippo/core/llm/builtin/policy/media-degrade';
+import { isMediaPart, type Message, type ToolMessage, type UserMessage } from '@ohippo/core/llm/message';
+import type { PolicyRegistry } from '@ohippo/core/llm/policy/registry';
+import type { LlmErrorMessage } from '@ohippo/core/llm/response';
 import { IAgentMediaResolverService } from '#/agent/media/mediaResolver';
 import { buildMediaPathTag, matchMediaPathTags, type MediaPathTag } from '#/agent/media/mediaRef';
 import { READ_TOOL_NAME } from '#/agent/tools/os/read/read';

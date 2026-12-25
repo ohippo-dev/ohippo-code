@@ -7,7 +7,7 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import type { ThinkingEffort } from '@moonshot-ai/kimi-code-sdk';
 

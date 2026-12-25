@@ -28,7 +28,7 @@ import { IAgentToolApprovalService } from '#/agent/toolApproval/toolApproval';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { rejectToolCall } from '#/agent/toolExecutor/toolResult';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
+import type { ToolCall } from '@ohippo/core/llm/message';
 import { IAgentEnvironmentService } from '#/agent/environmentBinding/agentEnvironment';
 import { IHostEnvironment } from '#/os/interface/hostEnvironment';
 import { IHostFileSystem } from '#/os/interface/hostFileSystem';

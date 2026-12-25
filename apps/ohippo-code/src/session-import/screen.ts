@@ -1,6 +1,6 @@
 import { basename } from 'node:path';
 
-import { Container, matchesKey, Key, truncateToWidth, type Focusable } from '@moonshot-ai/pi-tui';
+import { Container, matchesKey, Key, truncateToWidth, type Focusable } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 
 import { currentTheme } from '#/tui/theme';

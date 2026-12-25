@@ -1,5 +1,5 @@
-import { Spacer, Text, TuiAltScreen, TuiDomScreen, type Terminal } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { Spacer, Text, TuiAltScreen, TuiDomScreen, type Terminal } from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApprovalPanelComponent } from '#/tui/components/dialogs/approval-panel';

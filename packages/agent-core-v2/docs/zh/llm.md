@@ -1,6 +1,6 @@
 # llm 模块指南
 
-llm 是 `@moonshot-ai/core` 内独立的 LLM 请求库（`packages/core/src/llm/`），负责一次完整请求：类型化请求契约、协议编解码、流式事实、thinking、媒体、错误分类以及政策驱动的 attempt。provider catalog 状态、媒体存储、OAuth 和 turn 编排留在 agent-core-v2，但调用方直接传递 core 请求与结果类型，不再经过 adapter。
+llm 是 `@ohippo/core` 内独立的 LLM 请求库（`packages/core/src/llm/`），负责一次完整请求：类型化请求契约、协议编解码、流式事实、thinking、媒体、错误分类以及政策驱动的 attempt。provider catalog 状态、媒体存储、OAuth 和 turn 编排留在 agent-core-v2，但调用方直接传递 core 请求与结果类型，不再经过 adapter。
 
 ## 设计原则
 

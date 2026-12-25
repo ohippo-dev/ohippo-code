@@ -37,12 +37,12 @@ import {
   channelsByTool,
   createTaskChannel,
 } from '../../../../features/task/stubs';
-import { memoryOutputStore } from '@moonshot-ai/core/tool/output-store';
+import { memoryOutputStore } from '@ohippo/core/tool/output-store';
 import {
   isToolDetachAck,
   ToolExecutor as HandlerToolExecutor,
-} from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolExecutionHandler, ToolOutputStore } from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/tool-executor';
+import type { ToolExecutionHandler, ToolOutputStore } from '@ohippo/core/tool/types';
 import { splitSettledToolContent } from '#/agent/toolExecutor/toolResult';
 import { settledToolNote, toolExecutionMetadata } from '#/agent/toolExecutor/toolPrepared';
 import { prepareNativeTool } from '../../../../tools/fixtures/execute-tool';

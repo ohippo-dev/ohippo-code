@@ -5,7 +5,7 @@ import {
   truncateToWidth,
   visibleWidth,
   type Focusable,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   BETA_MASTER_CONFIG_KEY,
   MASTER_ENV,

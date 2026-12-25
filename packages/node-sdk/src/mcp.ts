@@ -6,12 +6,12 @@ import type {
   McpServerInspection,
   McpServerLocator,
   McpServerTestResult,
-} from '@moonshot-ai/agent-core-v2/features/mcp/app/mcpManagement/mcpManagement';
+} from '@ohippo/agent-core-v2/features/mcp/app/mcpManagement/mcpManagement';
 import type {
   McpRegistryPluginOrigin,
   McpServerSource,
-} from '@moonshot-ai/agent-core-v2/features/mcp/app/mcpRegistry/mcpRegistry';
-import type { McpServerConfigView } from '@moonshot-ai/agent-core-v2/mcpCore/configView';
+} from '@ohippo/agent-core-v2/features/mcp/app/mcpRegistry/mcpRegistry';
+import type { McpServerConfigView } from '@ohippo/agent-core-v2/mcpCore/configView';
 
 export type { McpServerSource };
 export type { McpServerLocator };

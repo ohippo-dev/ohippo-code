@@ -1,4 +1,4 @@
-import { grandTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { grandTotal, type TokenUsage } from '@ohippo/core/llm/usage';
 
 export const COMPACTION_COMPLETION_BUDGET_MARGIN_RATIO = 0.02;
 

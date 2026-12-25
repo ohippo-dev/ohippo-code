@@ -3,7 +3,7 @@ import {
   requesterContents,
   type InitializedLlmRequester,
   type LlmRequestPart,
-} from '@moonshot-ai/core/llm/requester';
+} from '@ohippo/core/llm/requester';
 import { afterEach } from 'vitest';
 
 import { isError2 } from '#/_base/errors/errors';

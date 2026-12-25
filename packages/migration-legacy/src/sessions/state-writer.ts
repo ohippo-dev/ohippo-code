@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import {
   SESSION_META_VERSION,
   type SessionTitleKind,
-} from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadata';
+} from '@ohippo/agent-core-v2/session/sessionMetadata/sessionMetadata';
 
 import type { OldSessionState } from '../kimi-cli-schema.js';
 

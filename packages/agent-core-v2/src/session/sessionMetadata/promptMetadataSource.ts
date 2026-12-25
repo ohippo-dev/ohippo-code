@@ -2,8 +2,8 @@ import {
   annotateBundledSkillParts,
   isSkillActivationPart,
   type BundledSkillActivation,
-} from '@moonshot-ai/core/llm/origin';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/origin';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { isUserPromptSubmitHookPart } from '#/agent/contextMemory/hookParts';
 import {
   promptMetadataTextFromContentParts,

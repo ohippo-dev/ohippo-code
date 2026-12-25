@@ -16,11 +16,11 @@ import {
   type Scope,
   type SessionSummary,
   type VisibilityClientKind,
-} from '@moonshot-ai/agent-core-v2';
-import { IGitService, type FsPullRequest } from '@moonshot-ai/agent-core-v2/app/git/git';
-import { GitService } from '@moonshot-ai/agent-core-v2/app/git/gitService';
+} from '@ohippo/agent-core-v2';
+import { IGitService, type FsPullRequest } from '@ohippo/agent-core-v2/app/git/git';
+import { GitService } from '@ohippo/agent-core-v2/app/git/gitService';
 import type { SessionWorktreeService } from '../services/worktrees/sessionWorktreeService';
-import { sessionWorkDir } from '@moonshot-ai/agent-core-v2/session/workspaceContext/workspaceRoots';
+import { sessionWorkDir } from '@ohippo/agent-core-v2/session/workspaceContext/workspaceRoots';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

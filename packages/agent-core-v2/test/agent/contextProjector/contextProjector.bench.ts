@@ -2,8 +2,8 @@ import { bench, describe } from 'vitest';
 
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { ErrorCodes, Error2 } from '#/errors';
-import { projectMessages } from '@moonshot-ai/core/llm/protocol/rules/structure';
-import type { ContentPart, Message, TextPart, ToolCall } from '@moonshot-ai/core/llm/message';
+import { projectMessages } from '@ohippo/core/llm/protocol/rules/structure';
+import type { ContentPart, Message, TextPart, ToolCall } from '@ohippo/core/llm/message';
 
 function projectLegacy(history: readonly ContextMessage[]): Message[] {
   const openCalls = new Map<string, ToolCall>();

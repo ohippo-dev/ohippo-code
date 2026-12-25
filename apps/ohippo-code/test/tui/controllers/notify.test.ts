@@ -7,7 +7,7 @@ import {
   VStack,
   ScrollView,
   type Terminal,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import { CustomEditor } from '#/tui/components/editor/custom-editor';
 import { describe, expect, it, vi } from 'vitest';
 

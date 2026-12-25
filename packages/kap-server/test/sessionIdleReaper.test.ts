@@ -1,4 +1,4 @@
-import type { ISessionManager, ISessionScopeHandle } from '@moonshot-ai/agent-core-v2';
+import type { ISessionManager, ISessionScopeHandle } from '@ohippo/agent-core-v2';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

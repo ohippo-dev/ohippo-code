@@ -15,7 +15,7 @@ import {
 import { dirname, join, posix, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { replaceFile } from '@moonshot-ai/core/utils/fs';
+import { replaceFile } from '@ohippo/core/utils/fs';
 
 import picomatch from 'picomatch';
 

@@ -44,8 +44,8 @@ import type {
   SessionRestoreOptions,
   SessionSummary,
 } from '@moonshot-ai/klient';
-import { ErrorCodes, isError2, type IEventBus, type ISessionMediaStore, type VisibilityClientKind } from '@moonshot-ai/agent-core-v2';
-import { sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+import { ErrorCodes, isError2, type IEventBus, type ISessionMediaStore, type VisibilityClientKind } from '@ohippo/agent-core-v2';
+import { sameDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { RPCError } from '@moonshot-ai/klient';
 
 import type { AcpClient } from './acp-client';

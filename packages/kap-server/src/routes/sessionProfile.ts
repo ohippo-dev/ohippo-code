@@ -7,8 +7,8 @@ import {
   PARENT_SESSION_ID_KEY,
   resumeSessionById,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import type { UpdateSessionProfileRequest } from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@ohippo/agent-core-v2';
+import type { UpdateSessionProfileRequest } from '@ohippo/agent-core-v2/app/sessionLegacy/sessionProtocol';
 import { workspaceRootOf } from '../services/workspaceVisibility';
 import type { SessionWireFields } from './sessions';
 

@@ -7,11 +7,11 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as slowDisk } from 'node:timers/promises';
 import { inflateRawSync } from 'node:zlib';
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { mcpResultToToolResultData } from '@moonshot-ai/agent-core-v2/features/mcp/agent/output';
-import { renderToolResultForModel } from '@moonshot-ai/agent-core-v2/agent/contextMemory/toolResultRender';
-import { IReadTool, ReadInputSchema, type ReadInput } from '@moonshot-ai/agent-core-v2/agent/tools/os/read/read';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
+import { ISessionMediaStore } from '@ohippo/agent-core-v2/agent/media/sessionMediaStore';
+import { mcpResultToToolResultData } from '@ohippo/agent-core-v2/features/mcp/agent/output';
+import { renderToolResultForModel } from '@ohippo/agent-core-v2/agent/contextMemory/toolResultRender';
+import { IReadTool, ReadInputSchema, type ReadInput } from '@ohippo/agent-core-v2/agent/tools/os/read/read';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
 
 import { bashPathOf, createGitWorktree, deferred, FAKE_MCP_SERVER, fakeMcpServer, removeDirectory, slashPathOf, until } from '@moonshot-ai/testkit/fixtures';
 import type { KapFrame, KapHarness, KapItem } from '@moonshot-ai/testkit/kap';
@@ -80,21 +80,21 @@ import {
   sessionDirOf,
   type ContextMessage,
   type ScopeSeed,
-} from '@moonshot-ai/agent-core-v2';
-import { ISessionLockService } from '@moonshot-ai/agent-core-v2/persistence/interface/sessionLock';
-import { IAtomicDocumentStore } from '@moonshot-ai/agent-core-v2/persistence/interface/atomicDocumentStore';
-import { drainSessionMetadataWrites } from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadataService';
-import { IHostProcessService, type IHostProcess } from '@moonshot-ai/agent-core-v2/os/interface/hostProcess';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { TurnEnded, TurnPrompt, TurnSteer } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { ContextAppendMessage } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import type { PromptOrigin } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
+} from '@ohippo/agent-core-v2';
+import { ISessionLockService } from '@ohippo/agent-core-v2/persistence/interface/sessionLock';
+import { IAtomicDocumentStore } from '@ohippo/agent-core-v2/persistence/interface/atomicDocumentStore';
+import { drainSessionMetadataWrites } from '@ohippo/agent-core-v2/session/sessionMetadata/sessionMetadataService';
+import { IHostProcessService, type IHostProcess } from '@ohippo/agent-core-v2/os/interface/hostProcess';
+import { FakeEnvironment } from '@ohippo/agent-core-v2/environment/fakeEnvironment';
+import { TurnEnded, TurnPrompt, TurnSteer } from '@ohippo/agent-core-v2/agent/loop/turnOps';
+import { ContextAppendMessage } from '@ohippo/agent-core-v2/agent/contextMemory/contextEvents';
+import type { PromptOrigin } from '@ohippo/agent-core-v2/agent/contextMemory/types';
+import { historyEntryFromContext } from '@ohippo/agent-core-v2/agent/loop/history';
 import type { ConversationItem, ConversationTurnsPage } from '../src/protocol/conversation';
 import { REMOTE_CONTROL_ACCESS_HEADER } from '@moonshot-ai/remote-control';
-import { EnvironmentSetBinding } from '@moonshot-ai/agent-core-v2/agent/environmentBinding/environmentBindingOps';
+import { EnvironmentSetBinding } from '@ohippo/agent-core-v2/agent/environmentBinding/environmentBindingOps';
 import { sessionWarningsResponseSchema } from '../src/protocol/session-profile';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { ConversationFeed } from '../src/services/conversation/conversationFeed';
 
 import { type RunningServer, startServer } from '../src/start';
@@ -104,7 +104,7 @@ import { authHeaders } from './helpers/auth';
 import { PRODUCT_DEFAULT_READ_MODEL, settleSessionIndexReadModel } from './helpers/readModel';
 import { ensureMainAgent } from '../src/transport/mainAgent';
 import { readAgentState, readContextState, readGoalState } from '../src/transport/ws/v1/agentState';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 function historyEntries(messages: readonly ContextMessage[]) {
   return messages.map(historyEntryFromContext);
@@ -5648,7 +5648,7 @@ function resolveTsxCli(): string {
 }
 
 function resolveExecServerFixture(): string {
-  const packageJson = require.resolve('@moonshot-ai/agent-core-v2/package.json');
+  const packageJson = require.resolve('@ohippo/agent-core-v2/package.json');
   return join(dirname(packageJson), 'test', 'remote', 'fixtures', 'exec-server-child.ts');
 }
 

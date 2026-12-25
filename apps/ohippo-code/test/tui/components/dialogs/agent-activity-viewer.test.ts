@@ -1,5 +1,5 @@
-import { TuiAltScreen, type Terminal } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { TuiAltScreen, type Terminal } from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import type { BackgroundTaskInfo } from '@moonshot-ai/kimi-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 

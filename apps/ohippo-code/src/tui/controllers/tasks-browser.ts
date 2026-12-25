@@ -1,5 +1,5 @@
 import type { AgentBackgroundTaskInfo, BackgroundTaskInfo, Session } from '@moonshot-ai/kimi-code-sdk';
-import type { ProcessTerminal, TUI } from '@moonshot-ai/pi-tui';
+import type { ProcessTerminal, TUI } from '@ohippo/pi-tui';
 
 import {
   AgentActivityViewer,

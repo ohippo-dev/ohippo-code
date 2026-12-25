@@ -30,7 +30,7 @@ import {
 } from '#/state/agentModel';
 import type { NativeAgentTool } from '#/agent/toolExecutor/toolExecutor';
 import { textToolReturn, type AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
-import type { ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 
 function featureTestServices(...features: ServiceClassRecipe[]): ScopedTestServices {
   return {

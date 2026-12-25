@@ -9,9 +9,9 @@ import {
   type McpServerInspection,
   type McpServerLocator,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import type { McpServerConfig } from '@moonshot-ai/agent-core-v2/mcpCore/config-schema';
-import type { McpServerConfigView } from '@moonshot-ai/agent-core-v2/mcpCore/configView';
+} from '@ohippo/agent-core-v2';
+import type { McpServerConfig } from '@ohippo/agent-core-v2/mcpCore/config-schema';
+import type { McpServerConfigView } from '@ohippo/agent-core-v2/mcpCore/configView';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

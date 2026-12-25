@@ -1,5 +1,5 @@
-import { EnvironmentError } from '@moonshot-ai/agent-core-v2';
-import { HandshakeError } from '@moonshot-ai/agent-core-v2/remote';
+import { EnvironmentError } from '@ohippo/agent-core-v2';
+import { HandshakeError } from '@ohippo/agent-core-v2/remote';
 
 import { errEnvelope } from '../envelope';
 import { ErrorCode } from '../protocol/error-codes';

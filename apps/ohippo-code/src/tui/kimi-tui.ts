@@ -43,7 +43,7 @@ import {
   Key,
   matchesKey,
   Spacer,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import { resolveAdditionalDirs, resolveLaunchPaths } from '#/cli/launch-paths';
 import type { CLIOptions } from '#/cli/options';

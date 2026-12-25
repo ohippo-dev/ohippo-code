@@ -17,7 +17,7 @@ import {
   EXIT_CONFIRM_WINDOW_MS,
   LLM_NOT_SET_MESSAGE,
 } from '../constant/kimi-tui';
-import { isKeyRelease, isKeyRepeat, isViewportTUI, Key, matchesKey } from '@moonshot-ai/pi-tui';
+import { isKeyRelease, isKeyRepeat, isViewportTUI, Key, matchesKey } from '@ohippo/pi-tui';
 import { normalizeCapsLockedCtrl } from '../components/editor/custom-editor';
 import { FOLLOW_UP_KEYMAP, resolveFollowUpBehavior, type FollowUpDelivery } from '../config';
 import { MEDIA_STAGING_TTL_SECONDS } from '../constant/media';

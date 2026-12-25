@@ -1,4 +1,4 @@
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
+import type { ToolInputDisplay } from '@ohippo/agent-core-v2/tool/toolInputDisplay';
 
 export function extractToolCallDisplays(
   wireText: string,

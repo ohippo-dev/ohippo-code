@@ -1,21 +1,21 @@
 import { Error2, type Error2Options } from '#/_base/errors/errors';
-import { isAbortError } from '@moonshot-ai/core/llm/protocol/errors';
+import { isAbortError } from '@ohippo/core/llm/protocol/errors';
 import {
   isContextOverflowStatusError,
   isImageFormatStatusError,
   isRequestStructureStatusError,
   isRequestTooLargeStatusError,
-} from '@moonshot-ai/core/llm/protocol/rules/status';
+} from '@ohippo/core/llm/protocol/rules/status';
 import {
   llmStatusErrorMessage,
   type FinishReason,
   type LlmErrorDiagnostics,
   type LlmErrorMessage,
   type LlmRemoteErrorMessage,
-} from '@moonshot-ai/core/llm/response';
+} from '@ohippo/core/llm/response';
 
-export { isAbortError, sanitizeStatusErrorMessage } from '@moonshot-ai/core/llm/protocol/errors';
-export { parseRetryAfterMs } from '@moonshot-ai/core/llm/protocol/kit/http';
+export { isAbortError, sanitizeStatusErrorMessage } from '@ohippo/core/llm/protocol/errors';
+export { parseRetryAfterMs } from '@ohippo/core/llm/protocol/kit/http';
 
 export const CONFIG_INVALID_ERROR_CODE = 'config.invalid';
 

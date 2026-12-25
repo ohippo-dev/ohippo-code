@@ -36,7 +36,7 @@ import {
   type ISessionScopeHandle,
   type ClientKind,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { ErrorCode } from '../protocol/error-codes';
 import { projectPromptContentParts, projectUserContent } from '../services/messages/messageProjection';
 import {

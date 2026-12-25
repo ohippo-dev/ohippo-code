@@ -6,7 +6,7 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import { formatSessionLabel } from '#/migration/index';
 import { DockSection, type DockLayout, type DockPart } from '#/tui/components/chrome/dock-section';
 import { CURRENT_MARK, SELECT_POINTER } from '#/tui/constant/symbols';

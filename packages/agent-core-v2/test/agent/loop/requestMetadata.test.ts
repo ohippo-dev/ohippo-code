@@ -1,6 +1,6 @@
-import { CRASHED, STEERED } from '@moonshot-ai/core/loop/index';
-import type { LlmResolveControl } from '@moonshot-ai/core/llm/policy/resolver';
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
+import { CRASHED, STEERED } from '@ohippo/core/loop/index';
+import type { LlmResolveControl } from '@ohippo/core/llm/policy/resolver';
+import type { LlmRequest } from '@ohippo/core/llm/request';
 import { describe, expect, it } from 'vitest';
 
 import type { IDisposable } from '#/_base/di/lifecycle';

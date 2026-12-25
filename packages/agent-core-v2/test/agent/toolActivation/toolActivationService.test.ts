@@ -44,7 +44,7 @@ import { ISessionToolPolicyGate } from '#/session/sessionToolPolicyGate/sessionT
 import type { Environment, EnvironmentCapability } from '#/environment/environment';
 import type { NativeAgentTool } from '#/agent/toolExecutor/toolExecutor';
 import { failedToolReturn, type AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
-import type { ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 
 class StubTool implements NativeAgentTool {
   declare readonly _serviceBrand: undefined;

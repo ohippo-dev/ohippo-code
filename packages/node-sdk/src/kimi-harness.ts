@@ -4,7 +4,7 @@ import type { ImageLimitsReader } from '#/image';
 import { withTelemetryContext } from '#/telemetry';
 
 import { capabilityRpc, Session } from '#/session';
-import type { FeedbackSubmitInput } from '@moonshot-ai/agent-core-v2/features/feedback/feedback';
+import type { FeedbackSubmitInput } from '@ohippo/agent-core-v2/features/feedback/feedback';
 import type { KimiAuthFacade } from '#/auth';
 import type { ConfigSectionChange, SDKRpcClientBase } from '#/rpc';
 import type {

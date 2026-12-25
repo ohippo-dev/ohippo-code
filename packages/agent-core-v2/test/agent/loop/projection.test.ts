@@ -1,7 +1,7 @@
-import { createToolMessage } from '@moonshot-ai/core/llm/message';
+import { createToolMessage } from '@ohippo/core/llm/message';
 import { describe, expect, it } from 'vitest';
 
-import { projectMessages } from '@moonshot-ai/core/llm/protocol/rules/structure';
+import { projectMessages } from '@ohippo/core/llm/protocol/rules/structure';
 import { shouldRenderWallTime } from '#/agent/contextMemory/toolResultRender';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { toolResultDataToReturn, type AgentToolResultData } from '#/agent/toolExecutor/toolResult';

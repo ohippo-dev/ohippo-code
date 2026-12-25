@@ -7,9 +7,9 @@ import {
   TuiDomScreen,
   visibleWidth,
   VStack,
-} from '@moonshot-ai/pi-tui';
-import { DOM_ELEMENT, type DomComponent, renderElementToAnsiLines } from '@moonshot-ai/pi-tui/dom';
-import { VirtualTerminal, type VirtualTerminalCell } from '@moonshot-ai/pi-tui/testing';
+} from '@ohippo/pi-tui';
+import { DOM_ELEMENT, type DomComponent, renderElementToAnsiLines } from '@ohippo/pi-tui/dom';
+import { VirtualTerminal, type VirtualTerminalCell } from '@ohippo/pi-tui/testing';
 import chalk from 'chalk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -31,8 +31,8 @@ import { currentTheme, darkColors, lightColors } from '#/tui/theme';
 import { createMarkdownTheme } from '#/tui/theme/pi-tui-theme';
 import { createMarkdownOptions, setMarkdownAltScreenActive } from '#/tui/utils/markdown-options';
 
-vi.mock('@moonshot-ai/pi-tui/dom', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/pi-tui/dom')>();
+vi.mock('@ohippo/pi-tui/dom', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/pi-tui/dom')>();
   return { ...actual, renderElementToAnsiLines: vi.fn(actual.renderElementToAnsiLines) };
 });
 

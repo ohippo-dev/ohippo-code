@@ -1,5 +1,5 @@
-import { contentsOf } from '@moonshot-ai/core/llm/requester';
-import type { Loop } from '@moonshot-ai/core/loop/index';
+import { contentsOf } from '@ohippo/core/llm/requester';
+import type { Loop } from '@ohippo/core/loop/index';
 import { say } from '@moonshot-ai/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

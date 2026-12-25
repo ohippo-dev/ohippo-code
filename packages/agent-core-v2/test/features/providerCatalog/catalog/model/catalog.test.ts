@@ -8,8 +8,8 @@ import { isErrorCode } from '#/_base/errors/codes';
 import { isError2 } from '#/_base/errors/errors';
 import { IConfigService } from '#/app/config/config';
 import { ConfigErrors } from '#/app/config/errors';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
+import { emptyUsage } from '@ohippo/core/llm/usage';
+import { streamLlmRequest } from '@ohippo/core/llm/stream';
 import {
   type ProviderConfig,
   type ProviderRegistriesSection,

@@ -11,10 +11,10 @@ import { IEventDispatcher } from '#/state/eventDispatcher';
 import { ISessionUsageService } from '#/features/usage/session/sessionUsage';
 import { SessionRequestAttributionService } from '#/session/requestAttribution/requestAttributionService';
 import { AgentStateService } from '#/agent/state/agentStateService';
-import type { ContentPart, MediaPart, Message } from '@moonshot-ai/core/llm/message';
-import { projectMessages, projectMessagesStrict } from '@moonshot-ai/core/llm/protocol/rules/structure';
-import type { LlmNoticeInput } from '@moonshot-ai/core/llm/response';
-import { mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
+import type { ContentPart, MediaPart, Message } from '@ohippo/core/llm/message';
+import { projectMessages, projectMessagesStrict } from '@ohippo/core/llm/protocol/rules/structure';
+import type { LlmNoticeInput } from '@ohippo/core/llm/response';
+import { mediaUrlOf } from '@ohippo/core/llm/protocol/kit/media';
 import {
   MEDIA_DEGRADE_KEEP_RECENT,
   captureMediaKeys,
@@ -22,7 +22,7 @@ import {
   degradeLeadingMediaParts,
   degradeOlderMediaParts,
   stripMediaParts,
-} from '@moonshot-ai/core/llm/builtin/policy/media-degrade';
+} from '@ohippo/core/llm/builtin/policy/media-degrade';
 import { buildMediaPathTag, mediaKindOfPart } from '#/agent/media/mediaRef';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { recordingTelemetry, type TelemetryRecord } from '../../app/telemetry/stubs';

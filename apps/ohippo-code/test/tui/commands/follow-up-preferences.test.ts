@@ -1,4 +1,4 @@
-import { setKittyProtocolActive, type Component } from '@moonshot-ai/pi-tui';
+import { setKittyProtocolActive, type Component } from '@ohippo/pi-tui';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

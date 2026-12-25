@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { EnvironmentDisclosureSnapshot } from '#/app/agentProfileCatalog/agentProfileCatalog';
 import { AgentEvent2, registerEvent2Class } from '#/app/event/event2';
 import { defineState } from '#/state/state';
-import type { ThinkingEffort } from '@moonshot-ai/core/llm/request';
+import type { ThinkingEffort } from '@ohippo/core/llm/request';
 
 import { ProfileError, ProfileErrors, type ProfileBindingSnapshot } from './profile';
 

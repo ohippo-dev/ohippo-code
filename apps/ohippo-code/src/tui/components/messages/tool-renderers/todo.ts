@@ -1,4 +1,4 @@
-import { truncateToWidth, type Component } from '@moonshot-ai/pi-tui';
+import { truncateToWidth, type Component } from '@ohippo/pi-tui';
 
 import { OUTCOME_ROW_INDENT, TRUNCATION_ELLIPSIS } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';

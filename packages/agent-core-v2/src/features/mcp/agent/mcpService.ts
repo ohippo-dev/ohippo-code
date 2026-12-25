@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { defineState } from '#/state/state';
-import type { ToolDescription as KosongTool } from '@moonshot-ai/core/llm/message';
+import type { ToolDescription as KosongTool } from '@ohippo/core/llm/message';
 
 import { type IDisposable } from '#/_base/di/lifecycle';
 import { Service } from '#/_base/di/service';

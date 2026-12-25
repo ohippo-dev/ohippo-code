@@ -6,7 +6,7 @@ import {
   type KimiConfig,
   type OAuthRef,
 } from '#/config/index';
-import { timeoutOutcome } from '@moonshot-ai/agent-core-v2/_base/utils/promise';
+import { timeoutOutcome } from '@ohippo/agent-core-v2/_base/utils/promise';
 import {
   applyManagedKimiCodeConfig,
   applyManagedKimiCodeLogoutConfig,

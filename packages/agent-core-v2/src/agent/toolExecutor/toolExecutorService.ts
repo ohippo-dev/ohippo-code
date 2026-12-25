@@ -15,11 +15,11 @@ import {
   createToolExecutorHookRegistry,
   type ToolExecutorHookMap,
   type ToolExecutorHookRegistry,
-} from '@moonshot-ai/core/hook/tool-executor/registry';
-import type { HookImplementerRegistration } from '@moonshot-ai/core/hook/registry';
+} from '@ohippo/core/hook/tool-executor/registry';
+import type { HookImplementerRegistration } from '@ohippo/core/hook/registry';
 import { createControlledPromise } from '@antfu/utils';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolExecutionEvent, ToolExecutorHook } from '@moonshot-ai/core/tool/types';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
+import type { ToolExecutionEvent, ToolExecutorHook } from '@ohippo/core/tool/types';
 
 import {
   IAgentToolExecutorService,

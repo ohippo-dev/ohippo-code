@@ -23,8 +23,8 @@
  *   The kernel's `respond` no-ops on an id that is no longer
  *   pending, so a late answer after a turn cancellation is safe.
  */
-import type { Event } from '@moonshot-ai/agent-core-v2/events';
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
+import type { Event } from '@ohippo/agent-core-v2/events';
+import type { ToolInputDisplay } from '@ohippo/agent-core-v2/tool/toolInputDisplay';
 import {
   agentContextOf,
   CoreLoopEvent,
@@ -46,8 +46,8 @@ import {
   type IDisposable,
   type Interaction,
   type ISessionScopeHandle,
-} from '@moonshot-ai/agent-core-v2';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@ohippo/agent-core-v2';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 import type {
   ApprovalRequest,

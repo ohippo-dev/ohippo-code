@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { fakeEnvironment } from '../../agent-core-v2/test/environment/stubs';
 import { makeSessionContext } from '../../agent-core-v2/src/session/sessionContext/sessionContext';
-import type { EnvironmentLease, IHostProcess, IHostProcessService } from '@moonshot-ai/agent-core-v2';
+import type { EnvironmentLease, IHostProcess, IHostProcessService } from '@ohippo/agent-core-v2';
 
 import type { IAcpConnection, IAcpTerminalHandle } from '../src/acp-fs/acpConnection';
 import { AcpEnvironmentOverlay } from '../src/acp-terminal/acpTerminalRunner';

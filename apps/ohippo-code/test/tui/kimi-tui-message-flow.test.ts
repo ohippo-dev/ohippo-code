@@ -12,7 +12,7 @@ import {
   setKittyProtocolActive,
   type Component,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   createKimiHarness,

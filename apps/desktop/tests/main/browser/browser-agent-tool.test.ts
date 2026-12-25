@@ -17,14 +17,14 @@ import {
   IAgentToolSelectService,
   ISessionManager,
   ISessionMcpHandle,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { startServer } from '@moonshot-ai/kap-server';
-import type { AgentCoreTool } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutor';
-import { failedToolReturn } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolPrepared';
+import type { AgentCoreTool } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutor';
+import { failedToolReturn } from '@ohippo/agent-core-v2/agent/toolExecutor/toolPrepared';
 import { removeDirectory, startFakeMcpHttpServer } from '@moonshot-ai/testkit/fixtures';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
-import { ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import { CoreLoopEvent } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
+import { historyEntryFromContext } from '@ohippo/agent-core-v2/agent/loop/history';
+import { ISessionEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
+import { CoreLoopEvent } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
 import {
   DESKTOP_BROWSER_DIRECT_REMINDER,
   DESKTOP_BROWSER_DISABLED_REMINDER,
@@ -34,7 +34,7 @@ import {
 import { HOST_BROWSER_REMINDER_VARIANT } from '../../../src/main/browser/browser-agent-service';
 import { HostBrowserFeature } from '../../../src/main/browser/browser-feature';
 import { IHostBrowser } from '../../../src/main/browser/browser-host-contract';
-import { MAX_IMAGE_EDGE_PX } from '@moonshot-ai/agent-core-v2/agent/media/image-compress';
+import { MAX_IMAGE_EDGE_PX } from '@ohippo/agent-core-v2/agent/media/image-compress';
 import { browserTakeoverRefusal, runBrowserAutomation } from '../../../src/main/browser/browser-automation';
 import { setDesktopTrackImpl } from '../../../src/main/diagnostics/track';
 import {

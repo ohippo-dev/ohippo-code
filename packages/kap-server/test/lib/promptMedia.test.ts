@@ -7,9 +7,9 @@ import {
   type GetResult,
   type IFileService,
   type ISessionMediaStore,
-} from '@moonshot-ai/agent-core-v2';
-import type { IHostFileSystem } from '@moonshot-ai/agent-core-v2/os/interface/hostFileSystem';
-import type { EnvironmentPath } from '@moonshot-ai/agent-core-v2/environment/environment';
+} from '@ohippo/agent-core-v2';
+import type { IHostFileSystem } from '@ohippo/agent-core-v2/os/interface/hostFileSystem';
+import type { EnvironmentPath } from '@ohippo/agent-core-v2/environment/environment';
 
 import {
   resolvePromptMediaFiles,

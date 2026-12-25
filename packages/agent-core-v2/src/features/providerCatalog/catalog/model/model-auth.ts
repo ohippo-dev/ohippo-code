@@ -7,13 +7,13 @@ import {
   BUDGET_THINKING_EFFORTS,
   matchKnownAnthropicModelProfile,
   matchUnknownClaudeProfile,
-} from '@moonshot-ai/core/llm/builtin/protocol/anthropic/legalize';
+} from '@ohippo/core/llm/builtin/protocol/anthropic/legalize';
 import {
   bedrockWireProtocolOf,
   inferBedrockProtocol,
   resolveBedrockBaseUrl,
   stripBedrockInferenceProfilePrefix,
-} from '@moonshot-ai/core/llm/builtin/provider/bedrock/routing';
+} from '@ohippo/core/llm/builtin/provider/bedrock/routing';
 
 import { CONFIG_INVALID_ERROR_CODE } from '#/features/providerCatalog/catalog/errors';
 import { ProtocolSchema, type Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';

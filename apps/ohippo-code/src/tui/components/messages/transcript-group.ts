@@ -4,7 +4,7 @@ import {
   type Component,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import {
   AnsiComponentElement,
   Box,
@@ -12,7 +12,7 @@ import {
   type DomComponent,
   type Element,
   spansFromAnsi,
-} from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui/dom';
 import chalk from 'chalk';
 
 import { ThinkingComponent } from '#/tui/components/messages/thinking';

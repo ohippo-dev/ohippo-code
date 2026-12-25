@@ -1,4 +1,4 @@
-import { Text, type Component } from '@moonshot-ai/pi-tui';
+import { Text, type Component } from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 import type { ToolCallBlockData, ToolResultBlockData } from '#/tui/types';

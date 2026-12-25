@@ -1,5 +1,5 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { TurnTrigger } from '@moonshot-ai/core/loop/contract/inbox';
+import type { ContentPart } from '@ohippo/core/llm/message';
+import type { TurnTrigger } from '@ohippo/core/loop/contract/inbox';
 import type { PromptOrigin } from '#/agent/contextMemory/types';
 
 export interface TurnPromptAnchorInput {

@@ -1,4 +1,4 @@
-import { ANIMATION_FRAME_INTERVAL_MS, AnimationFrameScheduler, type TUI } from '@moonshot-ai/pi-tui';
+import { ANIMATION_FRAME_INTERVAL_MS, AnimationFrameScheduler, type TUI } from '@ohippo/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { MoonLoader, type SpinnerLabel, type SpinnerStyle } from '#/tui/components/chrome/moon-loader';

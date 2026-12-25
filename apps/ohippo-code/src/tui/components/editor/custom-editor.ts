@@ -12,7 +12,7 @@ import {
   type TUI,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import type { SubmitKey } from '#/tui/config';
 import { currentTheme } from '#/tui/theme';

@@ -1,7 +1,7 @@
 import { call as scriptedCall, createFakeModel } from '@moonshot-ai/testkit/model';
 import { describe, expect, it } from 'vitest';
 
-import { openAIProtocol } from '@moonshot-ai/core/llm/builtin/protocol/openai/index';
+import { openAIProtocol } from '@ohippo/core/llm/builtin/protocol/openai/index';
 import {
   createAssistantMessage,
   createToolMessage,
@@ -10,10 +10,10 @@ import {
   type Message,
   type StreamedMessagePart,
   type ToolCall,
-} from '@moonshot-ai/core/llm/message';
-import { sanitizeToolCallId } from '@moonshot-ai/core/llm/protocol/kit/ids';
-import { createToolCallIdNormalizer } from '@moonshot-ai/core/llm/protocol/rules/tool-call-ids';
-import { createRequester as createCoreRequester } from '@moonshot-ai/core/llm/requester';
+} from '@ohippo/core/llm/message';
+import { sanitizeToolCallId } from '@ohippo/core/llm/protocol/kit/ids';
+import { createToolCallIdNormalizer } from '@ohippo/core/llm/protocol/rules/tool-call-ids';
+import { createRequester as createCoreRequester } from '@ohippo/core/llm/requester';
 
 function call(id: string, streamIndex?: number, rawId?: string): ToolCall {
   return { type: 'function', id, name: 'Bash', arguments: '{}', _streamIndex: streamIndex, rawId };

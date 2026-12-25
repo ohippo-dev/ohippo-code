@@ -1,4 +1,4 @@
-import type { TuiMode } from '@moonshot-ai/pi-tui';
+import type { TuiMode } from '@ohippo/pi-tui';
 
 import {
   findVisibleBuiltInSlashCommand,

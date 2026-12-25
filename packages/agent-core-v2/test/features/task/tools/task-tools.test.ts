@@ -30,8 +30,8 @@ import { abortError } from '#/_base/utils/abort';
 import { Event } from '#/_base/event';
 import type { IHostProcess } from '#/os/interface/hostProcess';
 import { compileToolArgsValidator, validateToolArgs } from '#/tool/args-validator';
-import { ToolExecutor as HandlerToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolExecutionSnapshot, ToolResult, ToolDetachAck } from '@moonshot-ai/core/tool/types';
+import { ToolExecutor as HandlerToolExecutor } from '@ohippo/core/tool/tool-executor';
+import type { ToolExecutionSnapshot, ToolResult, ToolDetachAck } from '@ohippo/core/tool/types';
 import {
   createTaskChannel,
   installControlledTask,

@@ -2,7 +2,7 @@ import { lookup } from 'node:dns/promises';
 
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 
-import type { ToolResult } from '@moonshot-ai/core/tool/types';
+import type { ToolResult } from '@ohippo/core/tool/types';
 import { LocalFetchURLProvider } from '#/features/web/app/providers/local-fetch-url';
 import { MoonshotFetchURLProvider } from '#/features/web/app/providers/moonshot-fetch-url';
 import { FetchURLTool } from '#/features/web/tools/fetch-url/fetchUrlTool';

@@ -1,5 +1,5 @@
-import { Container, visibleWidth, type TuiMouseDispatchResult, type TuiMouseEvent } from '@moonshot-ai/pi-tui';
-import { Box, DOM_ELEMENT, type DomComponent, spansFromAnsi, TextBlock } from '@moonshot-ai/pi-tui/dom';
+import { Container, visibleWidth, type TuiMouseDispatchResult, type TuiMouseEvent } from '@ohippo/pi-tui';
+import { Box, DOM_ELEMENT, type DomComponent, spansFromAnsi, TextBlock } from '@ohippo/pi-tui/dom';
 
 import { Markdown } from '#/tui/components/markdown/markdown';
 import { MESSAGE_INDENT } from '#/tui/constant/rendering';

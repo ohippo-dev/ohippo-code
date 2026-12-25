@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import { visibleWidth } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal, type VirtualTerminalCell } from '@moonshot-ai/pi-tui/testing';
+import { visibleWidth } from '@ohippo/pi-tui';
+import { VirtualTerminal, type VirtualTerminalCell } from '@ohippo/pi-tui/testing';
 
 export interface TextStyle {
   readonly fg: `#${string}` | 'default' | `palette ${number}`;

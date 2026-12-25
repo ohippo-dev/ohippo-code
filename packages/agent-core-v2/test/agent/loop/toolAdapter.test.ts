@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createTestLoop as createLoop } from './core/factory';
-import { createUserMessage, extractText, type ToolMessage } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+import { createUserMessage, extractText, type ToolMessage } from '@ohippo/core/llm/message';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
 import { batch, call, held, say, type Step } from '@moonshot-ai/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../harness';
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolReturn } from '@moonshot-ai/core/tool/types';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
+import type { ToolReturn } from '@ohippo/core/tool/types';
 import { executorFrom } from './core/executor';
 
 const newModel = useTestkitModels({ checkCalls: false });

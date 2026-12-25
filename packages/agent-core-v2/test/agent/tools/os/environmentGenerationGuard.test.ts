@@ -17,7 +17,7 @@ import type { ISessionSkillCatalog } from '#/features/skill/session/skillCatalog
 import type { IAgentLoopService } from '#/agent/loop/loop';
 import type { IAgentToolPolicyService } from '#/agent/toolPolicy/toolPolicy';
 import type { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import type { WorkspaceConfig } from '#/tool/path-access';
 import type { NativeAgentTool } from '#/agent/toolExecutor/toolExecutor';
 import type { AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';

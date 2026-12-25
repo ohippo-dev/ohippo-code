@@ -4,7 +4,7 @@ import { constants as osConstants } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
 import { log } from '@moonshot-ai/kimi-code-sdk/lite';
-import { takeProgramResumeToken } from '@moonshot-ai/pi-tui';
+import { takeProgramResumeToken } from '@ohippo/pi-tui';
 
 import {
   KIMI_CODE_NATIVE_STAGED_STATE_FILE_NAME,

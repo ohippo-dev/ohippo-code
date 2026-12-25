@@ -2,7 +2,7 @@ import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { bootstrap, logSeed, resolveLoggingConfig, type ClientKind } from '@moonshot-ai/agent-core-v2';
+import { bootstrap, logSeed, resolveLoggingConfig, type ClientKind } from '@ohippo/agent-core-v2';
 
 export const TEST_CLIENT_IDENTITY = {
   productName: 'klient-test',

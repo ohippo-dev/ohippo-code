@@ -6,7 +6,7 @@ import {
   type MarkdownTheme,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 import type { KimiMarkdownOptions } from '#/tui/components/markdown/markdown';

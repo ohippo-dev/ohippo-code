@@ -1,4 +1,4 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { ONE_PIXEL_PNG_BASE64 } from '@moonshot-ai/testkit/fixtures';
 
 import type { AgentCoreTool } from '#/agent/toolExecutor/toolExecutor';

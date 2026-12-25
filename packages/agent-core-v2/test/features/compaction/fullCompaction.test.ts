@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { resolve as nativeResolve } from 'node:path';
 import { join } from 'pathe';
 
-import { createUserMessage, type Message } from '@moonshot-ai/core/llm/message';
+import { createUserMessage, type Message } from '@ohippo/core/llm/message';
 
-import { grandTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { grandTotal, type TokenUsage } from '@ohippo/core/llm/usage';
 import { userCancellationReason } from '#/_base/utils/abort';
 import { afterEach, describe, expect, it, test as base, vi } from 'vitest';
 
@@ -32,7 +32,7 @@ import type { SystemTriggerOrigin } from '#/agent/contextMemory/types';
 import { makeHookRunner } from '../../features/externalHooks/runner-stub';
 import type { IExternalHooksRunnerService } from '#/features/externalHooks/app/externalHooksRunner';
 import { MASTER_ENV } from '#/app/flag/experimentalConfig';
-import { estimateMessagesTokens as estimateTokensForMessages } from '@moonshot-ai/core/llm/context-usage';
+import { estimateMessagesTokens as estimateTokensForMessages } from '@ohippo/core/llm/context-usage';
 import { recordingTelemetry, type TelemetryRecord } from '../../app/telemetry/stubs';
 import {
   type TestAgentContext,

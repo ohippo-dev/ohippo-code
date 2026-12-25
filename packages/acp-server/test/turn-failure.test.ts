@@ -10,7 +10,7 @@ import {
   MAX_IMAGE_EDGE_PX,
   type PromptWaitMode,
   type PromptWaitOptions,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { deferred, gate, mergeKimiConfig, writeKimiConfig, type KimiConfig } from '@moonshot-ai/testkit/fixtures';
 import { agent, call, fakeModelConfig, finishWith, held, httpError, read, say } from '@moonshot-ai/testkit/model';
 import {

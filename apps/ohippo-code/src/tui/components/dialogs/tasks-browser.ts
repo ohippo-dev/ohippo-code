@@ -11,7 +11,7 @@ import {
   type TuiMouseEventResult,
   visibleWidth,
   VStack,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import type {
   BackgroundTaskInfo,
   BackgroundTaskStatus,

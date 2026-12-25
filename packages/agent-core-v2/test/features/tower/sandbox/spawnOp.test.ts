@@ -22,8 +22,8 @@ import { IAgentToolExecutorService, type AgentToolContext, type AgentToolExecuti
 import {
   ToolExecutor as HandlerToolExecutor,
   isToolDetachAck,
-} from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolExecutionResponse } from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/tool-executor';
+import type { ToolExecutionResponse } from '@ohippo/core/tool/types';
 import { runNativeTool } from '../../../tools/fixtures/execute-tool';
 import type { TowerSpawnInput } from '#/features/tower/sandbox/schemas';
 import { TowerSpawnOp } from '#/features/tower/sandbox/ops/spawn';

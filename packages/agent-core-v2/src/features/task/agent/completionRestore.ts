@@ -1,4 +1,4 @@
-import type { Message, UserMessage } from '@moonshot-ai/core/llm/message';
+import type { Message, UserMessage } from '@ohippo/core/llm/message';
 import type { IWireService } from '#/wire/wire';
 import { contextFromHistoryEntry } from '#/agent/loop/history';
 import type { ContextMessage, PromptOrigin } from '#/agent/contextMemory/types';

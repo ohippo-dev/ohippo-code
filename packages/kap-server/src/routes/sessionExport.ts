@@ -10,7 +10,7 @@ import {
   ISessionExportService,
   isError2,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import type { KimiHostIdentity } from '@moonshot-ai/kimi-code-account';
 
 import { requestLog } from '../lib/requestLog';

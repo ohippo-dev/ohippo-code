@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { ProgramStatus } from '@moonshot-ai/pi-tui';
+import type { ProgramStatus } from '@ohippo/pi-tui';
 import type {
   AgentBackgroundTaskInfo,
   BackgroundTaskInfo,

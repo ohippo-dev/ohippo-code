@@ -47,15 +47,15 @@ import { ISessionToolPolicyGate } from '#/session/sessionToolPolicyGate/sessionT
 import { ISessionWorkspaceContext } from '#/session/workspaceContext/workspaceContext';
 import { defineState } from '#/state/state';
 import type { ToolSource } from '#/tool/toolContract';
-import type { LlmSampling, ThinkingEffort } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
+import type { LlmSampling, ThinkingEffort } from '@ohippo/core/llm/request';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
 import {
     modelSupportsThinkingEffort,
     normalizeRequestedThinkingEffort,
     resolveForcedThinkingEffort,
     resolveThinkingEffortForModel,
     resolveThinkingKeep,
-} from '@moonshot-ai/core/llm/thinking';
+} from '@ohippo/core/llm/thinking';
 
 import { TOOLS_SECTION, type ToolsConfig } from '#/agent/toolPolicy/configSection';
 import { findInactiveToolPatterns, isToolActive, isToolActiveComposed, literalToolNames, type InactiveToolPattern } from '#/agent/toolPolicy/evaluate';

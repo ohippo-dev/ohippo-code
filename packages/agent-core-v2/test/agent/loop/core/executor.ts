@@ -1,10 +1,10 @@
-import type { LoopToolContext, LoopToolExecutor } from '@moonshot-ai/core/loop/create-loop';
-import { textToolContent, ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
+import type { LoopToolContext, LoopToolExecutor } from '@ohippo/core/loop/create-loop';
+import { textToolContent, ToolExecutor } from '@ohippo/core/tool/tool-executor';
 import type {
   ToolExecuteContext,
   ToolExecutorHook,
   ToolReturn,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 
 export function executorFrom(
   names: readonly string[],

@@ -110,7 +110,7 @@ await test('imports: anything outside the allowlist is rejected, including produ
   const rejected = [
     '@moonshot-ai/kap-server',
     '@moonshot-ai/klient',
-    '@moonshot-ai/agent-core-v2',
+    '@ohippo/agent-core-v2',
     '@moonshot-ai/acp-server',
     '@moonshot-ai/app-core',
     '@moonshot-ai/testkit/kap',
@@ -141,14 +141,14 @@ await test('imports: anything outside the allowlist is rejected, including produ
 
 await test('imports: the editor SDK, the virtual terminal, node-pty and child_process are limited to the drivers that need them', () => {
   const sdk = "import * as acp from '@agentclientprotocol/sdk';";
-  const terminal = "import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';";
+  const terminal = "import { VirtualTerminal } from '@ohippo/pi-tui/testing';";
   const pty = "import type { IPty } from 'node-pty';";
   const spawn = "import { spawn } from 'node:child_process';";
   assert.deepEqual(importFindings(ACP, [sdk, spawn].join('\n')), []);
   assert.deepEqual(importFindings(TUI, [terminal, pty].join('\n')), []);
   assert.deepEqual(importPatterns(TUI, [sdk, spawn].join('\n')), ['@agentclientprotocol/sdk', 'node:child_process']);
-  assert.deepEqual(importPatterns(ACP, [terminal, pty].join('\n')), ['@moonshot-ai/pi-tui/testing', 'node-pty']);
-  assert.deepEqual(importPatterns(DESKTOP, [sdk, terminal, pty, spawn].join('\n')), ['@agentclientprotocol/sdk', '@moonshot-ai/pi-tui/testing', 'node-pty', 'node:child_process']);
+  assert.deepEqual(importPatterns(ACP, [terminal, pty].join('\n')), ['@ohippo/pi-tui/testing', 'node-pty']);
+  assert.deepEqual(importPatterns(DESKTOP, [sdk, terminal, pty, spawn].join('\n')), ['@agentclientprotocol/sdk', '@ohippo/pi-tui/testing', 'node-pty', 'node:child_process']);
   assert.match(importFindings(DESKTOP, spawn)[0].instead, /allowed only in tests\/e2e\/surfaces\/acp\.ts/);
 });
 

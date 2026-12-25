@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import type { ContextMessage, SkillActivationOrigin } from '#/agent/contextMemory/types';
 import { historyEntryFromContext } from '#/agent/loop/history';
 import { IAgentLoopService } from '#/agent/loop/loop';

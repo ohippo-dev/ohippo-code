@@ -1,4 +1,4 @@
-import { grandTotal, usageSourceOf, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { grandTotal, usageSourceOf, type TokenUsage } from '@ohippo/core/llm/usage';
 import { wrapSystemReminder } from '#/features/reminder/systemReminder';
 import {
   defaultTokenEstimate,

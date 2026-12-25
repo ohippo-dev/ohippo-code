@@ -9,23 +9,23 @@ import {
   InteractionResolvedEvent,
   makeAgentScopeContext,
   type IAgentScopeHandle,
-} from '@moonshot-ai/agent-core-v2';
-import type { CollectionView } from '@moonshot-ai/agent-core-v2/_base/di/collection';
-import { ContextAppendLoopEvent, ContextAppendMessage, ContextClear, ContextUndo } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import type { LoopRecordedEvent } from '@moonshot-ai/agent-core-v2/agent/contextMemory/loopEventFold';
-import { LlmToolsSnapshot } from '@moonshot-ai/agent-core-v2/agent/loop/llmRequestOps';
-import { TurnEnded, TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { ConfigUpdate, ProfileBind } from '@moonshot-ai/agent-core-v2/agent/profile/profileOps';
-import { TaskStarted } from '@moonshot-ai/agent-core-v2/features/task/agent/taskOps';
-import type { AgentTaskInfo } from '@moonshot-ai/agent-core-v2/features/task/agent/types';
-import { AgentStateService } from '@moonshot-ai/agent-core-v2/agent/state/agentStateService';
-import { ToolUpdated } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { EventBusService } from '@moonshot-ai/agent-core-v2/app/event/eventBusService';
-import type { ContentPart, StreamedMessagePart } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
-import { EventDispatcherService } from '@moonshot-ai/agent-core-v2/state/eventDispatcherService';
-import type { WireRecord } from '@moonshot-ai/agent-core-v2/wire/record';
-import type { IWireService } from '@moonshot-ai/agent-core-v2/wire/wire';
+} from '@ohippo/agent-core-v2';
+import type { CollectionView } from '@ohippo/agent-core-v2/_base/di/collection';
+import { ContextAppendLoopEvent, ContextAppendMessage, ContextClear, ContextUndo } from '@ohippo/agent-core-v2/agent/contextMemory/contextEvents';
+import type { LoopRecordedEvent } from '@ohippo/agent-core-v2/agent/contextMemory/loopEventFold';
+import { LlmToolsSnapshot } from '@ohippo/agent-core-v2/agent/loop/llmRequestOps';
+import { TurnEnded, TurnPrompt } from '@ohippo/agent-core-v2/agent/loop/turnOps';
+import { ConfigUpdate, ProfileBind } from '@ohippo/agent-core-v2/agent/profile/profileOps';
+import { TaskStarted } from '@ohippo/agent-core-v2/features/task/agent/taskOps';
+import type { AgentTaskInfo } from '@ohippo/agent-core-v2/features/task/agent/types';
+import { AgentStateService } from '@ohippo/agent-core-v2/agent/state/agentStateService';
+import { ToolUpdated } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { EventBusService } from '@ohippo/agent-core-v2/app/event/eventBusService';
+import type { ContentPart, StreamedMessagePart } from '@ohippo/core/llm/message';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
+import { EventDispatcherService } from '@ohippo/agent-core-v2/state/eventDispatcherService';
+import type { WireRecord } from '@ohippo/agent-core-v2/wire/record';
+import type { IWireService } from '@ohippo/agent-core-v2/wire/wire';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ConversationItem, ConversationTurn } from '../../src/protocol/conversation';

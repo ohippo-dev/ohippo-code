@@ -29,7 +29,7 @@ import {
   type Scope,
   type ScopeSeed,
   ISessionMediaStore,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import type { Klient } from '@moonshot-ai/klient';
 import { createKlient } from '@moonshot-ai/klient/memory';
 

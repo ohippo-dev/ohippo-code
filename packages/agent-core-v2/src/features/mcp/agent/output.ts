@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { isDeepStrictEqual } from 'node:util';
 
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ContentPart } from '@ohippo/core/llm/message';
+import type { ToolReturn } from '@ohippo/core/tool/types';
 import type { ITelemetryService } from '#/app/telemetry/telemetry';
 import {
   contentToolReturn,

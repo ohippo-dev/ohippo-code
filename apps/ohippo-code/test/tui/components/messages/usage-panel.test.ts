@@ -1,5 +1,5 @@
 import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from '@moonshot-ai/kimi-code-sdk/lite';
-import { visibleWidth } from '@moonshot-ai/pi-tui';
+import { visibleWidth } from '@ohippo/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { showUsage } from '#/tui/commands/info';

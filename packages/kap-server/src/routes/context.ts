@@ -10,12 +10,12 @@ import {
   type IAgentScopeHandle,
   type PromptOrigin,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   ASSISTANT_MESSAGE_ENVELOPE_TOKENS,
   TOOL_CALL_ENVELOPE_TOKENS,
-} from '@moonshot-ai/core/llm/context-usage';
-import type { ContentPart, Message } from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/context-usage';
+import type { ContentPart, Message } from '@ohippo/core/llm/message';
 import { z } from 'zod';
 
 import { okEnvelope } from '../envelope';

@@ -1,8 +1,8 @@
 import type { WebSocket } from 'ws';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Error2, ErrorCodes, type AgentTaskOutputChunk, type IAgentTaskOutputService } from '@moonshot-ai/agent-core-v2';
-import type { AgentTaskInfo } from '@moonshot-ai/agent-core-v2/features/task/agent/types';
+import { Error2, ErrorCodes, type AgentTaskOutputChunk, type IAgentTaskOutputService } from '@ohippo/agent-core-v2';
+import type { AgentTaskInfo } from '@ohippo/agent-core-v2/features/task/agent/types';
 import { createTaskChannel, startControlledTask } from '../../agent-core-v2/test/features/task/stubs';
 
 import { TASK_OUTPUT_DEFAULT_TAIL_BYTES, TASK_OUTPUT_MAX_TAIL_BYTES } from '../src/protocol/ws-task';

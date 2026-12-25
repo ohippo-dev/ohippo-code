@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { EXAMPLE_CLIENT_IDENTITY } from './identity.js';
 
 
-import { bootstrap, logSeed, resolveLoggingConfig } from '@moonshot-ai/agent-core-v2';
-import { IConfigService } from '@moonshot-ai/agent-core-v2/app/config/config';
-import { IKosongConfigService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/kosongConfig';
+import { bootstrap, logSeed, resolveLoggingConfig } from '@ohippo/agent-core-v2';
+import { IConfigService } from '@ohippo/agent-core-v2/app/config/config';
+import { IKosongConfigService } from '@ohippo/agent-core-v2/features/providerCatalog/config/kosongConfig';
 import { type Klient } from '@moonshot-ai/klient';
 import { createKlient } from '@moonshot-ai/klient/memory';
 

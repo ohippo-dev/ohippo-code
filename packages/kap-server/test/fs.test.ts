@@ -1,15 +1,15 @@
 import { execFileSync } from 'node:child_process';
-import { Error2, ErrorCodes, IEnvironmentService, ISessionContext, ISessionManager, IProjectInstanceManager, ProjectFsService, getLiveSessionById } from '@moonshot-ai/agent-core-v2';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { IProjectPermissionRulesService } from '@moonshot-ai/agent-core-v2/agent/permissionRules/projectPermissionRules';
-import { IProjectPersistence } from '@moonshot-ai/agent-core-v2/app/project/projectPersistence';
+import { Error2, ErrorCodes, IEnvironmentService, ISessionContext, ISessionManager, IProjectInstanceManager, ProjectFsService, getLiveSessionById } from '@ohippo/agent-core-v2';
+import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
+import { IProjectPermissionRulesService } from '@ohippo/agent-core-v2/agent/permissionRules/projectPermissionRules';
+import { IProjectPersistence } from '@ohippo/agent-core-v2/app/project/projectPersistence';
 import { chmod, mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { delimiter, join, sep } from 'node:path';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import type { EnvironmentCapability } from '@moonshot-ai/agent-core-v2/environment/environment';
+import { HostFileSystem } from '@ohippo/agent-core-v2/os/backends/node-local/hostFsService';
+import { HostProcessService } from '@ohippo/agent-core-v2/os/backends/node-local/hostProcessService';
+import { FakeEnvironment } from '@ohippo/agent-core-v2/environment/fakeEnvironment';
+import type { EnvironmentCapability } from '@ohippo/agent-core-v2/environment/environment';
 import { createGitRepository, createGitWorktree, removeDirectory, shortPathOf, slashPathOf } from '@moonshot-ai/testkit/fixtures';
 import { ErrorCode } from '../src/protocol/error-codes';
 import { sendMappedError } from '../src/routes/fs';
@@ -20,7 +20,7 @@ import { TEST_HOST_IDENTITY } from './helpers/hostIdentity';
 import { authHeaders } from './helpers/auth';
 import { fakeModelCatalog } from './helpers/fakeModelCatalog';
 import { settleSessionIndexReadModel } from './helpers/readModel';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 interface Envelope<T> {
   code: number;

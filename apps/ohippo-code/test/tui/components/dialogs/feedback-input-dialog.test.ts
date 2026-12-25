@@ -8,7 +8,7 @@ import {
   type Focusable,
   type TUI,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 

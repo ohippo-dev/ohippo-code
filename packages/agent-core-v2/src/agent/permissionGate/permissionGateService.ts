@@ -1,6 +1,6 @@
 import { toDisposable, type IDisposable } from '#/_base/di/lifecycle';
 import { Service } from '#/_base/di/service';
-import type { ToolCallRejection } from '@moonshot-ai/core/tool/types';
+import type { ToolCallRejection } from '@ohippo/core/tool/types';
 import { IAgentPermissionModeService } from '#/agent/permissionMode/permissionMode';
 import { toPermissionPolicyContext } from '#/agent/permissionPolicy/context';
 import {

@@ -3,7 +3,7 @@ import { isMcpToolName } from '#/tool/toolContract';
 export {
   renderToolResultForModel,
   type RenderableToolResult,
-} from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/message';
 
 const WALL_TIME_TOOL_NAMES: ReadonlySet<string> = new Set([
   'Agent',

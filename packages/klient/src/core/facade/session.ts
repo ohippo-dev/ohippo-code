@@ -1,22 +1,22 @@
 import type {
   ApprovalRequest,
   ApprovalResponse,
-} from '@moonshot-ai/agent-core-v2/features/interaction/approval';
+} from '@ohippo/agent-core-v2/features/interaction/approval';
 import type {
   Interaction,
   InteractionKind,
-} from '@moonshot-ai/agent-core-v2/human/interaction/interaction';
+} from '@ohippo/agent-core-v2/human/interaction/interaction';
 import type {
   QuestionRequest,
   QuestionResult,
-} from '@moonshot-ai/agent-core-v2/features/interaction/question';
+} from '@ohippo/agent-core-v2/features/interaction/question';
 import type {
   AgentMeta,
   SessionMeta,
   SessionMetaPatch,
-} from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadata';
-import type { PromptPredictionCancelReason } from '@moonshot-ai/agent-core-v2/features/promptPrediction/promptPrediction';
-import type { SkillSummary } from '@moonshot-ai/agent-core-v2/features/skill/catalog/types';
+} from '@ohippo/agent-core-v2/session/sessionMetadata/sessionMetadata';
+import type { PromptPredictionCancelReason } from '@ohippo/agent-core-v2/features/promptPrediction/promptPrediction';
+import type { SkillSummary } from '@ohippo/agent-core-v2/features/skill/catalog/types';
 
 import type { ScopeRef } from '../channel.js';
 import type { McpServerConfig } from '../../contract/mcp.js';

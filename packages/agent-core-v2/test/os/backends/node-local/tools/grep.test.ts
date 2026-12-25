@@ -23,7 +23,7 @@ import {
   SENSITIVE_DOT_VARIANT_SUFFIXES,
   type WorkspaceConfig,
 } from '#/tool/path-access';
-import type { ExecutableTool as CoreExecutableTool } from '@moonshot-ai/core/tool/types';
+import type { ExecutableTool as CoreExecutableTool } from '@ohippo/core/tool/types';
 import type { AgentToolContext, AgentToolFields } from '#/agent/toolExecutor/toolExecutor';
 import {
   runNativeTool,

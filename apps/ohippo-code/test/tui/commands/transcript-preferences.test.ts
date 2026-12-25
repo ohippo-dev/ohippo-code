@@ -1,4 +1,4 @@
-import { Text, TuiAltScreen, type Component } from '@moonshot-ai/pi-tui';
+import { Text, TuiAltScreen, type Component } from '@ohippo/pi-tui';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import {

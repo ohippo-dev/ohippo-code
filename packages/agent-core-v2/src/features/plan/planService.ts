@@ -8,7 +8,7 @@ import { type IDisposable } from '#/_base/di/lifecycle';
 import { Service } from '#/_base/di/service';
 import { Error2, ErrorCodes } from '#/errors';
 import { generateHeroSlug } from '#/_base/utils/hero-slug';
-import type { ToolStartingDecision } from '@moonshot-ai/core/tool/types';
+import type { ToolStartingDecision } from '@ohippo/core/tool/types';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { IAgentModeMutexService } from '#/agent/modeMutex/modeMutex';
 import {

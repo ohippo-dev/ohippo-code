@@ -1,4 +1,4 @@
-import { truncateToWidth, visibleWidth, type TUI } from '@moonshot-ai/pi-tui';
+import { truncateToWidth, visibleWidth, type TUI } from '@ohippo/pi-tui';
 import {
   AnsiComponentElement,
   Box,
@@ -7,7 +7,7 @@ import {
   renderElementToAnsiLines,
   spansFromAnsi,
   TextBlock,
-} from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui/dom';
 
 import { renderHeaderContent } from '#/tui/components/messages/truncated-header-line';
 import { MESSAGE_INDENT, THINKING_PREVIEW_LINES } from '#/tui/constant/rendering';

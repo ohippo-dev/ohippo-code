@@ -3,12 +3,12 @@ import type {
   Message,
   StreamedMessagePart,
   ToolDescription as Tool,
-} from '@moonshot-ai/core/llm/message';
-import { grandTotal } from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/message';
+import { grandTotal } from '@ohippo/core/llm/usage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentLLMRequestSource } from '#/features/usage/agent/usage';
-import type { LlmOutcome, LlmRunEvent } from '@moonshot-ai/core/llm/response';
+import type { LlmOutcome, LlmRunEvent } from '@ohippo/core/llm/response';
 import { errorFromLlmMessage } from '#/features/providerCatalog/catalog/errors';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { subscribeLegacyTurnEvents } from '#/agent/loop/legacyTurnEventProjector';

@@ -1,5 +1,5 @@
 import { session } from 'electron';
-import { createPacProxyDispatcher } from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+import { createPacProxyDispatcher } from '@ohippo/agent-core-v2/_base/utils/proxy';
 
 const MAX_CACHED_PAC_DISPATCHERS = 16;
 

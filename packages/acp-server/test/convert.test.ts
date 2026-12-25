@@ -1,5 +1,5 @@
 import type { McpServer } from '@agentclientprotocol/sdk';
-import type { ContentPart, ISessionMediaStore } from '@moonshot-ai/agent-core-v2';
+import type { ContentPart, ISessionMediaStore } from '@ohippo/agent-core-v2';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

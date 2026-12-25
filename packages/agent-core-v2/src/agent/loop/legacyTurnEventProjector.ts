@@ -1,12 +1,12 @@
-import type { AssistantMessage, UserMessage } from '@moonshot-ai/core/llm/message';
-import type { FinishReason, LlmTiming } from '@moonshot-ai/core/llm/response';
+import type { AssistantMessage, UserMessage } from '@ohippo/core/llm/message';
+import type { FinishReason, LlmTiming } from '@ohippo/core/llm/response';
 import {
   emptyUsage,
   mergeUsagePatch,
   toPublicUsage,
   type TokenUsage,
-} from '@moonshot-ai/core/llm/usage';
-import type { LoopEmitted, StepOutcome, TurnOutcome, TurnTrigger } from '@moonshot-ai/core/loop/index';
+} from '@ohippo/core/llm/usage';
+import type { LoopEmitted, StepOutcome, TurnOutcome, TurnTrigger } from '@ohippo/core/loop/index';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
 import { abortError, isUserCancellation } from '#/_base/utils/abort';

@@ -12,7 +12,7 @@ import { ILogService } from '#/_base/log/log';
 import { toInputJsonSchema } from '#/tool/input-schema';
 import { userCancellationReason } from '#/_base/utils/abort';
 import { call, finishWith, reply, say, type ReplyStep } from '@moonshot-ai/testkit/model';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { TokenUsage } from '@ohippo/core/llm/usage';
 import { type Model } from '#/features/providerCatalog/catalog/model/catalog';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

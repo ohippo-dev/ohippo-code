@@ -32,16 +32,16 @@ import {
   type LoopEmitted,
   type StepStartingEvent,
   type TurnTrigger,
-} from '@moonshot-ai/core/loop/index';
+} from '@ohippo/core/loop/index';
 import { apiRequestId, type LLMRequestTrace } from '#/agent/loop/requestObservation';
-import type { FinishReason, LlmTiming } from '@moonshot-ai/core/llm/response';
-import type { ThinkingEffort } from '@moonshot-ai/core/llm/request';
+import type { FinishReason, LlmTiming } from '@ohippo/core/llm/response';
+import type { ThinkingEffort } from '@ohippo/core/llm/request';
 import {
   mergeUsagePatch,
   toPublicUsage,
   type TokenUsage,
-} from '@moonshot-ai/core/llm/usage';
-import type { AssistantMessage, Message, UserMessage } from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/usage';
+import type { AssistantMessage, Message, UserMessage } from '@ohippo/core/llm/message';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';
 import { contextFromHistoryEntry, EMPTY_LOOP_PROMPT } from './history';

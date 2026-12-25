@@ -12,7 +12,7 @@ import {
   type ProviderRegistriesSection,
   type ProvidersSection,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { syncProviderRegistryCredential } from '@moonshot-ai/kimi-code-account';
 import {
   apiKeyEnvMissingMessage,
@@ -27,7 +27,7 @@ import {
   MODELS_SECTION,
   PROVIDER_REGISTRIES_SECTION,
   PROVIDERS_SECTION,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/configSection';
+} from '@ohippo/agent-core-v2/features/providerCatalog/config/configSection';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';
@@ -60,7 +60,7 @@ import {
 import { enqueueProviderWrite } from '../services/providerWrites';
 import { type ActionTable, runAction } from './action-dispatch';
 import { parseActionSuffix } from './action-suffix';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 type ModelCatalogRouteHost = GetRouteHost & PostRouteHost & PutRouteHost & DeleteRouteHost;
 

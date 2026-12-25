@@ -1,4 +1,4 @@
-import { Container } from '@moonshot-ai/pi-tui';
+import { Container } from '@ohippo/pi-tui';
 import { NotifyPanelComponent } from '#/tui/components/chrome/notify-panel';
 import type { Event } from '@moonshot-ai/kimi-code-sdk';
 import { describe, expect, it, vi } from 'vitest';

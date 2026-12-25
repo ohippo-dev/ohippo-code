@@ -1,4 +1,4 @@
-import { Container, Text, Spacer } from '@moonshot-ai/pi-tui';
+import { Container, Text, Spacer } from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 

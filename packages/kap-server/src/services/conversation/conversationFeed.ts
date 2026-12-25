@@ -20,22 +20,22 @@ import {
   type DurableAgentRuntimeParticipant,
   type IAgentScopeHandle,
   type IDisposable,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   ContextAppendLoopEvent,
   ContextAppendMessage,
   ContextApplyCompaction,
   ContextClear,
   ContextUndo,
-} from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import { LlmToolsSnapshot } from '@moonshot-ai/agent-core-v2/agent/loop/llmRequestOps';
-import { TurnCancel, TurnEnded, TurnPrompt, TurnSteer } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { AgentErrorEvent } from '@moonshot-ai/agent-core-v2/features/mcp/agent/mcpEvents';
-import { ConfigUpdate, ProfileBind, WarningIssued } from '@moonshot-ai/agent-core-v2/agent/profile/profileOps';
-import { TaskStarted } from '@moonshot-ai/agent-core-v2/features/task/agent/taskOps';
-import { ToolUpdated } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { isMediaPart, type StreamedMessagePart } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+} from '@ohippo/agent-core-v2/agent/contextMemory/contextEvents';
+import { LlmToolsSnapshot } from '@ohippo/agent-core-v2/agent/loop/llmRequestOps';
+import { TurnCancel, TurnEnded, TurnPrompt, TurnSteer } from '@ohippo/agent-core-v2/agent/loop/turnOps';
+import { AgentErrorEvent } from '@ohippo/agent-core-v2/features/mcp/agent/mcpEvents';
+import { ConfigUpdate, ProfileBind, WarningIssued } from '@ohippo/agent-core-v2/agent/profile/profileOps';
+import { TaskStarted } from '@ohippo/agent-core-v2/features/task/agent/taskOps';
+import { ToolUpdated } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { isMediaPart, type StreamedMessagePart } from '@ohippo/core/llm/message';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
 
 import type {
   AssistantMessageItem,

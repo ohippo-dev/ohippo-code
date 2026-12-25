@@ -1,4 +1,4 @@
-import { Key, matchesKey, type Terminal } from '@moonshot-ai/pi-tui';
+import { Key, matchesKey, type Terminal } from '@ohippo/pi-tui';
 
 import { highlightLines, langFromPath } from '#/tui/components/media/code-highlight';
 import { renderDiffLinesClustered } from '#/tui/components/media/diff-preview';

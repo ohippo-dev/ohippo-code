@@ -5,7 +5,7 @@ import {
 } from './mediaRef';
 
 export { AUDIO_MIME_BY_SUFFIX, IMAGE_MIME_BY_SUFFIX, VIDEO_MIME_BY_SUFFIX };
-export { sniffImageDimensions, type ImageDimensions } from '@moonshot-ai/core/llm/media-metadata';
+export { sniffImageDimensions, type ImageDimensions } from '@ohippo/core/llm/media-metadata';
 
 export const MEDIA_SNIFF_BYTES = 512;
 

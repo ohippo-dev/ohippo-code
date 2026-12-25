@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { ToolExecuteContext, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ContentPart } from '@ohippo/core/llm/message';
+import type { ToolExecuteContext, ToolReturn } from '@ohippo/core/tool/types';
 import { type IDisposable } from '#/_base/di/lifecycle';
 import { Service } from '#/_base/di/service';
 import { abortable } from '#/_base/utils/abort';

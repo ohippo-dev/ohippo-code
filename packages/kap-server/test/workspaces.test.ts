@@ -20,9 +20,9 @@ import {
   ISessionManager,
   IAgentTaskOutputService,
   resumeSessionById,
-} from '@moonshot-ai/agent-core-v2';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
+} from '@ohippo/agent-core-v2';
+import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
+import { ToolExecutor } from '@ohippo/core/tool/tool-executor';
 
 import { type RunningServer, startServer } from '../src/start';
 import { TEST_HOST_IDENTITY } from './helpers/hostIdentity';

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
+} from '@ohippo/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 
 import {

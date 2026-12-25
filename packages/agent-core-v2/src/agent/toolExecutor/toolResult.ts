@@ -1,11 +1,11 @@
-import type { ContentPart, ToolCall } from '@moonshot-ai/core/llm/message';
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
+import type { ContentPart, ToolCall } from '@ohippo/core/llm/message';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
 import type {
   ToolCallRejection,
   ToolExecutionSnapshot,
   ToolResult,
   ToolReturn,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import type { AnyNativeExecutableTool, ToolAccesses, ToolResultSpill } from '#/tool/toolContract';
 

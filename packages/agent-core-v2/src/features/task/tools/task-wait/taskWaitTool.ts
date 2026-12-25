@@ -1,4 +1,4 @@
-import { ToolTimeoutError, type ToolExecuteContext, type ToolPrepareContext, type ToolPreparation, type ToolReturn } from '@moonshot-ai/core/tool/types';
+import { ToolTimeoutError, type ToolExecuteContext, type ToolPrepareContext, type ToolPreparation, type ToolReturn } from '@ohippo/core/tool/types';
 import { toInputJsonSchema } from '#/tool/input-schema';
 
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';

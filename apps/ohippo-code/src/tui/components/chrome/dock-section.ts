@@ -6,8 +6,8 @@ import {
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
-import { setLegacyUserSelect } from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui';
+import { setLegacyUserSelect } from '@ohippo/pi-tui/dom';
 
 import { CHROME_GUTTER } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';

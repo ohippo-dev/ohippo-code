@@ -1,4 +1,4 @@
-import { IBootstrapService, IOAuthService, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IBootstrapService, IOAuthService, type Scope } from '@ohippo/agent-core-v2';
 import { z } from 'zod';
 
 import { okEnvelope } from '../envelope';

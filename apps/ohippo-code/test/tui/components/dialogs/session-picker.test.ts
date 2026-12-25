@@ -1,4 +1,4 @@
-import { TuiAltScreen, visibleWidth } from '@moonshot-ai/pi-tui';
+import { TuiAltScreen, visibleWidth } from '@ohippo/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { SessionPickerComponent } from '#/tui/components/dialogs/session-picker';

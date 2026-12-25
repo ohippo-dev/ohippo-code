@@ -14,11 +14,11 @@ import type {
   GoalSnapshot,
   GoalStatus,
 } from '#/features/goal/types';
-import { createToolMessage } from '@moonshot-ai/core/llm/message';
+import { createToolMessage } from '@ohippo/core/llm/message';
 import {
   estimateMessagesTokens as estimateTokensForMessages,
   estimateTextTokens as estimateTokens,
-} from '@moonshot-ai/core/llm/context-usage';
+} from '@ohippo/core/llm/context-usage';
 import {
   isNewerWireVersion,
   migrateV1_4ToV1_5,

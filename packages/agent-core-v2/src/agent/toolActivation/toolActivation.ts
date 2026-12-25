@@ -1,5 +1,5 @@
 import { createDecorator } from '#/_base/di/instantiation';
-import type { ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
+import type { ToolDescription as Tool } from '@ohippo/core/llm/message';
 
 export interface IAgentToolActivationService {
   readonly _serviceBrand: undefined;

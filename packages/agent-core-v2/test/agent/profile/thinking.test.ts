@@ -5,8 +5,8 @@ import {
   modelSupportsThinkingEffort,
   resolveForcedThinkingEffort,
   resolveThinkingEffortForModel,
-} from '@moonshot-ai/core/llm/thinking';
-import type { LlmModelSpec } from '@moonshot-ai/core/llm/request';
+} from '@ohippo/core/llm/thinking';
+import type { LlmModelSpec } from '@ohippo/core/llm/request';
 
 
 function spec(input: {

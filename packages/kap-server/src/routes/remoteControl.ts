@@ -10,7 +10,7 @@ import {
 } from '@moonshot-ai/remote-control';
 import { createKimiDeviceId } from '@moonshot-ai/kimi-code-account';
 
-import type { ITelemetryService } from '@moonshot-ai/agent-core-v2';
+import type { ITelemetryService } from '@ohippo/agent-core-v2';
 
 import { errEnvelope, okEnvelope } from '../envelope';
 import { requestLog } from '../lib/requestLog';

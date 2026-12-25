@@ -7,37 +7,37 @@ import {
   ProviderConfigSchema,
   modelsFromToml,
   providersFromToml,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/configSection';
-import { HookDefSchema } from '@moonshot-ai/agent-core-v2/features/externalHooks/hookConfig';
-import { getConfigSectionContributions } from '@moonshot-ai/agent-core-v2/app/config/configSectionContributions';
-import { camelToSnake } from '@moonshot-ai/agent-core-v2/app/config/toml';
+} from '@ohippo/agent-core-v2/features/providerCatalog/config/configSection';
+import { HookDefSchema } from '@ohippo/agent-core-v2/features/externalHooks/hookConfig';
+import { getConfigSectionContributions } from '@ohippo/agent-core-v2/app/config/configSectionContributions';
+import { camelToSnake } from '@ohippo/agent-core-v2/app/config/toml';
 
-import '@moonshot-ai/agent-core-v2/agent/loop/configSection';
-import '@moonshot-ai/agent-core-v2/features/externalHooks/configSection';
-import '@moonshot-ai/agent-core-v2/features/task/agent/configSection';
-import '@moonshot-ai/agent-core-v2/agent/permissionMode/configSection';
-import '@moonshot-ai/agent-core-v2/features/mcp/app/mcpConfig/configSection';
-import '@moonshot-ai/agent-core-v2/features/web/config/configSection';
-import '@moonshot-ai/agent-core-v2/features/skill/catalog/configSection';
-import '@moonshot-ai/agent-core-v2/persistence/configSection';
-import '@moonshot-ai/agent-core-v2/agent/media/configSection';
-import '@moonshot-ai/agent-core-v2/agent/permissionRules/configSection';
-import '@moonshot-ai/agent-core-v2/features/tokenCounting/agent/configSection';
-import '@moonshot-ai/agent-core-v2/agent/toolPolicy/configSection';
-import '@moonshot-ai/agent-core-v2/agent/tools/os/read/configSection';
-import '@moonshot-ai/agent-core-v2/app/agentIdentity/configSection';
-import '@moonshot-ai/agent-core-v2/app/flag/flag';
-import '@moonshot-ai/agent-core-v2/app/hostsConfig/configSection';
-import '@moonshot-ai/agent-core-v2/app/update/configSection';
-import '@moonshot-ai/agent-core-v2/app/watch/configSection';
-import '@moonshot-ai/agent-core-v2/features/cron/configSection';
-import '@moonshot-ai/agent-core-v2/features/plan/configSection';
-import '@moonshot-ai/agent-core-v2/features/swarm/configSection';
-import '@moonshot-ai/agent-core-v2/project/projectAgentProfileLoader/configSection';
-import '@moonshot-ai/agent-core-v2/project/projectTrust/configSection';
-import '@moonshot-ai/agent-core-v2/remote/declaration/configSection';
-import '@moonshot-ai/agent-core-v2/features/subagent/session/configSection';
-import '@moonshot-ai/agent-core-v2/features/autoReview/configSection';
+import '@ohippo/agent-core-v2/agent/loop/configSection';
+import '@ohippo/agent-core-v2/features/externalHooks/configSection';
+import '@ohippo/agent-core-v2/features/task/agent/configSection';
+import '@ohippo/agent-core-v2/agent/permissionMode/configSection';
+import '@ohippo/agent-core-v2/features/mcp/app/mcpConfig/configSection';
+import '@ohippo/agent-core-v2/features/web/config/configSection';
+import '@ohippo/agent-core-v2/features/skill/catalog/configSection';
+import '@ohippo/agent-core-v2/persistence/configSection';
+import '@ohippo/agent-core-v2/agent/media/configSection';
+import '@ohippo/agent-core-v2/agent/permissionRules/configSection';
+import '@ohippo/agent-core-v2/features/tokenCounting/agent/configSection';
+import '@ohippo/agent-core-v2/agent/toolPolicy/configSection';
+import '@ohippo/agent-core-v2/agent/tools/os/read/configSection';
+import '@ohippo/agent-core-v2/app/agentIdentity/configSection';
+import '@ohippo/agent-core-v2/app/flag/flag';
+import '@ohippo/agent-core-v2/app/hostsConfig/configSection';
+import '@ohippo/agent-core-v2/app/update/configSection';
+import '@ohippo/agent-core-v2/app/watch/configSection';
+import '@ohippo/agent-core-v2/features/cron/configSection';
+import '@ohippo/agent-core-v2/features/plan/configSection';
+import '@ohippo/agent-core-v2/features/swarm/configSection';
+import '@ohippo/agent-core-v2/project/projectAgentProfileLoader/configSection';
+import '@ohippo/agent-core-v2/project/projectTrust/configSection';
+import '@ohippo/agent-core-v2/remote/declaration/configSection';
+import '@ohippo/agent-core-v2/features/subagent/session/configSection';
+import '@ohippo/agent-core-v2/features/autoReview/configSection';
 
 import { atomicWrite } from '../atomic-write.js';
 import { DEFAULT_CONFIG_FILE_TEXT, isTuiStubOrMissing } from '../stub-detect.js';

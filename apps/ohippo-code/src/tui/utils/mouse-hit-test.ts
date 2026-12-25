@@ -1,4 +1,4 @@
-import type { TuiMouseEvent, TuiMouseEventResult } from '@moonshot-ai/pi-tui';
+import type { TuiMouseEvent, TuiMouseEventResult } from '@ohippo/pi-tui';
 
 import type { SearchableList } from '#/tui/utils/searchable-list';
 import { isSettlingClick } from '#/tui/utils/terminal-focus';

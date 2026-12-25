@@ -4,8 +4,8 @@ import type {
   TuiMouseDispatchResult,
   TuiMouseEvent,
   TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
-import { DOM_ELEMENT, type Box, type DomComponent } from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui';
+import { DOM_ELEMENT, type Box, type DomComponent } from '@ohippo/pi-tui/dom';
 
 import {
   GutterContainer,

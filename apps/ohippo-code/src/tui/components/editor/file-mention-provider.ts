@@ -10,7 +10,7 @@ import {
   type AutocompleteProvider,
   type AutocompleteSuggestions,
   type SlashCommand,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import type { SkillSummary } from '@moonshot-ai/kimi-code-sdk';
 import { sortSkillsForMenu } from '@moonshot-ai/kimi-code-product/skill-menu';
 

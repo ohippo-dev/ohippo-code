@@ -1,4 +1,4 @@
-import type { Component, TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import type { Component, TuiMouseEvent } from '@ohippo/pi-tui';
 import { describe, expect, it, vi } from 'vitest';
 
 import { GutterContainer } from '#/tui/components/chrome/gutter-container';

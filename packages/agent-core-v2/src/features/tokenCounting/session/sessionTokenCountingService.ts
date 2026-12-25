@@ -12,9 +12,9 @@ import {
   estimateToolsTokens,
   BASE_REQUEST_SCAFFOLD_TOKENS,
   SYSTEM_MESSAGE_ENVELOPE_TOKENS,
-} from '@moonshot-ai/core/llm/context-usage';
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
-import { grandTotal, usageSourceOf, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/context-usage';
+import type { Message, ToolDescription as Tool } from '@ohippo/core/llm/message';
+import { grandTotal, usageSourceOf, type TokenUsage } from '@ohippo/core/llm/usage';
 
 import {
   TOKEN_COUNTING_SECTION,

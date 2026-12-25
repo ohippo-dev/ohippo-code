@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/agent-core-v2",
+  "name": "@ohippo/agent-core-v2",
   "version": "0.9.0",
   "private": true,
   "description": "The unified agent engine for Kimi (v2 — DI Scope architecture)",
@@ -69,9 +69,9 @@
     "@google/genai": "^1.49.0",
     "@jsquash/webp": "^1.5.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@moonshot-ai/core": "workspace:^",
+    "@ohippo/core": "workspace:^",
     "@moonshot-ai/kimi-code-account": "workspace:^",
-    "@moonshot-ai/tree-sitter-bash": "workspace:^",
+    "@ohippo/tree-sitter-bash": "workspace:^",
     "@mozilla/readability": "^0.6.0",
     "@noble/hashes": "^2.0.0",
     "ajv": "^8.18.0",

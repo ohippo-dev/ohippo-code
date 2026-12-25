@@ -1,12 +1,12 @@
 import { ILogService } from '#/_base/log/log';
 import { onUnexpectedError } from '#/_base/errors/unexpectedError';
-import { AppendLogStore as CoreAppendLogStore } from '@moonshot-ai/core/store/append-log';
-import type { LogArgs } from '@moonshot-ai/core/utils/log';
+import { AppendLogStore as CoreAppendLogStore } from '@ohippo/core/store/append-log';
+import type { LogArgs } from '@ohippo/core/utils/log';
 
 import { AppendLogCorruptedError, IAppendLogStore } from '#/persistence/interface/appendLogStore';
 import { IFileSystemStorageService, StorageError } from '#/persistence/interface/storage';
 
-export { drainAppendLogRetirements } from '@moonshot-ai/core/store/append-log';
+export { drainAppendLogRetirements } from '@ohippo/core/store/append-log';
 
 export class AppendLogStore extends CoreAppendLogStore implements IAppendLogStore {
   declare readonly _serviceBrand: undefined;

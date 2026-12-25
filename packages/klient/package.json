@@ -42,8 +42,8 @@
     "docker:e2e": "bash scripts/run-docker-e2e.sh"
   },
   "dependencies": {
-    "@moonshot-ai/agent-core-v2": "workspace:^",
-    "@moonshot-ai/core": "workspace:^",
+    "@ohippo/agent-core-v2": "workspace:^",
+    "@ohippo/core": "workspace:^",
     "zod": "catalog:"
   },
   "devDependencies": {

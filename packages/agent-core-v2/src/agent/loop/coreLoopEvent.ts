@@ -1,6 +1,6 @@
 /* oxlint-disable typescript-eslint/no-unsafe-declaration-merging -- Event2 class+payload-interface declaration merging is the sanctioned event-declaration idiom. */
-import type { Message, UserMessage } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted, TurnOutcome, TurnTrigger } from '@moonshot-ai/core/loop/index';
+import type { Message, UserMessage } from '@ohippo/core/llm/message';
+import type { LoopEmitted, TurnOutcome, TurnTrigger } from '@ohippo/core/loop/index';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
 import type { KimiErrorPayload } from '#/_base/errors/serialize';

@@ -94,24 +94,24 @@ export type { AgentEventPayloads } from './contract/agent/events.js';
 export type {
   SessionListQuery,
   SessionSummary,
-} from '@moonshot-ai/agent-core-v2/app/sessionIndex/sessionIndex';
-export type { Page } from '@moonshot-ai/agent-core-v2/persistence/interface/queryStore';
+} from '@ohippo/agent-core-v2/app/sessionIndex/sessionIndex';
+export type { Page } from '@ohippo/agent-core-v2/persistence/interface/queryStore';
 export type {
   Project as Workspace,
   ProjectUpdate as WorkspaceUpdate,
-} from '@moonshot-ai/agent-core-v2/app/project/project';
+} from '@ohippo/agent-core-v2/app/project/project';
 export type {
   ConfigDiagnostic,
   ConfigInspectValue,
-} from '@moonshot-ai/agent-core-v2/app/config/config';
-export type { ProviderConfig } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/provider/provider';
-export type { AuthStatus } from '@moonshot-ai/agent-core-v2/features/auth/auth';
-export type { ExperimentalFeatureState } from '@moonshot-ai/agent-core-v2/app/flag/flag';
+} from '@ohippo/agent-core-v2/app/config/config';
+export type { ProviderConfig } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/provider/provider';
+export type { AuthStatus } from '@ohippo/agent-core-v2/features/auth/auth';
+export type { ExperimentalFeatureState } from '@ohippo/agent-core-v2/app/flag/flag';
 export type {
   FsBrowseResponse,
   FsHomeResponse,
-} from '@moonshot-ai/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
-export type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
+} from '@ohippo/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
+export type { FileMeta } from '@ohippo/agent-core-v2/app/file/fileService';
 export type {
   PluginCommandDef,
   PluginInfo,
@@ -119,27 +119,27 @@ export type {
   PluginSummary,
   PluginUpdateStatus,
   ReloadSummary,
-} from '@moonshot-ai/agent-core-v2/features/plugin/app/types';
-export type { InstallPluginInput } from '@moonshot-ai/agent-core-v2/features/plugin/app/plugin';
+} from '@ohippo/agent-core-v2/features/plugin/app/types';
+export type { InstallPluginInput } from '@ohippo/agent-core-v2/features/plugin/app/plugin';
 export type {
   AgentMeta,
   SessionMeta,
   SessionMetaPatch,
-} from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadata';
-export type { SessionSnapshot } from '@moonshot-ai/agent-core-v2/session/sessionSnapshot/sessionSnapshot';
+} from '@ohippo/agent-core-v2/session/sessionMetadata/sessionMetadata';
+export type { SessionSnapshot } from '@ohippo/agent-core-v2/session/sessionSnapshot/sessionSnapshot';
 export type {
   ApprovalRequest,
   ApprovalResponse,
-} from '@moonshot-ai/agent-core-v2/features/interaction/approval';
+} from '@ohippo/agent-core-v2/features/interaction/approval';
 export type {
   QuestionRequest,
   QuestionResult,
-} from '@moonshot-ai/agent-core-v2/features/interaction/question';
+} from '@ohippo/agent-core-v2/features/interaction/question';
 export type {
   Interaction,
   InteractionKind,
-} from '@moonshot-ai/agent-core-v2/human/interaction/interaction';
-export type { SkillSummary } from '@moonshot-ai/agent-core-v2/features/skill/catalog/types';
+} from '@ohippo/agent-core-v2/human/interaction/interaction';
+export type { SkillSummary } from '@ohippo/agent-core-v2/features/skill/catalog/types';
 export type {
   GlobalMcpServerConfig,
   McpManagedServer,
@@ -150,6 +150,6 @@ export type {
   McpServerLocator,
   McpServerTestResult,
   McpServerTestTarget,
-} from '@moonshot-ai/agent-core-v2/features/mcp/app/mcpManagement/mcpManagement';
-export type { ContentPart } from '@moonshot-ai/agent-core-v2/human/message';
-export type { PermissionMode } from '@moonshot-ai/agent-core-v2/agent/permissionPolicy/types';
+} from '@ohippo/agent-core-v2/features/mcp/app/mcpManagement/mcpManagement';
+export type { ContentPart } from '@ohippo/agent-core-v2/human/message';
+export type { PermissionMode } from '@ohippo/agent-core-v2/agent/permissionPolicy/types';

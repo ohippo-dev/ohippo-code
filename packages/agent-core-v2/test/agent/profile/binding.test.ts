@@ -50,7 +50,7 @@ import type { ToolSource } from '#/tool/toolContract';
 import type { AgentCoreTool } from '#/agent/toolExecutor/toolExecutor';
 import { okTextToolReturn, type AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
 import type { AgentToolResultData } from '#/agent/toolExecutor/toolResult';
-import type { ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 
 import { IAgentIdentity } from '#/app/agentIdentity/agentIdentity';
 

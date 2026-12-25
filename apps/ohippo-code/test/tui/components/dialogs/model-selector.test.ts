@@ -1,6 +1,6 @@
 import type { ModelAlias } from '@moonshot-ai/kimi-code-sdk';
-import { ScrollView, Text, TuiAltScreen, visibleWidth, VStack } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { ScrollView, Text, TuiAltScreen, visibleWidth, VStack } from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ModelSelectorComponent } from '#/tui/components/dialogs/model-selector';

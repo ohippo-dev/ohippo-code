@@ -18,7 +18,7 @@ import {
   PromptSteered,
   PromptSubmitted,
 } from '#/agent/prompt/promptEvents';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { call, held, reply, say, unitsOf } from '@moonshot-ai/testkit/model';
 
 import {

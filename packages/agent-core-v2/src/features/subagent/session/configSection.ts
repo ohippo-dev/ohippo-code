@@ -16,7 +16,7 @@ import {
   modelSupportsThinking,
   modelSupportsThinkingEffort,
   normalizeRequestedThinkingEffort,
-} from '@moonshot-ai/core/llm/thinking';
+} from '@ohippo/core/llm/thinking';
 import type { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 import { drivesThinkingThroughTraits } from '#/features/providerCatalog/catalog/model/thinking';
 

@@ -9,7 +9,7 @@ import {
   ISessionManager,
   type IAgentScopeHandle,
   type ISessionScopeHandle,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { startServer } from '@moonshot-ai/kap-server';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { HOST_BROWSER_DIALOGS_REMINDER_VARIANT } from '../../../src/main/browser/browser-agent-service';

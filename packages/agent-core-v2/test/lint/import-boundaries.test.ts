@@ -7,7 +7,7 @@ const atHuman = (sub: string, file: string): string => `${SRC_ROOT}/human/${sub}
 const atAdapter = (sub: string, file: string): string => `${SRC_ROOT}/features/providerCatalog/catalog/${sub}/${file}`;
 
 const KOSONG_IMPORT = ['#', 'kosong', 'contract', 'message'].join('/');
-const KOSONG_SELF_IMPORT = ['@moonshot-ai/agent-core-v2', 'kosong', 'contract', 'message'].join('/');
+const KOSONG_SELF_IMPORT = ['@ohippo/agent-core-v2', 'kosong', 'contract', 'message'].join('/');
 
 describe('check-import-boundaries', () => {
   it('flags a literal #/kosong/ import (the deleted kernel)', () => {
@@ -73,7 +73,7 @@ describe('check-import-boundaries', () => {
 
   it('flags a non-adapter v2 file importing a human implementation module', () => {
     const violations = checkSource(
-      `import { kimiRequesters } from '@moonshot-ai/core/llm/builtin/provider/kimi/index';`,
+      `import { kimiRequesters } from '@ohippo/core/llm/builtin/provider/kimi/index';`,
       at('agent', 'loop.ts'),
     );
     expect(violations).toHaveLength(1);
@@ -82,7 +82,7 @@ describe('check-import-boundaries', () => {
 
   it('allows a non-adapter v2 file importing human vocabulary', () => {
     const violations = checkSource(
-      `import type { Message } from '@moonshot-ai/core/llm/message';\nimport { emptyUsage } from '@moonshot-ai/core/llm/usage';\nimport type { LlmError } from '@moonshot-ai/core/llm/response';`,
+      `import type { Message } from '@ohippo/core/llm/message';\nimport { emptyUsage } from '@ohippo/core/llm/usage';\nimport type { LlmError } from '@ohippo/core/llm/response';`,
       at('agent', 'loop.ts'),
     );
     expect(violations).toHaveLength(0);
@@ -90,7 +90,7 @@ describe('check-import-boundaries', () => {
 
   it('allows provider-catalog to import the human implementation', () => {
     const violations = checkSource(
-      `import { kimiRequesters } from '@moonshot-ai/core/llm/builtin/provider/kimi/index';`,
+      `import { kimiRequesters } from '@ohippo/core/llm/builtin/provider/kimi/index';`,
       atAdapter('protocol', 'protocolAdapterRegistry.ts'),
     );
     expect(violations).toHaveLength(0);
@@ -98,7 +98,7 @@ describe('check-import-boundaries', () => {
 
   it('flags a package-self human implementation import outside provider-catalog', () => {
     const violations = checkSource(
-      `import { kimiRequesters } from '@moonshot-ai/agent-core-v2/human/llm/builtin/provider/kimi/index';`,
+      `import { kimiRequesters } from '@ohippo/agent-core-v2/human/llm/builtin/provider/kimi/index';`,
       at('agent', 'loop.ts'),
     );
     expect(violations).toHaveLength(1);

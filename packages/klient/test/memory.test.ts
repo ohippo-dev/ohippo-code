@@ -5,9 +5,9 @@ import {
   IAgentLifecycleService,
   IEventBus,
   IProjectService,
-} from '@moonshot-ai/agent-core-v2';
-import { TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
+} from '@ohippo/agent-core-v2';
+import { TurnPrompt } from '@ohippo/agent-core-v2/agent/loop/turnOps';
+import { ISessionEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 
 import { defineKlientConformance } from './helpers/conformance.js';

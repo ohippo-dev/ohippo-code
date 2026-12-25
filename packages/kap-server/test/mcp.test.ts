@@ -11,7 +11,7 @@ import {
   type McpServerInspection,
   type McpServerLocator,
   type McpServerTestTarget,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,31 +1,31 @@
-import { IInstantiationService } from '@moonshot-ai/agent-core-v2/_base/di/instantiation';
-import type { IDisposable } from '@moonshot-ai/agent-core-v2/_base/di/lifecycle';
-import { Service } from '@moonshot-ai/agent-core-v2/_base/di/service';
-import { IAgentLoopService } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { onCoreTurnLifecycle } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { IImageLimitsService } from '@moonshot-ai/agent-core-v2/agent/media/imageLimits';
-import { mcpResultToToolResultData, mcpResultToToolReturn } from '@moonshot-ai/agent-core-v2/features/mcp/agent/output';
-import { IAgentProfileService } from '@moonshot-ai/agent-core-v2/agent/profile/profile';
-import { IAgentScopeContext } from '@moonshot-ai/agent-core-v2/agent/scopeContext/scopeContext';
-import { IAgentToolExecutorService, type AgentCoreTool, type AgentToolDecisionContext } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutor';
-import { IAgentToolResultPipelineService } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolResultPipeline';
+import { IInstantiationService } from '@ohippo/agent-core-v2/_base/di/instantiation';
+import type { IDisposable } from '@ohippo/agent-core-v2/_base/di/lifecycle';
+import { Service } from '@ohippo/agent-core-v2/_base/di/service';
+import { IAgentLoopService } from '@ohippo/agent-core-v2/agent/loop/loop';
+import { onCoreTurnLifecycle } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
+import { ISessionMediaStore } from '@ohippo/agent-core-v2/agent/media/sessionMediaStore';
+import { IImageLimitsService } from '@ohippo/agent-core-v2/agent/media/imageLimits';
+import { mcpResultToToolResultData, mcpResultToToolReturn } from '@ohippo/agent-core-v2/features/mcp/agent/output';
+import { IAgentProfileService } from '@ohippo/agent-core-v2/agent/profile/profile';
+import { IAgentScopeContext } from '@ohippo/agent-core-v2/agent/scopeContext/scopeContext';
+import { IAgentToolExecutorService, type AgentCoreTool, type AgentToolDecisionContext } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutor';
+import { IAgentToolResultPipelineService } from '@ohippo/agent-core-v2/agent/toolExecutor/toolResultPipeline';
 import {
   didExecuteContextOf,
   rejectedToolResult,
   rejectToolCall,
   type ToolDidExecuteContext,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolResult';
-import { IAgentToolRegistryService } from '@moonshot-ai/agent-core-v2/agent/toolRegistry/toolRegistry';
-import { IAgentToolSelectService } from '@moonshot-ai/agent-core-v2/features/toolSelect/toolSelect';
-import { IConfigService } from '@moonshot-ai/agent-core-v2/app/config/config';
-import { IEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import { MCP_SECTION, type McpSection } from '@moonshot-ai/agent-core-v2/features/mcp/app/mcpConfig/configSection';
-import { ITelemetryService } from '@moonshot-ai/agent-core-v2/app/telemetry/telemetry';
-import { IAgentReminderService } from '@moonshot-ai/agent-core-v2/features/reminder/reminderService';
-import type { ContextInjectionContext } from '@moonshot-ai/agent-core-v2/features/reminder/types';
-import { MAIN_AGENT_ID } from '@moonshot-ai/agent-core-v2/session/agentLifecycle/agentLifecycle';
-import { ISessionContext } from '@moonshot-ai/agent-core-v2/session/sessionContext/sessionContext';
+} from '@ohippo/agent-core-v2/agent/toolExecutor/toolResult';
+import { IAgentToolRegistryService } from '@ohippo/agent-core-v2/agent/toolRegistry/toolRegistry';
+import { IAgentToolSelectService } from '@ohippo/agent-core-v2/features/toolSelect/toolSelect';
+import { IConfigService } from '@ohippo/agent-core-v2/app/config/config';
+import { IEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
+import { MCP_SECTION, type McpSection } from '@ohippo/agent-core-v2/features/mcp/app/mcpConfig/configSection';
+import { ITelemetryService } from '@ohippo/agent-core-v2/app/telemetry/telemetry';
+import { IAgentReminderService } from '@ohippo/agent-core-v2/features/reminder/reminderService';
+import type { ContextInjectionContext } from '@ohippo/agent-core-v2/features/reminder/types';
+import { MAIN_AGENT_ID } from '@ohippo/agent-core-v2/session/agentLifecycle/agentLifecycle';
+import { ISessionContext } from '@ohippo/agent-core-v2/session/sessionContext/sessionContext';
 
 import {
   ISessionHostBrowserService,

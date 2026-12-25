@@ -5,7 +5,7 @@ transports — you pick the transport **once** at creation; everything after
 that is byte-identical:
 
 ```ts
-import { bootstrap, logSeed, resolveLoggingConfig } from '@moonshot-ai/agent-core-v2';
+import { bootstrap, logSeed, resolveLoggingConfig } from '@ohippo/agent-core-v2';
 import { createKlient } from '@moonshot-ai/klient/memory';   // or '/ipc'
 
 const { app } = bootstrap({ homeDir }, [

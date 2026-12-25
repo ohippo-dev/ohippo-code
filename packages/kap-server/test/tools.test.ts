@@ -7,9 +7,9 @@ import {
   IAgentToolRegistryService,
   getLiveSessionById,
   ISessionToolPolicy,
-} from '@moonshot-ai/agent-core-v2';
-import type { AgentCoreTool } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutor';
-import { textToolReturn } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolPrepared';
+} from '@ohippo/agent-core-v2';
+import type { AgentCoreTool } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutor';
+import { textToolReturn } from '@ohippo/agent-core-v2/agent/toolExecutor/toolPrepared';
 import { listToolsResponseSchema } from '../src/protocol/rest-tool';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -17,7 +17,7 @@ import { type RunningServer, startServer } from '../src/start';
 import { TEST_HOST_IDENTITY } from './helpers/hostIdentity';
 import { authHeaders } from './helpers/auth';
 import { fakeModelCatalog } from './helpers/fakeModelCatalog';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 interface Envelope<T> {
   code: number;

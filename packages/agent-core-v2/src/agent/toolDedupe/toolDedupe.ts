@@ -1,4 +1,4 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';

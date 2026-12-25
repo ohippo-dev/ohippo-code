@@ -29,8 +29,8 @@ import {
   foldSettle,
   type LoopRecordedEvent,
 } from '#/agent/contextMemory/loopEventFold';
-import type { AssistantMessage, Message, ToolDescription, UserMessage } from '@moonshot-ai/core/llm/message';
-import { toPublicUsage } from '@moonshot-ai/core/llm/usage';
+import type { AssistantMessage, Message, ToolDescription, UserMessage } from '@ohippo/core/llm/message';
+import { toPublicUsage } from '@ohippo/core/llm/usage';
 
 import { CoreLoopEvent, turnOutcomeReason } from './coreLoopEvent';
 import { contextFromHistoryEntry, historyFromContextPreservingToolNotes } from './history';
@@ -41,7 +41,7 @@ import type {
   LoopInput,
   RemindMessage,
   StepOutcome,
-} from '@moonshot-ai/core/loop/index';
+} from '@ohippo/core/loop/index';
 
 export interface LoopJournalSnapshot {
   readonly input: LoopInput;

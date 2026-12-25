@@ -1,4 +1,4 @@
-import type { Terminal } from '@moonshot-ai/pi-tui';
+import type { Terminal } from '@ohippo/pi-tui';
 import type { BackgroundTaskInfo, BackgroundTaskStatus } from '@moonshot-ai/kimi-code-sdk';
 
 import { currentTheme } from '#/tui/theme';

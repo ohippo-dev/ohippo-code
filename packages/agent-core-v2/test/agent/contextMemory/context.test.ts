@@ -1,5 +1,5 @@
-import type { Message, ToolCall } from '@moonshot-ai/core/llm/message';
-import { skillActivationPart } from '@moonshot-ai/core/llm/origin';
+import type { Message, ToolCall } from '@ohippo/core/llm/message';
+import { skillActivationPart } from '@ohippo/core/llm/origin';
 import { appendContext } from './stubs';
 import { say } from '@moonshot-ai/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,8 +8,8 @@ import {
   estimateMessageTokens,
   estimateMessagesTokens as estimateTokensForMessages,
   estimateTextTokens as estimateTokens,
-} from '@moonshot-ai/core/llm/context-usage';
-import { grandTotal } from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/context-usage';
+import { grandTotal } from '@ohippo/core/llm/usage';
 import { buildImageCompressionCaption } from '#/agent/media/image-compress';
 import {
   buildContextCompactionShape,

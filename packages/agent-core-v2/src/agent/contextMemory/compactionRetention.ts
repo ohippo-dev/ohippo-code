@@ -4,14 +4,14 @@ import {
   estimateTextTokens as estimateTokens,
   truncateTextToTokens,
   USER_TOOL_MESSAGE_ENVELOPE_TOKENS,
-} from '@moonshot-ai/core/llm/context-usage';
+} from '@ohippo/core/llm/context-usage';
 import {
   isMediaPart,
   mediaKindOfPart,
   mediaPlaceholderText,
   type ContentPart,
-} from '@moonshot-ai/core/llm/message';
-import { isSkillActivationPart } from '@moonshot-ai/core/llm/origin';
+} from '@ohippo/core/llm/message';
+import { isSkillActivationPart } from '@ohippo/core/llm/origin';
 import { ErrorCodes, Error2 } from '#/errors';
 import { wrapSystemReminder } from '#/features/reminder/systemReminder';
 import { isUserPromptSubmitHookPart } from './hookParts';

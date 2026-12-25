@@ -1,4 +1,4 @@
-import { resolveConfigPath } from '@moonshot-ai/agent-core-v2';
+import { resolveConfigPath } from '@ohippo/agent-core-v2';
 import { z } from 'zod';
 
 import { parseConfigString } from '#/config/index';

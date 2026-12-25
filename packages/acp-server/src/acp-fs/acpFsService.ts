@@ -6,7 +6,7 @@ import {
   isHostFsNotDirectory,
   isHostFsNotFound,
   OsFsErrors,
-} from '@moonshot-ai/agent-core-v2/os/interface/hostFsErrors';
+} from '@ohippo/agent-core-v2/os/interface/hostFsErrors';
 import {
   HostFileSystem,
   type HostDirEntry,
@@ -16,7 +16,7 @@ import {
   type HostWalkVisitor,
   IHostFileSystem,
   ISessionContext,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import { IAcpConnection } from './acpConnection';
 

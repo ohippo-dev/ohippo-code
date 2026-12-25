@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CronJobOrigin } from '#/agent/contextMemory/types';
 
-import type { ToolResult } from '@moonshot-ai/core/tool/types';
+import type { ToolResult } from '@ohippo/core/tool/types';
 import type { NativeAgentTool } from '#/agent/toolExecutor/toolExecutor';
 import {
   executePreparedTool,

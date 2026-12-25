@@ -1,8 +1,8 @@
-import { anthropicProtocol } from '@moonshot-ai/core/llm/builtin/protocol/anthropic/index';
-import { googleGenAIProtocol } from '@moonshot-ai/core/llm/builtin/protocol/google-genai/index';
-import { openAIProtocol } from '@moonshot-ai/core/llm/builtin/protocol/openai/index';
-import { openAIResponsesProtocol } from '@moonshot-ai/core/llm/builtin/protocol/openai-responses/index';
-import type { Protocol as CoreProtocol } from '@moonshot-ai/core/llm/protocol/protocol';
+import { anthropicProtocol } from '@ohippo/core/llm/builtin/protocol/anthropic/index';
+import { googleGenAIProtocol } from '@ohippo/core/llm/builtin/protocol/google-genai/index';
+import { openAIProtocol } from '@ohippo/core/llm/builtin/protocol/openai/index';
+import { openAIResponsesProtocol } from '@ohippo/core/llm/builtin/protocol/openai-responses/index';
+import type { Protocol as CoreProtocol } from '@ohippo/core/llm/protocol/protocol';
 
 import type { Protocol } from './protocol';
 

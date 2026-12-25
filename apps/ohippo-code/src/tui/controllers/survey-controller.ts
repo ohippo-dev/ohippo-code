@@ -12,7 +12,7 @@ import {
 } from '@moonshot-ai/kimi-code-product/session-rating/node';
 import type { RatingOffer, RatingResponse } from '@moonshot-ai/kimi-code-product/session-rating';
 import { isTelemetryDisabledByEnv } from '@moonshot-ai/kimi-telemetry';
-import { Key, matchesKey, Spacer } from '@moonshot-ai/pi-tui';
+import { Key, matchesKey, Spacer } from '@ohippo/pi-tui';
 
 import { clientConfigs } from '#/utils/client-configs';
 import { getDataDir } from '#/utils/paths';

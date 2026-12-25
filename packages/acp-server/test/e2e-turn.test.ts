@@ -3,9 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { RequestError, type NewSessionResponse, type RequestPermissionRequest } from '@agentclientprotocol/sdk';
-import { CoreLoopEvent, getLiveSessionById, IAgentLifecycleService, IAgentLoopService, IEventBus, type Interaction } from '@moonshot-ai/agent-core-v2';
-import { PromptSubmitted } from '@moonshot-ai/agent-core-v2/agent/prompt/promptEvents';
-import { ToolUpdated } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { CoreLoopEvent, getLiveSessionById, IAgentLifecycleService, IAgentLoopService, IEventBus, type Interaction } from '@ohippo/agent-core-v2';
+import { PromptSubmitted } from '@ohippo/agent-core-v2/agent/prompt/promptEvents';
+import { ToolUpdated } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
 import {
   askUserQuestion,
   call,

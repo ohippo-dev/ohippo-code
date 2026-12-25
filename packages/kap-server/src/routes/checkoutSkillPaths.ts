@@ -1,4 +1,4 @@
-import { ISessionIndex, ISessionSkillCatalog, resumeSessionById, type Scope } from '@moonshot-ai/agent-core-v2';
+import { ISessionIndex, ISessionSkillCatalog, resumeSessionById, type Scope } from '@ohippo/agent-core-v2';
 
 import { checkoutRelocation, storedSessionWorktree } from '../services/worktrees/sessionWorktreeState';
 

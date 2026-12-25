@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'v
 
 import { abortError } from '#/_base/utils/abort';
 
-import type { ContentPart, Message, ToolCall } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
+import type { ContentPart, Message, ToolCall } from '@ohippo/core/llm/message';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
+import { emptyUsage } from '@ohippo/core/llm/usage';
 import type { LoopRecordedEvent } from '#/agent/contextMemory/loopEventFold';
 import { IAgentLoopService, isMaxStepsExceededError } from '#/agent/loop/loop';
 import { ErrorCodes, isError2 } from '#/errors';
@@ -58,7 +58,7 @@ import {
   type TestkitAgentFixtures,
 } from '../../harness';
 import { submitPromptTurn } from './stubs';
-import { setClock } from '@moonshot-ai/core/utils/clock';
+import { setClock } from '@ohippo/core/utils/clock';
 
 describe('core LoopService integration', () => {
   const model = useTestkitModel();

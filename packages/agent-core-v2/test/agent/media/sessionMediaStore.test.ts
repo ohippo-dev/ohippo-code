@@ -14,11 +14,11 @@ import { SessionMediaStoreService } from '#/agent/media/sessionMediaStoreService
 import { mcpResultToToolResultData } from '#/features/mcp/agent/output';
 import { detectFileType } from '#/agent/media/file-type';
 import { renderToolResultForModel } from '#/agent/contextMemory/toolResultRender';
-import { lowerMessage as lowerOpenAI } from '@moonshot-ai/core/llm/builtin/protocol/openai/lower';
-import { lowerMessage as lowerAnthropic } from '@moonshot-ai/core/llm/builtin/protocol/anthropic/lower';
-import { BASELINE_IMAGE_MIMES } from '@moonshot-ai/core/llm/protocol/kit/media';
-import type { Message, ToolMessage } from '@moonshot-ai/core/llm/message';
-import { degradeLeadingMediaParts } from '@moonshot-ai/core/llm/builtin/policy/media-degrade';
+import { lowerMessage as lowerOpenAI } from '@ohippo/core/llm/builtin/protocol/openai/lower';
+import { lowerMessage as lowerAnthropic } from '@ohippo/core/llm/builtin/protocol/anthropic/lower';
+import { BASELINE_IMAGE_MIMES } from '@ohippo/core/llm/protocol/kit/media';
+import type { Message, ToolMessage } from '@ohippo/core/llm/message';
+import { degradeLeadingMediaParts } from '@ohippo/core/llm/builtin/policy/media-degrade';
 import { buildDaemonFileUrl, parseDaemonFileUrl } from '#/agent/media/mediaRef';
 import { JsonAtomicDocumentStore } from '#/persistence/backends/node-fs/atomicDocumentStore';
 import { FileStorageService } from '#/persistence/backends/node-fs/fileStorageService';

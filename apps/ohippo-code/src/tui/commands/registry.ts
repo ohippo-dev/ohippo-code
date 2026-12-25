@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 import { isAbsolute, parse, sep } from 'node:path';
 import { basename, dirname, join, relative, resolve } from 'pathe';
 
-import type { AutocompleteItem, TuiMode } from '@moonshot-ai/pi-tui';
+import type { AutocompleteItem, TuiMode } from '@ohippo/pi-tui';
 
 import { completeLeadingArg, type ArgCompletionSpec } from './complete-args';
 import { isExperimentalFlagEnabled } from './experimental-flags';

@@ -3,7 +3,7 @@ import {
   type Component,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 
 import { TRUNCATION_ELLIPSIS } from '#/tui/constant/rendering';
 import { USER_MESSAGE_BULLET } from '#/tui/constant/symbols';

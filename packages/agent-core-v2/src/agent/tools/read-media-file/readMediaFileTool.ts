@@ -1,5 +1,5 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ContentPart } from '@ohippo/core/llm/message';
+import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import type { ITelemetryService } from '#/app/telemetry/telemetry';
 import type { ISessionMediaStore } from '#/agent/media/sessionMediaStore';
 import type { AgentToolContext, AgentToolFields, NativeAgentTool } from '#/agent/toolExecutor/toolExecutor';

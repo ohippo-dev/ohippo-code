@@ -34,7 +34,7 @@ const ALLOWED_EVERYWHERE = new Set([
 
 const ALLOWED_ONLY_IN = {
   '@agentclientprotocol/sdk': ['tests/e2e/surfaces/acp.ts'],
-  '@moonshot-ai/pi-tui/testing': ['tests/e2e/surfaces/tui.ts', 'tests/e2e/surfaces/terminal-process.ts'],
+  '@ohippo/pi-tui/testing': ['tests/e2e/surfaces/tui.ts', 'tests/e2e/surfaces/terminal-process.ts'],
   '@moonshot-ai/testkit/services': ['tests/e2e/support/scenario.ts'],
   '@vscode/ripgrep': ['tests/e2e/support/scenario.ts'],
   'pngjs': ['tests/e2e/support/pasted-image.ts'],

@@ -1,1 +1,1 @@
-export { isSshAskpassEnvironment, runSshAskpass } from '@moonshot-ai/agent-core-v2/remote/askpass';
+export { isSshAskpassEnvironment, runSshAskpass } from '@ohippo/agent-core-v2/remote/askpass';

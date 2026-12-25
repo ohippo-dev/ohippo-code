@@ -1,4 +1,4 @@
-import type { ToolPrepareContext, ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPrepareContext, ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import { textToolReturn, type AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
 import { toInputJsonSchema } from '#/tool/input-schema';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';

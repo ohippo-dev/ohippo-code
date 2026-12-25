@@ -49,7 +49,7 @@ import {
   type PrintBackgroundMode,
   type ProjectedTurnEvent,
   type ServicesAccessor,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   createKimiDeviceId,
   KIMI_CODE_PROVIDER_NAME,
@@ -63,16 +63,16 @@ import {
   shouldEnableTelemetry,
   shutdownTelemetry,
 } from '@moonshot-ai/kimi-telemetry';
-import type { GoalUpdated } from '@moonshot-ai/agent-core-v2/features/goal/goalOps';
-import type { PermissionMode } from '@moonshot-ai/agent-core-v2/agent/permissionPolicy/types';
-import type { WarningIssued } from '@moonshot-ai/agent-core-v2/agent/profile/profileOps';
-import type { HookResult } from '@moonshot-ai/agent-core-v2/features/externalHooks/agent/agentExternalHooksService';
+import type { GoalUpdated } from '@ohippo/agent-core-v2/features/goal/goalOps';
+import type { PermissionMode } from '@ohippo/agent-core-v2/agent/permissionPolicy/types';
+import type { WarningIssued } from '@ohippo/agent-core-v2/agent/profile/profileOps';
+import type { HookResult } from '@ohippo/agent-core-v2/features/externalHooks/agent/agentExternalHooksService';
 import type {
   ToolCallStarted,
   ToolUpdated,
   ToolResultEvent,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+} from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { sameDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { relative } from 'pathe';
 
 import {

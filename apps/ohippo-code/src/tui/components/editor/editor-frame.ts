@@ -1,5 +1,5 @@
-import type { Component, TuiDomScreen } from '@moonshot-ai/pi-tui';
-import type { Rect } from '@moonshot-ai/pi-tui/dom';
+import type { Component, TuiDomScreen } from '@ohippo/pi-tui';
+import type { Rect } from '@ohippo/pi-tui/dom';
 
 import { CHROME_GUTTER } from '#/tui/constant/rendering';
 

@@ -1,4 +1,4 @@
-import { Error2, ErrorCodes, type ISessionManager } from '@moonshot-ai/agent-core-v2';
+import { Error2, ErrorCodes, type ISessionManager } from '@ohippo/agent-core-v2';
 
 import type { ServerLogger } from './pinoLoggerService';
 

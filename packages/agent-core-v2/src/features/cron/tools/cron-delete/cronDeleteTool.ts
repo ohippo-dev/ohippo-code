@@ -1,4 +1,4 @@
-import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import {
   failedToolReturn,
   okTextToolReturn,

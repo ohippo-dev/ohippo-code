@@ -13,8 +13,8 @@ import { parseBooleanEnv } from '#/_base/utils/env';
 import { AgentLoopRequestObserver } from './requestObservation';
 import { registerAgentMediaPolicy, registerAgentMediaTools } from './mediaPolicy';
 import type { RequestConfigSnapshot } from './requesterContract';
-import { createStructureRecovery, createStructureResolver } from '@moonshot-ai/core/llm/policy/structure';
-import type { LlmNoticeInput } from '@moonshot-ai/core/llm/response';
+import { createStructureRecovery, createStructureResolver } from '@ohippo/core/llm/policy/structure';
+import type { LlmNoticeInput } from '@ohippo/core/llm/response';
 import { shouldRenderWallTime } from '#/agent/contextMemory/toolResultRender';
 import { createManagedInstructionsResolver } from './managedInstructionsPolicy';
 import { RequestMetadataTracker, createRequestMetadataResolver } from './requestMetadata';
@@ -30,7 +30,7 @@ import {
   IManagedPolicyService,
   withManagedInstructions,
 } from '#/app/managedPolicy/managedPolicy';
-import { credentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
+import { credentialRecovery } from '@ohippo/core/llm/policy/credentials';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { agentTaskInfo } from '#/features/task/agent/handler';
 import { IAgentTaskHistoryService } from '#/features/task/agent/taskService';
@@ -38,7 +38,7 @@ import { IAgentTaskLifecycleBridge, type AgentTaskLifecycleBridge } from '#/feat
 import { TERMINAL_STATUSES } from '#/features/task/agent/types';
 import { IAgentTaskOutputService, taskNotificationId } from '#/features/task/agent/taskOutput';
 import { restoreTaskCompletions } from '#/features/task/agent/completionRestore';
-import { completionMessage as coreCompletionMessage, type ToolCompletionInput } from '@moonshot-ai/core/loop/tool/outcome';
+import { completionMessage as coreCompletionMessage, type ToolCompletionInput } from '@ohippo/core/loop/tool/outcome';
 import { IConfigService } from '#/app/config/config';
 import {
   createUserMessage,
@@ -47,9 +47,9 @@ import {
   type SystemMessage,
   type ToolDescription as Tool,
   type UserMessage,
-} from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/message';
 import { BugIndicatingError, ErrorCodes, Error2, isError2 } from '#/errors';
-import type { HookImplementerRegistration, HookRegistration } from '@moonshot-ai/core/hook/registry';
+import type { HookImplementerRegistration, HookRegistration } from '@ohippo/core/hook/registry';
 import { PromptSubmitHookSlot } from './promptSubmitHooks';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';
 import { newMessageId } from '#/agent/contextMemory/messageId';
@@ -74,14 +74,14 @@ import type {
   LlmRequest,
   LlmRequestModel,
   ThinkingEffort,
-} from '@moonshot-ai/core/llm/request';
+} from '@ohippo/core/llm/request';
 import type { ModelCapability } from '#/features/providerCatalog/catalog/capability';
 import {
   requesterContents,
   type InitializedLlmRequester,
   type InitializedLlmRequestPart,
-} from '@moonshot-ai/core/llm/requester';
-import { createLlmRequesterExecution } from '@moonshot-ai/core/llm/policy/policy';
+} from '@ohippo/core/llm/requester';
+import { createLlmRequesterExecution } from '@ohippo/core/llm/policy/policy';
 import { resolveMaxOutputTokens } from '#/features/providerCatalog/catalog/model/completion-budget';
 import type { ModelOverrides } from '#/features/providerCatalog/catalog/model/model.types';
 import { getProviderDefinition } from '#/features/providerCatalog/catalog/provider/provider-definition';
@@ -148,8 +148,8 @@ import {
   type MessageAppendingEvent,
   type QuiesceAndCloseOptions,
   type TurnStartingEvent,
-} from '@moonshot-ai/core/loop/index';
-import { createLoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
+} from '@ohippo/core/loop/index';
+import { createLoopHookRegistry } from '@ohippo/core/hook/loop/registry';
 import { CoreLoopEvent } from './coreLoopEvent';
 import { LoopJournal } from './journal';
 import { AgentPromptProjection } from './promptProjection';

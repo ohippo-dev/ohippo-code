@@ -1,7 +1,7 @@
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
-import type { ResponseFormat } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
-import type { LlmRunEvent } from '@moonshot-ai/core/llm/response';
+import type { Message, ToolDescription as Tool } from '@ohippo/core/llm/message';
+import type { ResponseFormat } from '@ohippo/core/llm/request';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
+import type { LlmRunEvent } from '@ohippo/core/llm/response';
 
 export type ProviderAuth =
   | { method: 'api-key'; apiKey: string }

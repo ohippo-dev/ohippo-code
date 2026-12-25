@@ -11,7 +11,7 @@ import {
   OAuthUnauthorizedError,
   RetryableRefreshError,
 } from '@moonshot-ai/kimi-code-account';
-import { errorFromLlmMessage } from '@moonshot-ai/agent-core-v2';
+import { errorFromLlmMessage } from '@ohippo/agent-core-v2';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ErrorCodes, KimiError, KimiForCodingProvider } from '#/index';

@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
 import type {
   ToolExecuteContext,
   ToolPrepareContext,
   ToolPreparation,
   ToolReturn,
   ToolStoppingContext,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import type { AgentContext } from '#/agent/agentContext/agentContext';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';

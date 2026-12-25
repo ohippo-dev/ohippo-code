@@ -15,7 +15,7 @@ import {
   SKILLS_SECTION,
   closeSessionById,
   getLiveSessionById,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   activateSkillResultSchema,
   listSkillEntriesResponseSchema,

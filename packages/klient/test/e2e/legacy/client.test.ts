@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
+import type { FileMeta } from '@ohippo/agent-core-v2/app/file/fileService';
 import type {
   ModelCatalogItem,
   ProviderCatalogItem,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/catalog';
+} from '@ohippo/agent-core-v2/features/providerCatalog/catalog/model/catalog';
 import { ErrorCode } from '@moonshot-ai/kap-server/protocol/error-codes';
 import type { ConversationTurn } from '@moonshot-ai/kap-server/protocol/conversation';
 import type { Session } from '@moonshot-ai/kap-server/protocol/session';

@@ -6,7 +6,7 @@ import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   type ManagedWorkspace,
 } from '@moonshot-ai/kimi-code-sdk/lite';
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+import type { Component, Focusable } from '@ohippo/pi-tui';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands/dispatch';

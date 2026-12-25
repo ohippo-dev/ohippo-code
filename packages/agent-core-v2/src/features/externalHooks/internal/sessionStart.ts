@@ -1,4 +1,4 @@
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@ohippo/core/llm/message';
 
 import { historyEntryFromContext } from '#/agent/loop/history';
 

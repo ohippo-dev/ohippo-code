@@ -5,7 +5,7 @@ import {
   type Component,
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

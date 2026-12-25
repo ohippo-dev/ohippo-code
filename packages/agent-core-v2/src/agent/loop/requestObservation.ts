@@ -11,19 +11,19 @@ import { cacheProbeUsage } from '#/features/usage/agent/cacheProbe';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import type { ApiErrorEvent, CacheBreakDetectedEvent } from '#/app/telemetry/events';
 import { unwrapErrorCause } from '#/errors';
-import { countMediaParts } from '@moonshot-ai/core/llm/builtin/policy/media-degrade';
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
-import type { LlmRequest, ThinkingEffort } from '@moonshot-ai/core/llm/request';
-import type { LlmRecoveryRecord } from '@moonshot-ai/core/llm/policy/recovery';
-import { llmErrorRequestId, type LlmNoticeInput, type LlmOutcome, type LlmRunEvent, type LlmTiming } from '@moonshot-ai/core/llm/response';
-import { hasStrictStructureRecovery } from '@moonshot-ai/core/llm/policy/structure';
+import { countMediaParts } from '@ohippo/core/llm/builtin/policy/media-degrade';
+import type { Message, ToolDescription as Tool } from '@ohippo/core/llm/message';
+import type { LlmRequest, ThinkingEffort } from '@ohippo/core/llm/request';
+import type { LlmRecoveryRecord } from '@ohippo/core/llm/policy/recovery';
+import { llmErrorRequestId, type LlmNoticeInput, type LlmOutcome, type LlmRunEvent, type LlmTiming } from '@ohippo/core/llm/response';
+import { hasStrictStructureRecovery } from '@ohippo/core/llm/policy/structure';
 import {
   grandTotal,
   inputTotal,
   isCacheReported,
   usageSourceOf,
   type TokenUsage,
-} from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/usage';
 import {
   APIStatusError,
   classifyApiError,
@@ -37,7 +37,7 @@ import { ISessionRequestAttributionService } from '#/session/requestAttribution/
 import { defineState } from '#/state/state';
 import { llmRequestTraceKey, LlmToolsSnapshot, llmToolsSnapshotPayload } from './llmRequestOps';
 import type { AgentLLMRequestLogFields, AgentLLMRequestSource } from '#/features/usage/agent/usage';
-import type { LoopLlmRunObservation, LoopLlmRunObserver, LoopRequestRuntime } from '@moonshot-ai/core/loop/index';
+import type { LoopLlmRunObservation, LoopLlmRunObserver, LoopRequestRuntime } from '@ohippo/core/loop/index';
 import { requestModelOf, type RequestModel } from '#/features/providerCatalog/catalog/requester';
 import {
   agentLLMRequestLogFields,

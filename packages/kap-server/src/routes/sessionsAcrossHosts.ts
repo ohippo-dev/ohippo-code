@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { ClientKind } from '@moonshot-ai/agent-core-v2';
+import type { ClientKind } from '@ohippo/agent-core-v2';
 import { z } from 'zod';
 
 import { ErrorCode } from '../protocol/error-codes';

@@ -12,20 +12,20 @@ import {
   MAIN_AGENT_ID,
   type FeedbackAttachmentUploadEvent,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@ohippo/agent-core-v2';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 import {
   createProxyDispatcher,
   isProxyConfigured,
   onDispatcherProxyUsed,
   onGlobalProxyUsed,
-} from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+} from '@ohippo/agent-core-v2/_base/utils/proxy';
 import {
   uploadArchive,
   UploadPartHttpError,
   UploadPartMissingEtagError,
   UploadPartTimeoutError,
-} from '@moonshot-ai/agent-core-v2/features/feedback/upload';
+} from '@ohippo/agent-core-v2/features/feedback/upload';
 import {
   FEEDBACK_COMPLETE_TIMEOUT_MS,
   FEEDBACK_PRESIGN_TIMEOUT_MS,

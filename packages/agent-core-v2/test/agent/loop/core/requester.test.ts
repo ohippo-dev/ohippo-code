@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { createUserMessage, extractText } from '@moonshot-ai/core/llm/message';
-import type { LlmRecovery } from '@moonshot-ai/core/llm/policy/recovery';
-import type { LlmResolver } from '@moonshot-ai/core/llm/policy/resolver';
-import type { LlmRetryable } from '@moonshot-ai/core/llm/policy/retry';
-import type { LlmModelSpec, LlmRequest } from '@moonshot-ai/core/llm/request';
-import { createRequester, type LlmDimension, type LlmRequester } from '@moonshot-ai/core/llm/requester';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+import { createUserMessage, extractText } from '@ohippo/core/llm/message';
+import type { LlmRecovery } from '@ohippo/core/llm/policy/recovery';
+import type { LlmResolver } from '@ohippo/core/llm/policy/resolver';
+import type { LlmRetryable } from '@ohippo/core/llm/policy/retry';
+import type { LlmModelSpec, LlmRequest } from '@ohippo/core/llm/request';
+import { createRequester, type LlmDimension, type LlmRequester } from '@ohippo/core/llm/requester';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
 import { call, httpError, say, type Step } from '@moonshot-ai/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop } from './factory';

@@ -8,7 +8,7 @@ import { toolSelectKey } from '#/features/toolSelect/toolSelectOps';
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';
 import { AgentToolContribution } from '#/agent/toolRegistry/toolContribution';
 import { IAgentStateService } from '#/agent/state/agentState';
-import type { ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
+import type { ToolDescription as Tool } from '@ohippo/core/llm/message';
 import type { ToolInfo } from '#/tool/toolContract';
 
 import { IAgentToolActivationService } from './toolActivation';

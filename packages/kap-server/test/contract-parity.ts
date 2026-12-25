@@ -29,7 +29,7 @@ import type {
   RefreshProviderModelsResponse,
   SetDefaultModelResponse,
   VisibilityClientKind,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import type {
   OAuthFlowSnapshot,
   OAuthFlowStart,
@@ -41,7 +41,7 @@ import type {
   OAuthWorkspaceSwitchResponse,
   OAuthWorkspaceTarget,
   RefreshOAuthProviderModelsResponse,
-} from '@moonshot-ai/agent-core-v2/features/auth/oauthProtocol';
+} from '@ohippo/agent-core-v2/features/auth/oauthProtocol';
 import type {
   PermissionRule,
   PromptPermissionMode,
@@ -52,7 +52,7 @@ import type {
   SessionWarning,
   SessionWarningsResponse,
   UpdateSessionProfileRequest,
-} from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@ohippo/agent-core-v2/app/sessionLegacy/sessionProtocol';
 import type { z } from 'zod';
 
 import type {

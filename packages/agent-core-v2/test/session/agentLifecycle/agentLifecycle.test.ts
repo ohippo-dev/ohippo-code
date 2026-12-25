@@ -142,7 +142,7 @@ import { AGENT_WIRE_RECORD_KEY, createWireMetadataRecord, type WireRecord } from
 import { IWireService } from '#/wire/wire';
 import type { ToolCall } from '#human/message';
 import type { OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@ohippo/core/llm/message';
 import { stubAgentContext } from '../../agent/agentContext/stubs';
 import { recordingTelemetry, type TelemetryRecord } from '../../app/telemetry/stubs';
 import { stubProviderDiscovery } from '../../stubs';

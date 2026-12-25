@@ -10,10 +10,10 @@ import type {
   ToolCallLocation,
 } from '@agentclientprotocol/sdk';
 import { RequestError } from '@agentclientprotocol/sdk';
-import { onCoreLoopEvent, type ContextMessage, type IEventBus, type ISessionMediaStore } from '@moonshot-ai/agent-core-v2';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
-import { toCoreMessage } from '@moonshot-ai/agent-core-v2/human/message';
-import { toLlmMessage } from '@moonshot-ai/agent-core-v2/wire/message';
+import { onCoreLoopEvent, type ContextMessage, type IEventBus, type ISessionMediaStore } from '@ohippo/agent-core-v2';
+import type { LoopEmitted } from '@ohippo/core/loop/index';
+import { toCoreMessage } from '@ohippo/agent-core-v2/human/message';
+import { toLlmMessage } from '@ohippo/agent-core-v2/wire/message';
 import {
   RPCError,
   type AgentEventPayloads,
@@ -26,13 +26,13 @@ import {
   type SessionHandle,
   type SkillSummary,
 } from '@moonshot-ai/klient';
-import type { ToolResultEvent } from '@moonshot-ai/agent-core-v2/events';
+import type { ToolResultEvent } from '@ohippo/agent-core-v2/events';
 import type {
   ToolCallDeltaEvent,
   ToolCallStartedEvent,
   ToolUpdatedEvent,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
+} from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import type { ToolInputDisplay } from '@ohippo/agent-core-v2/tool/toolInputDisplay';
 
 import type { AcpClient } from './acp-client';
 import type { AcpTerminalCreatedEvent, IAcpConnection } from './acp-fs';

@@ -3,12 +3,12 @@ import type { IDisposable } from '#/_base/di/lifecycle';
 import { Error2, isError2, type Error2Options } from '#/_base/errors/errors';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import type { AgentTaskInfo } from '#/features/task/agent/types';
-import type { FinishReason, LlmTiming } from '@moonshot-ai/core/llm/response';
-import type { ContentPart, Message, TextPart, ToolCall, ToolDescription as Tool, UserMessage } from '@moonshot-ai/core/llm/message';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
-import type { LlmRequestModel } from '@moonshot-ai/core/llm/request';
-import type { FullLoopLlmRequester } from '@moonshot-ai/core/loop/request';
-import type { HookImplementerRegistration, HookRegistration } from '@moonshot-ai/core/hook/registry';
+import type { FinishReason, LlmTiming } from '@ohippo/core/llm/response';
+import type { ContentPart, Message, TextPart, ToolCall, ToolDescription as Tool, UserMessage } from '@ohippo/core/llm/message';
+import type { TokenUsage } from '@ohippo/core/llm/usage';
+import type { LlmRequestModel } from '@ohippo/core/llm/request';
+import type { FullLoopLlmRequester } from '@ohippo/core/loop/request';
+import type { HookImplementerRegistration, HookRegistration } from '@ohippo/core/hook/registry';
 import type { PromptSubmitHookSlot } from './promptSubmitHooks';
 import type {
   BindAgentInput,
@@ -21,11 +21,11 @@ import type {
   ApplyProfileOptions,
 } from '#/agent/profile/profile';
 import { LoopErrors } from './errors';
-import type { ToolCompletionFactory } from '@moonshot-ai/core/loop/tool/outcome';
-import type { ToolCallOutcome } from '@moonshot-ai/core/loop/contract/outcome';
-import type { LoopHooks } from '@moonshot-ai/core/loop/contract/hook';
-import type { LoopGate, LoopHold, LoopHoldKind, QuiesceAndCloseOptions } from '@moonshot-ai/core/loop/contract/hold';
-import type { Loop } from '@moonshot-ai/core/loop/create-loop';
+import type { ToolCompletionFactory } from '@ohippo/core/loop/tool/outcome';
+import type { ToolCallOutcome } from '@ohippo/core/loop/contract/outcome';
+import type { LoopHooks } from '@ohippo/core/loop/contract/hook';
+import type { LoopGate, LoopHold, LoopHoldKind, QuiesceAndCloseOptions } from '@ohippo/core/loop/contract/hold';
+import type { Loop } from '@ohippo/core/loop/create-loop';
 export interface AgentActivityRetrySnapshot {
   readonly failedAttempt: number;
   readonly nextAttempt: number;

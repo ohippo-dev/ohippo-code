@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import type { UserMessage } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted, TurnOutcome } from '@moonshot-ai/core/loop/index';
-import { createMaxStepsExceededError } from '@moonshot-ai/core/loop/index';
+import type { UserMessage } from '@ohippo/core/llm/message';
+import type { LoopEmitted, TurnOutcome } from '@ohippo/core/loop/index';
+import { createMaxStepsExceededError } from '@ohippo/core/loop/index';
 import { userPromptSubmitHookPart } from '#/agent/contextMemory/hookParts';
 import type { PromptOrigin } from '#/agent/contextMemory/types';
 import {

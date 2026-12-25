@@ -11,8 +11,8 @@ import {
   type StackEntryOptions,
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
-import { setLegacyUserSelect } from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui';
+import { setLegacyUserSelect } from '@ohippo/pi-tui/dom';
 
 import { CHROME_GUTTER, THINKING_PREVIEW_LINES } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';

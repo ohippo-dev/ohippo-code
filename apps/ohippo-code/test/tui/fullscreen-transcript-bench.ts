@@ -1,6 +1,6 @@
 import { performance } from 'node:perf_hooks';
 
-import { Text, TuiAltScreen, TuiDomScreen, VStack, type Terminal } from '@moonshot-ai/pi-tui';
+import { Text, TuiAltScreen, TuiDomScreen, VStack, type Terminal } from '@ohippo/pi-tui';
 
 import { AssistantMessageComponent } from '#/tui/components/messages/assistant-message';
 import { ThinkingComponent } from '#/tui/components/messages/thinking';

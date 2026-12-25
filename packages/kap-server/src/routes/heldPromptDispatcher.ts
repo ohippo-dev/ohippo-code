@@ -1,4 +1,4 @@
-import type { Scope } from '@moonshot-ai/agent-core-v2';
+import type { Scope } from '@ohippo/agent-core-v2';
 
 import { promptSubmissionSchema } from '../protocol/rest-prompt';
 import { activateSkillRequestSchema } from '../protocol/rest-skill';

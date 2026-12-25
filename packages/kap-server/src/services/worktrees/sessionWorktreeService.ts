@@ -12,9 +12,9 @@ import {
   type Scope,
   type WorktreeActionInvokedEvent,
   type WorktreeSetupFinishedEvent,
-} from '@moonshot-ai/agent-core-v2';
-import type { Project } from '@moonshot-ai/agent-core-v2/app/project/project';
-import { SessionErrors } from '@moonshot-ai/agent-core-v2/session/errors';
+} from '@ohippo/agent-core-v2';
+import type { Project } from '@ohippo/agent-core-v2/app/project/project';
+import { SessionErrors } from '@ohippo/agent-core-v2/session/errors';
 
 import { ErrorCode } from '../../protocol/error-codes';
 import type { SessionWorktreeAction, SessionWorktreeRetryRequest } from '../../protocol/rest-worktree';

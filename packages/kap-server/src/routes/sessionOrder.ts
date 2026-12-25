@@ -1,4 +1,4 @@
-import type { SessionSummary } from '@moonshot-ai/agent-core-v2';
+import type { SessionSummary } from '@ohippo/agent-core-v2';
 import type { SessionsSort } from '../protocol/rest-session';
 
 export interface SessionPosition { key: number; id: string }

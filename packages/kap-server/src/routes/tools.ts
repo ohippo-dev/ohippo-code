@@ -8,7 +8,7 @@ import {
   type Scope,
   type ToolInfo,
   type ToolSource,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import { okEnvelope } from '../envelope';
 import { defineRoute, type GetRouteHost } from '../middleware/defineRoute';

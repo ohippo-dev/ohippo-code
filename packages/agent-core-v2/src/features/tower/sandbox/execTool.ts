@@ -5,9 +5,9 @@ import type {
   ToolPrepareContext,
   ToolPreparation,
   ToolReturn,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import { IInstantiationService } from '#/_base/di/instantiation';
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
+import type { ToolCall } from '@ohippo/core/llm/message';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import { AgentTaskLifecycleBridge } from '#/features/task/agent/taskLifecycle';
@@ -28,7 +28,7 @@ import { IAgentTowerService, TOWER_SANDBOX_OP_METADATA, TOWER_WORKER_PROFILE } f
 import { IAgentLifecycleService, MAIN_AGENT_ID } from '#/session/agentLifecycle/agentLifecycle';
 import { ISessionContext } from '#/session/sessionContext/sessionContext';
 import { IEventDispatcher } from '#/state/eventDispatcher';
-import { isToolDetachAck } from '@moonshot-ai/core/tool/tool-executor';
+import { isToolDetachAck } from '@ohippo/core/tool/tool-executor';
 import { toInputJsonSchema } from '#/tool/input-schema';
 import {
   type AnyNativeExecutableTool,

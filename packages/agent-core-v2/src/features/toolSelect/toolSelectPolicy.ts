@@ -1,6 +1,6 @@
-import type { LlmResolver } from '@moonshot-ai/core/llm/policy/resolver';
-import type { ToolDescription } from '@moonshot-ai/core/llm/message';
-import { withProtocolCapabilities } from '@moonshot-ai/core/llm/protocol/rules/model';
+import type { LlmResolver } from '@ohippo/core/llm/policy/resolver';
+import type { ToolDescription } from '@ohippo/core/llm/message';
+import { withProtocolCapabilities } from '@ohippo/core/llm/protocol/rules/model';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { IAgentToolSelectService } from '#/features/toolSelect/toolSelect';
 

@@ -1,4 +1,4 @@
-import { visibleWidth } from '@moonshot-ai/pi-tui';
+import { visibleWidth } from '@ohippo/pi-tui';
 import { describe, expect, it } from 'vitest';
 
 import { ReadGroupComponent } from '#/tui/components/messages/read-group';

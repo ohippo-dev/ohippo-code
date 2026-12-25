@@ -6,8 +6,8 @@ import { userInfo } from 'node:os';
 import { win32 } from 'node:path';
 import { promisify } from 'node:util';
 import { app } from 'electron';
-import { execFileText, locateWindowsGitBash, ProbeShellNotFoundError, standardWindowsGitRoots, windowsGitExecutablesOnPath } from '@moonshot-ai/agent-core-v2/_base/execEnv/environmentProbe';
-import type { WindowsBashRuntimeEnv } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostServices';
+import { execFileText, locateWindowsGitBash, ProbeShellNotFoundError, standardWindowsGitRoots, windowsGitExecutablesOnPath } from '@ohippo/agent-core-v2/_base/execEnv/environmentProbe';
+import type { WindowsBashRuntimeEnv } from '@ohippo/agent-core-v2/os/backends/node-local/hostServices';
 import { log } from '../diagnostics/log';
 
 interface WindowsBashRuntimeOptions {

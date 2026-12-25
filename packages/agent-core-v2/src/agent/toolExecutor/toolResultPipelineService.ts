@@ -1,4 +1,4 @@
-import type { ToolResult } from '@moonshot-ai/core/tool/types';
+import type { ToolResult } from '@ohippo/core/tool/types';
 import { toDisposable, type IDisposable } from '#/_base/di/lifecycle';
 import { Service } from '#/_base/di/service';
 import { IAgentToolDedupeService } from '#/agent/toolDedupe/toolDedupe';

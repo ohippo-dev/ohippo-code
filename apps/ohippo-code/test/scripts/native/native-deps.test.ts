@@ -41,7 +41,7 @@ describe('resolveTargetDeps', () => {
     const names = deps.map((d) => d.resolvedName);
     expect(names).toContain('@mariozechner/clipboard');
     expect(names).toContain('@mariozechner/clipboard-darwin-arm64');
-    expect(names).toContain('@moonshot-ai/pi-tui');
+    expect(names).toContain('@ohippo/pi-tui');
     expect(names).not.toContain('better-sqlite3');
   });
 
@@ -59,19 +59,19 @@ describe('resolveTargetDeps', () => {
 
   it('encodes native file paths per target', async () => {
     const linuxPiTui = resolveTargetDeps('linux-arm64').find(
-      (d) => d.resolvedName === '@moonshot-ai/pi-tui',
+      (d) => d.resolvedName === '@ohippo/pi-tui',
     );
     expect(linuxPiTui?.nativeFileRelatives).toEqual([
       'native/linux/prebuilds/linux-arm64/linux-platform-x11.node',
     ]);
     const macPiTui = resolveTargetDeps('darwin-x64').find(
-      (d) => d.resolvedName === '@moonshot-ai/pi-tui',
+      (d) => d.resolvedName === '@ohippo/pi-tui',
     );
     expect(macPiTui?.nativeFileRelatives).toEqual([
       'native/darwin/prebuilds/darwin-x64/darwin-platform.node',
     ]);
     const winArmPiTui = resolveTargetDeps('win32-arm64').find(
-      (d) => d.resolvedName === '@moonshot-ai/pi-tui',
+      (d) => d.resolvedName === '@ohippo/pi-tui',
     );
     expect(winArmPiTui?.nativeFileRelatives).toEqual([
       'native/win32/prebuilds/win32-arm64/win32-platform.node',

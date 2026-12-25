@@ -8,9 +8,9 @@ import { resetUnexpectedErrorHandler, setUnexpectedErrorHandler } from '#/_base/
 import { ISessionActivityView } from '#/session/sessionActivity/sessionActivity';
 import { isUserCancellation } from '#/_base/utils/abort';
 import { CoreLoopEvent, lastUserMessage, onCoreTurnLifecycle, turnOutcomeResult } from '#/agent/loop/coreLoopEvent';
-import { createToolMessage } from '@moonshot-ai/core/llm/message';
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
-import { runStepEnding, runStepStarting } from '@moonshot-ai/core/hook/loop/run';
+import { createToolMessage } from '@ohippo/core/llm/message';
+import type { TurnOutcome } from '@ohippo/core/loop/index';
+import { runStepEnding, runStepStarting } from '@ohippo/core/hook/loop/run';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
 import { USER_PROMPT_ORIGIN, type PromptOrigin } from '#/agent/contextMemory/types';
@@ -44,7 +44,7 @@ import type { WireRecord } from '#/wire/record';
 import { IEventBus } from '#/app/event/eventBus';
 import { APIConnectionError, APIStatusError } from '#/features/providerCatalog/catalog/errors';
 import type { ToolCall } from '#human/message';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { TokenUsage } from '@ohippo/core/llm/usage';
 import { ErrorCodes, errorInfo } from '#/errors';
 import type { AgentCoreTool } from '#/agent/toolExecutor/toolExecutor';
 import type { AgentToolExecutionMetadata } from '#/agent/toolExecutor/toolPrepared';

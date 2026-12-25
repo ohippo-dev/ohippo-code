@@ -33,14 +33,14 @@ import {
   type Scope,
   type ScopeSeed,
   type ClientKind,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   createKimiDefaultHeaders,
   KIMI_CODE_PROVIDER_NAME,
   type KimiHostIdentity,
 } from '@moonshot-ai/kimi-code-account';
-import type { ServiceClassRecipe } from '@moonshot-ai/agent-core-v2/_base/di/fiber';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+import type { ServiceClassRecipe } from '@ohippo/agent-core-v2/_base/di/fiber';
+import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 import { createAsyncApiDocument } from './protocol/asyncapi';
 import Fastify, { type FastifyInstance } from 'fastify';
 
@@ -97,7 +97,7 @@ import { heldPromptDispatcher } from './routes/heldPromptDispatcher';
 import { SessionWorktreeService } from './services/worktrees/sessionWorktreeService';
 import { startConfigChangedPublisher } from './services/config/configChangedPublisher';
 import { UiPreferencesStore } from './services/uiPreferences/uiPreferencesStore';
-import { IAtomicDocumentStore } from '@moonshot-ai/agent-core-v2/persistence/interface/atomicDocumentStore';
+import { IAtomicDocumentStore } from '@ohippo/agent-core-v2/persistence/interface/atomicDocumentStore';
 import { createAuthFailureLimiter } from './middleware/rateLimit';
 import {
   createRemoteControlManager,

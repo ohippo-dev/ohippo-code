@@ -14,7 +14,7 @@ describe("getNativeModuleCandidates", () => {
 			moduleUrl: pathToFileURL(bundledModule).href,
 			execPath: resolve("virtual", "node", "node.exe"),
 			resolvePackage: (specifier) => {
-				assert.equal(specifier, "@moonshot-ai/pi-tui");
+				assert.equal(specifier, "@ohippo/pi-tui");
 				return join(packageRoot, "dist", "index.js");
 			},
 		});

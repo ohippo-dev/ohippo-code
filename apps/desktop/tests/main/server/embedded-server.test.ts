@@ -2,10 +2,10 @@ import { describe, it, expect, vi, afterEach, beforeEach, onTestFinished } from 
 import { createServer } from 'node:http';
 import type { AddressInfo, Socket } from 'node:net';
 import { text } from 'node:stream/consumers';
-import { InstantiationService } from '@moonshot-ai/agent-core-v2/_base/di/instantiationService';
-import { ServiceCollection } from '@moonshot-ai/agent-core-v2/_base/di/serviceCollection';
-import { IHostEnvironment } from '@moonshot-ai/agent-core-v2/os/interface/hostEnvironment';
-import { IHostProcessService } from '@moonshot-ai/agent-core-v2/os/interface/hostProcess';
+import { InstantiationService } from '@ohippo/agent-core-v2/_base/di/instantiationService';
+import { ServiceCollection } from '@ohippo/agent-core-v2/_base/di/serviceCollection';
+import { IHostEnvironment } from '@ohippo/agent-core-v2/os/interface/hostEnvironment';
+import { IHostProcessService } from '@ohippo/agent-core-v2/os/interface/hostProcess';
 import { startHttpProxy } from '@moonshot-ai/testkit/services';
 
 const {

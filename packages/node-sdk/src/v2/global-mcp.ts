@@ -15,7 +15,7 @@
 import {
   McpServerConfigSchema,
   type McpServerConfig,
-} from '@moonshot-ai/agent-core-v2/mcpCore/config-schema';
+} from '@ohippo/agent-core-v2/mcpCore/config-schema';
 
 import { ErrorCodes, KimiError } from '#/errors';
 import type { McpServerConfig as GlobalMcpServerConfig } from '#/mcp';

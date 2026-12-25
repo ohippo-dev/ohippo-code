@@ -6,8 +6,8 @@ import { createServices, type TestInstantiationService } from '#/_base/di/test';
 import { IBootstrapService } from '#/app/bootstrap/bootstrap';
 import { IEventBus } from '#/app/event/eventBus';
 import { type ToolCall } from '#human/message';
-import { runStepEnding, runStepStarting } from '@moonshot-ai/core/hook/loop/run';
-import type { StepOutcome } from '@moonshot-ai/core/loop/contract/outcome';
+import { runStepEnding, runStepStarting } from '@ohippo/core/hook/loop/run';
+import type { StepOutcome } from '@ohippo/core/loop/contract/outcome';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { ISessionContext } from '#/session/sessionContext/sessionContext';
 import type { IHostProcessService } from '#/os/interface/hostProcess';
@@ -27,7 +27,7 @@ import {
   type ToolDidExecuteContext,
 } from '#/agent/toolExecutor/toolResult';
 import type { TestNativeToolContext } from '../../tools/fixtures/execute-tool';
-import type { ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import { IAgentToolDedupeService, type ToolDedupeResult } from '#/agent/toolDedupe/toolDedupe';
 import {
   AgentToolDedupeService,
@@ -41,7 +41,7 @@ import { AgentToolResultPipelineService } from '#/agent/toolExecutor/toolResultP
 import { IAgentToolSelectService } from '#/features/toolSelect/toolSelect';
 import { IAgentExternalHooksService } from '#/features/externalHooks/agent/agentExternalHooks';
 import { IAgentTaskOutputService } from '#/features/task/agent/taskOutput';
-import { memoryOutputStore } from '@moonshot-ai/core/tool/output-store';
+import { memoryOutputStore } from '@ohippo/core/tool/output-store';
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';
 import { AgentToolRegistryService } from '#/agent/toolRegistry/toolRegistryService';
 import { registerLogServices } from '../../_base/log/stubs';

@@ -70,37 +70,37 @@ import {
   WorktreeErrors,
   APIProviderRateLimitError,
   APIStatusError,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { IAppendLogStore } from '@moonshot-ai/agent-core-v2/persistence/interface/appendLogStore';
-import { AGENT_WIRE_RECORD_KEY } from '@moonshot-ai/agent-core-v2/wire/record';
-import { CapabilityService } from '@moonshot-ai/agent-core-v2/app/capability/capabilityService';
-import { ISessionAgentProfileCatalog } from '@moonshot-ai/agent-core-v2/session/sessionAgentProfileCatalog/sessionAgentProfileCatalog';
-import { attachmentFileSource } from '@moonshot-ai/agent-core-v2/agent/tools/fileReadSource';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { IProjectPersistence } from '@moonshot-ai/agent-core-v2/app/project/projectPersistence';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+import { ISessionMediaStore } from '@ohippo/agent-core-v2/agent/media/sessionMediaStore';
+import { IAppendLogStore } from '@ohippo/agent-core-v2/persistence/interface/appendLogStore';
+import { AGENT_WIRE_RECORD_KEY } from '@ohippo/agent-core-v2/wire/record';
+import { CapabilityService } from '@ohippo/agent-core-v2/app/capability/capabilityService';
+import { ISessionAgentProfileCatalog } from '@ohippo/agent-core-v2/session/sessionAgentProfileCatalog/sessionAgentProfileCatalog';
+import { attachmentFileSource } from '@ohippo/agent-core-v2/agent/tools/fileReadSource';
+import { HostFileSystem } from '@ohippo/agent-core-v2/os/backends/node-local/hostFsService';
+import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
+import { IProjectPersistence } from '@ohippo/agent-core-v2/app/project/projectPersistence';
+import { HostProcessService } from '@ohippo/agent-core-v2/os/backends/node-local/hostProcessService';
+import { FakeEnvironment } from '@ohippo/agent-core-v2/environment/fakeEnvironment';
+import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 
-import { McpOAuthService as McpOAuthServiceV2 } from '@moonshot-ai/agent-core-v2/mcpCore/oauth/service';
-import { TowerStore } from '@moonshot-ai/agent-core-v2/features/tower/protocol/store';
+import { McpOAuthService as McpOAuthServiceV2 } from '@ohippo/agent-core-v2/mcpCore/oauth/service';
+import { TowerStore } from '@ohippo/agent-core-v2/features/tower/protocol/store';
 import { prepareNativeTool, runNativeTool } from '../../agent-core-v2/test/tools/fixtures/execute-tool';
 
 import { TEST_IDENTITY } from './test-identity';
 import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
+} from '@ohippo/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
 import { recordingTelemetry, type TelemetryRecord } from './telemetry';
 
 const hostEnvProbe = vi.hoisted(() => ({ failWithMissingShell: false }));
 
-vi.mock('@moonshot-ai/agent-core-v2/_base/execEnv/environmentProbe', async (importOriginal) => {
+vi.mock('@ohippo/agent-core-v2/_base/execEnv/environmentProbe', async (importOriginal) => {
   const actual = await importOriginal<
-    typeof import('@moonshot-ai/agent-core-v2/_base/execEnv/environmentProbe')
+    typeof import('@ohippo/agent-core-v2/_base/execEnv/environmentProbe')
   >();
   return {
     ...actual,

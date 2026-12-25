@@ -1,4 +1,4 @@
-import { IHostFileSystem } from '@moonshot-ai/agent-core-v2';
+import { IHostFileSystem } from '@ohippo/agent-core-v2';
 import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join, parse } from 'node:path';

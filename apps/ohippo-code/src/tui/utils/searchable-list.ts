@@ -1,4 +1,4 @@
-import { fuzzyFilter, Key, matchesKey } from '@moonshot-ai/pi-tui';
+import { fuzzyFilter, Key, matchesKey } from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 

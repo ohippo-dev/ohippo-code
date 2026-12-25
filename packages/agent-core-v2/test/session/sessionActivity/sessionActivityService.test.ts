@@ -1,4 +1,4 @@
-import { STEERED, type LoopEmitted, type TurnOutcome } from '@moonshot-ai/core/loop/index';
+import { STEERED, type LoopEmitted, type TurnOutcome } from '@ohippo/core/loop/index';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { DisposableStore, type IDisposable } from '#/_base/di/lifecycle';

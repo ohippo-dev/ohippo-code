@@ -19,9 +19,9 @@ import {
   type IAgentScopeHandle,
   type ISessionScopeHandle,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { CoreLoopEvent } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
-import { TurnEnded, TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
+} from '@ohippo/agent-core-v2';
+import { CoreLoopEvent } from '@ohippo/agent-core-v2/agent/loop/coreLoopEvent';
+import { TurnEnded, TurnPrompt } from '@ohippo/agent-core-v2/agent/loop/turnOps';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

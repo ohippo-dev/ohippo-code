@@ -1,10 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import type { IConfigService } from '@moonshot-ai/agent-core-v2';
+import type { IConfigService } from '@ohippo/agent-core-v2';
 import {
   MANAGED_CONFIG_SECTIONS,
   readUserManagedConfigShape,
-} from '@moonshot-ai/agent-core-v2/features/auth/managedConfigShape';
+} from '@ohippo/agent-core-v2/features/auth/managedConfigShape';
 import type { ManagedKimiConfigShape } from '@moonshot-ai/kimi-code-account';
 
 import type { KimiAuthConfigStore } from '#/auth';

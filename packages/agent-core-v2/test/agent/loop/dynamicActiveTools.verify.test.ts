@@ -1,7 +1,7 @@
 import { call, say, type ModelRequest } from '@moonshot-ai/testkit/model';
 import { expect, test as base } from 'vitest';
 
-import { createUserMessage } from '@moonshot-ai/core/llm/message';
+import { createUserMessage } from '@ohippo/core/llm/message';
 import { historyEntryFromContext } from '#/agent/loop/history';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';

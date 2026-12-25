@@ -1,4 +1,4 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 
 import { daemonFileRefFromPart } from '#/agent/media/mediaRef';
 import { fromCorePart } from '#/human/message';

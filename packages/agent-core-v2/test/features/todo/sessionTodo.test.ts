@@ -1,6 +1,6 @@
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
-import type { LoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
-import { runStepStarting } from '@moonshot-ai/core/hook/loop/run';
+import type { TurnOutcome } from '@ohippo/core/loop/index';
+import type { LoopHookRegistry } from '@ohippo/core/hook/loop/registry';
+import { runStepStarting } from '@ohippo/core/hook/loop/run';
 import { held, say, todoList } from '@moonshot-ai/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 

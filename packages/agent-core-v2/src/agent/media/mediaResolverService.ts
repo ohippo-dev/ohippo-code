@@ -21,17 +21,17 @@ import {
   type MediaPart,
   type MediaPlaceholderReason,
   type Message,
-} from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/message';
 import {
   sniffMediaMetadataFromBytes,
   sniffMediaMetadataFromDataUrl,
   type MediaMetadata,
-} from '@moonshot-ai/core/llm/media-metadata';
-import { inlineMediaOf, mediaFileIdOf, mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
-import { MediaUploadFailedError, type LlmRequest } from '@moonshot-ai/core/llm/request';
+} from '@ohippo/core/llm/media-metadata';
+import { inlineMediaOf, mediaFileIdOf, mediaUrlOf } from '@ohippo/core/llm/protocol/kit/media';
+import { MediaUploadFailedError, type LlmRequest } from '@ohippo/core/llm/request';
 import { requestModelOf, type RequestModel } from '#/features/providerCatalog/catalog/requester';
 import { getProviderDefinition } from '#/features/providerCatalog/catalog/provider/provider-definition';
-import { runWithCredentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
+import { runWithCredentialRecovery } from '@ohippo/core/llm/policy/credentials';
 import {
   imageUploaderFor,
   mediaAcceptsMime,

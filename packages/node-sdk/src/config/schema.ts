@@ -1,20 +1,20 @@
-import { LoopControlSchema } from '@moonshot-ai/agent-core-v2/agent/loop/loopControlConfig';
-import { ImageConfigSchema as CoreImageConfigSchema } from '@moonshot-ai/agent-core-v2/agent/media/imageConfig';
-import { PermissionConfigSchema } from '@moonshot-ai/agent-core-v2/agent/permissionRules/permissionConfig';
+import { LoopControlSchema } from '@ohippo/agent-core-v2/agent/loop/loopControlConfig';
+import { ImageConfigSchema as CoreImageConfigSchema } from '@ohippo/agent-core-v2/agent/media/imageConfig';
+import { PermissionConfigSchema } from '@ohippo/agent-core-v2/agent/permissionRules/permissionConfig';
 import {
   PermissionRuleDecisionSchema,
   PermissionRuleSchema,
   PermissionRuleScopeSchema,
-} from '@moonshot-ai/agent-core-v2/agent/permissionRules/permissionRuleSchema';
+} from '@ohippo/agent-core-v2/agent/permissionRules/permissionRuleSchema';
 import {
   ExperimentalBucketSchema as CoreExperimentalBucketSchema,
   ExperimentalConfigSchema as CoreExperimentalConfigSchema,
-} from '@moonshot-ai/agent-core-v2/app/flag/experimentalConfig';
-import { AutoReviewConfigSchema as CoreAutoReviewConfigSchema } from '@moonshot-ai/agent-core-v2/features/autoReview/autoReviewConfig';
-import { HookDefSchema } from '@moonshot-ai/agent-core-v2/features/externalHooks/hookConfig';
-import { ProtocolSchema } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/protocol/protocol';
-import { ProviderRegistryConfigSchema } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/providerRegistryConfig';
-import { EnvironmentsSectionSchema } from '@moonshot-ai/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
+} from '@ohippo/agent-core-v2/app/flag/experimentalConfig';
+import { AutoReviewConfigSchema as CoreAutoReviewConfigSchema } from '@ohippo/agent-core-v2/features/autoReview/autoReviewConfig';
+import { HookDefSchema } from '@ohippo/agent-core-v2/features/externalHooks/hookConfig';
+import { ProtocolSchema } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/protocol/protocol';
+import { ProviderRegistryConfigSchema } from '@ohippo/agent-core-v2/features/providerCatalog/config/providerRegistryConfig';
+import { EnvironmentsSectionSchema } from '@ohippo/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
 import {
   SecondaryModelConfigPatchSchema,
   SecondaryModelConfigSchema,
@@ -24,7 +24,7 @@ import {
   type SecondaryModelConfigPatch,
   type SecondaryModelEntry,
   type SecondaryModelEntryObject,
-} from '@moonshot-ai/agent-core-v2/features/subagent/session/secondaryModelSchema';
+} from '@ohippo/agent-core-v2/features/subagent/session/secondaryModelSchema';
 import { z } from 'zod';
 
 import { ErrorCodes, KimiError } from '#/errors';

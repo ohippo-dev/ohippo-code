@@ -1,8 +1,8 @@
 import { mkdir, rename } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type { IAtomicDocumentStore } from '@moonshot-ai/agent-core-v2/persistence/interface/atomicDocumentStore';
-import { isStorageError, StorageErrors } from '@moonshot-ai/agent-core-v2/persistence/interface/storage';
+import type { IAtomicDocumentStore } from '@ohippo/agent-core-v2/persistence/interface/atomicDocumentStore';
+import { isStorageError, StorageErrors } from '@ohippo/agent-core-v2/persistence/interface/storage';
 import lockfile from 'proper-lockfile';
 
 import { ErrorCode } from '../../protocol/error-codes';

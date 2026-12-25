@@ -10,8 +10,8 @@ import {
   type Terminal,
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
-import { setLegacyUserSelect } from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui';
+import { setLegacyUserSelect } from '@ohippo/pi-tui/dom';
 
 import {
   createInteractiveChildView,

@@ -1,7 +1,7 @@
 import { createDecorator } from '#/_base/di/instantiation';
 import type { IDisposable } from '#/_base/di/lifecycle';
-import type { SystemMessage, UserMessage } from '@moonshot-ai/core/llm/message';
-import type { ToolExecutor } from '@moonshot-ai/core/tool/tool-executor';
+import type { SystemMessage, UserMessage } from '@ohippo/core/llm/message';
+import type { ToolExecutor } from '@ohippo/core/tool/tool-executor';
 import type {
   AfterExecuteHookContext,
   ExecutableTool as CoreExecutableTool,
@@ -13,7 +13,7 @@ import type {
   ToolPermitHook,
   ToolPrepareContext,
   ToolResultSettleHook,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import type { AgentTaskFields } from '#/features/task/agent/handler';
 import type { ToolExecutionOrigin } from '#/tool/toolContract';

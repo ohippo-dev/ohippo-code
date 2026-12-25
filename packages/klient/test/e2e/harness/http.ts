@@ -1,14 +1,14 @@
 import type {
   FsBrowseResponse,
   FsHomeResponse,
-} from '@moonshot-ai/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
-import type { AuthSummary } from '@moonshot-ai/agent-core-v2/features/auth/authLegacy';
-import type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import type { UpdateSessionProfileRequest as SessionUpdate } from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@ohippo/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
+import type { AuthSummary } from '@ohippo/agent-core-v2/features/auth/authLegacy';
+import type { FileMeta } from '@ohippo/agent-core-v2/app/file/fileService';
+import type { UpdateSessionProfileRequest as SessionUpdate } from '@ohippo/agent-core-v2/app/sessionLegacy/sessionProtocol';
 import type {
   ProviderCatalogItem,
   SetDefaultModelResponse,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/catalog';
+} from '@ohippo/agent-core-v2/features/providerCatalog/catalog/model/catalog';
 import type { Envelope } from '@moonshot-ai/kap-server/protocol/envelope';
 import type { ConversationTurnsPage } from '@moonshot-ai/kap-server/protocol/conversation';
 import type {

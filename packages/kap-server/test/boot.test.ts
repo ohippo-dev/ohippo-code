@@ -19,8 +19,8 @@ import {
   noopTelemetryService,
   Scope,
   SyncDescriptor,
-} from '@moonshot-ai/agent-core-v2';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+} from '@ohippo/agent-core-v2';
+import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 
 import { listLiveServerInstances } from '../src/instanceRegistry';
 import {

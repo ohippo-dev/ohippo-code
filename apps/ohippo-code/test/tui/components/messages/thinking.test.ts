@@ -1,4 +1,4 @@
-import { ANIMATION_FRAME_INTERVAL_MS, AnimationFrameScheduler, visibleWidth, type TUI } from '@moonshot-ai/pi-tui';
+import { ANIMATION_FRAME_INTERVAL_MS, AnimationFrameScheduler, visibleWidth, type TUI } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,7 +1,7 @@
 import { VideoUploadUnsupportedError } from '#/features/providerCatalog/catalog/errors';
-import type { MediaMetadata } from '@moonshot-ai/core/llm/media-metadata';
-import { errorStatusCode } from '@moonshot-ai/core/llm/protocol/errors';
-import type { VideoURLPart } from '@moonshot-ai/core/llm/message';
+import type { MediaMetadata } from '@ohippo/core/llm/media-metadata';
+import { errorStatusCode } from '@ohippo/core/llm/protocol/errors';
+import type { VideoURLPart } from '@ohippo/core/llm/message';
 import type { Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';
 import { ProtocolErrors } from '#/features/providerCatalog/catalog/protocol/errors';
 

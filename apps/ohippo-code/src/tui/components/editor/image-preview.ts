@@ -1,5 +1,5 @@
-import type { Component, TuiDomScreen } from '@moonshot-ai/pi-tui';
-import { Image, Popover } from '@moonshot-ai/pi-tui/dom';
+import type { Component, TuiDomScreen } from '@ohippo/pi-tui';
+import { Image, Popover } from '@ohippo/pi-tui/dom';
 
 import { themeColor } from '#/tui/theme/dom-color';
 import { imageSource, type ImageAttachmentStore } from '#/tui/utils/image-attachment-store';

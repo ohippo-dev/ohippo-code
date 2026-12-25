@@ -12,10 +12,10 @@
  * `IEventService` (`session.meta.updated`) is unwrapped from its
  * `{type, payload}` envelope.
  */
-import type { Event } from '@moonshot-ai/agent-core-v2/events';
-import type { Event2, ProjectedTurnEvent } from '@moonshot-ai/agent-core-v2';
-import { projectPromptContentParts } from '@moonshot-ai/agent-core-v2';
-import { fromCoreToolOutput } from '@moonshot-ai/agent-core-v2/human/message';
+import type { Event } from '@ohippo/agent-core-v2/events';
+import type { Event2, ProjectedTurnEvent } from '@ohippo/agent-core-v2';
+import { projectPromptContentParts } from '@ohippo/agent-core-v2';
+import { fromCoreToolOutput } from '@ohippo/agent-core-v2/human/message';
 
 /**
  * DomainEvent types the v1 SDK event stream never carries:

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { currentProcessLiveness } from '@moonshot-ai/agent-core-v2/_base/utils/processLiveness';
+import { currentProcessLiveness } from '@ohippo/agent-core-v2/_base/utils/processLiveness';
 
 import { tryAcquireUpdateInstallLock } from '#/cli/update/install-lock';
 import { getUpdateInstallLockFile } from '#/utils/paths';

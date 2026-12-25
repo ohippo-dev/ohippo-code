@@ -10,9 +10,9 @@ import { IFlagService } from '#/app/flag/flag';
 import type { PredictionGeneratedEvent } from '#/app/telemetry/events';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IAgentPlanService } from '#/features/plan/plan';
-import { createUserMessage, type Message } from '@moonshot-ai/core/llm/message';
-import type { LlmOutcome, LlmTiming } from '@moonshot-ai/core/llm/response';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { createUserMessage, type Message } from '@ohippo/core/llm/message';
+import type { LlmOutcome, LlmTiming } from '@ohippo/core/llm/response';
+import type { TokenUsage } from '@ohippo/core/llm/usage';
 import { IAgentLifecycleService, MAIN_AGENT_ID } from '#/session/agentLifecycle/agentLifecycle';
 import {
   ISessionActivityView,

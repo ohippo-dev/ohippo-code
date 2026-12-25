@@ -1,4 +1,4 @@
-import { TaskControl } from '@moonshot-ai/core/task/control';
+import { TaskControl } from '@ohippo/core/task/control';
 import type { AgentTaskLifecycleBridge } from '#/features/task/agent/taskLifecycle';
 import type { SubagentTaskInfo } from '#/features/task/agent/types';
 

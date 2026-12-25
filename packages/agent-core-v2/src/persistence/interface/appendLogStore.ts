@@ -6,7 +6,7 @@ import type {
   AppendLogReadOptions,
   AppendLogRewriteOptions,
   AppendLogWrite,
-} from '@moonshot-ai/core/store/append-log';
+} from '@ohippo/core/store/append-log';
 
 import { StorageError, StorageErrors } from '#/persistence/interface/storage';
 
@@ -16,7 +16,7 @@ export type {
   AppendLogRewriteOptions,
   AppendLogTruncation,
   AppendLogWrite,
-} from '@moonshot-ai/core/store/append-log';
+} from '@ohippo/core/store/append-log';
 
 export class AppendLogCorruptedError extends StorageError {
   constructor(scope: string, key: string, lineNumber: number, cause: unknown) {

@@ -4,8 +4,8 @@ import {
   estimateMessagesTokens,
   estimateMessageTokens,
   estimateTextTokens,
-} from '@moonshot-ai/core/llm/context-usage';
-import type { Message } from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/context-usage';
+import type { Message } from '@ohippo/core/llm/message';
 import {
   addUsage,
   emptyUsage,
@@ -14,7 +14,7 @@ import {
   isCacheReported,
   mergeUsagePatch,
   usageSourceOf,
-} from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/usage';
 
 describe('TokenUsage aggregation', () => {
   it('emptyUsage leaves cache read unknown', () => {

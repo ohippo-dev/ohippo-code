@@ -37,7 +37,7 @@ import { IAgentLifecycleService } from '#/session/agentLifecycle/agentLifecycle'
 import { ISessionActivityView } from '#/session/sessionActivity/sessionActivity';
 import { ISessionSubagentService, type AgentRunHandle } from '#/features/subagent/session/subagent';
 import { IWireService } from '#/wire/wire';
-import { ToolExecutor, isToolDetachAck } from '@moonshot-ai/core/tool/tool-executor';
+import { ToolExecutor, isToolDetachAck } from '@ohippo/core/tool/tool-executor';
 import type { AgentToolContext } from '#/agent/toolExecutor/toolExecutor';
 
 import { stubFlag } from '../../../app/flag/stubs';

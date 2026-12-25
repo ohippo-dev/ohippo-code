@@ -17,7 +17,7 @@ import {
 } from '@moonshot-ai/kimi-code-sdk/lite';
 import { fetchOpenPlatformModels } from '@moonshot-ai/kimi-code-account';
 import type { MigrationPlan } from '@moonshot-ai/migration-legacy';
-import type { Component, Focusable, ProgramStatus } from '@moonshot-ai/pi-tui';
+import type { Component, Focusable, ProgramStatus } from '@ohippo/pi-tui';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { useKimiServices } from '@moonshot-ai/testkit/vitest';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';

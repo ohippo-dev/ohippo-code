@@ -1,4 +1,4 @@
-import { Spacer } from '@moonshot-ai/pi-tui';
+import { Spacer } from '@ohippo/pi-tui';
 import type {
   Event,
   KimiHarness,

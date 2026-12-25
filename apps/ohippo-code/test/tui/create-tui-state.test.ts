@@ -6,8 +6,8 @@ import {
   TuiMainScreen,
   VStack,
   type Terminal,
-} from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+} from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { describe, it, expect, onTestFinished, vi } from 'vitest';
 
 import { GutterContainer } from '#/tui/components/chrome/gutter-container';

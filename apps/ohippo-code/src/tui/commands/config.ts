@@ -10,7 +10,7 @@ import {
   type Session,
   type ThinkingEffort,
 } from '@moonshot-ai/kimi-code-sdk/lite';
-import { isKittyProtocolActive, isViewportTUI } from '@moonshot-ai/pi-tui';
+import { isKittyProtocolActive, isViewportTUI } from '@ohippo/pi-tui';
 
 import { EditorSelectorComponent } from '../components/dialogs/editor-selector';
 import { EffortSelectorComponent } from '../components/dialogs/effort-selector';

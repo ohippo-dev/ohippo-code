@@ -1,4 +1,4 @@
-import type { PromptOrigin } from '@moonshot-ai/agent-core-v2';
+import type { PromptOrigin } from '@ohippo/agent-core-v2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,6 +1,6 @@
 import { ContentBlockSchema } from '@modelcontextprotocol/sdk/types.js';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import { mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
+import type { ContentPart } from '@ohippo/core/llm/message';
+import { mediaUrlOf } from '@ohippo/core/llm/protocol/kit/media';
 import { Jimp } from 'jimp';
 import { describe, expect, test } from 'vitest';
 

@@ -213,9 +213,9 @@ import {
     type ContentPart,
     type Message as KosongMessage,
     type ToolDescription as KosongTool
-} from '@moonshot-ai/core/llm/message';
-import { type ModelCapability } from '@moonshot-ai/core/llm/request';
-import { type TokenUsage } from '@moonshot-ai/core/llm/usage';
+} from '@ohippo/core/llm/message';
+import { type ModelCapability } from '@ohippo/core/llm/request';
+import { type TokenUsage } from '@ohippo/core/llm/usage';
 import { BUILTIN_REPLAYABLE_STATE_KEYS } from '../state/builtinReplayableKeys';
 import { stubSessionRunGate } from '../stubs';
 
@@ -269,7 +269,7 @@ import {
     TwinDeadline,
     type SentRequest,
 } from './resume-twin';
-import { projectMessages } from '@moonshot-ai/core/llm/protocol/rules/structure';
+import { projectMessages } from '@ohippo/core/llm/protocol/rules/structure';
 import { shouldRenderWallTime } from '#/agent/contextMemory/toolResultRender';
 import {
     DEFAULT_TEST_SYSTEM_PROMPT,
@@ -1604,7 +1604,7 @@ export class AgentTestContext {
         return result;
       }) as IAgentLoopService['sendNow'];
       const remind = loop.remind.bind(loop);
-      loop.remind = (...entries: readonly import('@moonshot-ai/core/llm/message').Message[]) => {
+      loop.remind = (...entries: readonly import('@ohippo/core/llm/message').Message[]) => {
         remind(...entries);
         void Promise.resolve().then(restoreAfterWrites);
       };

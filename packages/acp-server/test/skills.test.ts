@@ -6,7 +6,7 @@ import { removeDirectory, writeKimiConfig } from '@moonshot-ai/testkit/fixtures'
 import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { SkillSummary } from '@moonshot-ai/agent-core-v2';
+import type { SkillSummary } from '@ohippo/agent-core-v2';
 
 import { ACP_BUILTIN_SLASH_COMMANDS } from '../src/builtin-commands';
 import { buildAcpSkillSlashCommands } from '../src/slash';

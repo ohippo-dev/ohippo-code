@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import type { ClientKind } from '@moonshot-ai/agent-core-v2';
+import type { ClientKind } from '@ohippo/agent-core-v2';
 
 import { CALLER_CLIENT_KIND_HEADER } from '../../lib/requestClientKind';
 import type { HostBridgeManager } from './hostBridgeManager';

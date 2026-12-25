@@ -1,4 +1,4 @@
-import { fetchUrlMetadata } from '@moonshot-ai/agent-core-v2';
+import { fetchUrlMetadata } from '@ohippo/agent-core-v2';
 
 import { errEnvelope, okEnvelope } from '../envelope';
 import { defineRoute } from '../middleware/defineRoute';

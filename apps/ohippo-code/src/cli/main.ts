@@ -18,7 +18,7 @@ import {
   track,
   withTelemetryContext,
 } from '@moonshot-ai/kimi-telemetry';
-import { takeProgramResumeToken } from '@moonshot-ai/pi-tui';
+import { takeProgramResumeToken } from '@ohippo/pi-tui';
 
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE, PROCESS_NAME } from '#/constant/app';
 import { runHeadlessMigrate, type MigrateCommandOptions } from '#/migration/index';

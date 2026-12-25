@@ -3,7 +3,7 @@ import type { GoogleGenAI as GenAIClient } from '@google/genai';
 import type OpenAI from 'openai';
 
 import type { BearerTokenProvider } from '@moonshot-ai/kimi-code-account';
-import type { ChatProviderError, ModelCapability } from '@moonshot-ai/agent-core-v2';
+import type { ChatProviderError, ModelCapability } from '@ohippo/agent-core-v2';
 
 import type { ModelAlias, OAuthRef, ProviderType } from '#/config/index';
 import type { Logger } from '#/logging/index';

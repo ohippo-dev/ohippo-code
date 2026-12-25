@@ -1,10 +1,10 @@
-import { projectPromptContentParts } from '@moonshot-ai/agent-core-v2';
-import { isUserPromptSubmitHookPart } from '@moonshot-ai/agent-core-v2/agent/contextMemory/hookParts';
-import { stripBundledSkillBlocks, type SteerMessage } from '@moonshot-ai/core/llm/origin';
+import { projectPromptContentParts } from '@ohippo/agent-core-v2';
+import { isUserPromptSubmitHookPart } from '@ohippo/agent-core-v2/agent/contextMemory/hookParts';
+import { stripBundledSkillBlocks, type SteerMessage } from '@ohippo/core/llm/origin';
 
 import type { MessageContent } from '../../protocol/message';
 
-export { projectPromptContentParts } from '@moonshot-ai/agent-core-v2';
+export { projectPromptContentParts } from '@ohippo/agent-core-v2';
 
 export function projectUserContent(message: SteerMessage): MessageContent[] {
   const origin = message.origin as { readonly kind: string; readonly name?: unknown } | undefined;

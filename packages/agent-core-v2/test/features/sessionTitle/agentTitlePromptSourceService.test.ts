@@ -4,7 +4,7 @@ import { DisposableStore } from '#/_base/di/lifecycle';
 import { createServices, type TestInstantiationService } from '#/_base/di/test';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { IAgentLoopService, type PromptSnapshot } from '#/agent/loop/loop';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@ohippo/core/llm/message';
 import { IAgentTitlePromptSource } from '#/features/sessionTitle/agentTitlePromptSource';
 import { AgentTitlePromptSourceService } from '#/features/sessionTitle/agentTitlePromptSourceService';
 

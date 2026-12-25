@@ -1,5 +1,5 @@
 
-import type { TelemetryProperties } from '@moonshot-ai/agent-core-v2';
+import type { TelemetryProperties } from '@ohippo/agent-core-v2';
 
 import type { DesktopEventName, DesktopEventPayloads } from './telemetry-events';
 

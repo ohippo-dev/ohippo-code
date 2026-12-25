@@ -1,7 +1,7 @@
 import { createDecorator } from '#/_base/di/instantiation';
 import { Service } from '#/_base/di/service';
 import { toErrorMessage } from '#/_base/errors/errorMessage';
-import type { ToolCall, UserMessage } from '@moonshot-ai/core/llm/message';
+import type { ToolCall, UserMessage } from '@ohippo/core/llm/message';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import { IEventDispatcher } from '#/state/eventDispatcher';
 

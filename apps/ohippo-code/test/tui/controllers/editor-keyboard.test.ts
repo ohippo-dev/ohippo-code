@@ -1,4 +1,4 @@
-import { Text, TuiAltScreen, TuiMainScreen, type TUI } from '@moonshot-ai/pi-tui';
+import { Text, TuiAltScreen, TuiMainScreen, type TUI } from '@ohippo/pi-tui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FollowUpBehavior, SubmitKey } from '#/tui/config';

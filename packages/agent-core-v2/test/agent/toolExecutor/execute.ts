@@ -1,5 +1,5 @@
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
-import { isToolDetachAck } from '@moonshot-ai/core/tool/tool-executor';
+import type { ToolCall } from '@ohippo/core/llm/message';
+import { isToolDetachAck } from '@ohippo/core/tool/tool-executor';
 import type { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import {

@@ -4,9 +4,9 @@ import {
   type Component,
   type Terminal,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
-import { Box, DOM_ELEMENT, type DomComponent, renderElementToAnsiLines, TextBlock } from '@moonshot-ai/pi-tui/dom';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+} from '@ohippo/pi-tui';
+import { Box, DOM_ELEMENT, type DomComponent, renderElementToAnsiLines, TextBlock } from '@ohippo/pi-tui/dom';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import chalk from 'chalk';
 import { describe, expect, it, vi } from 'vitest';
 

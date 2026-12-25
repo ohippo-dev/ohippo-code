@@ -15,7 +15,7 @@ import {
   makeNoProxyMatcher,
   resolveHttpProxyUrls,
   resolveNoProxy,
-} from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+} from '@ohippo/agent-core-v2/_base/utils/proxy';
 import {
   createKimiDeviceId,
   FileTokenStorage,

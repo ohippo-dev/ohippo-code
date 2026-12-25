@@ -1,11 +1,11 @@
-import { IConfigService, IKosongConfigService, type ModelRecord, type ProviderConfig, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IConfigService, IKosongConfigService, type ModelRecord, type ProviderConfig, type Scope } from '@ohippo/agent-core-v2';
 import {
   DEFAULT_MODEL_SECTION,
   MODELS_SECTION,
   ModelsSectionSchema,
   PROVIDERS_SECTION,
   ProvidersSectionSchema,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/configSection';
+} from '@ohippo/agent-core-v2/features/providerCatalog/config/configSection';
 import { z } from 'zod';
 
 import { okEnvelope } from '../../envelope';

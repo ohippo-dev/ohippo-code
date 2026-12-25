@@ -1,5 +1,5 @@
-import type { Component } from '@moonshot-ai/pi-tui';
-import { Text } from '@moonshot-ai/pi-tui';
+import type { Component } from '@ohippo/pi-tui';
+import { Text } from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 

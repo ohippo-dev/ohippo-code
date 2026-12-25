@@ -1,6 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 
-import { visibleWidth } from '@moonshot-ai/pi-tui';
+import { visibleWidth } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

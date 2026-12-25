@@ -1,7 +1,7 @@
 import { stripVTControlCharacters } from 'node:util';
 
 import type { KimiWorktree } from '@moonshot-ai/kimi-code-sdk';
-import { TuiAltScreen, type TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import { TuiAltScreen, type TuiMouseEvent } from '@ohippo/pi-tui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { VirtualTerminal } from '../../../../../../packages/pi-tui/test/virtual-terminal';

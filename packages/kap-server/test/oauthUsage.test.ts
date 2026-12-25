@@ -6,13 +6,13 @@ import {
   IOAuthService,
   type IOAuthService as IOAuthServiceType,
   type ScopeSeed,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   managedUsageResultSchema,
   managedUserInfoResultSchema,
   type ManagedUsageResult,
   type ManagedUserInfoResult,
-} from '@moonshot-ai/agent-core-v2/features/auth/oauthProtocol';
+} from '@ohippo/agent-core-v2/features/auth/oauthProtocol';
 import {
   oauthManagedWorkspacesResultSchema,
   oauthWorkspaceSwitchResponseSchema,

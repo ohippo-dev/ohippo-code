@@ -15,7 +15,7 @@ import {
   APIStatusError,
   resolveKimiHome,
   UNKNOWN_CAPABILITY,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import { ErrorCodes, KimiError } from '#/errors';
 import type { Logger } from '#/logging/index';

@@ -10,4 +10,4 @@ export type {
   WorktreeListing,
   WorktreeLocation as WorkLocation,
   WorktreeRemovalCheck,
-} from '@moonshot-ai/agent-core-v2/features/worktree/app/worktree';
+} from '@ohippo/agent-core-v2/features/worktree/app/worktree';

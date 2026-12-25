@@ -9,7 +9,7 @@ import {
   SessionMetadata,
   getLiveSessionById,
   patchSessionMetadata,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import { afterAll, afterEach, beforeAll, expect, onTestFinished, vi } from 'vitest';
 import { WebSocket, type RawData } from 'ws';
 

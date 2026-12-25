@@ -12,8 +12,8 @@ import {
 import { isUndoAnchorTurnPrompt } from '#/agent/undo/undoAnchor';
 import type { PromptOrigin } from '#/agent/contextMemory/types';
 import { AgentEvent2, type SerializedEvent2 } from '#/app/event/event2';
-import type { ContentPart, ToolDescription } from '@moonshot-ai/core/llm/message';
-import type { TurnContinuation } from '@moonshot-ai/core/loop/index';
+import type { ContentPart, ToolDescription } from '@ohippo/core/llm/message';
+import type { TurnContinuation } from '@ohippo/core/loop/index';
 import { ErrorCodes, isError2 } from '#/errors';
 import { defineState } from '#/state/state';
 

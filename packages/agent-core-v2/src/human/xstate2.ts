@@ -1,7 +1,7 @@
 import { createActor as createXStateActor } from 'xstate';
 import type { Actor, ActorOptions, AnyActorLogic } from 'xstate';
 
-import { isAbortError } from '@moonshot-ai/core/llm/protocol/errors';
+import { isAbortError } from '@ohippo/core/llm/protocol/errors';
 
 export * from 'xstate';
 

@@ -1,4 +1,4 @@
-import type { Scope } from '@moonshot-ai/agent-core-v2';
+import type { Scope } from '@ohippo/agent-core-v2';
 import { WebSocketServer } from 'ws';
 
 import { type IConnectionRegistry } from '../connectionRegistry';

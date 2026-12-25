@@ -3,7 +3,7 @@ import { readFile, mkdir, rm, stat, utimes } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { OldSessionState } from '../kimi-cli-schema.js';
-import { readTodoItems } from '@moonshot-ai/agent-core-v2/features/todo/todoItem';
+import { readTodoItems } from '@ohippo/agent-core-v2/features/todo/todoItem';
 import { targetSessionsDir } from '../paths.js';
 import { computeWorkdirBucket } from './workdir-bucket.js';
 import { closeDanglingToolCalls } from './close-tool-calls.js';

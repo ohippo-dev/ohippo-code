@@ -1,5 +1,5 @@
-import { TuiAltScreen, visibleWidth } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { TuiAltScreen, visibleWidth } from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ModelSwitchConfirmDialogComponent } from '#/tui/components/dialogs/model-switch-confirm-dialog';

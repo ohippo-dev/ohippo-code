@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { visibleWidth } from '@moonshot-ai/pi-tui';
+import { visibleWidth } from '@ohippo/pi-tui';
 
 import {
   SurveyPanelComponent,

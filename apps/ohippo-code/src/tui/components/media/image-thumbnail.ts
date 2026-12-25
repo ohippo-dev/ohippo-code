@@ -1,4 +1,4 @@
-import { Container, Image, Text, type ImageTheme, getCapabilities } from '@moonshot-ai/pi-tui';
+import { Container, Image, Text, type ImageTheme, getCapabilities } from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 import type { ImageAttachment } from '#/tui/utils/image-attachment-store';

@@ -13,8 +13,8 @@ import {
   type Scope,
   type Project,
   type VisibilityClientKind,
-} from '@moonshot-ai/agent-core-v2';
-import { normalizeDir, workspaceRootKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+} from '@ohippo/agent-core-v2';
+import { normalizeDir, workspaceRootKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
 import { isAbsolute, join, normalize, resolve } from 'node:path';
 
 import { z } from 'zod';

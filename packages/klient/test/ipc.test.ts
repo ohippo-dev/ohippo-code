@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-import { IMcpManagementService } from '@moonshot-ai/agent-core-v2';
+import { IMcpManagementService } from '@ohippo/agent-core-v2';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { describe, expect, it, vi } from 'vitest';
 

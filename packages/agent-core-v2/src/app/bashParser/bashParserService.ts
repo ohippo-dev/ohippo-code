@@ -1,4 +1,4 @@
-import { parse, type SyntaxNode } from '@moonshot-ai/tree-sitter-bash';
+import { parse, type SyntaxNode } from '@ohippo/tree-sitter-bash';
 import { type BashParseOptions, type BashParseResult, type BashSyntaxNode, IBashParserService } from './bashParser';
 
 interface MutableBashSyntaxNode {

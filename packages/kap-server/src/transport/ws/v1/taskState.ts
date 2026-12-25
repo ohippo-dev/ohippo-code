@@ -1,4 +1,4 @@
-import { TERMINAL_STATUSES, type AgentTaskInfo } from '@moonshot-ai/agent-core-v2/features/task/agent/types';
+import { TERMINAL_STATUSES, type AgentTaskInfo } from '@ohippo/agent-core-v2/features/task/agent/types';
 
 import type { TaskEventMessage, TaskState } from '../../../protocol/ws-task';
 

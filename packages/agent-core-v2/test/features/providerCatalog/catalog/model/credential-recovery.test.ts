@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { runWithCredentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
-import type { LlmCredentialProvider } from '@moonshot-ai/core/llm/request';
+import { runWithCredentialRecovery } from '@ohippo/core/llm/policy/credentials';
+import type { LlmCredentialProvider } from '@ohippo/core/llm/request';
 
 const unauthorized = Object.assign(new Error('unauthorized'), { status: 401 });
 const forbidden = Object.assign(new Error('forbidden'), { status: 403 });

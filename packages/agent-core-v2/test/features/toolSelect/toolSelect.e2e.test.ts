@@ -8,7 +8,7 @@ import type { ContextMessage } from '#/agent/contextMemory/types';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import type { AgentCoreTool } from '#/agent/toolExecutor/toolExecutor';
 import { textToolReturn, type AgentToolPrepared } from '#/agent/toolExecutor/toolPrepared';
-import type { ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';
 import { IAgentStateService } from '#/agent/state/agentState';
@@ -38,7 +38,7 @@ import {
   type TestkitAgentFixtures,
 } from '../../harness';
 import { createMemoryMcpOAuthStore, startEchoHttpMcpServer } from '../../mcpCore/stubs';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@ohippo/core/llm/message';
 
 function toolsOf(message: Message | undefined) {
   return message?.role === 'system' ? message.tools : undefined;

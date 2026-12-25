@@ -12,11 +12,11 @@ import {
   createMaxStepsExceededError,
   createProviderFilteredError,
   type LoopEmitted,
-} from '@moonshot-ai/core/loop/index';
+} from '@ohippo/core/loop/index';
 import { successfulExecutor } from './core/executor';
-import { usableOutputOf } from '@moonshot-ai/core/llm/policy/settle';
+import { usableOutputOf } from '@ohippo/core/llm/policy/settle';
 import { contextFromHistoryEntry } from '#/agent/loop/history';
-import { createAssistantMessage, createUserMessage, type ToolCall, type UserMessage } from '@moonshot-ai/core/llm/message';
+import { createAssistantMessage, createUserMessage, type ToolCall, type UserMessage } from '@ohippo/core/llm/message';
 import type { LoopRecordedEvent } from '#/agent/contextMemory/loopEventFold';
 import type { ContextMessage, PromptOrigin } from '#/agent/contextMemory/types';
 import { TurnCancel } from '#/agent/loop/turnOps';

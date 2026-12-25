@@ -1,4 +1,4 @@
-import type { LlmResolver } from '@moonshot-ai/core/llm/policy/resolver';
+import type { LlmResolver } from '@ohippo/core/llm/policy/resolver';
 import { withManagedInstructions } from '#/app/managedPolicy/managedPolicy';
 
 export function createManagedInstructionsResolver(instructions: () => string): LlmResolver {

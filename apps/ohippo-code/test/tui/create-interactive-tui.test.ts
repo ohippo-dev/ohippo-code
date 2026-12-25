@@ -5,8 +5,8 @@ import {
   type Component,
   type TuiDomScreenOptions,
   type TuiMode,
-} from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+} from '@ohippo/pi-tui';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { CLICK_GUARD_MS } from '#/tui/constant/terminal';
@@ -20,8 +20,8 @@ const clipboardText = vi.hoisted(() => ({
 
 vi.mock('#/utils/clipboard/clipboard-text', () => clipboardText);
 vi.mock('#/utils/clipboard/clipboard-native', () => ({ clipboard: { getText: async () => 'pasted' } }));
-vi.mock('@moonshot-ai/pi-tui', async (importOriginal) => {
-  const pi = await importOriginal<typeof import('@moonshot-ai/pi-tui')>();
+vi.mock('@ohippo/pi-tui', async (importOriginal) => {
+  const pi = await importOriginal<typeof import('@ohippo/pi-tui')>();
   class RecordedTuiAltScreen extends pi.TuiAltScreen {
     constructor(...args: ConstructorParameters<typeof pi.TuiAltScreen>) {
       super(...args);

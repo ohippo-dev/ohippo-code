@@ -5,7 +5,7 @@ import {
   readToolLifecycleMeta,
   type ContentPart,
   type ToolDescription as Tool,
-} from '@moonshot-ai/core/llm/message';
+} from '@ohippo/core/llm/message';
 import { AgentSpaceImpl } from '#/agent/agentContext/agentSpace';
 import { isCompactionSummaryMessage } from '#/agent/contextMemory/compactionHandoff';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';

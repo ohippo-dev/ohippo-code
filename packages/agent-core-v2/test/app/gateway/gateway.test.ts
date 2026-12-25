@@ -18,7 +18,7 @@ import { ISessionLifecycleService } from '#/project/sessionLifecycle/sessionLife
 import type { SessionMeta } from '#/session/sessionMetadata/sessionMetadata';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import type { PromptPayload } from '#/agent/loop/loop';
-import type { UserMessage } from '@moonshot-ai/core/llm/message';
+import type { UserMessage } from '@ohippo/core/llm/message';
 import { stubLog } from '../../_base/log/stubs';
 import { stubLoopWithHooks, type StubLoop } from '../../agent/loop/stubs';
 

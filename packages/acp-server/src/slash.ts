@@ -1,4 +1,4 @@
-import { isUserActivatableSkillType, type SkillSummary } from '@moonshot-ai/agent-core-v2';
+import { isUserActivatableSkillType, type SkillSummary } from '@ohippo/agent-core-v2';
 
 import {
   ACP_BUILTIN_SLASH_COMMAND_NAMES,

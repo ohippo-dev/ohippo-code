@@ -1,5 +1,5 @@
-import { resolveEndpoint } from '@moonshot-ai/core/llm/endpoint';
-import type { ContentPart, ImageURLPart, MediaKind, VideoURLPart } from '@moonshot-ai/core/llm/message';
+import { resolveEndpoint } from '@ohippo/core/llm/endpoint';
+import type { ContentPart, ImageURLPart, MediaKind, VideoURLPart } from '@ohippo/core/llm/message';
 import type { ImageUploadInput, VideoUploadInput } from '#human/media/upload';
 import {
   acceptsMime,
@@ -7,8 +7,8 @@ import {
   mediaSupportAt,
   type MediaKindSupport,
   type MediaPosition,
-} from '@moonshot-ai/core/llm/protocol/rules/media';
-import type { LlmCredentialProvider, LlmRequest } from '@moonshot-ai/core/llm/request';
+} from '@ohippo/core/llm/protocol/rules/media';
+import type { LlmCredentialProvider, LlmRequest } from '@ohippo/core/llm/request';
 import { requestModelOf } from '#/features/providerCatalog/catalog/requester';
 import { ImageUploadUnsupportedError, VideoUploadUnsupportedError } from '#/features/providerCatalog/catalog/errors';
 
@@ -96,7 +96,7 @@ export async function uploadVideo(
 }
 
 
-export type { MediaKindSupport, MediaPosition } from '@moonshot-ai/core/llm/protocol/rules/media';
+export type { MediaKindSupport, MediaPosition } from '@ohippo/core/llm/protocol/rules/media';
 
 export function mediaSupportForRequest(
   request: LlmRequest,

@@ -1,4 +1,4 @@
-import { Container } from '@moonshot-ai/pi-tui';
+import { Container } from '@ohippo/pi-tui';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {

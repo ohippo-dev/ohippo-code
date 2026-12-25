@@ -4,7 +4,7 @@ import {
   descendantsOfType,
   parse,
   type SyntaxNode,
-} from '@moonshot-ai/tree-sitter-bash';
+} from '@ohippo/tree-sitter-bash';
 
 export const READONLY_BASH_PARSE_BUDGET = { timeoutMs: 500, maxNodes: 20_000 } as const;
 

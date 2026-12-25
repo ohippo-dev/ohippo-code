@@ -1,14 +1,14 @@
-import { IInstantiationService } from '@moonshot-ai/agent-core-v2/_base/di/instantiation';
-import { Service } from '@moonshot-ai/agent-core-v2/_base/di/service';
-import { Emitter, type Event } from '@moonshot-ai/agent-core-v2/_base/event';
-import type { ContextMessage } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { IAgentLoopService } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { SELECT_TOOLS_TOOL_NAME } from '@moonshot-ai/agent-core-v2/features/toolSelect/toolSelect';
-import { ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import { ISessionManager } from '@moonshot-ai/agent-core-v2/app/sessionManager/sessionManager';
-import { IAgentLifecycleService } from '@moonshot-ai/agent-core-v2/session/agentLifecycle/agentLifecycle';
-import { ISessionContext } from '@moonshot-ai/agent-core-v2/session/sessionContext/sessionContext';
-import { SubagentSpawned } from '@moonshot-ai/agent-core-v2/features/subagent/session/mirrorAgentRun';
+import { IInstantiationService } from '@ohippo/agent-core-v2/_base/di/instantiation';
+import { Service } from '@ohippo/agent-core-v2/_base/di/service';
+import { Emitter, type Event } from '@ohippo/agent-core-v2/_base/event';
+import type { ContextMessage } from '@ohippo/agent-core-v2/agent/contextMemory/types';
+import { IAgentLoopService } from '@ohippo/agent-core-v2/agent/loop/loop';
+import { SELECT_TOOLS_TOOL_NAME } from '@ohippo/agent-core-v2/features/toolSelect/toolSelect';
+import { ISessionEventBus } from '@ohippo/agent-core-v2/app/event/eventBus';
+import { ISessionManager } from '@ohippo/agent-core-v2/app/sessionManager/sessionManager';
+import { IAgentLifecycleService } from '@ohippo/agent-core-v2/session/agentLifecycle/agentLifecycle';
+import { ISessionContext } from '@ohippo/agent-core-v2/session/sessionContext/sessionContext';
+import { SubagentSpawned } from '@ohippo/agent-core-v2/features/subagent/session/mirrorAgentRun';
 
 import { IHostBrowser, type ISessionHostBrowserService } from './browser-host-contract';
 

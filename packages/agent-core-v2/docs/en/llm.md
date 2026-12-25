@@ -1,6 +1,6 @@
 # llm Module Guide
 
-llm is a standalone LLM request library in `@moonshot-ai/core` (`packages/core/src/llm/`). It owns one complete request: a typed request contract, protocol encoding and decoding, streaming facts, thinking, media, error classification, and policy-driven attempts. Provider catalog state, media stores, OAuth, and turn orchestration live in agent-core-v2, which passes core request and response types directly without an adapter.
+llm is a standalone LLM request library in `@ohippo/core` (`packages/core/src/llm/`). It owns one complete request: a typed request contract, protocol encoding and decoding, streaming facts, thinking, media, error classification, and policy-driven attempts. Provider catalog state, media stores, OAuth, and turn orchestration live in agent-core-v2, which passes core request and response types directly without an adapter.
 
 ## Design Principles
 

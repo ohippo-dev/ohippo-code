@@ -3,7 +3,7 @@ import type {
   ToolPrepareContext,
   ToolPreparation,
   ToolReturn,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import {
   type AgentCoreTool,

@@ -10,9 +10,9 @@ import type { ToolCall } from '#human/message';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setClock } from '@moonshot-ai/core/utils/clock';
-import { setNow } from '@moonshot-ai/core/utils/now';
-import { BugIndicatingError, createToolExecutorHookRegistry } from '@moonshot-ai/core/hook';
+import { setClock } from '@ohippo/core/utils/clock';
+import { setNow } from '@ohippo/core/utils/now';
+import { BugIndicatingError, createToolExecutorHookRegistry } from '@ohippo/core/hook';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
 import { DisposableStore } from '#/_base/di/lifecycle';
@@ -66,14 +66,14 @@ import {
   ToolExecutor as HandlerToolExecutor,
   isToolDetachAck,
   textToolContent,
-} from '@moonshot-ai/core/tool/tool-executor';
-import { memoryOutputStore } from '@moonshot-ai/core/tool/output-store';
+} from '@ohippo/core/tool/tool-executor';
+import { memoryOutputStore } from '@ohippo/core/tool/output-store';
 import type {
   ToolExecuteContext,
   ToolPreparation,
   ToolPrepareContext,
   ToolReturn,
-} from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/tool/types';
 import { registerTestConfigService } from '../../app/config/stubs';
 import { stubNativeTool } from '../../tools/fixtures/execute-tool';
 import type { ExecutedAgentToolResult } from './execute';

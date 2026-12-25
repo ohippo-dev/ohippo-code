@@ -1,4 +1,4 @@
-import type { Component } from '@moonshot-ai/pi-tui';
+import type { Component } from '@ohippo/pi-tui';
 
 import { PluginCommandComponent } from '#/tui/components/messages/plugin-command';
 import { SkillActivationComponent } from '#/tui/components/messages/skill-activation';

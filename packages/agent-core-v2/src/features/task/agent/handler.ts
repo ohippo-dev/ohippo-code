@@ -1,4 +1,4 @@
-import type { ToolExecutionHandler } from '@moonshot-ai/core/tool/types';
+import type { ToolExecutionHandler } from '@ohippo/core/tool/types';
 import type { AgentTaskInfo, AgentTaskStatus } from './types';
 
 interface AgentTaskFieldsBase {

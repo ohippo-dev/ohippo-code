@@ -1,6 +1,6 @@
 import { normalize } from 'pathe';
 
-import type { ToolReturn } from '@moonshot-ai/core/tool/types';
+import type { ToolReturn } from '@ohippo/core/tool/types';
 import {
   acquireOrWhenReady,
   type IAgentEnvironmentService,

@@ -1,4 +1,4 @@
-import { visibleWidth, wrapTextWithAnsi, type Component } from '@moonshot-ai/pi-tui';
+import { visibleWidth, wrapTextWithAnsi, type Component } from '@ohippo/pi-tui';
 import {
   AnsiComponentElement,
   Box,
@@ -8,7 +8,7 @@ import {
   Image,
   spansFromAnsi,
   TextBlock,
-} from '@moonshot-ai/pi-tui/dom';
+} from '@ohippo/pi-tui/dom';
 
 import { ImageThumbnail } from '#/tui/components/media/image-thumbnail';
 import { USER_MESSAGE_BULLET } from '#/tui/constant/symbols';

@@ -1,4 +1,4 @@
-import type { ExecutableTool as CoreExecutableTool } from '@moonshot-ai/core/tool/types';
+import type { ExecutableTool as CoreExecutableTool } from '@ohippo/core/tool/types';
 
 export const DEFAULT_TOOL_RESULT_MAX_CHARS = 50_000;
 

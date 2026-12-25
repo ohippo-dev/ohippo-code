@@ -1,9 +1,9 @@
-import { IConfigRegistry, IConfigService, ITelemetryService, type Scope } from '@moonshot-ai/agent-core-v2';
-import { applySectionToToml } from '@moonshot-ai/agent-core-v2/app/config/toml';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
-import { PROVIDER_REGISTRIES_SECTION } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/configSection';
-import { IKosongConfigService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/kosongConfig';
-import { secondaryModelConfigSavedProperties } from '@moonshot-ai/agent-core-v2/features/subagent/session/secondaryModelTelemetry';
+import { IConfigRegistry, IConfigService, ITelemetryService, type Scope } from '@ohippo/agent-core-v2';
+import { applySectionToToml } from '@ohippo/agent-core-v2/app/config/toml';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { PROVIDER_REGISTRIES_SECTION } from '@ohippo/agent-core-v2/features/providerCatalog/config/configSection';
+import { IKosongConfigService } from '@ohippo/agent-core-v2/features/providerCatalog/config/kosongConfig';
+import { secondaryModelConfigSavedProperties } from '@ohippo/agent-core-v2/features/subagent/session/secondaryModelTelemetry';
 import { declaredProviderCredential } from '@moonshot-ai/kimi-code-account/provider-credential';
 
 import { errEnvelope, okEnvelope } from '../envelope';

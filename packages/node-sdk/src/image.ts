@@ -1,14 +1,14 @@
-import type { ITelemetryService } from '@moonshot-ai/agent-core-v2/app/telemetry/telemetry';
+import type { ITelemetryService } from '@ohippo/agent-core-v2/app/telemetry/telemetry';
 import {
   compressBase64ForModel as v2CompressBase64ForModel,
   compressImageForModel as v2CompressImageForModel,
-} from '@moonshot-ai/agent-core-v2/agent/media/image-compress';
+} from '@ohippo/agent-core-v2/agent/media/image-compress';
 import type {
   CompressBase64Result,
   CompressImageResult,
   ImageCompressionCaptionInput,
-} from '@moonshot-ai/agent-core-v2/agent/media/image-compress';
-import type { IImageLimitsService } from '@moonshot-ai/agent-core-v2/agent/media/imageLimits';
+} from '@ohippo/agent-core-v2/agent/media/image-compress';
+import type { IImageLimitsService } from '@ohippo/agent-core-v2/agent/media/imageLimits';
 
 import type { TelemetryClient, TelemetryProperties } from '#/telemetry';
 

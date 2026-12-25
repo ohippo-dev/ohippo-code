@@ -7,8 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as timerPromisesSetTimeout } from 'node:timers/promises';
 
-import { closeSessionById, IOAuthService, ISessionExportService, ITelemetryService, MAIN_AGENT_ID, sessionDirOf } from '@moonshot-ai/agent-core-v2';
-import { createPacProxyDispatcher } from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+import { closeSessionById, IOAuthService, ISessionExportService, ITelemetryService, MAIN_AGENT_ID, sessionDirOf } from '@ohippo/agent-core-v2';
+import { createPacProxyDispatcher } from '@ohippo/agent-core-v2/_base/utils/proxy';
 import {
   FEEDBACK_COMPLETE_TIMEOUT_MS,
   FEEDBACK_PRESIGN_TIMEOUT_MS,

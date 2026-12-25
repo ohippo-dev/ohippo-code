@@ -1,6 +1,6 @@
 import { basename, dirname, isAbsolute, join } from 'node:path';
 
-import type { IHostFileSystem } from '@moonshot-ai/agent-core-v2';
+import type { IHostFileSystem } from '@ohippo/agent-core-v2';
 
 export interface SshConfigHost {
   readonly alias: string;

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import {
   childProcessTree, kimiCliEnv, NETWORK_GUARD_PRELOAD, networkGuardEnv,
   readNetworkViolations, stopLeftoverProcesses, TIMEOUTS, until,

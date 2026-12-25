@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { gunzipSync } from 'node:zlib';
 
-import { currentProcessLiveness } from '@moonshot-ai/agent-core-v2/_base/utils/processLiveness';
+import { currentProcessLiveness } from '@ohippo/agent-core-v2/_base/utils/processLiveness';
 import {
   FileTokenStorage,
   KIMI_CODE_PROVIDER_NAME,

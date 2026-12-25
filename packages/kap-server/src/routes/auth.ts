@@ -1,4 +1,4 @@
-import { IAuthLegacyService, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IAuthLegacyService, type Scope } from '@ohippo/agent-core-v2';
 import { authSummarySchema } from '../protocol/rest-auth';
 
 import { okEnvelope } from '../envelope';

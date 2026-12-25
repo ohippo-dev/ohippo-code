@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { randomUUID } from 'node:crypto';
 
-import { ensureMainAgent, getLiveSessionById, interactions } from '@moonshot-ai/agent-core-v2';
+import { ensureMainAgent, getLiveSessionById, interactions } from '@ohippo/agent-core-v2';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

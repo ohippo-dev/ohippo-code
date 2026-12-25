@@ -3,7 +3,7 @@ import { createDecorator } from '#/_base/di/instantiation';
 import { ILogService } from '#/_base/log/log';
 import { escapeXml, escapeXmlAttr, escapeXmlTags } from '#/_base/utils/xml-escape';
 import { userCancellationReason } from '#/_base/utils/abort';
-import { createUserMessage, type UserMessage } from '@moonshot-ai/core/llm/message';
+import { createUserMessage, type UserMessage } from '@ohippo/core/llm/message';
 import type { TaskOrigin } from '#/agent/contextMemory/types';
 import { environmentTempTarget, IAgentEnvironmentService } from '#/agent/environmentBinding/agentEnvironment';
 import { ISessionContext } from '#/session/sessionContext/sessionContext';
@@ -14,7 +14,7 @@ import { renderNotificationXml } from './notificationXml';
 import { formatTaskWallTime } from './wallTime';
 import type { AgentTaskInfo } from './types';
 import type { AgentTaskOutputSnapshot, AgentTaskOutputTail } from './task';
-import type { ToolOutput, ToolOutputStore } from '@moonshot-ai/core/tool/types';
+import type { ToolOutput, ToolOutputStore } from '@ohippo/core/tool/types';
 
 const QUESTION_ANSWER_INLINE_BYTES = 16_000;
 export const INLINE_OUTPUT_BYTES = 2_048;

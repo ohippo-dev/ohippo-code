@@ -42,7 +42,7 @@
     "@electron/rebuild": "4.2.0",
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/tabler": "^1.2.35",
-    "@moonshot-ai/agent-core-v2": "workspace:^",
+    "@ohippo/agent-core-v2": "workspace:^",
     "@moonshot-ai/app-client": "workspace:*",
     "@moonshot-ai/app-components": "workspace:*",
     "@moonshot-ai/app-composer": "workspace:*",

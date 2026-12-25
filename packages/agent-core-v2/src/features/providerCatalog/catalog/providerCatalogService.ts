@@ -34,19 +34,19 @@ import {
   type LlmCredentialProvider,
   type LlmEndpoint,
   type ModelCapability,
-} from '@moonshot-ai/core/llm/request';
-import { createBedrockTokenProvider } from '@moonshot-ai/core/llm/builtin/provider/bedrock/credentials';
+} from '@ohippo/core/llm/request';
+import { createBedrockTokenProvider } from '@ohippo/core/llm/builtin/provider/bedrock/credentials';
 import {
   contentsOf,
   createRequester as createCoreRequester,
   type InitializedLlmRequester,
   type InitializedLlmRequestPart,
-} from '@moonshot-ai/core/llm/requester';
-import { createLlmHeadersTimeoutFetch } from '@moonshot-ai/core/llm/transport/headers-timeout';
+} from '@ohippo/core/llm/requester';
+import { createLlmHeadersTimeoutFetch } from '@ohippo/core/llm/transport/headers-timeout';
 import {
   createLlmRequesterExecution,
   type LlmRequesterExecution,
-} from '@moonshot-ai/core/llm/policy/policy';
+} from '@ohippo/core/llm/policy/policy';
 import { CONFIG_INVALID_ERROR_CODE } from '#/features/providerCatalog/catalog/errors';
 import type { Protocol, ProtocolProviderOptions } from './protocol/protocol';
 import {

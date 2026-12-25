@@ -1,5 +1,5 @@
-import type { Component } from '@moonshot-ai/pi-tui';
-import { truncateToWidth, visibleWidth } from '@moonshot-ai/pi-tui';
+import type { Component } from '@ohippo/pi-tui';
+import { truncateToWidth, visibleWidth } from '@ohippo/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
 

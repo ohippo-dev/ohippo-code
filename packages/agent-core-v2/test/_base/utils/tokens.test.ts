@@ -1,10 +1,10 @@
-import type { ContentPart, MediaPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart, MediaPart } from '@ohippo/core/llm/message';
 import { describe, expect, it } from 'vitest';
 
 import {
   estimateMediaPartTokens,
   estimateMessageTokens,
-} from '@moonshot-ai/core/llm/context-usage';
+} from '@ohippo/core/llm/context-usage';
 
 describe('token estimates for media content parts', () => {
   const imagePart: MediaPart = {

@@ -24,7 +24,7 @@ import { subagentParentAgentId } from '#/session/agentLifecycle/subagentMetadata
 import { ISessionWorkdir } from '#/session/workdir/workdir';
 import { ISessionWorkspaceContext } from '#/session/workspaceContext/workspaceContext';
 import { IEventDispatcher } from '#/state/eventDispatcher';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@ohippo/core/llm/message';
 
 import {
   AutoReviewAncestryRecorded,

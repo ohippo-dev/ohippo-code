@@ -1,4 +1,4 @@
-import { InMemoryStorageService as CoreInMemoryStorageService } from '@moonshot-ai/core/store/backend/memory';
+import { InMemoryStorageService as CoreInMemoryStorageService } from '@ohippo/core/store/backend/memory';
 
 import type { IFileSystemStorageService } from '#/persistence/interface/storage';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createUserMessage, extractText, type ToolMessage } from '@moonshot-ai/core/llm/message';
+import { createUserMessage, extractText, type ToolMessage } from '@ohippo/core/llm/message';
 import { batch, call, say } from '@moonshot-ai/testkit/model';
 import { testkitRequester, useTestkitModel } from '../../harness';
 import { createTestLoop as createLoop } from './core/factory';

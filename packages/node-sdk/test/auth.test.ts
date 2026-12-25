@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
 
-import { IConfigService, IOAuthService } from '@moonshot-ai/agent-core-v2';
+import { IConfigService, IOAuthService } from '@ohippo/agent-core-v2';
 import {
   applyManagedKimiCodeLogoutConfig,
   BUSINESS_WORKSPACE_DISABLED_ERROR_CODE,

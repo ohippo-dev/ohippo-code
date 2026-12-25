@@ -1,7 +1,7 @@
-import { IEnvironmentService } from '@moonshot-ai/agent-core-v2/app/environment/environment';
-import { IImageLimitsService } from '@moonshot-ai/agent-core-v2/agent/media/imageLimits';
-import { IHostEnvironment } from '@moonshot-ai/agent-core-v2/os/interface/hostEnvironment';
-import { windowsBashRuntimeSeed } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostServices';
+import { IEnvironmentService } from '@ohippo/agent-core-v2/app/environment/environment';
+import { IImageLimitsService } from '@ohippo/agent-core-v2/agent/media/imageLimits';
+import { IHostEnvironment } from '@ohippo/agent-core-v2/os/interface/hostEnvironment';
+import { windowsBashRuntimeSeed } from '@ohippo/agent-core-v2/os/backends/node-local/hostServices';
 import {
   startServer,
   createServerLogger,

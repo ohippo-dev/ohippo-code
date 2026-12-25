@@ -22,10 +22,10 @@ vi.mock('#/utils/region', () => ({
   currentKimiRegion: mocks.currentKimiRegion,
 }));
 vi.mock(
-  '@moonshot-ai/agent-core-v2/os/backends/node-local/tools/fdLocator',
+  '@ohippo/agent-core-v2/os/backends/node-local/tools/fdLocator',
   async (importOriginal) => ({
     ...(await importOriginal<
-      typeof import('@moonshot-ai/agent-core-v2/os/backends/node-local/tools/fdLocator')
+      typeof import('@ohippo/agent-core-v2/os/backends/node-local/tools/fdLocator')
     >()),
     ensureFdPath: mocks.locateFdPath,
   }),

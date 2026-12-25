@@ -1,1 +1,1 @@
-export { atomicWrite, syncDir } from '@moonshot-ai/core/utils/fs';
+export { atomicWrite, syncDir } from '@ohippo/core/utils/fs';

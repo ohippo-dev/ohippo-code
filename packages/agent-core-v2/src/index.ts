@@ -134,20 +134,20 @@ export {
   type VideoURLPart,
 } from '#human/message';
 export type { ToolDescription as Tool } from '#human/message';
-export { addUsage, emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
-export type { FinishReason } from '@moonshot-ai/core/llm/response';
+export { addUsage, emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@ohippo/core/llm/usage';
+export type { FinishReason } from '@ohippo/core/llm/response';
 export type {
   JsonObjectResponseFormat,
   JsonSchemaObject,
   JsonSchemaResponseFormat,
   ResponseFormat,
-} from '@moonshot-ai/core/llm/request';
-export type { ThinkingEffort, ThinkingRequestOptions } from '@moonshot-ai/core/llm/request';
+} from '@ohippo/core/llm/request';
+export type { ThinkingEffort, ThinkingRequestOptions } from '@ohippo/core/llm/request';
 export type { VideoUploadInput } from '#human/media/upload';
-export type { ToolCallIdPolicy } from '@moonshot-ai/core/llm/protocol/rules/tool-call-ids';
-export type { LlmSampling as SamplingOptions } from '@moonshot-ai/core/llm/request';
+export type { ToolCallIdPolicy } from '@ohippo/core/llm/protocol/rules/tool-call-ids';
+export type { LlmSampling as SamplingOptions } from '@ohippo/core/llm/request';
 export type { LLMRequestTrace } from '#/agent/loop/requestObservation';
-export type { KimiThinkingConfig } from '@moonshot-ai/core/llm/builtin/provider/kimi/protocol';
+export type { KimiThinkingConfig } from '@ohippo/core/llm/builtin/provider/kimi/protocol';
 
 export * from '#/app/sessionIndex/flag';
 export * from '#/app/sessionIndex/sessionIndex';
@@ -572,7 +572,7 @@ export {
   MAX_IMAGE_EDGE_PX,
   READ_IMAGE_BYTE_BUDGET,
 } from '#/agent/media/image-compress';
-export type { ProviderImagePolicy } from '@moonshot-ai/core/llm/protocol/kit/media';
+export type { ProviderImagePolicy } from '@ohippo/core/llm/protocol/kit/media';
 export {
   buildImageConversionGuidance,
   buildUnsupportedImageNotice,

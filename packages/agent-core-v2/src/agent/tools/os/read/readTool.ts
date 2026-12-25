@@ -28,9 +28,9 @@ import {
   EMPTY_CHAR_WEIGHTS,
   tokensForCharCounts,
   type CharWeights,
-} from '@moonshot-ai/core/llm/context-usage';
-import { textToolContent } from '@moonshot-ai/core/tool/tool-executor';
-import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@moonshot-ai/core/tool/types';
+} from '@ohippo/core/llm/context-usage';
+import { textToolContent } from '@ohippo/core/tool/tool-executor';
+import type { ToolExecuteContext, ToolPrepareContext, ToolPreparation, ToolReturn } from '@ohippo/core/tool/types';
 import type { AgentToolContext, AgentToolFields } from '#/agent/toolExecutor/toolExecutor';
 import {
   failedToolReturn,

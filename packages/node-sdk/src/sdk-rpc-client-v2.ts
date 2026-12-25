@@ -131,27 +131,27 @@
 import { readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { buildDaemonFileUrl } from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
+import { ISessionMediaStore } from '@ohippo/agent-core-v2/agent/media/sessionMediaStore';
+import { buildDaemonFileUrl } from '@ohippo/agent-core-v2/agent/media/mediaRef';
 import { join } from 'node:path';
 
-import { workDirToPin } from '@moonshot-ai/agent-core-v2/session/workspaceContext/workspaceRoots';
-import { ContextClear } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import { IEventDispatcher } from '@moonshot-ai/agent-core-v2/state/eventDispatcher';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
-import { agentTaskInfo } from '@moonshot-ai/agent-core-v2/features/task/agent/handler';
-import type { PromptPredictionCancelReason } from '@moonshot-ai/agent-core-v2/features/promptPrediction/promptPrediction';
-import { AgentStatusUpdated } from '@moonshot-ai/agent-core-v2/features/usage/agent/usageEvents';
-import { ITowerRateLimitService } from '@moonshot-ai/agent-core-v2/features/tower/towerRateLimit';
-import { readTowerStatusSummary } from '@moonshot-ai/agent-core-v2/features/tower/sandbox/ops/statusReader';
-import { loadMcpServers } from '@moonshot-ai/agent-core-v2/features/mcp/app/mcpConfig/configLoader';
-import { IGitService } from '@moonshot-ai/agent-core-v2/app/git/git';
-import { IWorktreeService } from '@moonshot-ai/agent-core-v2/features/worktree/app/worktree';
-import type { FsSuggestRequest, FsSuggestResponse, FsSuggestStreamEvent } from '@moonshot-ai/agent-core-v2/project/projectFs/fs';
-import { ProjectFsService } from '@moonshot-ai/agent-core-v2/project/projectFs/fsService';
-import { ILogService } from '@moonshot-ai/agent-core-v2/_base/log/log';
-import { IAppendLogStore } from '@moonshot-ai/agent-core-v2/persistence/interface/appendLogStore';
-import { ISessionLockService } from '@moonshot-ai/agent-core-v2/persistence/interface/sessionLock';
+import { workDirToPin } from '@ohippo/agent-core-v2/session/workspaceContext/workspaceRoots';
+import { ContextClear } from '@ohippo/agent-core-v2/agent/contextMemory/contextEvents';
+import { IEventDispatcher } from '@ohippo/agent-core-v2/state/eventDispatcher';
+import { historyEntryFromContext } from '@ohippo/agent-core-v2/agent/loop/history';
+import { agentTaskInfo } from '@ohippo/agent-core-v2/features/task/agent/handler';
+import type { PromptPredictionCancelReason } from '@ohippo/agent-core-v2/features/promptPrediction/promptPrediction';
+import { AgentStatusUpdated } from '@ohippo/agent-core-v2/features/usage/agent/usageEvents';
+import { ITowerRateLimitService } from '@ohippo/agent-core-v2/features/tower/towerRateLimit';
+import { readTowerStatusSummary } from '@ohippo/agent-core-v2/features/tower/sandbox/ops/statusReader';
+import { loadMcpServers } from '@ohippo/agent-core-v2/features/mcp/app/mcpConfig/configLoader';
+import { IGitService } from '@ohippo/agent-core-v2/app/git/git';
+import { IWorktreeService } from '@ohippo/agent-core-v2/features/worktree/app/worktree';
+import type { FsSuggestRequest, FsSuggestResponse, FsSuggestStreamEvent } from '@ohippo/agent-core-v2/project/projectFs/fs';
+import { ProjectFsService } from '@ohippo/agent-core-v2/project/projectFs/fsService';
+import { ILogService } from '@ohippo/agent-core-v2/_base/log/log';
+import { IAppendLogStore } from '@ohippo/agent-core-v2/persistence/interface/appendLogStore';
+import { ISessionLockService } from '@ohippo/agent-core-v2/persistence/interface/sessionLock';
 import {
   bootstrap,
   DEFAULT_AGENT_PROFILE_NAME,
@@ -260,7 +260,7 @@ import {
   type ProjectInstanceLease,
   type ClientKind,
   IImageLimitsService,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   RPCError,
   type AgentHandle,
@@ -273,9 +273,9 @@ import {
 import { RegistryImportError } from '#/catalog';
 import { createKlient } from '@moonshot-ai/klient/memory';
 import { assertKimiHostIdentity, createKimiDefaultHeaders } from '@moonshot-ai/kimi-code-account';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 
-import type { FeedbackSubmitInput } from '@moonshot-ai/agent-core-v2/features/feedback/feedback';
+import type { FeedbackSubmitInput } from '@ohippo/agent-core-v2/features/feedback/feedback';
 import { KimiAuthFacade, type KimiAuthIdentityChange } from '#/auth';
 import { engineAuthConfigStore } from '#/v2/auth-config-store';
 import { ensureConfigFile, HookDefSchema } from '#/config/index';
@@ -411,7 +411,7 @@ import type {
   WorktreeListing,
   WorktreeRemovalCheck,
 } from '#/worktree';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 import { z } from 'zod';
 
 const suggestFilesInputSchema = z.object({

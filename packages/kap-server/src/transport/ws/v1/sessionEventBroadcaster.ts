@@ -11,7 +11,7 @@ import type {
   Scope,
   SessionActivityState,
   Project,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import {
   Error2,
   ErrorCodes,
@@ -38,7 +38,7 @@ import {
   resumeSessionById,
   interactions,
   toDisposable,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 import type {
   ConfigWarningItem,
   HostChangedEvent,

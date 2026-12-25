@@ -1,9 +1,9 @@
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 import { registerErrorDomain, type ErrorDomain } from '#/_base/errors/codes';
 import { Error2, type Error2Options } from '#/_base/errors/errors';
-import type { Storage } from '@moonshot-ai/core/store/storage';
+import type { Storage } from '@ohippo/core/store/storage';
 
-export type { StorageAppendOptions, StorageReadRange, StorageWriteOptions } from '@moonshot-ai/core/store/storage';
+export type { StorageAppendOptions, StorageReadRange, StorageWriteOptions } from '@ohippo/core/store/storage';
 
 export const StorageErrors = {
   codes: {

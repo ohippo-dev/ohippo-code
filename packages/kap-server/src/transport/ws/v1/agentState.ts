@@ -13,7 +13,7 @@ import {
   type IAgentScopeHandle,
   type PromptOrigin,
   type ServiceIdentifier,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import type {
   AgentState,

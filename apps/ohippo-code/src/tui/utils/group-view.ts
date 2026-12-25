@@ -1,4 +1,4 @@
-import { sliceByColumn, visibleWidth } from '@moonshot-ai/pi-tui';
+import { sliceByColumn, visibleWidth } from '@ohippo/pi-tui';
 
 import {
   TRANSCRIPT_GROUP_TAIL_ELAPSED_MS,

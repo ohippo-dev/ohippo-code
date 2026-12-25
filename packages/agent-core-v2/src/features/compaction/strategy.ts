@@ -1,5 +1,5 @@
-import { estimateMessageTokens } from '@moonshot-ai/core/llm/context-usage';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import { estimateMessageTokens } from '@ohippo/core/llm/context-usage';
+import type { Message } from '@ohippo/core/llm/message';
 import {
   defaultCompactionRetention,
   type CompactionRetentionStrategy,

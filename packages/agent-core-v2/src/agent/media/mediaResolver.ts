@@ -1,6 +1,6 @@
 import { createDecorator } from '#/_base/di/instantiation';
-import type { Message } from '@moonshot-ai/core/llm/message';
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
+import type { Message } from '@ohippo/core/llm/message';
+import type { LlmRequest } from '@ohippo/core/llm/request';
 
 export interface IAgentMediaResolverService {
   readonly _serviceBrand: undefined;

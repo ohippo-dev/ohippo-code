@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "1.5.0",
-    "@moonshot-ai/agent-core-v2": "workspace:^",
-    "@moonshot-ai/core": "workspace:^",
+    "@ohippo/agent-core-v2": "workspace:^",
+    "@ohippo/core": "workspace:^",
     "@moonshot-ai/klient": "workspace:^"
   }
 }

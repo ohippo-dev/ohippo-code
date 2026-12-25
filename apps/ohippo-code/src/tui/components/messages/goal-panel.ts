@@ -4,7 +4,7 @@ import {
   visibleWidth,
   wrapTextWithAnsi,
   type Component,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import type { GoalSnapshot, GoalStatus } from '@moonshot-ai/kimi-code-sdk';
 
 import { MESSAGE_INDENT } from '#/tui/constant/rendering';

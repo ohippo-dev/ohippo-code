@@ -4,7 +4,7 @@ import {
   type HostEntry,
   type HostsSection,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@ohippo/agent-core-v2';
 
 import type { HostSnapshot } from '../../protocol/events-zod';
 import {

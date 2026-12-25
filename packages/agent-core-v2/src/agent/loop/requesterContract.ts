@@ -1,5 +1,5 @@
-import type { LlmRequestAttributes } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
+import type { LlmRequestAttributes } from '@ohippo/core/llm/request';
+import type { InitializedLlmRequestPart } from '@ohippo/core/llm/requester';
 import type { ProfileModelContext } from '#/agent/profile/profile';
 import type { AgentLLMRequestLogFields, AgentLLMRequestSource } from '#/features/usage/agent/usage';
 

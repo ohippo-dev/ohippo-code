@@ -26,10 +26,10 @@ async function engineRegistrationOrder(load: () => Promise<unknown>) {
     { collectScopedServices, createDefaultScopedServices, resolveBootstrapOptions },
     { listProviderDefinitions },
   ] = await Promise.all([
-    import('@moonshot-ai/agent-core-v2/app/event/event2'),
-    import('@moonshot-ai/agent-core-v2/app/config/configSectionContributions'),
-    import('@moonshot-ai/agent-core-v2'),
-    import('@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/provider/provider-definition'),
+    import('@ohippo/agent-core-v2/app/event/event2'),
+    import('@ohippo/agent-core-v2/app/config/configSectionContributions'),
+    import('@ohippo/agent-core-v2'),
+    import('@ohippo/agent-core-v2/features/providerCatalog/catalog/provider/provider-definition'),
   ]);
   const scopedServices = createDefaultScopedServices(resolveBootstrapOptions({ clientIdentity: { productName: 'test', version: '0.0.0', platform: 'cli' } }));
   return {
@@ -43,7 +43,7 @@ async function engineRegistrationOrder(load: () => Promise<unknown>) {
 }
 
 it('loads the engine root before its own modules, so the engine registers in the same order as when the root is loaded alone', async () => {
-  const rootAlone = await engineRegistrationOrder(() => import('@moonshot-ai/agent-core-v2'));
+  const rootAlone = await engineRegistrationOrder(() => import('@ohippo/agent-core-v2'));
   const mainEntry = await engineRegistrationOrder(() => import('#/index'));
   expect(rootAlone.events.length).toBeGreaterThan(0);
   expect(mainEntry).toEqual(rootAlone);

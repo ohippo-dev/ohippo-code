@@ -11,7 +11,7 @@ import {
   until,
   type FetchStub,
 } from '@moonshot-ai/testkit/fixtures';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import type { IPty } from 'node-pty';
 
 import { redactWebLogin } from '../support/diagnostics';

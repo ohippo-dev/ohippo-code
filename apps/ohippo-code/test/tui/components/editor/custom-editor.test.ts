@@ -7,7 +7,7 @@ import {
   type AutocompleteSuggestions,
   type TUI,
   visibleWidth,
-} from '@moonshot-ai/pi-tui';
+} from '@ohippo/pi-tui';
 import chalk from 'chalk';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 

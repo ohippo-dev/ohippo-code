@@ -1,7 +1,7 @@
 import { createDecorator } from '#/_base/di/instantiation';
 import type { AgentContext } from '#/agent/agentContext/agentContext';
 import type { PermissionPolicyContext } from '#/agent/permissionPolicy/types';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@ohippo/core/llm/message';
 
 import type { ReviewCallDecisions, ReviewText } from './context';
 
