@@ -3,7 +3,7 @@ import { appendFile, mkdir, stat, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 import { readKimiDeviceId } from '@ohippo/kimi-code-account';
-import { resolveKimiHome } from '@moonshot-ai/kimi-code-sdk/lite';
+import { resolveKimiHome } from '@ohippo/kimi-code-sdk/lite';
 
 import { getUpdateRolloutLogFile } from '#/utils/paths';
 

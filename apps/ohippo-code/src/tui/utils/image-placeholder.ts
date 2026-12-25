@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { copyFileSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { PromptPart } from '@moonshot-ai/kimi-code-sdk';
-import { buildDaemonFileUrl, buildMediaPathTag } from '@moonshot-ai/kimi-code-sdk/lite';
+import type { PromptPart } from '@ohippo/kimi-code-sdk';
+import { buildDaemonFileUrl, buildMediaPathTag } from '@ohippo/kimi-code-sdk/lite';
 
 import { getCacheDir } from '#/utils/paths';
 

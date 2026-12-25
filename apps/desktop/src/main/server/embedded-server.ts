@@ -5,11 +5,11 @@ import { windowsBashRuntimeSeed } from '@ohippo/agent-core-v2/os/backends/node-l
 import {
   startServer,
   createServerLogger,
-} from '@moonshot-ai/kap-server';
+} from '@ohippo/kap-server';
 import {
   installGlobalProxyDispatcher,
   resolveKimiHome,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import { app } from 'electron';
 
 import {

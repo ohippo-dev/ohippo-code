@@ -1,5 +1,5 @@
 import { isManagedKimiCodeBaseUrl } from '@ohippo/kimi-code-account';
-import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@moonshot-ai/kimi-code-sdk';
+import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@ohippo/kimi-code-sdk';
 import type { TelemetryProperties } from '@ohippo/kimi-telemetry';
 
 import { getRecommendedEffortStateFile } from '#/utils/paths';

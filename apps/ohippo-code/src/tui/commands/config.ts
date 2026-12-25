@@ -9,7 +9,7 @@ import {
   type PermissionMode,
   type Session,
   type ThinkingEffort,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import { isKittyProtocolActive, isViewportTUI } from '@ohippo/pi-tui';
 
 import { EditorSelectorComponent } from '../components/dialogs/editor-selector';

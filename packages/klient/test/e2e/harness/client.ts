@@ -12,11 +12,11 @@ import type {
 import type {
   InteractionRespondRequest,
   InteractionRespondResult,
-} from '@moonshot-ai/kap-server/protocol/interaction';
+} from '@ohippo/kap-server/protocol/interaction';
 import type {
   ListModelsResponse,
   ListProvidersResponse,
-} from '@moonshot-ai/kap-server/protocol/rest-modelCatalog';
+} from '@ohippo/kap-server/protocol/rest-modelCatalog';
 import type {
   PromptAbortResponse,
   PromptListResponse,
@@ -25,8 +25,8 @@ import type {
   PromptSteerResult,
   PromptSubmitResult,
   PromptThinking,
-} from '@moonshot-ai/kap-server/protocol/rest-prompt';
-import type { ConversationTurnsPage } from '@moonshot-ai/kap-server/protocol/conversation';
+} from '@ohippo/kap-server/protocol/rest-prompt';
+import type { ConversationTurnsPage } from '@ohippo/kap-server/protocol/conversation';
 import type {
   CancelSessionRequest,
   CompactSessionRequest,
@@ -36,16 +36,16 @@ import type {
   UndoSessionRequest,
   UndoSessionResponse,
   UpdateSessionProfileResponse,
-} from '@moonshot-ai/kap-server/protocol/rest-session';
+} from '@ohippo/kap-server/protocol/rest-session';
 import type {
   Session,
   SessionCreate,
-} from '@moonshot-ai/kap-server/protocol/session';
+} from '@ohippo/kap-server/protocol/session';
 import type {
   Workspace,
   WorkspaceCreate,
   WorkspaceUpdate,
-} from '@moonshot-ai/kap-server/protocol/workspace';
+} from '@ohippo/kap-server/protocol/workspace';
 import { ulid } from 'ulid';
 import { WebSocket as WsWebSocket } from 'ws';
 

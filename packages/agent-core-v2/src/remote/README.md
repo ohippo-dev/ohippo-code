@@ -35,7 +35,7 @@ packages/agent-core-v2/src/
 - `@ohippo/agent-core-v2/remote/askpass` — the SSH askpass helper side: env contract and `runSshAskpass` (light entry). The listener half is `remote/client/sshAskpass`; hosts opt into the password retry with `sshPassword: { prompt, askpassCommand }`, where `askpassCommand` re-enters a process whose entry dispatches to `runSshAskpass` when `isSshAskpassEnvironment()` holds.
 
 The CLI consumes only the server entry: argv pre-dispatch
-(`kimi exec-server --listen stdio`) then `await import('@moonshot-ai/kimi-code-sdk/exec-server')`
+(`kimi exec-server --listen stdio`) then `await import('@ohippo/kimi-code-sdk/exec-server')`
 (a light SDK subpath re-exporting this entry) and `runExecServer({ version })`.
 The fs/process handlers are protocol adapters over the same node-local
 `HostFileSystem` / `HostProcessService` implementations the local environment

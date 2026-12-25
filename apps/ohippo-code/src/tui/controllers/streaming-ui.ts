@@ -1,4 +1,4 @@
-import type { Session } from '@moonshot-ai/kimi-code-sdk';
+import type { Session } from '@ohippo/kimi-code-sdk';
 import type { Component } from '@ohippo/pi-tui';
 
 import { AgentGroupComponent } from '../components/messages/agent-group';

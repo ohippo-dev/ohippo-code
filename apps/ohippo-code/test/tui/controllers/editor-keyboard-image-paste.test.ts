@@ -11,7 +11,7 @@ import {
   type EditorKeyboardHost,
 } from '#/tui/controllers/editor-keyboard';
 import { ImageAttachmentStore } from '#/tui/utils/image-attachment-store';
-import { type ImageLimitsReader, type KimiHarness } from '@moonshot-ai/kimi-code-sdk/lite';
+import { type ImageLimitsReader, type KimiHarness } from '@ohippo/kimi-code-sdk/lite';
 
 const { readClipboardMedia } = vi.hoisted(() => ({ readClipboardMedia: vi.fn() }));
 

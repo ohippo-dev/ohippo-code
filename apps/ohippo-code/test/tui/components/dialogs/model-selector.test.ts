@@ -1,4 +1,4 @@
-import type { ModelAlias } from '@moonshot-ai/kimi-code-sdk';
+import type { ModelAlias } from '@ohippo/kimi-code-sdk';
 import { ScrollView, Text, TuiAltScreen, visibleWidth, VStack } from '@ohippo/pi-tui';
 import { VirtualTerminal } from '@ohippo/pi-tui/testing';
 import { describe, expect, it, vi } from 'vitest';

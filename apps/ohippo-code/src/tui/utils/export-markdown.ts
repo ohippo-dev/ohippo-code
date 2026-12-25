@@ -1,4 +1,4 @@
-import type { ContentPart, ContextMessage, PromptOrigin, ToolCall } from '@moonshot-ai/kimi-code-sdk';
+import type { ContentPart, ContextMessage, PromptOrigin, ToolCall } from '@ohippo/kimi-code-sdk';
 
 import { isUserPromptSubmitHookPart, withoutUserPromptSubmitHookParts } from './message-replay';
 

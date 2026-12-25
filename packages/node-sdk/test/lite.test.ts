@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 
 vi.mock('@ohippo/agent-core-v2', () => {
-  throw new Error('@moonshot-ai/kimi-code-sdk/lite loaded the agent-core-v2 root entry');
+  throw new Error('@ohippo/kimi-code-sdk/lite loaded the agent-core-v2 root entry');
 });
 
 it('loads without the agent-core-v2 root entry, so callers that only need errors, logging, config or catalogs skip the engine', async () => {

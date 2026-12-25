@@ -17,7 +17,7 @@ const workspacePackages = new Map([
   ['@ohippo/agent-core-v2', 'agent-core-v2'],
   ['@ohippo/core', 'core'],
   ['@ohippo/kimi-code-account', 'account'],
-  ['@moonshot-ai/klient', 'klient'],
+  ['@ohippo/klient', 'klient'],
 ]);
 
 try {

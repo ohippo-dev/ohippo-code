@@ -119,7 +119,7 @@ import type {
   workspaceFsMkdirResponseSchema,
   workspaceGitBranchesResponseSchema,
   z,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 
 export type WireEnvelope<T> = Envelope<T>;
 

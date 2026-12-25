@@ -5,7 +5,7 @@ import type {
   SessionApprovalRequest as ApprovalRequest,
   SessionApprovalResponse as ApprovalResponse,
 } from '@ohippo/agent-core-v2';
-import type { IDisposable, SessionHandle } from '@moonshot-ai/klient';
+import type { IDisposable, SessionHandle } from '@ohippo/klient';
 
 import type { AcpClient } from './acp-client';
 

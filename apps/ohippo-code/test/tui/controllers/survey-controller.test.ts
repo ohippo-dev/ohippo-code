@@ -1,4 +1,4 @@
-import type { TurnStartedEvent } from '@moonshot-ai/kimi-code-sdk';
+import type { TurnStartedEvent } from '@ohippo/kimi-code-sdk';
 import {
   DEFAULT_SURVEY_POPUP_PAYLOAD,
   SurveyPopupConfigFeed,

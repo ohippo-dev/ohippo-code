@@ -23,7 +23,7 @@ import {
   type Event,
   type GoalSnapshot,
   type Session,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
 import { call, held, say, startFakeModel } from '@moonshot-ai/testkit/model';
 import { checkReportedFailures, useKimiServices } from '@moonshot-ai/testkit/vitest';
@@ -5936,7 +5936,7 @@ command = "vim"
     try {
       let resolveSteer!: () => void;
       const session = makeSession({
-        steer: vi.fn(() => new Promise<import('@moonshot-ai/kimi-code-sdk').PromptSubmissionResult>((resolve) => {
+        steer: vi.fn(() => new Promise<import('@ohippo/kimi-code-sdk').PromptSubmissionResult>((resolve) => {
           resolveSteer = () => resolve({
             promptId: 'prompt-transformed',
             createdAt: '2026-01-01T00:00:00.000Z',

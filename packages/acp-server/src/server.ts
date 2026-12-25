@@ -43,10 +43,10 @@ import type {
   SessionHandle,
   SessionRestoreOptions,
   SessionSummary,
-} from '@moonshot-ai/klient';
+} from '@ohippo/klient';
 import { ErrorCodes, isError2, type IEventBus, type ISessionMediaStore, type VisibilityClientKind } from '@ohippo/agent-core-v2';
 import { sameDir } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
-import { RPCError } from '@moonshot-ai/klient';
+import { RPCError } from '@ohippo/klient';
 
 import type { AcpClient } from './acp-client';
 import type { IAcpConnection } from './acp-fs';

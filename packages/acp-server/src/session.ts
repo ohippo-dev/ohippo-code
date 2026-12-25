@@ -25,7 +25,7 @@ import {
   type SessionEventPayloads,
   type SessionHandle,
   type SkillSummary,
-} from '@moonshot-ai/klient';
+} from '@ohippo/klient';
 import type { ToolResultEvent } from '@ohippo/agent-core-v2/events';
 import type {
   ToolCallDeltaEvent,

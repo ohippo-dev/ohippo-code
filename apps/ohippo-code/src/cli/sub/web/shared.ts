@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type {
   IAuthTokenService,
   ServerLogLevel,
-} from '@moonshot-ai/kap-server';
+} from '@ohippo/kap-server';
 
 export const LOCAL_SERVER_HOST = '127.0.0.1';
 export const DEFAULT_LAN_HOST = '0.0.0.0';

@@ -4,7 +4,7 @@ import type {
   ResumedAgentState,
   ResumedSessionState,
   ToolCall,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 import { describe, expect, it } from "vitest";
 
 import { replaySessionToWebviewEvents } from "../src/runtime/replay-adapter";

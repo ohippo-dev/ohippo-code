@@ -1,4 +1,4 @@
-import type { AgentReplayRecord, ResumedAgentState } from '@moonshot-ai/kimi-code-sdk';
+import type { AgentReplayRecord, ResumedAgentState } from '@ohippo/kimi-code-sdk';
 
 export function baseAgentState(
   replay: readonly AgentReplayRecord[],

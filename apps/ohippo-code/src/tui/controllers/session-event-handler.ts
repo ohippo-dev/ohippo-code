@@ -32,7 +32,7 @@ import type {
   TurnStepStartedEvent,
   TurnStepStreamResetEvent,
   WarningEvent,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import { MoonLoader } from '../components/chrome/moon-loader';
 import { buildGoalMarker } from '../components/messages/goal-markers';
@@ -44,7 +44,7 @@ import {
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   isBusinessMembershipRevokedCode,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 
 import {
   OAUTH_LOGIN_REQUIRED_CODE,

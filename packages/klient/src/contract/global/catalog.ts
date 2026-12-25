@@ -2,7 +2,7 @@ import type {
   ModelCatalogItem as KapModelCatalogItem,
   ProviderCatalogItem as KapProviderCatalogItem,
   SetDefaultModelResponse as KapSetDefaultModelResponse,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 import { z } from 'zod';
 
 import type { ServiceContract, StreamingProcedureContract } from '../types.js';

@@ -3,7 +3,7 @@ import {
   formatBusinessWorkspaceName,
   OAuthWorkspaceSwitchError,
 } from '@ohippo/kimi-code-account';
-import type { ManagedWorkspace } from '@moonshot-ai/kimi-code-sdk';
+import type { ManagedWorkspace } from '@ohippo/kimi-code-sdk';
 
 import { WorkspaceSelectorComponent } from '../components/dialogs/workspace-selector';
 import { DEFAULT_OAUTH_PROVIDER_NAME } from '../constant/kimi-tui';

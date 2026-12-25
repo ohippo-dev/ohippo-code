@@ -8,7 +8,7 @@ import type {
   Session,
   SessionSummary,
   TelemetryProperties,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 export interface PromptHarness {
   readonly homeDir: string;

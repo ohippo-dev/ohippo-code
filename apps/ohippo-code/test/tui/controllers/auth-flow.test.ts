@@ -3,7 +3,7 @@ import {
   type TokenInfo,
   type TokenStorage,
 } from '@ohippo/kimi-code-account';
-import type { ManagedAccountProfileResult } from '@moonshot-ai/kimi-code-sdk';
+import type { ManagedAccountProfileResult } from '@ohippo/kimi-code-sdk';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 
 import {

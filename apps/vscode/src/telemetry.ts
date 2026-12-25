@@ -11,7 +11,7 @@ import {
   resolveConfigPath,
   resolveKimiHome,
   type KimiConfig,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 import {
   initializeTelemetry,
   setTelemetryEnabled,

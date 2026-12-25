@@ -1,4 +1,4 @@
-import type { Session } from '@moonshot-ai/kap-server/protocol/session';
+import type { Session } from '@ohippo/kap-server/protocol/session';
 
 import type { HttpClient } from './http.js';
 import type { AnyFrame, WsClient } from './ws.js';

@@ -269,9 +269,9 @@ import {
   type ImportCustomRegistryResult,
   type RefreshProviderModelsOptions,
   type RefreshProviderModelsResponse,
-} from '@moonshot-ai/klient';
+} from '@ohippo/klient';
 import { RegistryImportError } from '#/catalog';
-import { createKlient } from '@moonshot-ai/klient/memory';
+import { createKlient } from '@ohippo/klient/memory';
 import { assertKimiHostIdentity, createKimiDefaultHeaders } from '@ohippo/kimi-code-account';
 import { RemoteEnvironmentProviderFactory } from '@ohippo/agent-core-v2/remote';
 

@@ -1,4 +1,4 @@
-import type { ModelAlias } from '@moonshot-ai/kimi-code-sdk';
+import type { ModelAlias } from '@ohippo/kimi-code-sdk';
 import {
   Key,
   matchesKey,

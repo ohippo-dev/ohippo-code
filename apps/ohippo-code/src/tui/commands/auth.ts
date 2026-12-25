@@ -10,7 +10,7 @@ import {
   type ManagedKimiConfigShape,
   type OpenPlatformDefinition,
 } from '@ohippo/kimi-code-account';
-import { log, type ManagedAccountProfile } from '@moonshot-ai/kimi-code-sdk/lite';
+import { log, type ManagedAccountProfile } from '@ohippo/kimi-code-sdk/lite';
 
 import type { ChoiceOption } from '../components/dialogs/choice-picker';
 import { DEFAULT_OAUTH_PROVIDER_NAME, PRODUCT_NAME } from '../constant/kimi-tui';

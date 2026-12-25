@@ -85,8 +85,8 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-sdk', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk')>();
+vi.mock('@ohippo/kimi-code-sdk', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk')>();
   const makeHarnessStub = (args: unknown[]) => {
     const options = args[0] as { readonly homeDir?: string } | undefined;
     const homeDir = options?.homeDir ?? '/tmp/kimi-code-test-home';
@@ -118,8 +118,8 @@ vi.mock('@moonshot-ai/kimi-code-sdk', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk/lite')>();
+vi.mock('@ohippo/kimi-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,

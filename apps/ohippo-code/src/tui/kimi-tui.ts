@@ -10,7 +10,7 @@ import {
   isKimiError,
   log,
   sameDir,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import type {
   ApprovalRequest,
   ApprovalResponse,
@@ -30,7 +30,7 @@ import type {
   TurnStartedEvent,
   Unsubscribe,
   WorkspaceTrustInfo,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import { isTelemetryDisabledByEnv } from '@ohippo/kimi-telemetry';
 import type { MigrationPlan } from '@ohippo/migration-legacy';
 import {

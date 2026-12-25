@@ -8,7 +8,7 @@ import type {
   SkillDescriptor as KapSkillDescriptor,
   TodoItemState as KapTodoItemState,
   Usage as KapUsage,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 
 import type {
   CapabilityStatus,

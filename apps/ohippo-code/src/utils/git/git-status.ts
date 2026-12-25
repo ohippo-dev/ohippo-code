@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { join } from 'node:path';
 
 import { FSWatcher } from 'chokidar';
-import type { GitPullRequest, GitStatusSummary } from '@moonshot-ai/kimi-code-sdk';
+import type { GitPullRequest, GitStatusSummary } from '@ohippo/kimi-code-sdk';
 
 import { resolveCommandPath } from '#/utils/process/resolve-command';
 

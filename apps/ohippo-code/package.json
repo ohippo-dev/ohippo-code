@@ -72,12 +72,12 @@
     "@mariozechner/clipboard": "^0.3.9"
   },
   "devDependencies": {
-    "@moonshot-ai/acp-server": "workspace:^",
+    "@ohippo/acp-server": "workspace:^",
     "@ohippo/agent-core-v2": "workspace:^",
-    "@moonshot-ai/kap-server": "workspace:^",
+    "@ohippo/kap-server": "workspace:^",
     "@ohippo/kimi-code-account": "workspace:^",
     "@ohippo/kimi-code-product": "workspace:^",
-    "@moonshot-ai/kimi-code-sdk": "workspace:^",
+    "@ohippo/kimi-code-sdk": "workspace:^",
     "@ohippo/kimi-telemetry": "workspace:^",
     "@ohippo/migration-legacy": "workspace:^",
     "@ohippo/pi-tui": "workspace:^",

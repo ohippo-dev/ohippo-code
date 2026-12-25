@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { encodeWorkDirKey } from '@ohippo/agent-core-v2/_base/utils/workdir-slug';
-import { createKimiHarness, type KimiHarness } from '@moonshot-ai/kimi-code-sdk';
+import { createKimiHarness, type KimiHarness } from '@ohippo/kimi-code-sdk';
 import { importedSessionDir } from '@ohippo/migration-legacy';
 import { createGitWorktree, slashPathOf } from '@moonshot-ai/testkit/fixtures';
 import { Command } from 'commander';

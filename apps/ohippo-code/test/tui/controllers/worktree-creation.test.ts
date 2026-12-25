@@ -8,7 +8,7 @@ import {
   KimiError,
   type CreatedWorktree,
   type WorktreeCreateEvent,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import type { Component, Focusable } from '@ohippo/pi-tui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

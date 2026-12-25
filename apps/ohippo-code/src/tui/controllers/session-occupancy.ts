@@ -1,4 +1,4 @@
-import type { Session } from '@moonshot-ai/kimi-code-sdk';
+import type { Session } from '@ohippo/kimi-code-sdk';
 
 import type { SlashCommandHost } from '../commands/dispatch';
 import { ChoicePickerComponent } from '../components/dialogs/choice-picker';

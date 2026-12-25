@@ -9,23 +9,23 @@ import type {
   ProviderCatalogItem,
   SetDefaultModelResponse,
 } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/model/catalog';
-import type { Envelope } from '@moonshot-ai/kap-server/protocol/envelope';
-import type { ConversationTurnsPage } from '@moonshot-ai/kap-server/protocol/conversation';
+import type { Envelope } from '@ohippo/kap-server/protocol/envelope';
+import type { ConversationTurnsPage } from '@ohippo/kap-server/protocol/conversation';
 import type {
   InteractionRespondRequest,
   InteractionRespondResult,
-} from '@moonshot-ai/kap-server/protocol/interaction';
+} from '@ohippo/kap-server/protocol/interaction';
 import type {
   ListModelsResponse,
   ListProvidersResponse,
-} from '@moonshot-ai/kap-server/protocol/rest-modelCatalog';
+} from '@ohippo/kap-server/protocol/rest-modelCatalog';
 import type {
   PromptAbortResponse,
   PromptListResponse,
   PromptSubmission,
   PromptSteerResult,
   PromptSubmitResult,
-} from '@moonshot-ai/kap-server/protocol/rest-prompt';
+} from '@ohippo/kap-server/protocol/rest-prompt';
 import type {
   CancelSessionRequest,
   CompactSessionRequest,
@@ -35,16 +35,16 @@ import type {
   UndoSessionRequest,
   UndoSessionResponse,
   UpdateSessionProfileResponse,
-} from '@moonshot-ai/kap-server/protocol/rest-session';
+} from '@ohippo/kap-server/protocol/rest-session';
 import type {
   Session,
   SessionCreate,
-} from '@moonshot-ai/kap-server/protocol/session';
+} from '@ohippo/kap-server/protocol/session';
 import type {
   Workspace,
   WorkspaceCreate,
   WorkspaceUpdate,
-} from '@moonshot-ai/kap-server/protocol/workspace';
+} from '@ohippo/kap-server/protocol/workspace';
 
 import { unwrap } from './envelope.js';
 import { fetchWithReport, recordReportEvent } from './report.js';

@@ -7,7 +7,7 @@ import {
   type PluginInfo,
   type PluginSummary,
   type Session,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import { Spacer } from '@ohippo/pi-tui';
 
 import { Markdown } from '#/tui/components/markdown/markdown';

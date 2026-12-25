@@ -54,9 +54,9 @@ void test('browser and SDK consumers may only import kap-server types and keep i
     files: ['packages/app-core/src/api/daemon/wire.ts', 'packages/klient/src/contract/good.ts'],
     readText: (file) =>
       file.includes('wire.ts')
-        ? "export * from '@moonshot-ai/kap-server/contract';"
-        : "import type { Session } from '@moonshot-ai/kap-server/contract'; export type S = Session;",
-    readManifest: () => JSON.stringify({ dependencies: { '@moonshot-ai/kap-server': 'workspace:^' } }),
+        ? "export * from '@ohippo/kap-server/contract';"
+        : "import type { Session } from '@ohippo/kap-server/contract'; export type S = Session;",
+    readManifest: () => JSON.stringify({ dependencies: { '@ohippo/kap-server': 'workspace:^' } }),
   });
   assert.equal(findings.length, 4);
   assert.ok(findings.some((line) => line.includes('import type / export type only')));

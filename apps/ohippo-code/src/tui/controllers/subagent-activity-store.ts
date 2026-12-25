@@ -1,4 +1,4 @@
-import type { Event } from '@moonshot-ai/kimi-code-sdk';
+import type { Event } from '@ohippo/kimi-code-sdk';
 
 import {
   MAX_SUBAGENT_ACTIVITY_STEPS,

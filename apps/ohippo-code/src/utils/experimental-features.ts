@@ -1,7 +1,7 @@
 import type {
   ExperimentalFeatureState,
   ExperimentalFlagMap,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 export function experimentalFeatureMap(
   features: readonly (Pick<ExperimentalFeatureState, 'id' | 'enabled'> &

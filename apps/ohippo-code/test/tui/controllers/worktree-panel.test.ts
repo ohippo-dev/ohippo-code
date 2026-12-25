@@ -1,5 +1,5 @@
-import type { KimiWorktree, WorktreeListing, WorktreeRemovalCheck } from '@moonshot-ai/kimi-code-sdk';
-import { ErrorCodes, KimiError } from '@moonshot-ai/kimi-code-sdk/lite';
+import type { KimiWorktree, WorktreeListing, WorktreeRemovalCheck } from '@ohippo/kimi-code-sdk';
+import { ErrorCodes, KimiError } from '@ohippo/kimi-code-sdk/lite';
 import type { Component, Focusable } from '@ohippo/pi-tui';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 

@@ -54,7 +54,7 @@ import {
   createKimiDeviceId,
   KIMI_CODE_PROVIDER_NAME,
 } from '@ohippo/kimi-code-account';
-import { SDKRpcClientV2, type CreatedWorktree, type WorkspaceTrustMcpServerInfo } from '@moonshot-ai/kimi-code-sdk';
+import { SDKRpcClientV2, type CreatedWorktree, type WorkspaceTrustMcpServerInfo } from '@ohippo/kimi-code-sdk';
 import {
   initializeTelemetry,
   setCrashPhase,

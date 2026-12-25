@@ -5,7 +5,7 @@ import {
   KIMI_AUTH_REJECTED_CODE,
   KIMI_AUTH_REQUIRED_CODE,
 } from '@moonshot-ai/app-core/api';
-import { ErrorCode } from '@moonshot-ai/kap-server/protocol/error-codes';
+import { ErrorCode } from '@ohippo/kap-server/protocol/error-codes';
 import { track } from './track';
 
 export interface FeedbackClientFailure {

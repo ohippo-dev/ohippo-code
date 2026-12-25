@@ -1,6 +1,6 @@
 import { onTestFinished, describe, expect, it, vi } from 'vitest';
 import type { TUI } from '@ohippo/pi-tui';
-import type { Session, TurnEndedEvent } from '@moonshot-ai/kimi-code-sdk';
+import type { Session, TurnEndedEvent } from '@ohippo/kimi-code-sdk';
 
 import { CustomEditor } from '#/tui/components/editor/custom-editor';
 import { setExperimentalFeatures } from '#/tui/commands/experimental-flags';

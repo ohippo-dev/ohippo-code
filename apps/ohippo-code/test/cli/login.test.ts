@@ -8,9 +8,9 @@ import { restoreProcessListenersAfterTest } from '../helpers/process';
 const mockLogin = vi.fn();
 const mockGetAccountProfile = vi.fn();
 
-vi.mock('@moonshot-ai/kimi-code-sdk', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-code-sdk')>(
-    '@moonshot-ai/kimi-code-sdk',
+vi.mock('@ohippo/kimi-code-sdk', async () => {
+  const actual = await vi.importActual<typeof import('@ohippo/kimi-code-sdk')>(
+    '@ohippo/kimi-code-sdk',
   );
   return {
     ...actual,
@@ -42,7 +42,7 @@ vi.mock('#/cli/headless-exit', () => ({
   finalizeHeadlessRun: vi.fn(async () => undefined),
 }));
 
-import { createKimiHarness, type ManagedWorkspace } from '@moonshot-ai/kimi-code-sdk';
+import { createKimiHarness, type ManagedWorkspace } from '@ohippo/kimi-code-sdk';
 import { flushTelemetry, initializeTelemetry } from '@ohippo/kimi-telemetry';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';

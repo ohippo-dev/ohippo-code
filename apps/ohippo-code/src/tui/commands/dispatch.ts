@@ -2,7 +2,7 @@ import { isViewportTUI, type Component, type Focusable } from '@ohippo/pi-tui';
 import type { DeviceAuthorization } from '@ohippo/kimi-code-account';
 import type { ReverseRpcModalOwner } from '../reverse-rpc/modal-coordinator';
 
-import type { KimiHarness, Session, ThinkingEffort } from '@moonshot-ai/kimi-code-sdk';
+import type { KimiHarness, Session, ThinkingEffort } from '@ohippo/kimi-code-sdk';
 
 import type { ColorToken, ThemeName } from '#/tui/theme';
 

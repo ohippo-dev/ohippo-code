@@ -1,4 +1,4 @@
-import { createKimiHarness, resolveKimiHome } from '@moonshot-ai/kimi-code-sdk';
+import { createKimiHarness, resolveKimiHome } from '@ohippo/kimi-code-sdk';
 
 import { createKimiCodeHostIdentity } from '#/cli/host-identity';
 

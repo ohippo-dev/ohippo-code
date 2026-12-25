@@ -11,7 +11,7 @@ import type {
   TokenUsage,
   ToolInputDisplay,
   WorkLocation,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 export type { WorkLocation };
 

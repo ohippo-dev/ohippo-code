@@ -7,7 +7,7 @@ import {
   type TuiMouseEvent,
   type TuiMouseEventResult,
 } from '@ohippo/pi-tui';
-import type { KimiWorktree } from '@moonshot-ai/kimi-code-sdk';
+import type { KimiWorktree } from '@ohippo/kimi-code-sdk';
 
 import { WORKTREE_SHORT_SHA_LENGTH } from '#/constant/worktree';
 import {

@@ -8,7 +8,7 @@ import {
   type KimiHarness,
   type KimiHarnessOptions,
   type TelemetryClient,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import {
   flushTelemetry,
   setCrashPhase,

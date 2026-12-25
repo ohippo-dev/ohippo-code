@@ -2,8 +2,8 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { isAbsolute, resolve } from 'node:path';
 
-import type { KimiConfigValidationIssue } from '@moonshot-ai/kimi-code-sdk';
-import { resolveConfigPath } from '@moonshot-ai/kimi-code-sdk/lite';
+import type { KimiConfigValidationIssue } from '@ohippo/kimi-code-sdk';
+import { resolveConfigPath } from '@ohippo/kimi-code-sdk/lite';
 import type { Command } from 'commander';
 import { z } from 'zod';
 

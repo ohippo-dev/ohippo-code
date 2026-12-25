@@ -1,6 +1,6 @@
 import type { RequestPermissionResponse } from '@agentclientprotocol/sdk';
 import type { Interaction } from '@ohippo/agent-core-v2';
-import type { SessionHandle } from '@moonshot-ai/klient';
+import type { SessionHandle } from '@ohippo/klient';
 import type { ToolInputDisplay } from '@ohippo/agent-core-v2/tool/toolInputDisplay';
 import { describe, expect, it } from 'vitest';
 

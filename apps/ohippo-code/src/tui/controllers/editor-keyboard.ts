@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import type { FileMeta, KimiHarness, Session } from '@moonshot-ai/kimi-code-sdk';
+import type { FileMeta, KimiHarness, Session } from '@ohippo/kimi-code-sdk';
 
 import {
   ClipboardMediaError,

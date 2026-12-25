@@ -1,4 +1,4 @@
-import { log, type Logger } from '@moonshot-ai/kimi-code-sdk/lite';
+import { log, type Logger } from '@ohippo/kimi-code-sdk/lite';
 import { track as trackTelemetry, type TelemetryProperties } from '@ohippo/kimi-telemetry';
 
 import { INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS } from '#/constant/app';

@@ -1,4 +1,4 @@
-import { createServerLogger } from '@moonshot-ai/kap-server';
+import { createServerLogger } from '@ohippo/kap-server';
 import { app } from 'electron';
 
 import { createRendererLogWriter, type RendererLogWriter } from '../diagnostics/renderer-log';

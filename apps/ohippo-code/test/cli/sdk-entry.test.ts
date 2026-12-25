@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
-import * as lite from '@moonshot-ai/kimi-code-sdk/lite';
+import * as lite from '@ohippo/kimi-code-sdk/lite';
 import { expect, it } from 'vitest';
 
 const srcRoot = resolve(import.meta.dirname, '..', '..', 'src');

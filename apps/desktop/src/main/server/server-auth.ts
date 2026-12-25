@@ -1,7 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 
-import { loadOrCreateServerToken, serverTokenPath } from '@moonshot-ai/kap-server';
+import { loadOrCreateServerToken, serverTokenPath } from '@ohippo/kap-server';
 import type { Session, WebContents } from 'electron';
 
 let launchSecret: string | undefined;

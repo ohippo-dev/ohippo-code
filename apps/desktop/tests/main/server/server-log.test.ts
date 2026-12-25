@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { createServerLogStream, serverLogPayload } from '../../../src/main/server/server-log';
 
 vi.mock('electron', () => ({ app: { isPackaged: true }, dialog: { showErrorBox: vi.fn() } }));
-vi.mock('@moonshot-ai/kap-server', () => ({ createServerLogger: vi.fn() }));
+vi.mock('@ohippo/kap-server', () => ({ createServerLogger: vi.fn() }));
 
 function pinoLine(record: Record<string, unknown>): string {
   return `${JSON.stringify({ time: '2026-10-29T00:00:00.000Z', name: 'kimi-server-v2', pid: 1, hostname: 'h', ...record })}\n`;

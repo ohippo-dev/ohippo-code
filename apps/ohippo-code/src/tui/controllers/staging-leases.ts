@@ -1,4 +1,4 @@
-import type { TurnEndedEvent, TurnStartedEvent } from '@moonshot-ai/kimi-code-sdk';
+import type { TurnEndedEvent, TurnStartedEvent } from '@ohippo/kimi-code-sdk';
 
 import { MAIN_AGENT_ID } from '../constant/kimi-tui';
 

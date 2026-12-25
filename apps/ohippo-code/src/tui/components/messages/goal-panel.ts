@@ -5,7 +5,7 @@ import {
   wrapTextWithAnsi,
   type Component,
 } from '@ohippo/pi-tui';
-import type { GoalSnapshot, GoalStatus } from '@moonshot-ai/kimi-code-sdk';
+import type { GoalSnapshot, GoalStatus } from '@ohippo/kimi-code-sdk';
 
 import { MESSAGE_INDENT } from '#/tui/constant/rendering';
 import { STATUS_BULLET } from '#/tui/constant/symbols';

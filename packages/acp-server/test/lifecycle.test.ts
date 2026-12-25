@@ -22,7 +22,7 @@ import {
 import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { SessionSummary } from '@moonshot-ai/klient';
+import type { SessionSummary } from '@ohippo/klient';
 import { createGitWorktree, fakeMcpServer, removeDirectory, slashPathOf, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
 
 import { filterSessionSummariesByCwd } from '../src/server';

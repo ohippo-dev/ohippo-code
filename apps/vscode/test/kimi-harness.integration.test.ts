@@ -6,7 +6,7 @@ import { removeDirectory, slashPathOf } from "@moonshot-ai/testkit/fixtures";
 import {
   createKimiHarness,
   type KimiHarness,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("vscode", () => ({

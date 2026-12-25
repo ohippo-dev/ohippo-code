@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@moonshot-ai/kimi-code-sdk';
+import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@ohippo/kimi-code-sdk';
 
 import { applyRecommendedEffort } from '#/utils/recommended-effort';
 import type { RecommendedEffortConfig } from '#/utils/recommended-effort-config';

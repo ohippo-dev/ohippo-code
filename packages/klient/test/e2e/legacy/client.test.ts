@@ -5,9 +5,9 @@ import type {
   ModelCatalogItem,
   ProviderCatalogItem,
 } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/model/catalog';
-import { ErrorCode } from '@moonshot-ai/kap-server/protocol/error-codes';
-import type { ConversationTurn } from '@moonshot-ai/kap-server/protocol/conversation';
-import type { Session } from '@moonshot-ai/kap-server/protocol/session';
+import { ErrorCode } from '@ohippo/kap-server/protocol/error-codes';
+import type { ConversationTurn } from '@ohippo/kap-server/protocol/conversation';
+import type { Session } from '@ohippo/kap-server/protocol/session';
 
 import { DaemonClient, EnvelopeError } from '../harness/index.js';
 import { fetchWithReport } from '../harness/report.js';

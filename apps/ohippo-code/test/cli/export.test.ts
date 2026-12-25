@@ -14,7 +14,7 @@ import type {
   ExportSessionManifest,
   ExportSessionResult,
   SessionSummary,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 let tmp: string;
 
@@ -42,8 +42,8 @@ const mocks = vi.hoisted(() => ({
   harnessCreatesDeviceIdOnConstruction: false,
 }));
 
-vi.mock('@moonshot-ai/kimi-code-sdk', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk')>();
+vi.mock('@ohippo/kimi-code-sdk', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk')>();
   const createFakeHarness = (options: { readonly homeDir?: string } | undefined) => {
     const homeDir = options?.homeDir ?? '/tmp/kimi-export-home';
     if (mocks.harnessCreatesDeviceIdOnConstruction) {
@@ -70,8 +70,8 @@ vi.mock('@moonshot-ai/kimi-code-sdk', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk/lite')>();
+vi.mock('@ohippo/kimi-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,

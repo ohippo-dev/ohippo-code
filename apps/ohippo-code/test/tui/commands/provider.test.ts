@@ -2,7 +2,7 @@ import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   type ModelAlias,
   type RefreshProviderModelsResponse,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands';

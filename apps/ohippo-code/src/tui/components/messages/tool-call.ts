@@ -41,7 +41,7 @@ import {
 import { currentTheme } from '#/tui/theme';
 import { createMarkdownTheme } from '#/tui/theme/pi-tui-theme';
 import type { Elapsed, ToolCallBlockData, ToolResultBlockData } from '#/tui/types';
-import type { TokenUsage } from '@moonshot-ai/kimi-code-sdk';
+import type { TokenUsage } from '@ohippo/kimi-code-sdk';
 import { appendStreamingArgsPreview } from '#/tui/utils/event-payload';
 import { isDetachableForegroundToolCall } from '#/tui/utils/foreground-task';
 import { createMarkdownOptions } from '#/tui/utils/markdown-options';

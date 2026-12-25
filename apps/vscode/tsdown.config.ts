@@ -21,7 +21,7 @@ export default defineConfig({
   plugins: [rawTextPlugin()],
   alias: {
     ...esmEntryAlias,
-    '@moonshot-ai/kimi-code-sdk': resolve(root, '../../packages/node-sdk/src/index.ts'),
+    '@ohippo/kimi-code-sdk': resolve(root, '../../packages/node-sdk/src/index.ts'),
     '@ohippo/kimi-telemetry': resolve(root, '../../packages/telemetry/src/index.ts'),
     '@ohippo/migration-legacy': resolve(root, '../../packages/migration-legacy/src/index.ts'),
     '@ohippo/kimi-code-account/provider-credential': resolve(

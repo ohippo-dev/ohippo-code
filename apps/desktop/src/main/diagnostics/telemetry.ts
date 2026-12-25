@@ -13,7 +13,7 @@ import {
 } from '@ohippo/agent-core-v2';
 import { ISessionIndex } from '@ohippo/agent-core-v2/app/sessionIndex/sessionIndex';
 import { IProjectService } from '@ohippo/agent-core-v2/app/project/project';
-import { resolveKimiHome } from '@moonshot-ai/kimi-code-sdk';
+import { resolveKimiHome } from '@ohippo/kimi-code-sdk';
 
 import { DESKTOP_PRODUCT_NAME, DESKTOP_UI_MODE } from '../../shared/identity';
 import { launchChannel, launchId, log } from './log';

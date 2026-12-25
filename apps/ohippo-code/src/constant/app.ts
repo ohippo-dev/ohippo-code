@@ -1,4 +1,4 @@
-import { ErrorCodes, type ClientKind, type HostUiCapability } from '@moonshot-ai/kimi-code-sdk/lite';
+import { ErrorCodes, type ClientKind, type HostUiCapability } from '@ohippo/kimi-code-sdk/lite';
 
 import { currentKimiManagedRuntimeAuth, currentKimiProfile } from '#/utils/region';
 
@@ -90,7 +90,7 @@ export function kimiCodeCdnBinariesBase(): string {
 export {
   isTrustedPluginMarketplaceUrl as isTrustedKimiCodePluginMarketplace,
   KIMI_CODE_PLUGIN_MARKETPLACE_URL_ENV,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 export function kimiCodePluginMarketplaceUrl(): string {
   const auth = currentKimiManagedRuntimeAuth();
   const baseUrl = (auth.baseUrl ?? currentKimiProfile().baseUrl).trim().replace(/\/+$/, '');

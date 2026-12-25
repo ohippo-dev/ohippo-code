@@ -1,4 +1,4 @@
-import { createKimiHarness, type PermissionMode } from '@moonshot-ai/kimi-code-sdk';
+import { createKimiHarness, type PermissionMode } from '@ohippo/kimi-code-sdk';
 
 import {
   smokeIdentityFromEnv,

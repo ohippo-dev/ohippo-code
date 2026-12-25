@@ -1,7 +1,7 @@
 import { Command, Option } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/acp-server', () => ({
+vi.mock('@ohippo/acp-server', () => ({
   runAcpServer: vi.fn(async () => undefined),
 }));
 
@@ -9,7 +9,7 @@ vi.mock('#/cli/headless-exit', () => ({
   finalizeHeadlessRun: vi.fn(async () => undefined),
 }));
 
-import { runAcpServer } from '@moonshot-ai/acp-server';
+import { runAcpServer } from '@ohippo/acp-server';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { registerAcpCommand } from '#/cli/sub/acp';
@@ -142,7 +142,7 @@ describe('kimi acp', () => {
 
   it('signs in without starting the ACP server when --login is passed, and leaves the process to exit on its own with 0', async () => {
     const loginStub = vi.fn(async () => ({ providerName: 'kimi-code' }));
-    vi.doMock(import('@moonshot-ai/kimi-code-sdk'), async (importOriginal) => {
+    vi.doMock(import('@ohippo/kimi-code-sdk'), async (importOriginal) => {
       const actual = await importOriginal();
       return {
         ...actual,
@@ -168,7 +168,7 @@ describe('kimi acp', () => {
       expect(vi.mocked(freshFinalize).mock.calls[0]?.[2]()).toBe(0);
     } finally {
       process.exitCode = undefined;
-      vi.doUnmock('@moonshot-ai/kimi-code-sdk');
+      vi.doUnmock('@ohippo/kimi-code-sdk');
       vi.resetModules();
     }
   });

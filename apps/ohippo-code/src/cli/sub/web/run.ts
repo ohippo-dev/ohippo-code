@@ -8,7 +8,7 @@ import {
   startServer,
   type IAuthTokenService,
   type ServerLogger,
-} from '@moonshot-ai/kap-server';
+} from '@ohippo/kap-server';
 import { shutdownTelemetry, track } from '@ohippo/kimi-telemetry';
 import chalk from 'chalk';
 import { type Command, Option } from 'commander';

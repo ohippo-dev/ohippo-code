@@ -5,7 +5,7 @@ import {
   type ListSessionsOptions,
   type SessionSummary,
   type TelemetryClient,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import type { Command } from 'commander';
 
 import { createCliTelemetryBootstrap } from '#/cli/telemetry';

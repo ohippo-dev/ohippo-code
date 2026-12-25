@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/acp-server",
+  "name": "@ohippo/acp-server",
   "version": "0.0.7",
   "private": true,
   "description": "Agent Client Protocol (ACP) host backed directly by the DI × Scope agent engine (agent-core-v2)",
@@ -19,13 +19,13 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@moonshot-ai/kap-server": "workspace:^",
+    "@ohippo/kap-server": "workspace:^",
     "@moonshot-ai/testkit": "workspace:^"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "1.5.0",
     "@ohippo/agent-core-v2": "workspace:^",
     "@ohippo/core": "workspace:^",
-    "@moonshot-ai/klient": "workspace:^"
+    "@ohippo/klient": "workspace:^"
   }
 }

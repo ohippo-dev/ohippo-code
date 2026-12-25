@@ -6,7 +6,7 @@ import { EXAMPLE_CLIENT_IDENTITY } from './identity.js';
 
 
 import { bootstrap, grandTotal, logSeed, resolveLoggingConfig } from '@ohippo/agent-core-v2';
-import { createKlient } from '@moonshot-ai/klient/memory';
+import { createKlient } from '@ohippo/klient/memory';
 
 const SEEDED_MODEL_ID = 'klient-example-model';
 

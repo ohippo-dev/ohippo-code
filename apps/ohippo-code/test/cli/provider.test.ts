@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { Command } from 'commander';
 import { createModelCatalog, serviceError, type ModelCatalog, type ServiceFailure } from '@moonshot-ai/testkit/services';
-import type { KimiConfig, KimiHarness } from '@moonshot-ai/kimi-code-sdk';
+import type { KimiConfig, KimiHarness } from '@ohippo/kimi-code-sdk';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,8 +26,8 @@ const harnessRouting = vi.hoisted(() => ({
   harness: undefined as unknown,
 }));
 
-vi.mock('@moonshot-ai/kimi-code-sdk', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk')>();
+vi.mock('@ohippo/kimi-code-sdk', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk')>();
   return {
     ...actual,
     createKimiHarness: (...args: unknown[]) => {
@@ -182,8 +182,8 @@ beforeEach(() => {
 const registryHarnesses: KimiHarness[] = [];
 
 async function makeRegistryHarness(initial: KimiConfig) {
-  const { createKimiHarness } = await vi.importActual<typeof import('@moonshot-ai/kimi-code-sdk')>(
-    '@moonshot-ai/kimi-code-sdk',
+  const { createKimiHarness } = await vi.importActual<typeof import('@ohippo/kimi-code-sdk')>(
+    '@ohippo/kimi-code-sdk',
   );
   const homeDir = await mkdtemp(join(tmpdir(), 'registry-cli-'));
   const harness = createKimiHarness({

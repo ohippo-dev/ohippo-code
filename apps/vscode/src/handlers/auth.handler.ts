@@ -11,7 +11,7 @@ import {
   type KimiRegion,
   type ManagedAccountProfile,
 } from "@ohippo/kimi-code-account";
-import { resolveKimiHome } from "@moonshot-ai/kimi-code-sdk";
+import { resolveKimiHome } from "@ohippo/kimi-code-sdk";
 import { track } from "@ohippo/kimi-telemetry";
 
 import { Events, Methods } from "../../shared/bridge";

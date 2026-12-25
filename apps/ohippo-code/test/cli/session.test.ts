@@ -6,7 +6,7 @@ import {
   registerSessionCommand,
   type SessionListDeps,
 } from '#/cli/sub/session';
-import type { ListSessionsOptions, SessionSummary } from '@moonshot-ai/kimi-code-sdk';
+import type { ListSessionsOptions, SessionSummary } from '@ohippo/kimi-code-sdk';
 
 function summary(overrides: Partial<SessionSummary> = {}): SessionSummary {
   return {

@@ -1,4 +1,4 @@
-import type { ApprovalHandler, ApprovalRequest, ApprovalResponse } from '@moonshot-ai/kimi-code-sdk';
+import type { ApprovalHandler, ApprovalRequest, ApprovalResponse } from '@ohippo/kimi-code-sdk';
 
 import { adaptApprovalRequest } from './adapter';
 import { MAIN_AGENT_ID } from '#/tui/constant/kimi-tui';

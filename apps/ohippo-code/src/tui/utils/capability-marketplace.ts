@@ -1,4 +1,4 @@
-import type { CapabilityStatus, PluginSummary } from '@moonshot-ai/kimi-code-sdk';
+import type { CapabilityStatus, PluginSummary } from '@ohippo/kimi-code-sdk';
 
 import type { PluginMarketplaceEntry } from '#/utils/plugin-marketplace';
 

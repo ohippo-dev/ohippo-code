@@ -1,4 +1,4 @@
-import { ErrorCodes, KimiError } from '@moonshot-ai/kimi-code-sdk/lite';
+import { ErrorCodes, KimiError } from '@ohippo/kimi-code-sdk/lite';
 import { visibleWidth } from '@ohippo/pi-tui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

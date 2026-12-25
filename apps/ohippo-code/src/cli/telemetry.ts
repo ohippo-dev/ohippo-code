@@ -10,7 +10,7 @@ import {
   resolveKimiHome,
   type KimiConfig,
   type TelemetryClient,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 
 import type { PromptHarness } from './prompt-session';
 import {

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
-import type { PluginSummary } from '@moonshot-ai/kimi-code-sdk';
+import type { PluginSummary } from '@ohippo/kimi-code-sdk';
 import { startKimiServices } from '@moonshot-ai/testkit/services';
 
 import { kimiCodePluginMarketplaceUrl } from '#/constant/app';

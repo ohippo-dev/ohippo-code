@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { v4 as randomUUID } from "uuid";
-import type { KimiHarness } from "@moonshot-ai/kimi-code-sdk";
+import type { KimiHarness } from "@ohippo/kimi-code-sdk";
 import { Events } from "../shared/bridge";
 import { BridgeHandler } from "./bridge-handler";
 

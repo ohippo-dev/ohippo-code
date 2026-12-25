@@ -2,7 +2,7 @@ import { mkdir, readdir, rename } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { resolveServerInstancesDir } from '@moonshot-ai/kap-server';
+import { resolveServerInstancesDir } from '@ohippo/kap-server';
 import {
   createTestHome,
   kimiCliCommand,

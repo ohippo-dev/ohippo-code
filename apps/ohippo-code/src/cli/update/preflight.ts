@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 
-import { log, type Logger } from '@moonshot-ai/kimi-code-sdk/lite';
+import { log, type Logger } from '@ohippo/kimi-code-sdk/lite';
 import type { TelemetryProperties } from '@ohippo/kimi-telemetry';
 
 import {

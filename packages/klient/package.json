@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/klient",
+  "name": "@ohippo/klient",
   "version": "0.3.0",
   "private": true,
   "description": "Kimi client SDK — contract-driven facade over agent-core-v2, routable over ipc or in-memory transports.",
@@ -47,7 +47,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@moonshot-ai/kap-server": "workspace:^",
+    "@ohippo/kap-server": "workspace:^",
     "@moonshot-ai/testkit": "workspace:^",
     "@types/ws": "^8.18.0",
     "ulid": "^3.0.1",

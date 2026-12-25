@@ -58,7 +58,7 @@ import {
   type CreatedWorktree,
   type WorkspaceTrustInfo,
   type WorkspaceTrustMcpServerInfo,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import { CLI_SHUTDOWN_TIMEOUT_MS, CLI_USER_AGENT_PRODUCT } from '#/constant/app';
 
@@ -99,8 +99,8 @@ vi.mock('@ohippo/kimi-code-account', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk/lite')>();
+vi.mock('@ohippo/kimi-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,

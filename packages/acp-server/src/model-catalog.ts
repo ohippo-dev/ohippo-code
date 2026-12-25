@@ -1,4 +1,4 @@
-import type { ModelCatalogItem } from '@moonshot-ai/klient';
+import type { ModelCatalogItem } from '@ohippo/klient';
 
 export interface AcpModelEntry {
   readonly id: string;

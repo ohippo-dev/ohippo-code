@@ -1,4 +1,4 @@
-import { resolveKimiHome } from '@moonshot-ai/kimi-code-sdk/lite';
+import { resolveKimiHome } from '@ohippo/kimi-code-sdk/lite';
 import {
   fetchManagedUserInfo,
   KIMI_CODE_PROVIDER_NAME,

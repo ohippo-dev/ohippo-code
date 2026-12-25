@@ -1,9 +1,9 @@
-import { formatApprovalReviewTitle } from '@moonshot-ai/kimi-code-sdk/lite';
+import { formatApprovalReviewTitle } from '@ohippo/kimi-code-sdk/lite';
 import type {
   ApprovalRequest,
   ApprovalResponse,
   ToolInputDisplay,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import type { ApprovalPanelResponse } from '#/tui/components/dialogs/approval-panel';
 import { goalStartOptions } from '#/tui/components/dialogs/goal-start-permission-prompt';

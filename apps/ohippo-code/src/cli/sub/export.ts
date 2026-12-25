@@ -5,7 +5,7 @@ import type {
   ExportSessionResult,
   SessionSummary,
   ShellEnvironment,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import type { Command } from 'commander';
 
 import { detectInstallSource } from '#/cli/update/source';

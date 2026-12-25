@@ -75,7 +75,7 @@ vi.mock("@ohippo/kimi-code-account", () => ({
   createKimiRegionResolver: host.createKimiRegionResolver,
 }));
 
-vi.mock("@moonshot-ai/kimi-code-sdk", () => ({
+vi.mock("@ohippo/kimi-code-sdk", () => ({
   KimiAuthFacade: class {
     getCachedAccessToken = host.getCachedAccessToken;
   },

@@ -1,4 +1,4 @@
-import type { Event, ResumedSessionState } from '@moonshot-ai/kimi-code-sdk';
+import type { Event, ResumedSessionState } from '@ohippo/kimi-code-sdk';
 import {
   Container,
   Text,

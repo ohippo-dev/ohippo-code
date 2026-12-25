@@ -1,4 +1,4 @@
-import { effectiveModelAlias, type ModelAlias, type ThinkingEffort } from '@moonshot-ai/kimi-code-sdk/lite';
+import { effectiveModelAlias, type ModelAlias, type ThinkingEffort } from '@ohippo/kimi-code-sdk/lite';
 import {
   Key,
   matchesKey,

@@ -8,8 +8,8 @@ import type {
   ResumedAgentState,
   ToolCall,
   ToolInputDisplay,
-} from '@moonshot-ai/kimi-code-sdk';
-import { limitAgentReplayByTurns } from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk';
+import { limitAgentReplayByTurns } from '@ohippo/kimi-code-sdk/lite';
 
 import type {
   AppState,

@@ -1,5 +1,5 @@
 import type { KimiHostIdentity } from '@ohippo/kimi-code-account';
-import { type KimiHarness, type Session, type Event } from '@moonshot-ai/kimi-code-sdk';
+import { type KimiHarness, type Session, type Event } from '@ohippo/kimi-code-sdk';
 
 export function smokeIdentityFromEnv(): KimiHostIdentity {
   const version = process.env['KIMI_CODE_SMOKE_VERSION'];

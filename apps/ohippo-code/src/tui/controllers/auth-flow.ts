@@ -8,7 +8,7 @@ import type {
   Session,
   ThinkingEffort,
   WorkspaceTarget,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import { formatBusinessWorkspaceName } from '@ohippo/kimi-code-account';
 
 import {

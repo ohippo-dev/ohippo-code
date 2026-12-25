@@ -48,7 +48,7 @@ vi.mock('chokidar', () => {
   return { FSWatcher };
 });
 
-import type { GitPullRequest, GitStatusSummary } from '@moonshot-ai/kimi-code-sdk';
+import type { GitPullRequest, GitStatusSummary } from '@ohippo/kimi-code-sdk';
 
 import {
   createGitStatusCache,

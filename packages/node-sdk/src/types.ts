@@ -19,11 +19,11 @@ export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { readonly [key: string]: JsonValue };
 export type JsonObject = { readonly [key: string]: JsonValue };
 
-export type { ImportCustomRegistryOptions, ImportCustomRegistryResult } from '@moonshot-ai/klient';
+export type { ImportCustomRegistryOptions, ImportCustomRegistryResult } from '@ohippo/klient';
 export type {
   RefreshProviderModelsOptions,
   RefreshProviderModelsResponse,
-} from '@moonshot-ai/klient';
+} from '@ohippo/klient';
 
 export type Unsubscribe = () => void;
 

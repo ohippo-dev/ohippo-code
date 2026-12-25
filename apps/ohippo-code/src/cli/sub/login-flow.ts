@@ -2,7 +2,7 @@ import {
   createKimiHarness,
   loadRuntimeConfigSafe,
   type ManagedAccountProfile,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import {
   OAuthAccessDeniedError,
   type KimiRegion,

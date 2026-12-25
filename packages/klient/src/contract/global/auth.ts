@@ -4,7 +4,7 @@ import type {
   OAuthLoginCancelResponse as KapOAuthLoginCancelResponse,
   OAuthLogoutResponse as KapOAuthLogoutResponse,
   RefreshOAuthProviderModelsResponse as KapRefreshOAuthProviderModelsResponse,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 import { z } from 'zod';
 
 import { maybe, noResult } from '../helpers.js';

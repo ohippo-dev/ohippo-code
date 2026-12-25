@@ -2,7 +2,7 @@ import type { Component } from '@ohippo/pi-tui';
 import { truncateToWidth, visibleWidth } from '@ohippo/pi-tui';
 import chalk from 'chalk';
 
-import { effectiveModelAlias } from '@moonshot-ai/kimi-code-sdk/lite';
+import { effectiveModelAlias } from '@ohippo/kimi-code-sdk/lite';
 
 import { isRainbowDancing, renderDanceWelcomeHeader } from '#/tui/easter-eggs/dance';
 import type { AppState } from '#/tui/types';

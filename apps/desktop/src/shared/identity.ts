@@ -1,4 +1,4 @@
-import type { ClientKind } from '@moonshot-ai/kimi-code-sdk';
+import type { ClientKind } from '@ohippo/kimi-code-sdk';
 
 export const DESKTOP_PRODUCT_NAME = 'kimi-code-desktop';
 

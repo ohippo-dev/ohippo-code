@@ -1,4 +1,4 @@
-import type { BackgroundTaskInfo } from '@moonshot-ai/kimi-code-sdk';
+import type { BackgroundTaskInfo } from '@ohippo/kimi-code-sdk';
 
 interface ForegroundToolCallCandidate {
   readonly name: string;

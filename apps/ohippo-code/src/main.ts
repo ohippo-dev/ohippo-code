@@ -1,4 +1,4 @@
-import { isSshAskpassEnvironment, runSshAskpass } from '@moonshot-ai/kimi-code-sdk/ssh-askpass';
+import { isSshAskpassEnvironment, runSshAskpass } from '@ohippo/kimi-code-sdk/ssh-askpass';
 
 import { isExecServerArgv, runExecServerCommand } from './cli/exec-server';
 

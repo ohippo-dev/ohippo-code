@@ -1,6 +1,6 @@
 import type { Component } from '@ohippo/pi-tui';
-import type { ContextMessage } from '@moonshot-ai/kimi-code-sdk';
-import { isKimiError } from '@moonshot-ai/kimi-code-sdk/lite';
+import type { ContextMessage } from '@ohippo/kimi-code-sdk';
+import { isKimiError } from '@ohippo/kimi-code-sdk/lite';
 
 import { WelcomeComponent } from '../components/chrome/welcome';
 import { CompactionComponent } from '../components/dialogs/compaction';

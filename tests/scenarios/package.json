@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@moonshot-ai/kap-server": "workspace:^",
+    "@ohippo/kap-server": "workspace:^",
     "@moonshot-ai/testkit": "workspace:^"
   }
 }

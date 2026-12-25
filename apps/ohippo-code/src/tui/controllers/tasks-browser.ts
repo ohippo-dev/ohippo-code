@@ -1,4 +1,4 @@
-import type { AgentBackgroundTaskInfo, BackgroundTaskInfo, Session } from '@moonshot-ai/kimi-code-sdk';
+import type { AgentBackgroundTaskInfo, BackgroundTaskInfo, Session } from '@ohippo/kimi-code-sdk';
 import type { ProcessTerminal, TUI } from '@ohippo/pi-tui';
 
 import {

@@ -1,4 +1,4 @@
-import type { KimiConfig, KimiConfigPatch } from '@moonshot-ai/kimi-code-sdk';
+import type { KimiConfig, KimiConfigPatch } from '@ohippo/kimi-code-sdk';
 
 export interface SurveySettingMigrationDeps {
   readonly legacyValue: boolean | undefined;

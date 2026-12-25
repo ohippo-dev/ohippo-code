@@ -54,7 +54,7 @@ await test('referencesIn collects links and path-like code spans outside code fe
     '```',
     '[skipped](nowhere.md) `apps/skipped/file.ts`',
     '```',
-    'Ignore [a site](https://example.com), `@moonshot-ai/klient/ipc`, `#/remote/protocol`, `/api/v1`, `packages/*`, `<dir>/tsconfig.json`, `pnpm exec tsc`, `index.ts`.',
+    'Ignore [a site](https://example.com), `@ohippo/klient/ipc`, `#/remote/protocol`, `/api/v1`, `packages/*`, `<dir>/tsconfig.json`, `pnpm exec tsc`, `index.ts`.',
     'Trailing slashes go: `scripts/checks/`.',
   ].join('\n');
   assert.deepEqual(referencesIn(text), [

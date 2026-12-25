@@ -1,4 +1,4 @@
-import type { PromptPart } from '@moonshot-ai/kimi-code-sdk';
+import type { PromptPart } from '@ohippo/kimi-code-sdk';
 
 import type { SteerInputItem } from '../types';
 

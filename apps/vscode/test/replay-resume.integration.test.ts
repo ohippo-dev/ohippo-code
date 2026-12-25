@@ -9,7 +9,7 @@ import {
   type Event,
   type KimiHarness,
   type Session,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {

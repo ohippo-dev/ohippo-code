@@ -1,4 +1,4 @@
-import type { ManagedAccountProfile } from '@moonshot-ai/kimi-code-sdk';
+import type { ManagedAccountProfile } from '@ohippo/kimi-code-sdk';
 
 export function formatManagedLoginSuccessLabel(
   profile:

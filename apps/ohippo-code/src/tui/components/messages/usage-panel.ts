@@ -1,7 +1,7 @@
 import type { Component } from '@ohippo/pi-tui';
 import { truncateToWidth, visibleWidth } from '@ohippo/pi-tui';
 import { formatDuration } from '@ohippo/kimi-code-account';
-import type { SessionUsage, TokenUsage } from '@moonshot-ai/kimi-code-sdk';
+import type { SessionUsage, TokenUsage } from '@ohippo/kimi-code-sdk';
 
 import {
   formatTokenCount,

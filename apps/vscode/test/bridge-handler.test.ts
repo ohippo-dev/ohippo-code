@@ -12,7 +12,7 @@ import {
   BusinessMembershipRevokedError,
   OAuthWorkspaceSwitchError,
 } from "@ohippo/kimi-code-account";
-import { KimiError, type Event } from "@moonshot-ai/kimi-code-sdk";
+import { KimiError, type Event } from "@ohippo/kimi-code-sdk";
 import { Events, Methods } from "../shared/bridge";
 import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from "../shared/errors";
 import { BridgeHandler } from "../src/bridge-handler";
@@ -101,8 +101,8 @@ vi.mock("@ohippo/kimi-telemetry", async (importOriginal) => {
   };
 });
 
-vi.mock("@moonshot-ai/kimi-code-sdk", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@moonshot-ai/kimi-code-sdk")>();
+vi.mock("@ohippo/kimi-code-sdk", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@ohippo/kimi-code-sdk")>();
   return {
     ...original,
     createKimiHarness: () => host.createKimiHarness(),

@@ -5,7 +5,7 @@ import {
   type ModelAlias,
   type ProviderType,
   type ThinkingEffort,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 
 import { Methods } from "../../shared/bridge";
 import type {

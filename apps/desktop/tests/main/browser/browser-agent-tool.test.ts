@@ -18,7 +18,7 @@ import {
   ISessionManager,
   ISessionMcpHandle,
 } from '@ohippo/agent-core-v2';
-import { startServer } from '@moonshot-ai/kap-server';
+import { startServer } from '@ohippo/kap-server';
 import type { AgentCoreTool } from '@ohippo/agent-core-v2/agent/toolExecutor/toolExecutor';
 import { failedToolReturn } from '@ohippo/agent-core-v2/agent/toolExecutor/toolPrepared';
 import { removeDirectory, startFakeMcpHttpServer } from '@moonshot-ai/testkit/fixtures';

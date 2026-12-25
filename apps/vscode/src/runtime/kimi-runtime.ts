@@ -9,7 +9,7 @@ import {
   type Session,
   type SessionSummary,
   type ThinkingEffort,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 import { flushTelemetry, setTelemetryContext, setTelemetryIdentity, track, withTelemetryContext } from "@ohippo/kimi-telemetry";
 
 import { Events } from "../../shared/bridge";

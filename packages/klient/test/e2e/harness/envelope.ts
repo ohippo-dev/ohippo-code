@@ -1,5 +1,5 @@
-import { type Envelope } from '@moonshot-ai/kap-server/protocol/envelope';
-import { ErrorCode } from '@moonshot-ai/kap-server/protocol/error-codes';
+import { type Envelope } from '@ohippo/kap-server/protocol/envelope';
+import { ErrorCode } from '@ohippo/kap-server/protocol/error-codes';
 
 export class EnvelopeError<T = unknown> extends Error {
   readonly code: number;

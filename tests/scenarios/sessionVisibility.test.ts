@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { startServer, type RunningServer } from '@moonshot-ai/kap-server';
+import { startServer, type RunningServer } from '@ohippo/kap-server';
 import { slashPathOf, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
 import { KapClient, type KapSocket } from '@moonshot-ai/testkit/kap';
 import { fakeModelConfig, say } from '@moonshot-ai/testkit/model';

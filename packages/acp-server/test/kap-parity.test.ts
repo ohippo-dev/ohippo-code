@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { startServer, type RunningServer } from '@moonshot-ai/kap-server';
+import { startServer, type RunningServer } from '@ohippo/kap-server';
 import { writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
 import { fakeModelConfig, held, say, write } from '@moonshot-ai/testkit/model';
 import { homeFixtures, kapFixtures, useNetworkGuard, type HomeFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';

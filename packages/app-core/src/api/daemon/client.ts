@@ -206,7 +206,7 @@ import type {
   skillDescriptorSchema,
   UrlMetadataResponse,
   z,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 import type {
   WireAgentState,
   WireArchiveResult,

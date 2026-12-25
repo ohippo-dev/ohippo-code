@@ -6,7 +6,7 @@ import type {
   BackgroundTaskInfo,
   TurnEndedEvent,
   TurnStartedEvent,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import { PRODUCT_NAME } from '../constant/kimi-tui';
 import type { AppState } from '../types';

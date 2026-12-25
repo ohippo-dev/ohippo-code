@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
-import { createServerLogger } from '@moonshot-ai/kap-server';
+import { createServerLogger } from '@ohippo/kap-server';
 import { removeDirectory, until, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
 import { KapClient } from '@moonshot-ai/testkit/kap';
 import { bash, fakeModelConfig, say, startFakeModel } from '@moonshot-ai/testkit/model';

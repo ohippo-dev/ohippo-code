@@ -8,7 +8,7 @@ import {
   type TuiMouseEvent,
   type TuiMouseEventResult,
 } from '@ohippo/pi-tui';
-import type { WorkspaceTrustInfo } from '@moonshot-ai/kimi-code-sdk';
+import type { WorkspaceTrustInfo } from '@ohippo/kimi-code-sdk';
 
 import { SELECT_POINTER } from '#/tui/constant/symbols';
 import { currentTheme, type ColorToken } from '#/tui/theme';

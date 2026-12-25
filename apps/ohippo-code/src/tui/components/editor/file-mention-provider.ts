@@ -11,7 +11,7 @@ import {
   type AutocompleteSuggestions,
   type SlashCommand,
 } from '@ohippo/pi-tui';
-import type { SkillSummary } from '@moonshot-ai/kimi-code-sdk';
+import type { SkillSummary } from '@ohippo/kimi-code-sdk';
 import { sortSkillsForMenu } from '@ohippo/kimi-code-product/skill-menu';
 
 import { findInlineSkillTokens } from '../../utils/inline-skill-tokens';

@@ -1,7 +1,7 @@
 import type {
   ApprovalResponse as KapApprovalResponse,
   Camelize,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 import { z } from 'zod';
 
 import { noResult } from '../helpers.js';

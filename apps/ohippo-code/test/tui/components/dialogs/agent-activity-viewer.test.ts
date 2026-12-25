@@ -1,6 +1,6 @@
 import { TuiAltScreen, type Terminal } from '@ohippo/pi-tui';
 import { VirtualTerminal } from '@ohippo/pi-tui/testing';
-import type { BackgroundTaskInfo } from '@moonshot-ai/kimi-code-sdk';
+import type { BackgroundTaskInfo } from '@ohippo/kimi-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AgentActivityViewer, formatSubagentActivityPreview } from '#/tui/components/dialogs/agent-activity-viewer';

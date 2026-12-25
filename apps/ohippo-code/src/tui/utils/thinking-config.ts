@@ -1,4 +1,4 @@
-import type { ModelAlias, ThinkingEffort } from '@moonshot-ai/kimi-code-sdk';
+import type { ModelAlias, ThinkingEffort } from '@ohippo/kimi-code-sdk';
 
 import { DEFAULT_OAUTH_PROVIDER_NAME } from '#/constant/app';
 

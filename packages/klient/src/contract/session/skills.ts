@@ -1,7 +1,7 @@
 import type {
   Camelize,
   SkillDescriptor as KapSkillDescriptor,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 import { z } from 'zod';
 
 import type { ServiceContract } from '../types.js';

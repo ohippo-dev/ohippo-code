@@ -1,5 +1,5 @@
 import { truncateToWidth, visibleWidth } from '@ohippo/pi-tui';
-import type { ModelAlias } from '@moonshot-ai/kimi-code-sdk';
+import type { ModelAlias } from '@ohippo/kimi-code-sdk';
 
 import { SELECT_POINTER } from '../../constant/symbols';
 import { isQueuedCompactionBarrier, type QueuedMessage, type ScheduledCompaction } from '../../types';

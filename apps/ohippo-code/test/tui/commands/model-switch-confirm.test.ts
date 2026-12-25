@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { Session, ThinkingEffort } from '@moonshot-ai/kimi-code-sdk';
+import type { Session, ThinkingEffort } from '@ohippo/kimi-code-sdk';
 
 import { compactForModelSwitch, confirmThenPerformModelSwitch, handleEffortCommand, showModelPicker } from '#/tui/commands/config';
 import type { SlashCommandHost } from '#/tui/commands/dispatch';

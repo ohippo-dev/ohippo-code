@@ -1,6 +1,6 @@
 import { TuiAltScreen, type Terminal } from '@ohippo/pi-tui';
 import { VirtualTerminal } from '@ohippo/pi-tui/testing';
-import type { BackgroundTaskInfo, BackgroundTaskStatus, Event } from '@moonshot-ai/kimi-code-sdk';
+import type { BackgroundTaskInfo, BackgroundTaskStatus, Event } from '@ohippo/kimi-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

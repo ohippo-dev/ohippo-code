@@ -93,9 +93,9 @@ describe('light entry import graph', () => {
     const { files, externals } = collectStaticGraph(resolve(srcRoot, 'main.ts'));
 
     expect([...externals].filter((name) => !name.startsWith('node:'))).toEqual([
-      '@moonshot-ai/kimi-code-sdk/ssh-askpass',
+      '@ohippo/kimi-code-sdk/ssh-askpass',
     ]);
-    expect(externals).not.toContain('@moonshot-ai/kimi-code-sdk');
+    expect(externals).not.toContain('@ohippo/kimi-code-sdk');
     expect([...files].map((file) => file.slice(srcRoot.length + 1)).toSorted()).toEqual([
       join('cli', 'build-info.ts'),
       join('cli', 'exec-server.ts'),

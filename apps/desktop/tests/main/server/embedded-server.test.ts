@@ -48,7 +48,7 @@ vi.mock('electron', () => ({
   app: { getVersion: vi.fn(() => '1.2.3'), get isPackaged() { return isPackagedMock(); } },
   session: { defaultSession: { resolveProxy: resolveProxyMock } },
 }));
-vi.mock('@moonshot-ai/kap-server', () => ({
+vi.mock('@ohippo/kap-server', () => ({
   startServer: startServerMock,
   createServerLogger: vi.fn(),
   serverTokenPath: () => '/tmp/kimi-test/server.token',
@@ -57,7 +57,7 @@ vi.mock('@moonshot-ai/kap-server', () => ({
 vi.mock('@ohippo/kimi-code-account', () => ({
   createKimiDeviceId: createKimiDeviceIdMock,
 }));
-vi.mock('@moonshot-ai/kimi-code-sdk', () => ({
+vi.mock('@ohippo/kimi-code-sdk', () => ({
   installGlobalProxyDispatcher: installProxyMock,
   resolveKimiHome: () => '/tmp/kimi-test',
 }));
@@ -264,7 +264,7 @@ describe('startDesktopServer', () => {
     startServerMock.mockResolvedValue({ host: '127.0.0.1', port: 54321, core: core(), close: vi.fn() });
 
     const handle = await startDesktopServer({});
-    const { seeds, env } = startServerMock.mock.calls[0]![0] as Parameters<typeof import('@moonshot-ai/kap-server').startServer>[0];
+    const { seeds, env } = startServerMock.mock.calls[0]![0] as Parameters<typeof import('@ohippo/kap-server').startServer>[0];
     expect(seeds).toBeDefined();
     const services = new InstantiationService(new ServiceCollection(...(seeds ?? [])), true);
     try {

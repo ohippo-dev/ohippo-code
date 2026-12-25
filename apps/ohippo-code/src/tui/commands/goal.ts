@@ -1,4 +1,4 @@
-import { ErrorCodes, isKimiError, type PermissionMode } from '@moonshot-ai/kimi-code-sdk/lite';
+import { ErrorCodes, isKimiError, type PermissionMode } from '@ohippo/kimi-code-sdk/lite';
 
 import {
   GoalStartPermissionPromptComponent,

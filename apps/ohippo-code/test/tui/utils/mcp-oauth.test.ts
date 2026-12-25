@@ -1,4 +1,4 @@
-import { MCP_OAUTH_AUTHORIZATION_URL_TOOL_UPDATE } from '@moonshot-ai/kimi-code-sdk/lite';
+import { MCP_OAUTH_AUTHORIZATION_URL_TOOL_UPDATE } from '@ohippo/kimi-code-sdk/lite';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

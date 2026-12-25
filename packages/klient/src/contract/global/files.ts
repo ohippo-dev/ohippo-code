@@ -1,4 +1,4 @@
-import type { FileMeta as KapFileMeta } from '@moonshot-ai/kap-server/contract';
+import type { FileMeta as KapFileMeta } from '@ohippo/kap-server/contract';
 import { z } from 'zod';
 
 import { noResult } from '../helpers.js';

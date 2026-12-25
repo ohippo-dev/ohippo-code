@@ -2,7 +2,7 @@ import type {
   ModelAlias,
   RefreshProviderModelsResponse,
   ThinkingEffort,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import { ChoicePickerComponent } from '../components/dialogs/choice-picker';
 import {

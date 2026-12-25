@@ -16,7 +16,7 @@ import type {
   BackgroundTaskInfo,
   BackgroundTaskStatus,
   ModelAlias,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import {
   createInteractiveChildView,

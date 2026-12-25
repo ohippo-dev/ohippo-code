@@ -1,4 +1,4 @@
-import type { ContentPart } from "@moonshot-ai/kimi-code-sdk";
+import type { ContentPart } from "@ohippo/kimi-code-sdk";
 
 export function isUserPromptSubmitHookPart(
   part: ContentPart,

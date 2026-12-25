@@ -53,7 +53,7 @@ export function checkContractClosure({ readText, resolveLocal }) {
       }
       if (typeOnly) continue;
       if (!ALLOWED_CONTRACT_EXTERNALS.has(specifier)) {
-        findings.push(`${file}: forbidden runtime import "${specifier}" in @moonshot-ai/kap-server/contract closure`);
+        findings.push(`${file}: forbidden runtime import "${specifier}" in @ohippo/kap-server/contract closure`);
       }
     }
   }
@@ -77,16 +77,16 @@ export function checkTypeOnlyConsumers({ files, readText, readManifest }) {
   const findings = [];
   for (const file of files) {
     for (const { specifier, typeOnly } of extractImports(file, readText(file))) {
-      if (specifier.startsWith('@moonshot-ai/kap-server') && !typeOnly) {
-        findings.push(`${file}: @moonshot-ai/kap-server must be imported with import type / export type only`);
+      if (specifier.startsWith('@ohippo/kap-server') && !typeOnly) {
+        findings.push(`${file}: @ohippo/kap-server must be imported with import type / export type only`);
       }
     }
   }
   for (const manifestPath of TYPE_ONLY_CONSUMER_MANIFESTS) {
     const manifest = JSON.parse(readManifest(manifestPath));
     for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
-      if (manifest[field]?.['@moonshot-ai/kap-server'] !== undefined) {
-        findings.push(`${manifestPath}: @moonshot-ai/kap-server must stay in devDependencies, not ${field}`);
+      if (manifest[field]?.['@ohippo/kap-server'] !== undefined) {
+        findings.push(`${manifestPath}: @ohippo/kap-server must stay in devDependencies, not ${field}`);
       }
     }
   }
@@ -116,7 +116,7 @@ export function main() {
     return 1;
   }
   process.stdout.write(
-    `✓ contract-boundaries: @moonshot-ai/kap-server/contract runtime closure is pure (${closure.visited.size} modules); browser/SDK consumers use import type only\n`,
+    `✓ contract-boundaries: @ohippo/kap-server/contract runtime closure is pure (${closure.visited.size} modules); browser/SDK consumers use import type only\n`,
   );
   return 0;
 }

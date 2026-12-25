@@ -1,4 +1,4 @@
-import { parseFeedbackContact } from '@moonshot-ai/kap-server/protocol/feedback-contact';
+import { parseFeedbackContact } from '@ohippo/kap-server/protocol/feedback-contact';
 import {
   Editor,
   FAKE_CURSOR_END,

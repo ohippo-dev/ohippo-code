@@ -1,4 +1,4 @@
-import type { RefreshProviderModelsResponse as KapRefreshProviderModelsResponse } from '@moonshot-ai/kap-server/contract';
+import type { RefreshProviderModelsResponse as KapRefreshProviderModelsResponse } from '@ohippo/kap-server/contract';
 import { z } from 'zod';
 
 import type { ServiceContract } from '../types.js';

@@ -7,7 +7,7 @@ import {
   type KimiRegionResolution,
   type KimiRegionResolver,
 } from "@ohippo/kimi-code-account";
-import { loadRuntimeConfigSafe, resolveConfigPath } from "@moonshot-ai/kimi-code-sdk";
+import { loadRuntimeConfigSafe, resolveConfigPath } from "@ohippo/kimi-code-sdk";
 
 export interface ExtensionRegionOptions {
   readonly homeDir: string;

@@ -1,6 +1,6 @@
 # kap-server Agent 指南
 
-`@moonshot-ai/kap-server` 通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）提供 Kimi Agent Protocol（KAP `1.0.0`）。主要的外部调用方包括通过普通 HTTP 实时管理 Kimi Code 的 AI agent（使用 `:wait`、`/interactions`、`/turns`、`/prompts`、`/steer`），以及轻量机器人和自定义界面。第一方桌面端和 Web 端也使用这个协议。
+`@ohippo/kap-server` 通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）提供 Kimi Agent Protocol（KAP `1.0.0`）。主要的外部调用方包括通过普通 HTTP 实时管理 Kimi Code 的 AI agent（使用 `:wait`、`/interactions`、`/turns`、`/prompts`、`/steer`），以及轻量机器人和自定义界面。第一方桌面端和 Web 端也使用这个协议。
 
 ## 核心会话兼容性与宿主管理接口
 
@@ -12,8 +12,8 @@
 
 ## 协议 DTO 单一事实源
 
-- KAP REST / WebSocket 的 DTO zod schema 统一放在 `src/protocol/`（纯契约目录，只允许导入 `zod`、`@ohippo/kimi-code-product/ui-preferences` 与目录内相对路径；服务端适配器不放这里），经 `src/contract.ts`（`@moonshot-ai/kap-server/contract`）统一导出。引擎服务只持有纯 TS 类型，由 `test/contract-parity.ts` 在 `tsc` 时与 schema 做双向赋值对齐。
-- `app-core`、`klient`、`node-sdk` 只能通过 `import type` 消费 `@moonshot-ai/kap-server/contract`（`devDependencies`），不得引入运行时依赖；由 `scripts/checks/contract-boundaries.mjs` 检查。
+- KAP REST / WebSocket 的 DTO zod schema 统一放在 `src/protocol/`（纯契约目录，只允许导入 `zod`、`@ohippo/kimi-code-product/ui-preferences` 与目录内相对路径；服务端适配器不放这里），经 `src/contract.ts`（`@ohippo/kap-server/contract`）统一导出。引擎服务只持有纯 TS 类型，由 `test/contract-parity.ts` 在 `tsc` 时与 schema 做双向赋值对齐。
+- `app-core`、`klient`、`node-sdk` 只能通过 `import type` 消费 `@ohippo/kap-server/contract`（`devDependencies`），不得引入运行时依赖；由 `scripts/checks/contract-boundaries.mjs` 检查。
 
 ## 协议字段与内置文档
 

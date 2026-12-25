@@ -1,4 +1,4 @@
-import type { QuestionAnswerMethod } from '@moonshot-ai/kimi-code-sdk';
+import type { QuestionAnswerMethod } from '@ohippo/kimi-code-sdk';
 
 export interface BriefDisplayBlock {
   type: 'brief';

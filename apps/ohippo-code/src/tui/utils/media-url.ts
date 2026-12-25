@@ -1,4 +1,4 @@
-import { isDaemonFileUrl } from '@moonshot-ai/kimi-code-sdk/lite';
+import { isDaemonFileUrl } from '@ohippo/kimi-code-sdk/lite';
 
 export type MediaUrlKind = 'audio' | 'image' | 'video';
 

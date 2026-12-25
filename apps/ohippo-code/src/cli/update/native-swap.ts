@@ -3,7 +3,7 @@ import { readdir, readFile, rename, rmdir, stat, unlink, utimes } from 'node:fs/
 import { constants as osConstants } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
-import { log } from '@moonshot-ai/kimi-code-sdk/lite';
+import { log } from '@ohippo/kimi-code-sdk/lite';
 import { takeProgramResumeToken } from '@ohippo/pi-tui';
 
 import {

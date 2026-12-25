@@ -17,7 +17,7 @@ import type {
   RefreshProviderModelsResponse as KapRefreshProviderModelsResponse,
   SetDefaultModelResponse as KapSetDefaultModelResponse,
   SkillDescriptor as KapSkillDescriptor,
-} from '@moonshot-ai/kap-server/contract';
+} from '@ohippo/kap-server/contract';
 import type { z } from 'zod';
 
 import type {

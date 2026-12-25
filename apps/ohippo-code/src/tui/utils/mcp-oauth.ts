@@ -2,7 +2,7 @@ import {
   MCP_OAUTH_AUTHORIZATION_URL_TOOL_UPDATE,
   type McpOAuthAuthorizationUrlUpdateData,
   type ToolUpdatedEvent,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 
 export type OpenUrl = (url: string) => void;
 

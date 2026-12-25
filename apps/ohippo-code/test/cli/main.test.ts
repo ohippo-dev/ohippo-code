@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ErrorCodes, KimiError } from '@moonshot-ai/kimi-code-sdk/lite';
+import { ErrorCodes, KimiError } from '@ohippo/kimi-code-sdk/lite';
 
 import { OptionConflictError, validateOptions } from '#/cli/options';
 import type { CLIOptions } from '#/cli/options';
@@ -66,9 +66,9 @@ vi.mock('@ohippo/kimi-telemetry', () => ({
   shutdownTelemetry: mocks.shutdownTelemetry,
 }));
 
-vi.mock('@moonshot-ai/kimi-code-sdk', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-code-sdk')>(
-    '@moonshot-ai/kimi-code-sdk',
+vi.mock('@ohippo/kimi-code-sdk', async () => {
+  const actual = await vi.importActual<typeof import('@ohippo/kimi-code-sdk')>(
+    '@ohippo/kimi-code-sdk',
   );
   return {
     ...actual,
@@ -79,9 +79,9 @@ vi.mock('@moonshot-ai/kimi-code-sdk', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-sdk/lite', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-code-sdk/lite')>(
-    '@moonshot-ai/kimi-code-sdk/lite',
+vi.mock('@ohippo/kimi-code-sdk/lite', async () => {
+  const actual = await vi.importActual<typeof import('@ohippo/kimi-code-sdk/lite')>(
+    '@ohippo/kimi-code-sdk/lite',
   );
   class MockKimiHarness {
     readonly homeDir = mocks.harness.homeDir;

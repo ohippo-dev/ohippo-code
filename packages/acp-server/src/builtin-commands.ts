@@ -6,7 +6,7 @@ import type {
   McpServerEntry,
   SessionHandle,
   UsageStatus,
-} from '@moonshot-ai/klient';
+} from '@ohippo/klient';
 
 export const ACP_BUILTIN_SLASH_COMMANDS = [
   {

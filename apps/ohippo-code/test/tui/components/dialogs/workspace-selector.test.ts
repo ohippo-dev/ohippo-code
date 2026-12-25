@@ -1,4 +1,4 @@
-import type { ManagedWorkspace } from '@moonshot-ai/kimi-code-sdk';
+import type { ManagedWorkspace } from '@ohippo/kimi-code-sdk';
 import type { TuiMouseEvent } from '@ohippo/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

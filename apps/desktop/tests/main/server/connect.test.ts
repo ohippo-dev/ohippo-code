@@ -41,7 +41,7 @@ vi.mock('electron', () => ({
   dialog: { showErrorBox: vi.fn() },
   net: { fetch: vi.fn(() => new Promise(() => {})) },
 }));
-vi.mock('@moonshot-ai/kap-server', () => ({
+vi.mock('@ohippo/kap-server', () => ({
   serverTokenPath: () => '/tmp/kimi-test/server.token',
   loadOrCreateServerToken: async () => 'test-token',
 }));
@@ -53,7 +53,7 @@ vi.mock('node:fs/promises', async (importOriginal) => ({
   ...(await importOriginal<typeof import('node:fs/promises')>()),
   stat: mocks.stat,
 }));
-vi.mock('@moonshot-ai/kimi-code-sdk', () => ({
+vi.mock('@ohippo/kimi-code-sdk', () => ({
   resolveKimiHome: () => '/tmp/kimi-test',
 }));
 vi.mock('../../../src/main/server/embedded-server', () => ({

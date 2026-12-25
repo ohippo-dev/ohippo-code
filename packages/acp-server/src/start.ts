@@ -30,8 +30,8 @@ import {
   type ScopeSeed,
   ISessionMediaStore,
 } from '@ohippo/agent-core-v2';
-import type { Klient } from '@moonshot-ai/klient';
-import { createKlient } from '@moonshot-ai/klient/memory';
+import type { Klient } from '@ohippo/klient';
+import { createKlient } from '@ohippo/klient/memory';
 
 import { acpClientFromContext } from './acp-client';
 import { AcpConnection, AcpHostFileSystem, IAcpConnection } from './acp-fs';

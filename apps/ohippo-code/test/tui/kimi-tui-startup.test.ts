@@ -14,7 +14,7 @@ import {
   type ManagedWorkspace,
   type WorktreeListing,
   type WorktreeRemovalCheck,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import { fetchOpenPlatformModels } from '@ohippo/kimi-code-account';
 import type { MigrationPlan } from '@ohippo/migration-legacy';
 import type { Component, Focusable, ProgramStatus } from '@ohippo/pi-tui';

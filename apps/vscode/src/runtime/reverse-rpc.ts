@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 
-import { formatApprovalReviewTitle } from "@moonshot-ai/kimi-code-sdk/lite";
+import { formatApprovalReviewTitle } from "@ohippo/kimi-code-sdk/lite";
 import type {
   ApprovalRequest,
   ApprovalResponse as CoreApprovalResponse,
   QuestionRequest,
   QuestionResult,
-} from "@moonshot-ai/kimi-code-sdk";
+} from "@ohippo/kimi-code-sdk";
 
 import type { ApprovalResponse, QuestionRequest as LegacyQuestionRequest } from "../../shared/legacy-sdk";
 import { describeToolDisplay, toLegacyDisplay } from "./tool-display";

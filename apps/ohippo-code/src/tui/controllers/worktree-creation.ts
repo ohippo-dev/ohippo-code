@@ -9,7 +9,7 @@ import {
   type KimiHarness,
   type WorktreeCreateEvent,
   type WorktreeCreateStep,
-} from '@moonshot-ai/kimi-code-sdk/lite';
+} from '@ohippo/kimi-code-sdk/lite';
 import type { Component, Focusable } from '@ohippo/pi-tui';
 
 import {

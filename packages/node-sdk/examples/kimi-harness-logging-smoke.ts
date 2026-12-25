@@ -2,7 +2,7 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-import { createKimiHarness, log } from '@moonshot-ai/kimi-code-sdk';
+import { createKimiHarness, log } from '@ohippo/kimi-code-sdk';
 
 const SESSION_LOG = 'logs/ohippo.log';
 const GLOBAL_LOG = 'logs/global/ohippo.log';

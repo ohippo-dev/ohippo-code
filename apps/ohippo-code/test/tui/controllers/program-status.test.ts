@@ -3,7 +3,7 @@ import type {
   AgentBackgroundTaskInfo,
   TurnEndedEvent,
   TurnStartedEvent,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

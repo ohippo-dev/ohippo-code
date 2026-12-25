@@ -9,7 +9,7 @@ import {
   type TuiMouseEventResult,
 } from '@ohippo/pi-tui';
 
-import type { ThinkingEffort } from '@moonshot-ai/kimi-code-sdk';
+import type { ThinkingEffort } from '@ohippo/kimi-code-sdk';
 
 import { finishDialogLines } from '#/tui/components/chrome/dock-section';
 import { currentTheme } from '#/tui/theme';

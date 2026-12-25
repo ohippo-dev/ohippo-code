@@ -36,8 +36,8 @@ vi.mock('@ohippo/kimi-code-account', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-code-sdk/lite')>();
+vi.mock('@ohippo/kimi-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ohippo/kimi-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,

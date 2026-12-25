@@ -4,7 +4,7 @@ import type {
   ToolCall,
   ContextMessage,
   PromptOrigin,
-} from '@moonshot-ai/kimi-code-sdk';
+} from '@ohippo/kimi-code-sdk';
 
 import {
   buildExportMarkdown,

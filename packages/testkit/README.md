@@ -52,7 +52,7 @@ Run `pnpm qa:capture-released <version>` from the repository root to add a corpu
 ## A scenario test
 
 ```ts
-import { createServerLogger, startServer, type RunningServer } from '@moonshot-ai/kap-server';
+import { createServerLogger, startServer, type RunningServer } from '@ohippo/kap-server';
 import { bash, say } from '@moonshot-ai/testkit/model';
 import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
 import { test as base, expect } from 'vitest';

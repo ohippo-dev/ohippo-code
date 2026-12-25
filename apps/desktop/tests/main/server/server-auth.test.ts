@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/kap-server', () => ({
+vi.mock('@ohippo/kap-server', () => ({
   serverTokenPath: (homeDir: string) => join(homeDir, 'server.token'),
   loadOrCreateServerToken: async (homeDir: string) => {
     const tokenPath = join(homeDir, 'server.token');
