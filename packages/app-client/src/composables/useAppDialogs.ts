@@ -129,7 +129,6 @@ function openWorktreeSettingsTab(): void {
 registerWorktreeSettingsOpener(openWorktreeSettingsTab);
 
 export function openLoginDialog(_options?: { onSuccess?: () => void }): void {
-  // Ohippo: no Moonshot login. Open Settings -> Providers instead.
   settingsHighlightKey.value = undefined;
   showMobileSettings.value = false;
   settingsInitialTab.value = 'providers';
@@ -204,7 +203,6 @@ export function useAppDialogs(dialogDeps?: AppDialogsDeps) {
   registerModelPickerOpener(openModelPicker);
 
   function openLogin(): void {
-    // Ohippo: no Moonshot login. Open Settings -> Providers instead.
     openProviderSettings();
   }
 

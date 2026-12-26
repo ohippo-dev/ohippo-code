@@ -14,7 +14,6 @@ import {
   logRuntimeEnvironmentBootIssue,
 } from './runtime-environment';
 
-// English only, whatever the system language is.
 if (!process.argv.includes('--restore-lid-sleep-on-uninstall')) app.commandLine.appendSwitch('lang', 'en-US');
 app.getLocale = () => 'en-US';
 

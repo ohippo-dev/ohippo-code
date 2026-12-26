@@ -48,6 +48,6 @@ export function visibleSettingsTabs(
       tab.id !== 'hosts' &&
       (tab.id !== 'plugins' || !pluginsUnsupported) &&
       (desktopBridge ||
-        (tab.id !== 'browser' && tab.id !== 'shortcuts' && tab.id !== 'remoteControl')),
+        (tab.id !== 'browser' && tab.id !== 'shortcuts')),
   );
 }

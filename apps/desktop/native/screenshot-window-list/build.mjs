@@ -15,8 +15,6 @@ function run(command, args) {
 }
 
 if (process.platform === 'darwin') {
-  // Build universal binaries so the same macOS artifact works with both the
-  // arm64 and x64 Electron apps, regardless of the runner's architecture.
   const nodeInclude = join(dirname(await realpath(process.execPath)), '..', 'include', 'node');
   const targets = [
     { arch: 'arm64', target: 'arm64-apple-macosx12.0' },

@@ -15,13 +15,13 @@ interface PageElement extends PageNode {
   readonly parentElement: PageElement | null;
   readonly shadowRoot?: PageNode | null;
   readonly ownerDocument: PageDocument;
-  getRootNode(): { readonly host?: PageElement };
+  getRootNode(): object;
   checkVisibility(options: { opacityProperty: boolean; visibilityProperty: boolean }): boolean;
   getBoundingClientRect(): Box;
 }
 
 interface PageDocument {
-  readonly defaultView: { getComputedStyle(element: PageElement): { readonly overflow: string } };
+  readonly defaultView: { getComputedStyle(element: object): { readonly overflow: string } } | null;
   createRange(): { selectNodeContents(node: PageNode): void; getClientRects(): Iterable<Box> };
 }
 
@@ -30,9 +30,9 @@ export function visibleTexts(areas: Locator): Promise<string[]> {
     const TEXT = 3;
     const rendered = (element: PageElement): boolean => {
       if (!element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
-      for (let area: PageElement | undefined = element; area !== undefined; area = area.parentElement ?? area.getRootNode().host) {
+      for (let area: PageElement | undefined = element; area !== undefined; area = area.parentElement ?? (area.getRootNode() as { readonly host?: PageElement }).host) {
         const { width, height } = area.getBoundingClientRect();
-        if ((width === 0 || height === 0) && area.ownerDocument.defaultView.getComputedStyle(area).overflow !== 'visible') return false;
+        if ((width === 0 || height === 0) && area.ownerDocument.defaultView?.getComputedStyle(area).overflow !== 'visible') return false;
       }
       return true;
     };

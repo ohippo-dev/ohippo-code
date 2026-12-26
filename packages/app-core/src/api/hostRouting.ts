@@ -16,6 +16,8 @@ const ROUTES = {
   dispose: 'custom',
   getHealth: 'local',
   getMeta: 'local',
+  getResourceConfigItem: 'local',
+  markResourceConfigItemShown: 'local',
   getRemoteControlStatus: 'local',
   setRemoteControlEnabled: 'local',
   listRemoteControlDevices: 'local',

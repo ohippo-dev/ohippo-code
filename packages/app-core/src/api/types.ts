@@ -1506,6 +1506,8 @@ export type PromptPredictionCancelReason =
 
 export interface KimiWebApi {
   dispose(): void;
+  getResourceConfigItem?(name: string, clientVersion: string): Promise<{ id: string; content: unknown } | null>;
+  markResourceConfigItemShown?(name: string, id: string): Promise<unknown>;
   getHealth(): Promise<{ status: 'ok'; uptimeSec: number }>;
   getMeta(): Promise<ServerMeta>;
   getRemoteControlStatus(): Promise<RemoteControlStatus>;

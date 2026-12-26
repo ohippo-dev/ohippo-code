@@ -21,9 +21,9 @@ export function useDesktopAnnouncement(deps: DesktopAnnouncementDeps) {
     if (!deps.enabled) return false;
     if ((await deps.inBusinessWorkspace()) !== false) return false;
     const item = await getKimiWebApi()
-      .getResourceConfigItem(RESOURCE_CONFIG_NAME, deps.clientVersion)
+      .getResourceConfigItem?.(RESOURCE_CONFIG_NAME, deps.clientVersion)
       .catch(() => null);
-    if (item === null) return false;
+    if (item === null || item === undefined) return false;
     const announcement = item.content as unknown as DesktopAnnouncement;
     if (!(await preloadAnnouncementMedia(announcement.media))) return false;
     ready = { id: item.id, announcement };
@@ -34,7 +34,7 @@ export function useDesktopAnnouncement(deps: DesktopAnnouncementDeps) {
     if (ready === null || current.value !== null) return;
     const { id, announcement } = ready;
     current.value = announcement;
-    void getKimiWebApi().markResourceConfigItemShown(RESOURCE_CONFIG_NAME, id).catch(() => {});
+    void getKimiWebApi().markResourceConfigItemShown?.(RESOURCE_CONFIG_NAME, id).catch(() => {});
     track('desktop_announcement', { action: 'shown', announcement_id: id });
   }
 
