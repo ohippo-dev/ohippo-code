@@ -36,7 +36,7 @@ You need Node 24.16 or newer and pnpm 10.
 2. Start it:
 
    ```bash
-   node apps/kimi-code/dist/main.mjs
+   node apps/ohippo-code/dist/main.mjs
    ```
 
 3. Type `/provider`, add your API key, and ask your first question.
@@ -129,7 +129,7 @@ Add MCP servers, skills, plugins, hooks and custom agents. Coming from Claude Co
 Run a single prompt from a script:
 
 ```bash
-node apps/kimi-code/dist/main.mjs -p "List all TODO comments"
+node apps/ohippo-code/dist/main.mjs -p "List all TODO comments"
 ```
 
 ## Common commands
@@ -152,7 +152,7 @@ Type these inside Ohippo:
 
 ## Terminal commands
 
-Add these after `node apps/kimi-code/dist/main.mjs`:
+Add these after `node apps/ohippo-code/dist/main.mjs`:
 
 | Command or option | What it does |
 | --- | --- |
