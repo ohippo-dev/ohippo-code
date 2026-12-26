@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => {
         }),
     ),
     relaunch: vi.fn(),
+    commandLine: { appendSwitch: vi.fn() },
   };
   return {
     app,
@@ -182,7 +183,7 @@ describe('app second-instance routing', () => {
   ])('routes cold workspace links on %s with pathname "%s"', async (platform, pathname) => {
     Object.defineProperty(process, 'platform', { value: platform, configurable: true });
     const argv = process.argv;
-    process.argv = ['desktop', `kimi-code://open${pathname}?root=%2Fwork%2Fproject&new=1`];
+    process.argv = ['desktop', `ohippo://open${pathname}?root=%2Fwork%2Fproject&new=1`];
     try {
       main();
       mocks.ready();
@@ -200,13 +201,13 @@ describe('app second-instance routing', () => {
     Object.defineProperty(process, 'platform', { value: 'darwin', configurable: true });
     main();
     const event = { preventDefault: vi.fn() };
-    mocks.listeners.get('open-url')!(event, 'kimi-code://open?root=/work/project');
+    mocks.listeners.get('open-url')!(event, 'ohippo://open?root=/work/project');
     expect(mocks.sendLaunchAction).not.toHaveBeenCalled();
     mocks.ready();
     await vi.waitFor(() => expect(mocks.sendLaunchAction).toHaveBeenCalledWith({
       action: 'open-workspace', root: '/work/project', newChat: true,
     }));
-    mocks.listeners.get('open-url')!(event, 'kimi-code://open?root=/work/second');
+    mocks.listeners.get('open-url')!(event, 'ohippo://open?root=/work/second');
     expect(mocks.sendLaunchAction).toHaveBeenLastCalledWith({
       action: 'open-workspace', root: '/work/second', newChat: true,
     });
@@ -216,11 +217,11 @@ describe('app second-instance routing', () => {
     Object.defineProperty(process, 'platform', { value: 'darwin', configurable: true });
     main();
     const event = { preventDefault: vi.fn() };
-    mocks.listeners.get('open-url')!(event, 'kimi-code://sessions/session_1');
+    mocks.listeners.get('open-url')!(event, 'ohippo://sessions/session_1');
     expect(mocks.sendLaunchAction).not.toHaveBeenCalled();
     mocks.ready();
     await vi.waitFor(() => expect(mocks.sendLaunchAction).toHaveBeenCalledWith({ action: 'open-session', sessionId: 'session_1' }));
-    mocks.listeners.get('second-instance')!({}, ['desktop', 'kimi-code://sessions/session_2']);
+    mocks.listeners.get('second-instance')!({}, ['desktop', 'ohippo://sessions/session_2']);
     expect(mocks.sendLaunchAction).toHaveBeenLastCalledWith({ action: 'open-session', sessionId: 'session_2' });
     expect(mocks.sendToRenderer).not.toHaveBeenCalled();
   });
@@ -230,14 +231,14 @@ describe('app second-instance routing', () => {
     mocks.app.getVersion.mockReturnValue('1.41.0-canary.1');
     main();
     const event = { preventDefault: vi.fn() };
-    mocks.listeners.get('open-url')!(event, 'kimi-code-canary://pr-preview/6054');
+    mocks.listeners.get('open-url')!(event, 'ohippo-canary://pr-preview/6054');
     expect(mocks.sendLaunchAction).not.toHaveBeenCalled();
     mocks.ready();
     await vi.waitFor(() => expect(mocks.sendLaunchAction).toHaveBeenCalledWith({ action: 'pr-preview', pr: 6054 }));
     mocks.showMainWindow.mockClear();
-    mocks.listeners.get('second-instance')!({}, ['desktop-canary', 'kimi-code-canary://unknown/path']);
+    mocks.listeners.get('second-instance')!({}, ['desktop-canary', 'ohippo-canary://unknown/path']);
     expect(mocks.showMainWindow).not.toHaveBeenCalled();
-    mocks.listeners.get('second-instance')!({}, ['desktop-canary', 'kimi-code-canary://pr-preview?pr=6055']);
+    mocks.listeners.get('second-instance')!({}, ['desktop-canary', 'ohippo-canary://pr-preview?pr=6055']);
     expect(mocks.showMainWindow).toHaveBeenCalledOnce();
     expect(mocks.sendLaunchAction).toHaveBeenLastCalledWith({ action: 'pr-preview', pr: 6055 });
   });
@@ -246,7 +247,7 @@ describe('app second-instance routing', () => {
     main();
     mocks.ready();
     await vi.waitFor(() => expect(mocks.createWindow).toHaveBeenCalledOnce());
-    mocks.listeners.get('second-instance')!({}, ['desktop', `kimi-code://open${pathname}?root=/work/project`]);
+    mocks.listeners.get('second-instance')!({}, ['desktop', `ohippo://open${pathname}?root=/work/project`]);
     expect(mocks.sendLaunchAction).toHaveBeenCalledWith({
       action: 'open-workspace', root: '/work/project', newChat: true,
     });
@@ -257,7 +258,7 @@ describe('app second-instance routing', () => {
     mocks.app.isPackaged = false;
     main();
 
-    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.kimi.code.desktop.dev');
+    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('dev.ohippo.desktop.dev');
   });
 
   it('wires update restarts to the restart prompt and the session continue marker', async () => {
@@ -277,13 +278,13 @@ describe('app second-instance routing', () => {
     expect(mocks.closeServerHandle).toHaveBeenCalledOnce();
   });
 
-  it('starts Preview without either updater', async () => {
+  it('runs the updater initializer on Preview, which no-ops for preview builds', async () => {
     Object.defineProperty(process, 'platform', { value: 'darwin', configurable: true });
     mocks.app.getVersion.mockReturnValue('0.0.25-preview.123.1.g12345678');
     main();
     mocks.ready();
     await vi.waitFor(() => expect(mocks.createWindow).toHaveBeenCalledOnce());
-    expect(initAutoUpdater).not.toHaveBeenCalled();
+    expect(initAutoUpdater).toHaveBeenCalledOnce();
   });
 
   it('applies the persisted prevent-sleep state after ready', async () => {
@@ -295,13 +296,13 @@ describe('app second-instance routing', () => {
   it('uses the Preview shell identity on Windows', () => {
     mocks.app.getVersion.mockReturnValue('0.0.25-preview.123.1.g12345678');
     main();
-    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.kimi.code.desktop.preview');
+    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('dev.ohippo.desktop.preview');
   });
 
   it('registers immediately and replays launches received before the window is ready', async () => {
     main();
 
-    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.kimi.code.desktop');
+    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('dev.ohippo.desktop');
     const onSecondInstance = mocks.listeners.get('second-instance');
     expect(onSecondInstance).toBeTypeOf('function');
     onSecondInstance?.({}, ['electron.exe', '--new-chat']);
@@ -322,7 +323,7 @@ describe('app second-instance routing', () => {
     const onOpenUrl = mocks.listeners.get('open-url');
     expect(onOpenUrl).toBeTypeOf('function');
     const event = { preventDefault: vi.fn() };
-    onOpenUrl?.(event, 'kimi-code://auth/success');
+    onOpenUrl?.(event, 'ohippo://auth/success');
     expect(event.preventDefault).toHaveBeenCalled();
     expect(mocks.showMainWindow).not.toHaveBeenCalled();
 
@@ -339,10 +340,10 @@ describe('app second-instance routing', () => {
 
     const onOpenUrl = mocks.listeners.get('open-url');
     const event = { preventDefault: vi.fn() };
-    onOpenUrl?.(event, 'kimi-code://unknown/path');
+    onOpenUrl?.(event, 'ohippo://unknown/path');
     expect(mocks.showMainWindow).not.toHaveBeenCalled();
 
-    onOpenUrl?.(event, 'kimi-code://auth/success');
+    onOpenUrl?.(event, 'ohippo://auth/success');
     expect(mocks.showMainWindow).toHaveBeenCalledOnce();
   });
 
@@ -353,15 +354,15 @@ describe('app second-instance routing', () => {
 
     const onOpenUrl = mocks.listeners.get('open-url');
     const event = { preventDefault: vi.fn() };
-    onOpenUrl?.(event, 'kimi-code://unknown/path');
+    onOpenUrl?.(event, 'ohippo://unknown/path');
     expect(mocks.sendToRenderer).not.toHaveBeenCalled();
 
-    onOpenUrl?.(event, 'kimi-code://auth/success');
+    onOpenUrl?.(event, 'ohippo://auth/success');
     expect(mocks.sendToRenderer).toHaveBeenCalledWith('kimi:deep-link-auth', undefined);
 
     mocks.sendToRenderer.mockClear();
     const onSecondInstance = mocks.listeners.get('second-instance');
-    onSecondInstance?.({}, ['electron.exe', 'kimi-code://auth/success']);
+    onSecondInstance?.({}, ['electron.exe', 'ohippo://auth/success']);
     expect(mocks.sendToRenderer).toHaveBeenCalledWith('kimi:deep-link-auth', undefined);
   });
 
@@ -371,10 +372,10 @@ describe('app second-instance routing', () => {
     await vi.waitFor(() => expect(mocks.createWindow).toHaveBeenCalledOnce());
 
     const onSecondInstance = mocks.listeners.get('second-instance');
-    onSecondInstance?.({}, ['electron.exe', 'kimi-code://unknown/path']);
+    onSecondInstance?.({}, ['electron.exe', 'ohippo://unknown/path']);
     expect(mocks.showMainWindow).not.toHaveBeenCalled();
 
-    onSecondInstance?.({}, ['electron.exe', 'kimi-code://auth/success']);
+    onSecondInstance?.({}, ['electron.exe', 'ohippo://auth/success']);
     expect(mocks.showMainWindow).toHaveBeenCalledOnce();
   });
 
@@ -384,10 +385,10 @@ describe('app second-instance routing', () => {
     await vi.waitFor(() => expect(mocks.createWindow).toHaveBeenCalledOnce());
 
     const onSecondInstance = mocks.listeners.get('second-instance');
-    onSecondInstance?.({}, ['electron.exe', 'KIMI-CODE://unknown/path']);
+    onSecondInstance?.({}, ['electron.exe', 'OHIPPO://unknown/path']);
     expect(mocks.showMainWindow).not.toHaveBeenCalled();
 
-    onSecondInstance?.({}, ['electron.exe', 'KIMI-CODE://auth/success']);
+    onSecondInstance?.({}, ['electron.exe', 'OHIPPO://auth/success']);
     expect(mocks.showMainWindow).toHaveBeenCalledOnce();
   });
 
@@ -395,8 +396,8 @@ describe('app second-instance routing', () => {
     main();
 
     const onSecondInstance = mocks.listeners.get('second-instance');
-    onSecondInstance?.({}, ['electron.exe', 'kimi-code://unknown/path']);
-    onSecondInstance?.({}, ['electron.exe', 'kimi-code://auth/success']);
+    onSecondInstance?.({}, ['electron.exe', 'ohippo://unknown/path']);
+    onSecondInstance?.({}, ['electron.exe', 'ohippo://auth/success']);
 
     mocks.ready();
     await vi.waitFor(() => expect(mocks.createWindow).toHaveBeenCalledOnce());
@@ -406,14 +407,14 @@ describe('app second-instance routing', () => {
 
   it('self-registers the deep link scheme on Windows (packaged or dev)', () => {
     main();
-    expect(mocks.app.setAsDefaultProtocolClient).toHaveBeenCalledWith('kimi-code');
+    expect(mocks.app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ohippo');
 
     vi.clearAllMocks();
     mocks.listeners.clear();
     mocks.app.isPackaged = false;
     main();
     expect(mocks.app.setAsDefaultProtocolClient).toHaveBeenCalledWith(
-      'kimi-code',
+      'ohippo',
       process.execPath,
       [process.argv[1] ?? '.'],
     );

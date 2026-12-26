@@ -113,7 +113,7 @@ async function rewriteWorkspaceSpecifiers() {
           `import type { GoogleGenAI as GenAIClient } from '${providerClientSpecifier}';`,
         );
       const updated = providerClientText.replaceAll(
-        /(["'])(#(?:human)?\/[^"']+|@moonshot-ai\/(?:agent-core-v2|account|core|kimi-code-account|klient)(?:\/[^"']+)?)\1/g,
+        /(["'])(#(?:human)?\/[^"']+|@ohippo\/(?:agent-core-v2|account|core|kimi-code-account|klient)(?:\/[^"']+)?)\1/g,
         (_match, quote, specifier) => {
           const resolved = resolveSpecifier({
             currentFile: file,

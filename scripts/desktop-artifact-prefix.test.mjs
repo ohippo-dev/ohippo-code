@@ -10,15 +10,15 @@ const run = (env) => spawnSync(process.execPath, [script], {
 });
 
 for (const [label, env, expected] of [
-  ['preview feature branch', { PREVIEW: 'true', GITHUB_REF_NAME: 'qer/screenshot-annotation' }, 'kimi-code-preview-qer-screenshot-annotation'],
-  ['canary branch', { CANARY: 'true', GITHUB_REF_NAME: 'qer/fix' }, 'kimi-code-canary-qer-fix'],
-  ['regular manual build', {}, 'kimi-code-main'],
-  ['release caller', { ARTIFACT_PREFIX: 'kimi-code-app' }, 'kimi-code-app'],
+  ['preview feature branch', { PREVIEW: 'true', GITHUB_REF_NAME: 'qer/screenshot-annotation' }, 'ohippo-desktop-preview-qer-screenshot-annotation'],
+  ['canary branch', { CANARY: 'true', GITHUB_REF_NAME: 'qer/fix' }, 'ohippo-desktop-canary-qer-fix'],
+  ['regular manual build', {}, 'ohippo-desktop-main'],
+  ['release caller', { ARTIFACT_PREFIX: 'ohippo-desktop' }, 'ohippo-desktop'],
   ['manual override', { PREVIEW: 'true', ARTIFACT_PREFIX: 'team-test' }, 'team-test'],
-  ['blank override', { PREVIEW: 'true', ARTIFACT_PREFIX: '  ' }, 'kimi-code-preview-main'],
-  ['unsafe branch characters', { GITHUB_REF_NAME: 'feature/a:b*?c' }, 'kimi-code-feature-a-b-c'],
-  ['empty sanitized branch', { GITHUB_REF_NAME: '截图' }, 'kimi-code-ref'],
-  ['long branch', { GITHUB_REF_NAME: 'a'.repeat(300) }, `kimi-code-${'a'.repeat(160)}`],
+  ['blank override', { PREVIEW: 'true', ARTIFACT_PREFIX: '  ' }, 'ohippo-desktop-preview-main'],
+  ['unsafe branch characters', { GITHUB_REF_NAME: 'feature/a:b*?c' }, 'ohippo-desktop-feature-a-b-c'],
+  ['empty sanitized branch', { GITHUB_REF_NAME: '截图' }, 'ohippo-desktop-ref'],
+  ['long branch', { GITHUB_REF_NAME: 'a'.repeat(300) }, `ohippo-desktop-${'a'.repeat(160)}`],
 ]) {
   test(label, () => {
     const result = run(env);

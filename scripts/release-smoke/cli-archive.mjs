@@ -99,8 +99,8 @@ export function inspectArchive(file, name, version) {
   if (manifest.name !== name || manifest.version !== version) {
     throw new Error(`Expected ${name}@${version}, found ${manifest.name}@${manifest.version}`);
   }
-  if (manifest.bin?.kimi !== 'dist/main.mjs' || !(need('dist/main.mjs').mode & 0o111)) {
-    throw new Error('Expected an executable bin.kimi at dist/main.mjs');
+  if (manifest.bin?.ohippo !== 'dist/main.mjs' || !(need('dist/main.mjs').mode & 0o111)) {
+    throw new Error('Expected an executable bin.ohippo at dist/main.mjs');
   }
   if (manifest.scripts?.postinstall !== 'node scripts/postinstall.mjs') throw new Error('Unexpected CLI postinstall');
   need('scripts/postinstall.mjs');

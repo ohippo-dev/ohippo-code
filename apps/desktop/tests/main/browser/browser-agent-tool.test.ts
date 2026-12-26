@@ -423,7 +423,7 @@ it('does not keep the built-in browser for chats whose only browser attempts wer
       agent,
       NAME,
       '{}',
-      'Agent control of the built-in browser is turned off in Kimi Code Settings > Browser, so `mcp__desktop_browser__run` is unavailable. The user can turn it back on there. For read-only web lookups, use WebSearch or FetchURL instead. Otherwise, stop and tell the user (or your parent agent) that the built-in browser is unavailable and why.',
+      'Agent control of the built-in browser is turned off in Ohippo Settings > Browser, so `mcp__desktop_browser__run` is unavailable. The user can turn it back on there. For read-only web lookups, use WebSearch or FetchURL instead. Otherwise, stop and tell the user (or your parent agent) that the built-in browser is unavailable and why.',
     ),
     select: (agent) => settle(
       agent,
@@ -475,7 +475,7 @@ it('does not keep the built-in browser for chats whose only browser attempts wer
       const resumed = await agentOf((await harness.sessions.resume(closed[kind]!))!);
       expect(harness.access.kept.has(closed[kind]!)).toBe(false);
       expect(tool(resumed)).toBeUndefined();
-      expect(outputText(await call(resumed))).toContain('turned off in Kimi Code Settings > Browser');
+      expect(outputText(await call(resumed))).toContain('turned off in Ohippo Settings > Browser');
     }
     const resumed = await agentOf((await harness.sessions.resume(closed.erred!))!);
     resumed.accessor.get(IAgentPermissionModeService).setMode('yolo');
@@ -520,7 +520,7 @@ it('tells every agent why the built-in browser is blocked and allows other avail
       expect(reminders(agent)).toHaveLength(1);
       expect(reminders(agent)[0]).toContain(DESKTOP_BROWSER_DISABLED_REMINDER.slice(0, 120));
       expect(tool(agent)).toBeUndefined();
-      expectUnavailableGuidance(await call(agent), 'turned off in Kimi Code Settings > Browser');
+      expectUnavailableGuidance(await call(agent), 'turned off in Ohippo Settings > Browser');
     }
 
     control.set(true);

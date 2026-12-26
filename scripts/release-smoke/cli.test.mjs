@@ -10,13 +10,13 @@ import { needsShell, outputTail, resultsOf, shellArg } from './results.mjs';
 const REPO = resolve(import.meta.dirname, '../..');
 
 await test('finds the installed package and its command where npm puts them', () => {
-  assert.equal(installedPackageDir('/p', 'local', 'linux'), join('/p', 'node_modules', '@moonshot-ai', 'kimi-code'));
-  assert.equal(installedPackageDir('/p', 'global', 'darwin'), join('/p', 'lib', 'node_modules', '@moonshot-ai', 'kimi-code'));
-  assert.equal(installedPackageDir('C:\\p', 'global', 'win32'), join('C:\\p', 'node_modules', '@moonshot-ai', 'kimi-code'));
-  assert.equal(installedBin('/p', 'local', 'linux'), join('/p', 'node_modules', '.bin', 'kimi'));
-  assert.equal(installedBin('C:\\p', 'local', 'win32'), join('C:\\p', 'node_modules', '.bin', 'kimi.cmd'));
-  assert.equal(installedBin('/p', 'global', 'linux'), join('/p', 'bin', 'kimi'));
-  assert.equal(installedBin('C:\\p', 'global', 'win32'), join('C:\\p', 'kimi.cmd'));
+  assert.equal(installedPackageDir('/p', 'local', 'linux'), join('/p', 'node_modules', 'ohippo'));
+  assert.equal(installedPackageDir('/p', 'global', 'darwin'), join('/p', 'lib', 'node_modules', 'ohippo'));
+  assert.equal(installedPackageDir('C:\\p', 'global', 'win32'), join('C:\\p', 'node_modules', 'ohippo'));
+  assert.equal(installedBin('/p', 'local', 'linux'), join('/p', 'node_modules', '.bin', 'ohippo'));
+  assert.equal(installedBin('C:\\p', 'local', 'win32'), join('C:\\p', 'node_modules', '.bin', 'ohippo.cmd'));
+  assert.equal(installedBin('/p', 'global', 'linux'), join('/p', 'bin', 'ohippo'));
+  assert.equal(installedBin('C:\\p', 'global', 'win32'), join('C:\\p', 'ohippo.cmd'));
   assert.equal(globalBinDir('/p', 'darwin'), join('/p', 'bin'));
   assert.equal(globalBinDir('C:\\p', 'win32'), 'C:\\p');
 });
@@ -24,12 +24,12 @@ await test('finds the installed package and its command where npm puts them', ()
 await test('runs package managers and command shims through the shell only on Windows', () => {
   assert.equal(needsShell('npm', 'win32'), true);
   assert.equal(needsShell('pnpm', 'win32'), true);
-  assert.equal(needsShell('C:\\p\\kimi.cmd', 'win32'), true);
+  assert.equal(needsShell('C:\\p\\ohippo.cmd', 'win32'), true);
   assert.equal(needsShell('C:\\node\\node.exe', 'win32'), false);
   assert.equal(needsShell('npm', 'linux'), false);
-  assert.equal(needsShell('/p/bin/kimi', 'darwin'), false);
+  assert.equal(needsShell('/p/bin/ohippo', 'darwin'), false);
   assert.equal(shellArg('--prefix'), '--prefix');
-  assert.equal(shellArg('D:\\a\\_temp\\kimi-cli\\pack\\moonshot-ai-kimi-code-2.9.1.tgz'), 'D:\\a\\_temp\\kimi-cli\\pack\\moonshot-ai-kimi-code-2.9.1.tgz');
+  assert.equal(shellArg('D:\\a\\_temp\\ohippo-cli\\pack\\ohippo-2.9.1.tgz'), 'D:\\a\\_temp\\ohippo-cli\\pack\\ohippo-2.9.1.tgz');
   assert.equal(shellArg('C:\\Program Files\\x'), '"C:\\Program Files\\x"');
   assert.equal(shellArg('say "hi"'), '"say ""hi"""');
 });
@@ -67,7 +67,7 @@ await test('keeps the last lines of long command output', () => {
 });
 
 await test('writes the nightly results shape with only the failed checks as failures', () => {
-  const artifact = { kind: 'cli', version: '2.9.1', file: 'pack/moonshot-ai-kimi-code-2.9.1.tgz' };
+  const artifact = { kind: 'cli', version: '2.9.1', file: 'pack/ohippo-2.9.1.tgz' };
   assert.deepEqual(resultsOf({ project: 'cli-package', platform: 'linux', artifact, errors: [], checks: [{ title: 'pnpm pack', passed: true, note: '' }] }), {
     suite: 'artifacts',
     platform: 'linux',

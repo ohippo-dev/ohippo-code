@@ -5,14 +5,14 @@
   "description": "Kimi OAuth toolkit for managed Kimi Code authentication",
   "license": "MIT",
   "author": "Moonshot AI",
-  "homepage": "https://github.com/MoonshotAI/kimi-code/tree/main/packages/account#readme",
+  "homepage": "https://github.com/ohippo-dev/ohippo-code/tree/main/packages/account#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MoonshotAI/kimi-code.git",
+    "url": "git+https://github.com/ohippo-dev/ohippo-code.git",
     "directory": "packages/account"
   },
   "bugs": {
-    "url": "https://github.com/MoonshotAI/kimi-code/issues"
+    "url": "https://github.com/ohippo-dev/ohippo-code/issues"
   },
   "keywords": [
     "kimi",

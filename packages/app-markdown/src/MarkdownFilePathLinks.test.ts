@@ -386,7 +386,7 @@ describe('Markdown file path links with resolveFilePath', () => {
   });
 
   it('decodes the selected variant path from a markdown skill link', async () => {
-    await render('[review](kimi-code://skill/review?path=%2Fwork%2FB%2Freview%2FSKILL.md)', {
+    await render('[review](ohippo://skill/review?path=%2Fwork%2FB%2Freview%2FSKILL.md)', {
       openFile: vi.fn(),
       waitFor: 'a.mention-skill',
     });
@@ -396,7 +396,7 @@ describe('Markdown file path links with resolveFilePath', () => {
     expect(link.dataset.mentionPath).toBe('/work/B/review/SKILL.md');
   });
 
-  async function renderSessionLink(resolveOpenSessionLink?: ResolveOpenSessionLink, text = 'see [Fix login](kimi-code://sessions/session_1)'): Promise<HTMLAnchorElement> {
+  async function renderSessionLink(resolveOpenSessionLink?: ResolveOpenSessionLink, text = 'see [Fix login](ohippo://sessions/session_1)'): Promise<HTMLAnchorElement> {
     app = createApp({ render: () => h(Markdown, { text }) });
     app.use(createKimiI18n({ locale: 'en' }));
     if (resolveOpenSessionLink !== undefined) app.provide(OpenSessionLinkKey, resolveOpenSessionLink);
@@ -436,7 +436,7 @@ describe('Markdown file path links with resolveFilePath', () => {
 
   it('opens sessions from links written in the earlier <workspaceId>/<sessionId> form', async () => {
     const openSessionLink = vi.fn();
-    const link = await renderSessionLink(() => openSessionLink, 'see [Fix login](kimi-code://session/wd_app_0123456789ab/session_1)');
+    const link = await renderSessionLink(() => openSessionLink, 'see [Fix login](ohippo://session/wd_app_0123456789ab/session_1)');
     expect(link.dataset.mentionPath).toBe('session_1');
     click(link);
     expect(openSessionLink).toHaveBeenCalledExactlyOnceWith('session_1');

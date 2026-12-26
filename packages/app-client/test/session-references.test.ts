@@ -211,7 +211,7 @@ describe('withSessionReferences', () => {
   });
 
   it('leaves prompts without session mentions untouched', () => {
-    const text = 'see [a.ts](src/a.ts) and [deploy](kimi-code://skill/deploy)';
+    const text = 'see [a.ts](src/a.ts) and [deploy](ohippo://skill/deploy)';
     expect(hasUnresolvedSessionReferences(text)).toBe(false);
     expect(withSessionReferences(text)).toBe(text);
   });
@@ -286,7 +286,7 @@ describe('withSessionReferences', () => {
   });
 
   it('lists sessions referenced with the earlier <workspaceId>/<sessionId> links', () => {
-    const text = 'continue [Old](kimi-code://session/wd_app_0123456789ab/session_1)';
+    const text = 'continue [Old](ohippo://session/wd_app_0123456789ab/session_1)';
     expect(hasUnresolvedSessionReferences(text)).toBe(false);
     expect(withSessionReferences(text)).toContain(`<session id="session_1" title="Old" log="${logPath(APP_WORKSPACE, 'session_1')}" />`);
   });

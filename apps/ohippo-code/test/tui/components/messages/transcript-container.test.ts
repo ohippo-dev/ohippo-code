@@ -529,7 +529,7 @@ describe('TranscriptGroupComponent', () => {
 
   it('wraps a long expanded one-item title with continuation lines at column 3', () => {
     const { container } = makeContainer(options({ toolCallDensity: 'compact' }));
-    const command = 'pnpm --filter @moonshot-ai/kimi-code exec vitest run test/tui/components/messages --reporter verbose';
+    const command = 'pnpm --filter ohippo exec vitest run test/tui/components/messages --reporter verbose';
     const bash = tool('Bash', { command }, { tool_call_id: 'long-bash', output: 'ok', is_error: false });
     container.addChild(bash);
 

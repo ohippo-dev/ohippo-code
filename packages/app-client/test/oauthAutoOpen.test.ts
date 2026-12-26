@@ -57,7 +57,7 @@ describe('createWebOAuthAutoOpen', () => {
     const { tab } = makeTab();
     const driver = createWebOAuthAutoOpen(() => tab);
     driver.onGesture?.();
-    expect(driver.openUrl('kimi-code://auth/success', 'flow_1')).toBe(false);
+    expect(driver.openUrl('ohippo://auth/success', 'flow_1')).toBe(false);
     expect(driver.openUrl('file:///etc/passwd', 'flow_1')).toBe(false);
     expect(driver.openUrl('javascript:alert(1)', 'flow_1')).toBe(false);
     expect(tab.navigate).not.toHaveBeenCalled();
@@ -200,7 +200,7 @@ describe('createDesktopOAuthAutoOpen', () => {
     const openExternal = vi.fn(async () => {});
     globalRef.window = { kimiDesktop: { openExternal } };
     const driver = createDesktopOAuthAutoOpen((url) => url);
-    expect(driver.openUrl('kimi-code://auth/success', 'flow_1')).toBe(false);
+    expect(driver.openUrl('ohippo://auth/success', 'flow_1')).toBe(false);
     expect(driver.openUrl('file:///etc/passwd', 'flow_1')).toBe(false);
     expect(openExternal).not.toHaveBeenCalled();
   });

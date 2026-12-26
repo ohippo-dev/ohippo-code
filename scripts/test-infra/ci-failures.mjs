@@ -117,7 +117,7 @@ function classifyJob(rows, groups, evidence) {
   else if (event === 'pull_request' && failures.every(f => f.digest && !f.mainCommits)) category = 'pr-only';
   return {
     runId, attempt, jobId, job, branch, category,
-    url: `https://github.com/MoonshotAI/kimi-code/actions/runs/${runId}/job/${jobId}`,
+    url: `https://github.com/ohippo-dev/ohippo-code/actions/runs/${runId}/job/${jobId}`,
     checkout: first?.sha ?? null, mergeBase: first?.mergeBase ?? null,
     diagnostics: failedJobDiagnostics(first),
     reportedReason: result?.vitestReason ?? result?.reason ?? null,

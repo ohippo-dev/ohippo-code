@@ -801,7 +801,7 @@ describe('window lifecycle telemetry', () => {
     const contents = (lastWindow() as unknown as { webContents: StartupContents }).webContents;
     const [url] = contents.loadURL.mock.calls[0] as [string];
     expect(url.startsWith('data:text/html')).toBe(true);
-    expect(decodeURIComponent(url)).toContain('<h1>Starting Kimi Code…</h1>');
+    expect(decodeURIComponent(url)).toContain('<h1>Starting Ohippo…</h1>');
     expect(decodeURIComponent(url)).toContain('<p id="stage">Preparing the environment</p>');
     expect(contents.loadURL.mock.invocationCallOrder[0]).toBeLessThan(mocks.connect.mock.invocationCallOrder[0]!);
   });
@@ -875,7 +875,7 @@ describe('window lifecycle telemetry', () => {
 
   it('records the final Windows session end as a clean exit of this launch', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32', enumerable: true, configurable: true });
-    Object.defineProperty(process, 'resourcesPath', { configurable: true, value: 'C:\\Kimi Code\\resources' });
+    Object.defineProperty(process, 'resourcesPath', { configurable: true, value: 'C:\\Ohippo\\resources' });
     try {
       const { showMainWindow, isMarkedQuitting } = await import('../../../src/main/window/main-window');
       showMainWindow();
@@ -1275,12 +1275,12 @@ describe('custom title bar window chrome', () => {
 
 describe('Windows taskbar identity', () => {
   it('keeps Preview taskbar grouping and relaunch metadata separate from stable', () => {
-    expect(windowsAppDetails('win32', true, 'C:\\Preview\\icon.ico', 'C:\\Preview\\Kimi Code Preview.exe', 'C:\\Preview', '0.0.25-preview.123.1.g12345678')).toEqual({
-      appId: 'com.kimi.code.desktop.preview',
+    expect(windowsAppDetails('win32', true, 'C:\\Preview\\icon.ico', 'C:\\Preview\\Ohippo Preview.exe', 'C:\\Preview', '0.0.25-preview.123.1.g12345678')).toEqual({
+      appId: 'dev.ohippo.desktop.preview',
       appIconPath: 'C:\\Preview\\icon.ico',
       appIconIndex: 0,
-      relaunchCommand: '"C:\\Preview\\Kimi Code Preview.exe"',
-      relaunchDisplayName: 'Kimi Code Preview',
+      relaunchCommand: '"C:\\Preview\\Ohippo Preview.exe"',
+      relaunchDisplayName: 'Ohippo Preview',
     });
   });
   it('uses a separate branded identity for an unpackaged Windows window', () => {
@@ -1300,12 +1300,12 @@ describe('Windows taskbar identity', () => {
         'C:\\repo\\apps\\desktop',
       ),
     ).toEqual({
-      appId: 'com.kimi.code.desktop.dev',
+      appId: 'dev.ohippo.desktop.dev',
       appIconPath: 'C:\\repo\\apps\\desktop\\build\\icon.ico',
       appIconIndex: 0,
       relaunchCommand:
         '"C:\\Program Files\\Electron\\electron.exe" "C:\\repo\\apps\\desktop"',
-      relaunchDisplayName: 'Kimi Code Dev',
+      relaunchDisplayName: 'Ohippo Dev',
     });
   });
 
@@ -1322,15 +1322,15 @@ describe('Windows taskbar identity', () => {
         'win32',
         true,
         options.icon as string,
-        'C:\\Program Files\\Kimi Code\\Kimi Code.exe',
-        'C:\\Program Files\\Kimi Code\\resources\\app.asar',
+        'C:\\Program Files\\Ohippo\\Ohippo.exe',
+        'C:\\Program Files\\Ohippo\\resources\\app.asar',
       ),
     ).toEqual({
-      appId: 'com.kimi.code.desktop',
+      appId: 'dev.ohippo.desktop',
       appIconPath: 'C:\\app\\resources\\build\\icon.ico',
       appIconIndex: 0,
-      relaunchCommand: '"C:\\Program Files\\Kimi Code\\Kimi Code.exe"',
-      relaunchDisplayName: 'Kimi Code',
+      relaunchCommand: '"C:\\Program Files\\Ohippo\\Ohippo.exe"',
+      relaunchDisplayName: 'Ohippo',
     });
   });
 

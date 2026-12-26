@@ -9,9 +9,9 @@ import { compareCanaryVersions, parseCanaryVersion } from '../canary-release.mjs
 import { outputTail, report, resultsOf } from './results.mjs';
 
 const USAGE = 'Usage: node scripts/release-smoke/desktop.mjs --work <dir> (--canary [--repo <owner/name>] | --installer <file> | --app <executable>) [--results <file>] [--timeout-seconds 240]';
-const TAG_PREFIX = 'kimi-code-desktop@';
+const TAG_PREFIX = 'ohippo-desktop@';
 const ASSETS = { darwin: '*-mac-arm64.zip', win32: '*-win-x64.exe', linux: '*-linux-x86_64.AppImage' };
-const LINUX_EXECUTABLES = ['kimi-code-canary', 'kimi-code'];
+const LINUX_EXECUTABLES = ['ohippo-canary', 'ohippo'];
 const LAUNCH_RECORD = /^desktop-launch-[a-z]+\.json$/;
 const TRAY_MISSING = '[tray] icon not found';
 const OBSERVE_MS = 5000;

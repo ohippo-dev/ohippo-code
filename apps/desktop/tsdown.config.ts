@@ -42,7 +42,7 @@ export default defineConfig(Object.entries(entries).map(([name, entry]): UserCon
   deps: {
     alwaysBundle: isPreviewBundle
       ? [/^(?!electron$|node-pty$|electron-updater$|canvas$|bufferutil$|utf-8-validate$)/]
-      : [/^@moonshot-ai\//, /^typebox(?:\/|$)/],
+      : [/^@ohippo\//, /^typebox(?:\/|$)/],
     neverBundle: nativeExternals,
     onlyBundle: false,
   },

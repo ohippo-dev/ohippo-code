@@ -23,7 +23,7 @@ function measure(sources) {
     readText: (file) => sources[file],
     resolveTarget: (specifier, fromFile) => {
       if (!specifier.startsWith('.')) {
-        const match = /^@moonshot-ai\/(app-[a-z0-9]+)(\/[^'"]*)?$/.exec(specifier);
+        const match = /^@ohippo\/(app-[a-z0-9]+)(\/[^'"]*)?$/.exec(specifier);
         if (!match) return undefined;
         const targetPkg = match[1];
         const subpath = match[2]?.slice(1) ?? '';

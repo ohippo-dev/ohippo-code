@@ -43,7 +43,7 @@ export default defineConfig({
   },
   deps: {
     onlyBundle: false,
-    alwaysBundle: [/^@moonshot-ai\//, 'immer', 'uuid', 'zod'],
+    alwaysBundle: [/^@ohippo\//, 'immer', 'uuid', 'zod'],
     neverBundle: ['vscode'],
   },
   outputOptions: {

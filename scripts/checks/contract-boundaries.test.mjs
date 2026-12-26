@@ -37,7 +37,7 @@ void test('contract closure accepts zod and local modules while rejecting engine
     resolveLocal: (_from, specifier) => `packages/kap-server/src/${specifier.slice(2)}.ts`,
   });
   assert.equal(dirty.findings.length, 1);
-  assert.match(dirty.findings[0], /forbidden runtime import "@moonshot-ai\/agent-core-v2/);
+  assert.match(dirty.findings[0], /forbidden runtime import "@ohippo\/agent-core-v2/);
 });
 
 void test('protocol directory rejects fastify and node imports even before they are re-exported', () => {

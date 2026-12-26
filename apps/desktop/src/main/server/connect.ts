@@ -209,7 +209,7 @@ async function connectOnce(win: MainWindow): Promise<void> {
           const assetsReady = await webAssetsReady();
           if (devBase !== undefined && !assetsReady) {
             log.warn(
-              '[kimi-desktop] dev mode: desktop-dist web assets not found; Remote Control links will 404. Run `pnpm --filter kimi-code-app run build:renderer` once to build them.',
+              '[kimi-desktop] dev mode: desktop-dist web assets not found; Remote Control links will 404. Run `pnpm --filter ohippo-desktop run build:renderer` once to build them.',
             );
           }
           const serverStartedAt = Date.now();

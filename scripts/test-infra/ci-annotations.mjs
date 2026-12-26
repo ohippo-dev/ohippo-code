@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 
 function pages(path) {
-  const response = execFileSync('gh', ['api', '--paginate', '--slurp', `repos/MoonshotAI/kimi-code/${path}`], {
+  const response = execFileSync('gh', ['api', '--paginate', '--slurp', `repos/ohippo-dev/ohippo-code/${path}`], {
     encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 60000,
   });
   return JSON.parse(response);

@@ -245,7 +245,7 @@ describe('page dialog and app dialogs on the shared overlay', () => {
     app.mount(document.createElement('div'));
     try {
       const result = useConfirmDialog().confirmWithCheckbox({
-        title: 'Restart and update Kimi Code?',
+        title: 'Restart and update Ohippo?',
         blocks: [
           { type: 'text', text: 'These sessions are still in progress:' },
           { type: 'list', items: ['Fix login bug', 'Write tests'], more: 'and 2 more' },

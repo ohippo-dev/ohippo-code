@@ -16,7 +16,6 @@ if (!inputDir || !tag) {
 
 const version = tag
   .replace(/^cli-v/, '')
-  .replace(/^@moonshot-ai\/kimi-code@/, '')
   .replace(/^v/, '');
 
 async function sha256File(path) {

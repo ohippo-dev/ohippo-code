@@ -444,7 +444,7 @@ describe('skillCommandArgs', () => {
   });
 
   it('keeps a pill command’s args verbatim (the pill link revives in the bubble)', () => {
-    const args = '[deploy](kimi-code://skill/deploy) go';
+    const args = '[deploy](ohippo://skill/deploy) go';
     expect(skillCommandArgs(`/skill:deploy ${args}`, 'deploy', 'deploy go')).toBe(args);
   });
 

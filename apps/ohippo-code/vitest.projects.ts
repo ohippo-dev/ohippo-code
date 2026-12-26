@@ -22,7 +22,7 @@ export const kimiCodeProjects = [
     resolve: {
       alias: [
         {
-          find: /^@moonshot-ai\/pi-tui$/,
+          find: /^@ohippo\/pi-tui$/,
           replacement: resolve(appRoot, '../../packages/pi-tui/test/dom-host-index.ts'),
         },
         srcAlias,

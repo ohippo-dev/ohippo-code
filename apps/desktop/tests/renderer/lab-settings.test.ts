@@ -225,7 +225,7 @@ describe('SettingsDialog Lab two-tier layout', () => {
     expect(bodyText).toContain('Agent 体验与形态探索，尚未定型，可能不稳定');
     expect(bodyText).not.toContain('抢先体验');
     expect(bodyText).not.toContain('先锋探索');
-    expect(bodyText).toContain('重启 Kimi Code 后生效');
+    expect(bodyText).toContain('重启 Ohippo 后生效');
 
     const labPanel = [...document.querySelectorAll<HTMLElement>('section.panel')].find(
       (el) => el.style.display !== 'none',
@@ -489,7 +489,7 @@ describe('SettingsDialog Lab two-tier layout', () => {
     )!;
     const hints = () =>
       [...towerSwitch.closest('.row')!.querySelectorAll('.hint')].map((el) => el.textContent?.trim());
-    const description = '通过 /tower 协调多个 agent 共同推进同一目标，重启 Kimi Code 后生效';
+    const description = '通过 /tower 协调多个 agent 共同推进同一目标，重启 Ohippo 后生效';
 
     expect(hints()).toEqual([description]);
     towerSwitch.click();
@@ -497,7 +497,7 @@ describe('SettingsDialog Lab two-tier layout', () => {
     expect(hints()).toEqual([description]);
   }, 60_000);
 
-  it('prompts when enabling auto_review without [auto_review].model for non-managed users, and skips the prompt when configured or signed in to managed Kimi Code', async () => {
+  it('prompts when enabling auto_review without [auto_review].model for non-managed users, and skips the prompt when configured or signed in to managed Ohippo', async () => {
     vi.stubGlobal('kimiDesktop', undefined);
     const { IconResolverKey } = await import('@ohippo/app-ui');
     const { KimiI18nKey } = await import('@ohippo/app-i18n');

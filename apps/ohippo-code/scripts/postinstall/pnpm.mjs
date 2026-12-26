@@ -50,9 +50,9 @@ export function pendingPnpmBin(entry, path, current, env) {
   const dirs = path.split(delimiter);
   const first = dirs.indexOf(dirname(current));
   if (first < 0 || dirs.indexOf(home) <= first || realpathSync(home) !== home || statSync(home).uid !== process.getuid()) return undefined;
-  const bin = join(home, 'kimi');
+  const bin = join(home, 'ohippo');
   const root = join(home, 'global', '5');
-  const installed = join(root, 'node_modules', '@moonshot-ai', 'kimi-code', 'dist', 'main.mjs');
+  const installed = join(root, 'node_modules', 'ohippo', 'dist', 'main.mjs');
   if (!entry.startsWith(root + '/') || lstatSync(bin, { throwIfNoEntry: false }) || !existsSync(installed) ||
       realpathSync(installed) !== entry || !statSync(entry).isFile()) return undefined;
   accessSync(installed, constants.X_OK);

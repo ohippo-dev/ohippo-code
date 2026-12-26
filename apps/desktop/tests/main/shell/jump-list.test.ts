@@ -20,7 +20,7 @@ import {
 
 describe('parseLaunchArgs', () => {
   it('returns no action for a plain launch', () => {
-    expect(parseLaunchArgs(['C:\\Apps\\Kimi Code\\Kimi Code.exe'])).toEqual({ newChat: false });
+    expect(parseLaunchArgs(['C:\\Apps\\Ohippo\\Ohippo.exe'])).toEqual({ newChat: false });
     expect(parseLaunchArgs(['electron', '.'])).toEqual({ newChat: false });
   });
 
@@ -102,7 +102,7 @@ describe('quoteWindowsCommandLineArg', () => {
 });
 
 describe('buildJumpListCategories', () => {
-  const exec = 'C:\\Apps\\Kimi Code\\Kimi Code.exe';
+  const exec = 'C:\\Apps\\Ohippo\\Ohippo.exe';
 
   it('always carries the New Chat task, even with no workspaces', () => {
     expect(buildJumpListCategories([], 'en', exec)).toEqual([

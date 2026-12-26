@@ -30,7 +30,7 @@ function turn(over: Partial<ChatTurn> = {}): ChatTurn {
 describe('userTurnDisplayText', () => {
   it('shows the synthesized pill + args for a bundled activation with empty user text', () => {
     const t = turn({ skillActivations: [{ name: 'deploy', args: 'to prod' }] });
-    expect(userTurnDisplayText(t)).toBe('[deploy](kimi-code://skill/deploy) to prod');
+    expect(userTurnDisplayText(t)).toBe('[deploy](ohippo://skill/deploy) to prod');
     expect(canCopyUserTurn(t)).toBe(true);
   });
 
@@ -48,10 +48,10 @@ describe('userTurnDisplayText', () => {
 
   it('leaves already-visible args of an in-text pill untouched', () => {
     const t = turn({
-      text: 'ship [deploy](kimi-code://skill/deploy) carefully',
+      text: 'ship [deploy](ohippo://skill/deploy) carefully',
       skillActivations: [{ name: 'deploy' }],
     });
-    expect(userTurnDisplayText(t)).toBe('ship [deploy](kimi-code://skill/deploy) carefully');
+    expect(userTurnDisplayText(t)).toBe('ship [deploy](ohippo://skill/deploy) carefully');
   });
 });
 
@@ -61,18 +61,18 @@ describe('turnBlocks / turnToMarkdown for bundled user turns', () => {
     expect(turnBlocks(t)).toEqual([
       {
         kind: 'text',
-        text: '[deploy](kimi-code://skill/deploy) [review](kimi-code://skill/review)',
+        text: '[deploy](ohippo://skill/deploy) [review](ohippo://skill/review)',
       },
     ]);
-    expect(turnToMarkdown(t)).toBe('[deploy](kimi-code://skill/deploy) [review](kimi-code://skill/review)');
+    expect(turnToMarkdown(t)).toBe('[deploy](ohippo://skill/deploy) [review](ohippo://skill/review)');
   });
 
   it('copies the visible args that the bubble shows next to the pill', () => {
     const t = turn({
-      text: 'ship it [deploy](kimi-code://skill/deploy)',
+      text: 'ship it [deploy](ohippo://skill/deploy)',
       skillActivations: [{ name: 'deploy', args: 'to prod' }],
     });
-    expect(turnToMarkdown(t)).toBe('ship it [deploy](kimi-code://skill/deploy) to prod');
+    expect(turnToMarkdown(t)).toBe('ship it [deploy](ohippo://skill/deploy) to prod');
   });
 
   it('keeps the plain user turn unchanged', () => {

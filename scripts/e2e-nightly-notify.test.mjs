@@ -506,7 +506,7 @@ await test('puts the unit test jobs of every system and the coverage run, and th
 await test('puts the release artifact jobs and every result they wrote in a part of their own after the unit tests', () => {
   const artifactJob = `${ARTIFACT_JOB} (Windows) / checks`;
   const jobs = [...greenJobs.slice(0, 3), job(`${UNIT_JOB} / shard 1/6`, 'success', [], ['windows-latest']), job(`${ARTIFACT_JOB} (Linux) / checks`, 'success'), job(artifactJob, 'failure', [['Install the newest Desktop canary and check that it starts and quits', 'failure']], ['windows-latest']), notifyJob];
-  const desktop = { suite: 'artifacts', platform: 'win32', shard: null, status: 'failed', artifact: { kind: 'desktop' }, errors: [], failures: [{ project: 'desktop-packaged', file: 'kimi-code-desktop@1.7.0-canary.20261208135902-08327d6', title: 'reaches ui-ready', status: 'failed', note: 'timed out: no startup step was logged' }] };
+  const desktop = { suite: 'artifacts', platform: 'win32', shard: null, status: 'failed', artifact: { kind: 'desktop' }, errors: [], failures: [{ project: 'desktop-packaged', file: 'ohippo-desktop@1.7.0-canary.20261208135902-08327d6', title: 'reaches ui-ready', status: 'failed', note: 'timed out: no startup step was logged' }] };
   const scenarios = { ...results('win32', null, [failure('tui', 'shows the reply')]), suite: 'e2e', source: 'e2e-results-artifacts-windows' };
   const card = failureCard({ run, jobs, results: [results('linux', null, []), desktop, scenarios] });
   assert.deepEqual(texts(card), [

@@ -6,7 +6,7 @@ import { checkPastedImage } from './pasted-image';
 import { referencedSession } from './session-reference';
 
 function reference(id: string, logId = id): string {
-  return `[East](kimi-code://sessions/east) Locate it.\n\n<referenced_sessions>\n<session id="${id}" title="East" log="/sessions/project/${logId}/agents/main/wire.jsonl" />\n</referenced_sessions>`;
+  return `[East](ohippo://sessions/east) Locate it.\n\n<referenced_sessions>\n<session id="${id}" title="East" log="/sessions/project/${logId}/agents/main/wire.jsonl" />\n</referenced_sessions>`;
 }
 
 test('checks both the linked ID and the exact log for the newly submitted reference', () => {

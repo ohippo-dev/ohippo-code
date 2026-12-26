@@ -13,14 +13,14 @@ await test('the pre-install Nix check detects drift in either direction for unre
   copyFileSync(new URL('../check-nix-workspace.mjs', import.meta.url), checker);
   const workspace = join(root, 'pnpm-workspace.yaml');
   writeFileSync(workspace, 'packages:\n  - apps/*\n  - packages/*\n');
-  for (const [dir, name] of [['apps/cli', '@moonshot-ai/kimi-code'], ['packages/leaf', 'example-leaf']]) {
+  for (const [dir, name] of [['apps/cli', 'ohippo'], ['packages/leaf', 'example-leaf']]) {
     mkdirSync(join(root, dir), { recursive: true });
     writeFileSync(join(root, dir, 'package.json'), JSON.stringify({ name }));
   }
   function check(paths, names) {
     writeFileSync(join(root, 'flake.nix'), `{
       workspacePaths = [ ./apps/cli ${paths} ];
-      workspaceNames = [ "@moonshot-ai/kimi-code" ${names} ];
+      workspaceNames = [ "ohippo" ${names} ];
     }`);
     return spawnSync(process.execPath, [checker], { encoding: 'utf8' });
   }

@@ -34,7 +34,7 @@ beforeAll(async () => {
       config: false, cwd: desktop, entry: { [name]: name === 'validators' ? fixture : join(desktop, 'src/main', name === 'preload' ? `ipc/${name}.ts` : `browser/${name}.ts`) },
       format: ['cjs'], platform: 'node', target: 'node20', outDir: directory, clean: false, dts: false,
       fixedExtension: true, outputOptions: { codeSplitting: false }, plugins: [browserAotPlugin()], logLevel: 'silent',
-      deps: { alwaysBundle: [/^typebox(?:\/|$)/, /^@moonshot-ai\//], neverBundle: ['electron'], onlyBundle: false },
+      deps: { alwaysBundle: [/^typebox(?:\/|$)/, /^@ohippo\//], neverBundle: ['electron'], onlyBundle: false },
     });
     try { outputs.set(name, await readFile(join(directory, `${name}.cjs`), 'utf8')); }
     finally { for (const bundle of bundles) await bundle[Symbol.asyncDispose](); }

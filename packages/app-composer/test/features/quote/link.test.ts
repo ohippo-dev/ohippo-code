@@ -49,7 +49,7 @@ describe('quote link — serialize/parse round-trip', () => {
     expect(parseQuoteLinks('[x](kimi-code-composer://quote/)')).toEqual([]);
     expect(parseQuoteLinks('[a.ts](src/a.ts)')).toEqual([]);
     expect(parseQuoteLinks('[f](kimi-code-composer://attachments/abc12345)')).toEqual([]);
-    expect(parseQuoteLinks('[deploy](kimi-code://skill/deploy)')).toEqual([]);
+    expect(parseQuoteLinks('[deploy](ohippo://skill/deploy)')).toEqual([]);
     expect(parseQuoteLinks('![x](src/a.ts)')).toEqual([]);
     expect(parseQuoteLinks('![x](kimi-code-composer://quote/)')).toEqual([]);
   });

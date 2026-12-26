@@ -258,7 +258,7 @@ export function browserAotPlugin() {
         bundles = await build({
           config: false, entry: { registry }, format: ['esm'], platform: 'node', target: 'node20',
           outDir: directory, clean: false, dts: false, outputOptions: { codeSplitting: false },
-          deps: { alwaysBundle: [/^typebox(?:\/|$)/, /^@moonshot-ai\//], onlyBundle: false },
+          deps: { alwaysBundle: [/^typebox(?:\/|$)/, /^@ohippo\//], onlyBundle: false },
           logLevel: 'silent',
         });
         for (const bundle of bundles) for (const chunk of bundle.chunks) {

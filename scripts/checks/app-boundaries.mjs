@@ -274,7 +274,7 @@ function resolveOnDisk(root, base) {
 export function createDiskResolver(root, packages = APP_PACKAGES) {
   const entries = packages.map((pkg) => {
     const manifest = JSON.parse(readFileSync(join(root, 'packages', pkg, 'package.json'), 'utf8'));
-    return [`@moonshot-ai/${pkg}`, pkg, manifest.exports ?? {}];
+    return [`@ohippo/${pkg}`, pkg, manifest.exports ?? {}];
   });
   return (specifier, fromFile) => {
     if (specifier.startsWith('.')) {

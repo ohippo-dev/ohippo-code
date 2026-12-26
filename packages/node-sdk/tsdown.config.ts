@@ -28,7 +28,7 @@ export default defineConfig({
     '@ohippo/kimi-code-account': fileURLToPath(new URL('../account/src/index.ts', import.meta.url)),
   },
   deps: {
-    alwaysBundle: [/^@moonshot-ai\//],
+    alwaysBundle: [/^@ohippo\//],
     neverBundle: [],
   },
 });

@@ -4,7 +4,7 @@ import { SUPPORTED_TARGETS } from './native-deps.mjs';
 
 const [, , dir, tag] = process.argv;
 if (!dir || !tag) throw new Error('Expected an artifact directory and CLI release tag');
-const version = tag.replace(/^@moonshot-ai\/kimi-code@/, '');
+const version = tag.replace(/^ohippo@/, '');
 const platforms = {};
 for (const target of SUPPORTED_TARGETS) {
   const fragment = JSON.parse(await readFile(join(dir, `manifest-${target}.json`), 'utf8'));

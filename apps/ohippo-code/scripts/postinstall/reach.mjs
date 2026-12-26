@@ -104,7 +104,12 @@ async function isExecutableFile(filePath, platform) {
   }
 }
 
-const PACKAGE_NAME_MARKERS = ['@moonshot-ai/kimi-code', '@moonshot-ai\\kimi-code'];
+const PACKAGE_NAME_MARKERS = [
+  'node_modules/ohippo/',
+  'node_modules\\ohippo\\',
+  '@moonshot-ai/kimi-code',
+  '@moonshot-ai\\kimi-code',
+];
 
 async function shimReferencesOwnPackage(shimPath) {
   try {

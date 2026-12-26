@@ -117,7 +117,7 @@ describe('handleUpgrade', () => {
     expect(deps.promptForInstallChoice).toHaveBeenCalledWith({
       currentVersion: '0.4.0',
       plan,
-      installCommand: 'npm install -g @moonshot-ai/kimi-code@0.5.0',
+      installCommand: 'npm install -g ohippo@0.5.0',
       installSource: 'npm-global',
     });
     expect(deps.refreshUpdateCache).toHaveBeenCalledWith('latest');
@@ -139,7 +139,7 @@ describe('handleUpgrade', () => {
       targetVersion: '0.5.0',
       source: 'npm-global',
     }));
-    expect(stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.5.0');
+    expect(stdout.join('')).toContain('Updated ohippo to 0.5.0');
     expect(stderr.join('')).toBe('');
   });
 
@@ -212,7 +212,7 @@ describe('handleUpgrade', () => {
       target_version: '0.5.0',
       source: 'unsupported',
     }));
-    expect(stdout.join('')).toContain('To update manually, run: npm install -g @moonshot-ai/kimi-code@0.5.0');
+    expect(stdout.join('')).toContain('To update manually, run: npm install -g ohippo@0.5.0');
   });
 
   it('prints the manual update command without prompting when not interactive, and installs directly with yes', async () => {
@@ -227,7 +227,7 @@ describe('handleUpgrade', () => {
       target_version: '0.5.0',
       source: 'npm-global',
     }));
-    expect(stdout.join('')).toContain('To update manually, run: npm install -g @moonshot-ai/kimi-code@0.5.0');
+    expect(stdout.join('')).toContain('To update manually, run: npm install -g ohippo@0.5.0');
 
     const yesRun = captureOutput();
     const yesDeps = createDeps({ latest: '0.5.0', source: 'npm-global', isInteractive: false });
@@ -241,7 +241,7 @@ describe('handleUpgrade', () => {
       target_version: '0.5.0',
       source: 'npm-global',
     }));
-    expect(yesRun.stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.5.0');
+    expect(yesRun.stdout.join('')).toContain('Updated ohippo to 0.5.0');
   });
 
   it('returns a failing exit code when the foreground install fails', async () => {
@@ -255,7 +255,7 @@ describe('handleUpgrade', () => {
     await expect(handleUpgrade('0.4.0', { ...deps, ...writable })).resolves.toBe(1);
 
     expect(stderr.join('')).toContain(
-      'warning: failed to install @moonshot-ai/kimi-code@0.5.0: npm exited with code 1',
+      'warning: failed to install ohippo@0.5.0: npm exited with code 1',
     );
     expect(deps.track).toHaveBeenCalledWith('upgrade_command_failed', expect.objectContaining({
       target_version: '0.5.0',
@@ -300,7 +300,7 @@ describe('handleUpgrade', () => {
     await expect(handleUpgrade('0.4.0', { ...deps, ...writable })).resolves.toBe(0);
 
     expect(deps.installUpdate).toHaveBeenCalledWith('npm-global', upgradePlan('latest', '0.5.0'), 'darwin');
-    expect(stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.5.0');
+    expect(stdout.join('')).toContain('Updated ohippo to 0.5.0');
   });
 
   describe('update channels', () => {
@@ -312,7 +312,7 @@ describe('handleUpgrade', () => {
 
       expect(deps.refreshUpdateCache).toHaveBeenCalledWith('canary');
       expect(deps.installUpdate).toHaveBeenCalledWith('npm-global', upgradePlan('canary', NEXT_CANARY), 'darwin');
-      expect(stdout.join('')).toContain(`Updated @moonshot-ai/kimi-code to ${NEXT_CANARY}`);
+      expect(stdout.join('')).toContain(`Updated ohippo to ${NEXT_CANARY}`);
     });
 
     it('shows a canary update command for a native canary installation in a non-interactive run', async () => {
@@ -347,7 +347,7 @@ describe('handleUpgrade', () => {
         installCommand: 'KIMI_CODE_UPDATE_CHANNEL=canary kimi update --yes',
       }));
       expect(deps.installUpdate).toHaveBeenCalledWith('native', plan, 'darwin');
-      expect(stdout.join('')).toContain(`Switched @moonshot-ai/kimi-code to canary ${CANARY}`);
+      expect(stdout.join('')).toContain(`Switched ohippo to canary ${CANARY}`);
     });
 
     it('switches a canary build back to latest after confirmation', async () => {
@@ -370,7 +370,7 @@ describe('handleUpgrade', () => {
         target_version: '2.4.1',
         intent: 'switch-channel',
       }));
-      expect(stdout.join('')).toContain('Switched @moonshot-ai/kimi-code to latest 2.4.1');
+      expect(stdout.join('')).toContain('Switched ohippo to latest 2.4.1');
     });
 
     it('does not switch outside a terminal without yes, then treats yes as confirmation', async () => {

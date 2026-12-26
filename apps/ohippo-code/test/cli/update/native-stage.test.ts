@@ -69,8 +69,8 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 
 const VERSION = '0.7.0';
 const PAYLOAD = Buffer.from('fake-sea-binary-payload');
-const BINARY_FILENAME = 'kimi-code-linux-x64';
-const COMPRESSED_FILENAME = 'kimi-code-linux-x64.zst';
+const BINARY_FILENAME = 'ohippo-linux-x64';
+const COMPRESSED_FILENAME = 'ohippo-linux-x64.zst';
 
 function sha256Hex(data: Buffer): string {
   return createHash('sha256').update(data).digest('hex');

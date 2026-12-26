@@ -14,7 +14,7 @@ const SCRIPT = join(import.meta.dirname, 'metrics.mjs');
 const cli = resultsOf({
   project: 'cli-package',
   platform: 'linux',
-  artifact: { kind: 'cli', version: '2.9.1', file: 'pack/moonshot-ai-kimi-code-2.9.1.tgz' },
+  artifact: { kind: 'cli', version: '2.9.1', file: 'pack/ohippo-2.9.1.tgz' },
   errors: [],
   checks: [
     { title: 'pnpm pack', passed: true, note: '' },

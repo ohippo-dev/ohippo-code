@@ -44,54 +44,54 @@ beforeEach(() => {
 
 describe('isKnownDeepLink', () => {
   it('accepts the auth-success URL', () => {
-    expect(isKnownDeepLink('kimi-code://auth/success')).toBe(true);
+    expect(isKnownDeepLink('ohippo://auth/success')).toBe(true);
   });
 
   it('accepts scheme/host case variants but keeps the path case-sensitive', () => {
-    expect(isKnownDeepLink('KIMI-CODE://auth/success')).toBe(true);
-    expect(isKnownDeepLink('kimi-code://AUTH/success')).toBe(true);
-    expect(isKnownDeepLink('kimi-code://auth/Success')).toBe(false);
+    expect(isKnownDeepLink('OHIPPO://auth/success')).toBe(true);
+    expect(isKnownDeepLink('ohippo://AUTH/success')).toBe(true);
+    expect(isKnownDeepLink('ohippo://auth/Success')).toBe(false);
   });
 
   it('rejects unknown paths, schemes, and junk', () => {
-    expect(isKnownDeepLink('kimi-code://auth/success/extra')).toBe(false);
-    expect(isKnownDeepLink('kimi-code://auth/failure')).toBe(false);
-    expect(isKnownDeepLink('kimi-code://open')).toBe(false);
+    expect(isKnownDeepLink('ohippo://auth/success/extra')).toBe(false);
+    expect(isKnownDeepLink('ohippo://auth/failure')).toBe(false);
+    expect(isKnownDeepLink('ohippo://open')).toBe(false);
     expect(isKnownDeepLink('https://auth/success')).toBe(false);
-    expect(isKnownDeepLink('kimi-code:auth/success')).toBe(false);
+    expect(isKnownDeepLink('ohippo:auth/success')).toBe(false);
     expect(isKnownDeepLink('')).toBe(false);
   });
 
   it('rejects query and fragment', () => {
-    expect(isKnownDeepLink('kimi-code://auth/success?code=x')).toBe(false);
-    expect(isKnownDeepLink('kimi-code://auth/success#token=x')).toBe(false);
+    expect(isKnownDeepLink('ohippo://auth/success?code=x')).toBe(false);
+    expect(isKnownDeepLink('ohippo://auth/success#token=x')).toBe(false);
   });
 });
 
 describe('extractDeepLink', () => {
   it('finds a deep link among process arguments', () => {
-    expect(extractDeepLink(['Kimi Code.exe', '--new-chat', 'kimi-code://auth/success'])).toBe(
-      'kimi-code://auth/success',
+    expect(extractDeepLink(['Ohippo.exe', '--new-chat', 'ohippo://auth/success'])).toBe(
+      'ohippo://auth/success',
     );
   });
 
   it('finds a deep link with an uppercased scheme (same protocol)', () => {
-    expect(extractDeepLink(['Kimi Code.exe', 'KIMI-CODE://unknown/path'])).toBe(
-      'KIMI-CODE://unknown/path',
+    expect(extractDeepLink(['Ohippo.exe', 'OHIPPO://unknown/path'])).toBe(
+      'OHIPPO://unknown/path',
     );
   });
 
   it('finds a canary deep link among process arguments', () => {
-    expect(extractDeepLink(['Kimi Code Canary.exe', 'kimi-code-canary://pr-preview/6054'])).toBe(
-      'kimi-code-canary://pr-preview/6054',
+    expect(extractDeepLink(['Ohippo Canary.exe', 'ohippo-canary://pr-preview/6054'])).toBe(
+      'ohippo-canary://pr-preview/6054',
     );
-    expect(extractDeepLink(['Kimi Code Canary.exe', 'KIMI-CODE-CANARY://unknown'])).toBe(
-      'KIMI-CODE-CANARY://unknown',
+    expect(extractDeepLink(['Ohippo Canary.exe', 'OHIPPO-CANARY://unknown'])).toBe(
+      'OHIPPO-CANARY://unknown',
     );
   });
 
   it('returns undefined for a plain relaunch argv', () => {
-    expect(extractDeepLink(['Kimi Code.exe'])).toBeUndefined();
+    expect(extractDeepLink(['Ohippo.exe'])).toBeUndefined();
     expect(extractDeepLink(['electron', '.', '--workspace=/work/kimi'])).toBeUndefined();
   });
 });
@@ -157,14 +157,14 @@ describe('registerDeepLinkScheme', () => {
     ['unpackaged dev launches on macOS', 'darwin', false, '1.1.0', false],
     ['canary builds', 'win32', true, '1.1.1-canary.1', false],
     ['preview builds', 'darwin', true, '1.1.1-preview.123.1.g12345678', false],
-  ])('reports whether %s open kimi-code:// links', (_case, platform, packaged, version, available) => {
+  ])('reports whether %s open ohippo:// links', (_case, platform, packaged, version, available) => {
     Object.defineProperty(process, 'platform', { value: platform, enumerable: true, configurable: true });
     mocks.app.isPackaged = packaged;
     mocks.app.getVersion.mockReturnValue(version);
     expect(deepLinkSchemeAvailable()).toBe(available);
   });
 
-  it('reports kimi-code:// links as unavailable in e2e mode', () => {
+  it('reports ohippo:// links as unavailable in e2e mode', () => {
     asWindows();
     mocks.app.isPackaged = false;
     vi.stubEnv('KIMI_DESKTOP_E2E', '1');
@@ -210,14 +210,14 @@ describe('registerDeepLinkScheme', () => {
 describe('handleDeepLink', () => {
   it('shows the main window for the whitelisted auth-success URL', () => {
     const showMainWindow = vi.fn();
-    handleDeepLink('kimi-code://auth/success', showMainWindow);
+    handleDeepLink('ohippo://auth/success', showMainWindow);
     expect(showMainWindow).toHaveBeenCalledOnce();
   });
 
   it('wakes the renderer after showing the window for a whitelisted URL', () => {
     const showMainWindow = vi.fn();
     const notifyAuth = vi.fn();
-    handleDeepLink('kimi-code://auth/success', showMainWindow, notifyAuth);
+    handleDeepLink('ohippo://auth/success', showMainWindow, notifyAuth);
     expect(notifyAuth).toHaveBeenCalledOnce();
     expect(showMainWindow.mock.invocationCallOrder[0]).toBeLessThan(
       notifyAuth.mock.invocationCallOrder[0]!,
@@ -227,27 +227,27 @@ describe('handleDeepLink', () => {
   it('does not wake the renderer for an unknown URL', () => {
     const showMainWindow = vi.fn();
     const notifyAuth = vi.fn();
-    handleDeepLink('kimi-code://unknown/path', showMainWindow, notifyAuth);
+    handleDeepLink('ohippo://unknown/path', showMainWindow, notifyAuth);
     expect(showMainWindow).not.toHaveBeenCalled();
     expect(notifyAuth).not.toHaveBeenCalled();
   });
 
   it('shows the main window for a case-variant of the whitelisted URL', () => {
     const showMainWindow = vi.fn();
-    handleDeepLink('KIMI-CODE://AUTH/success', showMainWindow);
+    handleDeepLink('OHIPPO://AUTH/success', showMainWindow);
     expect(showMainWindow).toHaveBeenCalledOnce();
   });
 
   it('ignores unknown URLs', () => {
     const showMainWindow = vi.fn();
-    handleDeepLink('kimi-code://unknown/path', showMainWindow);
+    handleDeepLink('ohippo://unknown/path', showMainWindow);
     expect(showMainWindow).not.toHaveBeenCalled();
   });
 
   it('redacts query and fragment before logging an unknown URL', () => {
-    handleDeepLink('kimi-code://unknown/path?code=secret#token=abc', vi.fn());
+    handleDeepLink('ohippo://unknown/path?code=secret#token=abc', vi.fn());
     expect(mocks.log.warn).toHaveBeenCalledWith(
-      '[kimi-desktop] ignoring unknown deep link: kimi-code://unknown/path',
+      '[kimi-desktop] ignoring unknown deep link: ohippo://unknown/path',
     );
   });
 });
@@ -258,7 +258,7 @@ describe('workspace deep links', () => {
     const show = vi.fn();
     const auth = vi.fn();
     const open = vi.fn();
-    handleDeepLink(`kimi-code://open${pathname}?root=${encodeURIComponent(root)}&new=1`, show, auth, open);
+    handleDeepLink(`ohippo://open${pathname}?root=${encodeURIComponent(root)}&new=1`, show, auth, open);
     expect(show).toHaveBeenCalledOnce();
     expect(open).toHaveBeenCalledExactlyOnceWith(root);
     expect(show.mock.invocationCallOrder[0]).toBeLessThan(open.mock.invocationCallOrder[0]!);
@@ -266,7 +266,7 @@ describe('workspace deep links', () => {
   });
 
   it.each(['', 'relative', '../project'])('rejects invalid root %s', (root) => {
-    expect(isKnownDeepLink(`kimi-code://open?root=${encodeURIComponent(root)}`)).toBe(false);
+    expect(isKnownDeepLink(`ohippo://open?root=${encodeURIComponent(root)}`)).toBe(false);
   });
 
   it.each(['', '&new=1'])('opens the decoded workspace without notifying auth %s', (suffix) => {
@@ -274,27 +274,27 @@ describe('workspace deep links', () => {
     const show = vi.fn();
     const auth = vi.fn();
     const open = vi.fn();
-    handleDeepLink(`kimi-code://open?root=${encodeURIComponent(root)}${suffix}`, show, auth, open);
+    handleDeepLink(`ohippo://open?root=${encodeURIComponent(root)}${suffix}`, show, auth, open);
     expect(show).toHaveBeenCalledOnce();
     expect(open).toHaveBeenCalledWith(root);
     expect(auth).not.toHaveBeenCalled();
   });
 
   it.each([
-    'kimi-code://open?root=/tmp&new=0',
-    'kimi-code://open/extra?root=/tmp',
-    'kimi-code://open?root=/tmp#fragment',
-    'kimi-code://open?root=/tmp&root=/other',
-    'kimi-code://open?root=/tmp%00',
-    'kimi-code://user@open?root=/tmp',
+    'ohippo://open?root=/tmp&new=0',
+    'ohippo://open/extra?root=/tmp',
+    'ohippo://open?root=/tmp#fragment',
+    'ohippo://open?root=/tmp&root=/other',
+    'ohippo://open?root=/tmp%00',
+    'ohippo://user@open?root=/tmp',
     'https://open?root=/tmp',
-    'kimi-code://open//?root=/tmp',
-    'kimi-code://open/?root=relative',
-    'kimi-code://open/?root=/tmp&new=0',
-    'kimi-code://open/?root=/tmp#fragment',
-    'kimi-code://open/?root=/tmp&root=/other',
-    'kimi-code://open/?root=/tmp%00',
-    'kimi-code://user@open/?root=/tmp',
+    'ohippo://open//?root=/tmp',
+    'ohippo://open/?root=relative',
+    'ohippo://open/?root=/tmp&new=0',
+    'ohippo://open/?root=/tmp#fragment',
+    'ohippo://open/?root=/tmp&root=/other',
+    'ohippo://open/?root=/tmp%00',
+    'ohippo://user@open/?root=/tmp',
   ])('ignores malformed workspace links: %s', (url) => {
     const show = vi.fn();
     const open = vi.fn();
@@ -306,8 +306,8 @@ describe('workspace deep links', () => {
 
 describe('session deep links', () => {
   it.each([
-    ['kimi-code://sessions/session_00000000-0000-4000-8000-000000000003', 'session_00000000-0000-4000-8000-000000000003'],
-    ['KIMI-CODE://SESSIONS/Session_1', 'Session_1'],
+    ['ohippo://sessions/session_00000000-0000-4000-8000-000000000003', 'session_00000000-0000-4000-8000-000000000003'],
+    ['OHIPPO://SESSIONS/Session_1', 'Session_1'],
   ])('opens the session in %s after showing the window', (url, sessionId) => {
     const show = vi.fn();
     const auth = vi.fn();
@@ -322,17 +322,17 @@ describe('session deep links', () => {
   });
 
   it.each([
-    'kimi-code://sessions',
-    'kimi-code://sessions/',
-    'kimi-code://sessions/session_1/',
-    'kimi-code://sessions/wd_app/session_1',
-    'kimi-code://sessions/session_1?prompt=hi',
-    'kimi-code://sessions/session_1#turn',
-    'kimi-code://sessions/session%2F1',
-    'kimi-code://sessions/..',
-    'kimi-code://user@sessions/session_1',
-    `kimi-code://sessions/${'a'.repeat(129)}`,
-    'kimi-code://session/session_1',
+    'ohippo://sessions',
+    'ohippo://sessions/',
+    'ohippo://sessions/session_1/',
+    'ohippo://sessions/wd_app/session_1',
+    'ohippo://sessions/session_1?prompt=hi',
+    'ohippo://sessions/session_1#turn',
+    'ohippo://sessions/session%2F1',
+    'ohippo://sessions/..',
+    'ohippo://user@sessions/session_1',
+    `ohippo://sessions/${'a'.repeat(129)}`,
+    'ohippo://session/session_1',
     'https://sessions/session_1',
   ])('ignores malformed session links: %s', (url) => {
     const show = vi.fn();
@@ -346,10 +346,10 @@ describe('session deep links', () => {
 
 describe('canary PR preview deep links', () => {
   it.each([
-    ['kimi-code-canary://pr-preview/6054', 6054],
-    ['KIMI-CODE-CANARY://PR-PREVIEW/42', 42],
-    ['kimi-code-canary://pr-preview?pr=6054', 6054],
-    ['kimi-code-canary://pr-preview/?pr=999999999', 999999999],
+    ['ohippo-canary://pr-preview/6054', 6054],
+    ['OHIPPO-CANARY://PR-PREVIEW/42', 42],
+    ['ohippo-canary://pr-preview?pr=6054', 6054],
+    ['ohippo-canary://pr-preview/?pr=999999999', 999999999],
   ])('opens PR preview modal prefill for %s in canary builds after showing the window', (url, pr) => {
     mocks.app.getVersion.mockReturnValue('1.41.0-canary.1');
     const show = vi.fn();
@@ -370,43 +370,43 @@ describe('canary PR preview deep links', () => {
   it('accepts canary PR preview links in unpackaged local dev builds', () => {
     mocks.app.isPackaged = false;
     mocks.app.getVersion.mockReturnValue('1.41.0');
-    expect(isKnownDeepLink('kimi-code-canary://pr-preview/6054')).toBe(true);
+    expect(isKnownDeepLink('ohippo-canary://pr-preview/6054')).toBe(true);
   });
 
   it('isolates schemes across packaged channels', () => {
     mocks.app.isPackaged = true;
     mocks.app.getVersion.mockReturnValue('1.41.0');
-    expect(isKnownDeepLink('kimi-code-canary://pr-preview/6054')).toBe(false);
+    expect(isKnownDeepLink('ohippo-canary://pr-preview/6054')).toBe(false);
 
     mocks.app.getVersion.mockReturnValue('1.41.0-canary.1');
-    expect(isKnownDeepLink('kimi-code://sessions/session_1')).toBe(false);
-    expect(isKnownDeepLink('kimi-code://open?root=/tmp')).toBe(false);
-    expect(isKnownDeepLink('kimi-code://auth/success')).toBe(false);
-    expect(isKnownDeepLink('kimi-code-canary://sessions/session_1')).toBe(false);
-    expect(isKnownDeepLink('kimi-code-canary://open?root=/tmp')).toBe(false);
-    expect(isKnownDeepLink('kimi-code-canary://auth/success')).toBe(false);
+    expect(isKnownDeepLink('ohippo://sessions/session_1')).toBe(false);
+    expect(isKnownDeepLink('ohippo://open?root=/tmp')).toBe(false);
+    expect(isKnownDeepLink('ohippo://auth/success')).toBe(false);
+    expect(isKnownDeepLink('ohippo-canary://sessions/session_1')).toBe(false);
+    expect(isKnownDeepLink('ohippo-canary://open?root=/tmp')).toBe(false);
+    expect(isKnownDeepLink('ohippo-canary://auth/success')).toBe(false);
 
     mocks.app.getVersion.mockReturnValue('1.41.0-preview.123.1.g12345678');
-    expect(isKnownDeepLink('kimi-code-canary://pr-preview/6054')).toBe(false);
+    expect(isKnownDeepLink('ohippo-canary://pr-preview/6054')).toBe(false);
   });
 
   it.each([
-    'kimi-code-canary://pr-preview',
-    'kimi-code-canary://pr-preview/',
-    'kimi-code-canary://pr-preview/0',
-    'kimi-code-canary://pr-preview/0123',
-    'kimi-code-canary://pr-preview/-5',
-    'kimi-code-canary://pr-preview/6054/',
-    'kimi-code-canary://pr-preview/6054/extra',
-    'kimi-code-canary://pr-preview/1000000000',
-    'kimi-code-canary://pr-preview/abc',
-    'kimi-code-canary://pr-preview/6054?pr=6054',
-    'kimi-code-canary://pr-preview?pr=0',
-    'kimi-code-canary://pr-preview?pr=6054&pr=6055',
-    'kimi-code-canary://pr-preview?pr=6054&auto=1',
-    'kimi-code-canary://pr-preview/6054#now',
-    'kimi-code-canary://user@pr-preview/6054',
-    'kimi-code://pr-preview/6054',
+    'ohippo-canary://pr-preview',
+    'ohippo-canary://pr-preview/',
+    'ohippo-canary://pr-preview/0',
+    'ohippo-canary://pr-preview/0123',
+    'ohippo-canary://pr-preview/-5',
+    'ohippo-canary://pr-preview/6054/',
+    'ohippo-canary://pr-preview/6054/extra',
+    'ohippo-canary://pr-preview/1000000000',
+    'ohippo-canary://pr-preview/abc',
+    'ohippo-canary://pr-preview/6054?pr=6054',
+    'ohippo-canary://pr-preview?pr=0',
+    'ohippo-canary://pr-preview?pr=6054&pr=6055',
+    'ohippo-canary://pr-preview?pr=6054&auto=1',
+    'ohippo-canary://pr-preview/6054#now',
+    'ohippo-canary://user@pr-preview/6054',
+    'ohippo://pr-preview/6054',
   ])('ignores malformed PR preview link: %s', (url) => {
     mocks.app.getVersion.mockReturnValue('1.41.0-canary.1');
     const show = vi.fn();
@@ -420,10 +420,10 @@ describe('canary PR preview deep links', () => {
   it('strips cold-launch deep-link URLs and --no-pr-preview when scheduling desktop relaunch', async () => {
     const originalArgv = process.argv;
     process.argv = [
-      'Kimi Code Canary.exe',
+      'Ohippo Canary.exe',
       '--workspace=/work/kimi',
       '--no-pr-preview',
-      'kimi-code-canary://pr-preview/6054',
+      'ohippo-canary://pr-preview/6054',
     ];
     try {
       scheduleDesktopRelaunch();

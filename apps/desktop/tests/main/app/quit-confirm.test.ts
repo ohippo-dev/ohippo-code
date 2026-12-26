@@ -210,9 +210,9 @@ describe('busySessionsUrl', () => {
 describe('quitConfirmStrings', () => {
   it('provides zh and en copy with cancel and quit buttons', () => {
     expect(quitConfirmStrings('zh')).toMatchObject({ cancel: '取消', quit: '退出' });
-    expect(quitConfirmStrings('zh').title).toContain('Kimi Code');
+    expect(quitConfirmStrings('zh').title).toContain('Ohippo');
     expect(quitConfirmStrings('en')).toMatchObject({ cancel: 'Cancel', quit: 'Quit' });
-    expect(quitConfirmStrings('en').title).toContain('Kimi Code');
+    expect(quitConfirmStrings('en').title).toContain('Ohippo');
     expect(quitConfirmStrings('zh').detailRemoteControl).not.toContain('重启后需手动开启');
     expect(quitConfirmStrings('en').detailRemoteControl).not.toContain('turn it on again');
   });
@@ -720,7 +720,7 @@ describe('confirmUpdateRestart', () => {
 
     const options = mocks.showMessageBox.mock.calls[0]![1] as Record<string, unknown>;
     expect(options).toMatchObject({
-      message: 'Restart and update Kimi Code?',
+      message: 'Restart and update Ohippo?',
       detail: 'These sessions are still in progress and will be interrupted by the restart:\n• Fix login bug\n• Write tests',
       buttons: ['Cancel', 'Restart & Update'],
       checkboxLabel: 'Continue these sessions after restart',
@@ -758,7 +758,7 @@ describe('confirmUpdateRestart', () => {
     await confirmUpdateRestart(null);
     const options = mocks.showMessageBox.mock.calls[0]![0] as Record<string, unknown>;
     expect(options).toMatchObject({
-      message: '重启并更新 Kimi Code？',
+      message: '重启并更新 Ohippo？',
       buttons: ['取消', '重启并更新'],
       checkboxLabel: '重启后继续这些会话',
     });
@@ -901,7 +901,7 @@ describe('shouldBlockRelaunch', () => {
     expect(await shouldBlockRelaunch(fakeWindow(true))).toBe(true);
     const options = mocks.showMessageBox.mock.calls[0]![1] as Record<string, unknown>;
     expect(options).toMatchObject({
-      message: '重启 Kimi Code？',
+      message: '重启 Ohippo？',
       detail: '以下会话正在进行，重启会中断它们：\n• 获取并初始化 fullscreen PR',
       buttons: ['取消', '重启'],
     });

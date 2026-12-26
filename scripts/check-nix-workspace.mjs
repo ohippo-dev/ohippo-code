@@ -47,7 +47,7 @@ function flakeList(source, key) {
 
 try {
   const expected = workspaceMembers();
-  if (!expected.workspaceNames.includes('@moonshot-ai/kimi-code')) throw new Error('CLI workspace @moonshot-ai/kimi-code missing');
+  if (!expected.workspaceNames.includes('ohippo')) throw new Error('CLI workspace ohippo missing');
   const flake = read('flake.nix').replace(/\/\*[\s\S]*?\*\/|#[^\n]*/g, '');
   for (const [key, values] of Object.entries(expected)) {
     const actual = flakeList(flake, key);

@@ -146,7 +146,7 @@ async function onExitPreview(): Promise<void> {
 }
 
 function openPullInBrowser(prNumber: number): void {
-  window.open(`https://github.com/MoonshotAI/kimi-code/pull/${prNumber}`, '_blank', 'noopener');
+  window.open(`https://github.com/ohippo-dev/ohippo-code/pull/${prNumber}`, '_blank', 'noopener');
 }
 </script>
 

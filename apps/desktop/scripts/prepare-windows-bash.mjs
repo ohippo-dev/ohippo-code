@@ -154,7 +154,7 @@ async function downloadPackage(pkg, cacheDir) {
     try {
       const url = attempt === 2 && pkg.mirrorUrl ? pkg.mirrorUrl : pkg.downloadUrl;
       const response = await fetch(url, {
-        headers: { 'user-agent': 'KimiCodeDesktopBuild/1' },
+        headers: { 'user-agent': 'OhippoDesktopBuild/1' },
         signal: AbortSignal.timeout(pkg.mirrorUrl ? 600_000 : 60_000),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);

@@ -59,7 +59,7 @@ let activeAbortController: AbortController | null = null;
 function githubHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     accept: 'application/vnd.github+json',
-    'user-agent': 'kimi-code-desktop-pr-preview',
+    'user-agent': 'ohippo-desktop-pr-preview',
   };
   const token = process.env['GITHUB_TOKEN']?.trim() || process.env['GH_TOKEN']?.trim();
   if (token) {
@@ -288,7 +288,7 @@ export async function startPrPreview(
     return {
       status: 'error',
       code: 'invalid-pr',
-      message: 'Enter a valid PR number or MoonshotAI/kimi-code pull request URL',
+      message: 'Enter a valid PR number or ohippo-dev/ohippo-code pull request URL',
     };
   }
 

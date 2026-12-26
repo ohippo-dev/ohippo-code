@@ -16,5 +16,5 @@ export function nodeVersionAtLeast(version, minimum) {
 
 export function nativeNodeVersionProblem(version) {
   if (nodeVersionAtLeast(version, MIN_NATIVE_NODE_VERSION)) return undefined;
-  return `Kimi Code native SEA build requires Node.js >=${MIN_NATIVE_NODE_VERSION}, current ${version.replace(/^v/, '')}. Older Node.js releases embed a libuv that crashes on Windows when it opens TCP connections.`;
+  return `Ohippo native SEA build requires Node.js >=${MIN_NATIVE_NODE_VERSION}, current ${version.replace(/^v/, '')}. Older Node.js releases embed a libuv that crashes on Windows when it opens TCP connections.`;
 }

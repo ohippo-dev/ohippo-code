@@ -1123,7 +1123,7 @@ describe('send-failure → verdict channel (§2.2)', () => {
     clientApiMock.getSession = vi.fn(() => lookup.promise);
     clientApiMock.activateSkill = vi.fn(async () => ({}));
 
-    const activating = f.client.activateSkill('agent-browser', 'compare [Other](kimi-code://sessions/s_other)');
+    const activating = f.client.activateSkill('agent-browser', 'compare [Other](ohippo://sessions/s_other)');
     await vi.waitFor(() => expect(clientApiMock.getSession).toHaveBeenCalled());
     expect(promptStore().inFlightBySession.s1).toBe(true);
 

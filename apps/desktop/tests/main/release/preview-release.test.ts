@@ -81,7 +81,7 @@ describe('Preview distribution', () => {
       { scheme: 'shot', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, codeCache: true } },
     ]);
     expect(mocks.registerSchemes.mock.invocationCallOrder[0]).toBeLessThan(mocks.main.mock.invocationCallOrder[0]!);
-    expect(mocks.setName).toHaveBeenCalledWith('Kimi Code Preview');
+    expect(mocks.setName).toHaveBeenCalledWith('Ohippo Preview');
     expect(mocks.setName.mock.invocationCallOrder[0]).toBeLessThan(mocks.initMainLogging.mock.invocationCallOrder[0]!);
     expect(mocks.logLaunchBanner).toHaveBeenCalledOnce();
     expect(mocks.setName.mock.invocationCallOrder[0]).toBeLessThan(mocks.startCrashReporter.mock.invocationCallOrder[0]!);
@@ -111,9 +111,9 @@ describe('Preview distribution', () => {
   });
 
   it.each([
-    ['stable', false, false, 'com.kimi.code.desktop', 'Kimi Code'],
-    ['canary', true, false, 'com.kimi.code.desktop.canary', 'Kimi Code Canary'],
-    ['preview', false, true, 'com.kimi.code.desktop.preview', 'Kimi Code Preview'],
+    ['stable', false, false, 'dev.ohippo.desktop', 'Ohippo'],
+    ['canary', true, false, 'dev.ohippo.desktop.canary', 'Ohippo Canary'],
+    ['preview', false, true, 'dev.ohippo.desktop.preview', 'Ohippo Preview'],
   ] as const)('packages %s with a distinct identity and the intended update/deep-link settings', (_, canary, preview, appId, productName) => {
     vi.stubEnv('KIMI_DESKTOP_CANARY', String(canary));
     vi.stubEnv('KIMI_DESKTOP_PREVIEW', String(preview));
@@ -124,13 +124,13 @@ describe('Preview distribution', () => {
       preview
         ? []
         : canary
-          ? [{ name: 'Kimi Code Canary', role: 'Viewer', schemes: ['kimi-code-canary'] }]
-          : [{ name: 'Kimi Code', role: 'Viewer', schemes: ['kimi-code'] }],
+          ? [{ name: 'Ohippo Canary', role: 'Viewer', schemes: ['ohippo-canary'] }]
+          : [{ name: 'Ohippo', role: 'Viewer', schemes: ['ohippo'] }],
     );
-    expect(config.publish === null).toBe(preview);
-    if (preview) expect(config.mac.artifactName).toBe('KimiCodePreview-${version}-${os}-${arch}.${ext}');
+    expect(config.publish).toEqual({ provider: 'generic', url: 'https://updates.loophole-ai.com/desktop/' });
+    if (preview) expect(config.mac.artifactName).toBe('OhippoPreview-${version}-${os}-${arch}.${ext}');
     if (preview) {
-      expect(config.win.artifactName).toBe('KimiCodePreview-${version}-${os}-${arch}.${ext}');
+      expect(config.win.artifactName).toBe('OhippoPreview-${version}-${os}-${arch}.${ext}');
       expect(config.win.icon).toBe('build/icon-preview.ico');
       expect(config.win.extraResources).toEqual([
         { from: 'build/icon-preview.ico', to: 'build/icon.ico' },
@@ -156,19 +156,15 @@ describe('Preview distribution', () => {
     expect(exists).not.toHaveBeenCalled();
   });
 
-  it.each(['', '-dark'])('ships a green Preview Dock icon with the original geometry for theme "%s"', async (theme) => {
+  it.each(['', '-dark'])('ships the Preview Dock icon matching the stable geometry for theme "%s"', async (theme) => {
     const stable = PNG.sync.read(fs.readFileSync(new URL(`../../../build/icon${theme}.png`, import.meta.url)));
     const preview = PNG.sync.read(fs.readFileSync(new URL(`../../../build/icon-preview${theme}.png`, import.meta.url)));
     expect({ width: preview.width, height: preview.height }).toEqual({ width: stable.width, height: stable.height });
     expect(preview.width).toBe(512);
     expect(preview.height).toBe(512);
     expect(preview.data.filter((_, i) => i % 4 === 3)).toEqual(stable.data.filter((_, i) => i % 4 === 3));
-    let greenPixels = 0;
-    for (let i = 0; i < preview.data.length; i += 4) {
-      const [r, g, b, a] = preview.data.subarray(i, i + 4);
-      if (a! > 0 && g! > r! + 30 && g! > b! + 30) greenPixels++;
-    }
-    expect(greenPixels).toBeGreaterThan(1000);
+    const opaquePixels = preview.data.filter((value, i) => i % 4 === 3 && value > 0).length;
+    expect(opaquePixels).toBeGreaterThan(1000);
   });
 
   it('ships a complete Preview installation icon', () => {

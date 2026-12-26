@@ -25,13 +25,13 @@ await test('reads per-file test times, skipped files and the overhead phases of 
       `2026-12-03T16:06:23.4348754Z  ${ESC}[32m✓${ESC}[39m  ${ESC}[30m@ohippo/app-client${ESC}[39m  test/model.test.ts (92 tests) 279ms`,
       '2026-12-03T16:06:24.3347271Z      ✓ a slow case inside the file  991ms',
       `2026-12-03T16:06:30.1000000Z  │ Waiting for answer…   │${ESC}]8;;\u0007${ESC}[?2026l${ESC}[?25l ✓  cli  test/tui/picker.test.ts (49 tests) 308ms`,
-      '2026-12-03T16:06:31.0000000Z  ↓  kimi-code-app  tests/main/windows-only.test.ts (3 tests | 3 skipped)',
+      '2026-12-03T16:06:31.0000000Z  ↓  ohippo-desktop  tests/main/windows-only.test.ts (3 tests | 3 skipped)',
     ], { total: 3 }),
   );
   assert.deepEqual([...parsed.files], [
     ['@ohippo/app-client test/model.test.ts', 279],
     ['cli test/tui/picker.test.ts', 308],
-    ['kimi-code-app tests/main/windows-only.test.ts', 0],
+    ['ohippo-desktop tests/main/windows-only.test.ts', 0],
   ]);
   assert.equal(parsed.totalFiles, 3);
   assert.equal(parsed.overheadMs, 4000);

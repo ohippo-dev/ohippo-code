@@ -15,9 +15,9 @@ const dirs = [];
 const sha = 'a'.repeat(40);
 const otherSha = 'b'.repeat(40);
 const branch = 'release/test';
-const name = desktop ? 'kimi-code-app' : '@moonshot-ai/kimi-code';
+const name = desktop ? 'ohippo-desktop' : 'ohippo';
 const path = desktop ? 'apps/desktop' : 'apps/ohippo-code';
-const tag = desktop ? `kimi-code-desktop@1.0.1` : `${name}@1.0.1`;
+const tag = desktop ? `ohippo-desktop@1.0.1` : `${name}@1.0.1`;
 
 function fixture(overrides = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'release-test-'));
@@ -141,7 +141,7 @@ test('prepares a draft and retries an interrupted release from the same SHA', ()
   assert.equal(run(f, 'prepare').status, 0);
   assert.equal(f.state().tags[tag], sha);
   assert.equal(f.state().releases[tag].draft, true);
-  assert.equal(f.state().releases[tag].title, 'Kimi Code Desktop 1.0.1');
+  assert.equal(f.state().releases[tag].title, 'Ohippo Desktop 1.0.1');
   assert.match(f.state().releases[tag].notes, /Fix a bug/);
   assert.ok(f.state().releases[tag].notes.includes(`/releases/download/${tag}/Windows-Bash-Sources.tar`));
   assert.doesNotMatch(f.state().releases[tag].notes, /Old notes/);
@@ -156,7 +156,7 @@ test('prepares a draft and retries an interrupted release from the same SHA', ()
 });
 
 function addCliToPlan(f) {
-  const cli = { name: '@moonshot-ai/kimi-code', path: 'apps/ohippo-code', version: '2.0.0', private: false };
+  const cli = { name: 'ohippo', path: 'apps/ohippo-code', version: '2.0.0', private: false };
   mkdirSync(join(f.dir, cli.path), { recursive: true });
   writeFileSync(join(f.dir, cli.path, 'package.json'), JSON.stringify(cli));
   writeFileSync(join(f.dir, cli.path, 'CHANGELOG.md'), '# Changelog\n\n## 2.0.0\n\nCLI notes.\n\n## 1.9.0\n\nOlder CLI notes.\n');
@@ -178,7 +178,7 @@ void test('CLI draft release is prepared from the release tag and changelog with
   assert.equal(f.state().tags[releaseTag], sha);
   const release = f.state().releases[releaseTag];
   assert.equal(release.draft, true);
-  assert.equal(release.title, 'Kimi Code CLI 2.0.0');
+  assert.equal(release.title, 'Ohippo CLI 2.0.0');
   assert.match(release.notes, /CLI notes/);
   assert.doesNotMatch(release.notes, /Older CLI notes/);
   assert.equal(run(f, 'prepare-cli', { RELEASE_TAG: releaseTag }).status, 0);
@@ -193,7 +193,7 @@ void test('native asset recovery checks the draft release assets on the release 
   const f = fixture();
   const { cli } = addCliToPlan(f);
   const releaseTag = `${cli.name}@${cli.version}`;
-  const files = ['kimi-code-linux-x64.zip', 'manifest.json'];
+  const files = ['ohippo-linux-x64.zip', 'manifest.json'];
   const dist = join(f.dir, 'dist-native-release');
   mkdirSync(dist);
   for (const file of [...files, 'manifest-linux-x64.json']) writeFileSync(join(dist, file), file);
@@ -281,12 +281,12 @@ void test('workflow release titles use product names and full versions', () => {
   const workflow = (name) => readFileSync(fileURLToPath(new URL(`../.github/workflows/${name}`, import.meta.url)), 'utf8');
   const stable = workflow('release.yml');
   assert.match(stable, /RELEASE_VERSION: \$\{\{ steps\.kimi-release\.outputs\.version \}\}/);
-  assert.match(stable, /gh release edit "\$RELEASE_TAG" --title "Kimi Code CLI \$\{RELEASE_VERSION\}"/);
+  assert.match(stable, /gh release edit "\$RELEASE_TAG" --title "Ohippo CLI \$\{RELEASE_VERSION\}"/);
   const canary = workflow('canary-release.yml');
-  assert.equal(canary.split('--title "Kimi Code CLI ${CANARY_VERSION}"').length - 1, 2);
+  assert.equal(canary.split('--title "Ohippo CLI ${CANARY_VERSION}"').length - 1, 2);
   assert.doesNotMatch(canary, /--title "\$CANARY_TAG"/);
   const desktop = workflow('desktop-build.yml');
-  assert.match(desktop, /--title "Kimi Code Desktop \$\{version\}"/);
+  assert.match(desktop, /--title "Ohippo Desktop \$\{version\}"/);
   assert.doesNotMatch(desktop, /--title "Kimi Code Canary/);
 });
 

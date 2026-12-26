@@ -48,7 +48,7 @@ describe('startup failure screens', () => {
 describe('startup screen', () => {
   it('shows the current step and reveals the slow-start actions after the stall threshold', () => {
     const html = startupHtml({ icon: null, stage: 'server', slowAfterMs: 10_000 });
-    expect(html).toContain('<h1>正在启动 Kimi Code…</h1>');
+    expect(html).toContain('<h1>正在启动 Ohippo…</h1>');
     expect(html).toContain('<p id="stage">正在启动本地服务</p>');
     expect(html).toContain('<h2>启动时间比平时长</h2>');
     expect(html).toContain('kimi-screen-action:export-diagnostics');
@@ -63,7 +63,7 @@ describe('startup screen', () => {
     mocks.locale = 'en-US';
     const html = startupHtml({ icon: 'data:image/png;base64,AAAA', stage: 'preparing', slowAfterMs: 10_000 });
     expect(html).toContain('<img class="icon" src="data:image/png;base64,AAAA" alt="">');
-    expect(html).toContain('<h1>Starting Kimi Code…</h1>');
+    expect(html).toContain('<h1>Starting Ohippo…</h1>');
     expect(html).toContain('<p id="stage">Preparing the environment</p>');
     expect(html).toContain('>Export diagnostics</a>');
     expect(errorHtml('x', ['/logs'])).toContain('<p>Logs folder: <code>/logs</code></p>');

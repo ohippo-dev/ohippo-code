@@ -821,7 +821,7 @@ export class RendererSurface implements Omit<DriverActionsOn<'desktop' | 'web'>,
       await this.press(verb, 'Copy session ID', menu.getByRole('menuitem', { name: 'Copy session ID', exact: true }));
       await menu.getByRole('menuitem', { name: 'Copied', exact: true }).waitFor({ state: 'visible', timeout: TIMEOUTS.wait });
       await menu.waitFor({ state: 'hidden', timeout: TIMEOUTS.wait });
-      await this.pastePlainText(verb, 'kimi-code://sessions/', target);
+      await this.pastePlainText(verb, 'ohippo://sessions/', target);
     });
     await this.composer().locator('.mention-session').getByText(title, { exact: true }).waitFor({ state: 'visible', timeout: TIMEOUTS.wait });
     await this.focusComposer(verb);

@@ -146,7 +146,7 @@ describe('writeDiagnosticsZip', () => {
 
 describe('diagnosticsFileName', () => {
   it('stamps the archive with the local time', () => {
-    expect(diagnosticsFileName(new Date(2026, 9, 29, 8, 5, 9))).toBe('kimi-code-diagnostics-20261029-080509.zip');
+    expect(diagnosticsFileName(new Date(2026, 9, 29, 8, 5, 9))).toBe('ohippo-diagnostics-20261029-080509.zip');
   });
 });
 
@@ -205,7 +205,7 @@ describe('exportDiagnostics', () => {
     await exportDiagnostics('zh');
 
     const [archive] = await readdir(mocks.paths.downloads);
-    expect(archive).toMatch(/^kimi-code-diagnostics-\d{8}-\d{6}\.zip$/);
+    expect(archive).toMatch(/^ohippo-diagnostics-\d{8}-\d{6}\.zip$/);
     const zip = await readZip(join(mocks.paths.downloads, archive!));
     expect(zip.get('logs/ohippo.log')).toBe('core current\n');
     expect(zip.get('crashes/stable/completed/recent.dmp')).toBe('MDMP recent');

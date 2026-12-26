@@ -7,7 +7,7 @@ import { afterEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('./desktop-nightly-guard.mjs', import.meta.url));
-const repo = 'MoonshotAI/kimi-code';
+const repo = 'ohippo-dev/ohippo-code';
 const dirs = [];
 
 function versionPr(number = 4983) {
@@ -20,14 +20,14 @@ function versionPr(number = 4983) {
 }
 
 function packageJson(version) {
-  return `${JSON.stringify({ name: 'kimi-code-app', version, private: true }, null, 2)}\n`;
+  return `${JSON.stringify({ name: 'ohippo-desktop', version, private: true }, null, 2)}\n`;
 }
 
 function releasePlan(branch, packages) {
   return `${JSON.stringify({ branch, changesets: [], packages }, null, 2)}\n`;
 }
 
-function desktopFixtures(pr, packages = [{ name: 'kimi-code-app', path: 'apps/desktop', version: '1.4.1', private: true }]) {
+function desktopFixtures(pr, packages = [{ name: 'ohippo-desktop', path: 'apps/desktop', version: '1.4.1', private: true }]) {
   return {
     [`${pr.base.sha}:apps/desktop/package.json`]: packageJson('1.4.0'),
     [`${pr.head.sha}:apps/desktop/package.json`]: packageJson('1.4.1'),
@@ -140,8 +140,8 @@ await test('mixed CLI and Desktop version PR skips nightly', () => {
       { filename: '.changeset/release-plan.json' },
     ] },
     contents: desktopFixtures(pr, [
-      { name: '@moonshot-ai/kimi-code', path: 'apps/ohippo-code', version: '2.6.3', private: false },
-      { name: 'kimi-code-app', path: 'apps/desktop', version: '1.4.1', private: true },
+      { name: 'ohippo', path: 'apps/ohippo-code', version: '2.6.3', private: false },
+      { name: 'ohippo-desktop', path: 'apps/desktop', version: '1.4.1', private: true },
     ]),
   });
   assert.equal(result.status, 0, result.stderr);
@@ -174,7 +174,7 @@ await test('contradictory Desktop package and release plan fail closed', () => {
       { filename: '.changeset/release-plan.json' },
     ] },
     contents: desktopFixtures(pr, [
-      { name: 'kimi-code-app', path: 'apps/desktop', version: '1.4.2', private: true },
+      { name: 'ohippo-desktop', path: 'apps/desktop', version: '1.4.2', private: true },
     ]),
   });
   assert.notEqual(result.status, 0);
@@ -189,7 +189,7 @@ await test('release plan alone detects a Desktop dependency-propagation bump', (
     files: { [pr.number]: [{ filename: '.changeset/release-plan.json' }] },
     contents: {
       [`${pr.head.sha}:.changeset/release-plan.json`]: releasePlan(pr.base.ref, [
-        { name: 'kimi-code-app', path: 'apps/desktop', version: '1.4.1', private: true },
+        { name: 'ohippo-desktop', path: 'apps/desktop', version: '1.4.1', private: true },
       ]),
     },
   });
@@ -202,7 +202,7 @@ await test('non-release and cross-repository PRs are not candidates', () => {
   const pr = versionPr(5003);
   const result = run({ prs: [
     { ...pr, number: 1, base: { ...pr.base, ref: 'main' }, head: { ...pr.head, ref: 'changeset-release/main' } },
-    { ...pr, number: 2, head: { ...pr.head, repo: { full_name: 'fork/kimi-code' } } },
+    { ...pr, number: 2, head: { ...pr.head, repo: { full_name: 'fork/ohippo-code' } } },
     { ...pr, number: 3, head: { ...pr.head, ref: 'feature/desktop' } },
   ] });
   assert.equal(result.status, 0, result.stderr);

@@ -252,7 +252,7 @@ async function enableLinuxLidSleepPrevention(): Promise<void> {
 async function startLinuxLidSleepPrevention(): Promise<void> {
   const child = spawn(
     'systemd-inhibit',
-    ['--what=handle-lid-switch', '--mode=block', '--who=Kimi Code', '--why=Kimi Code 合盖不休眠', 'sh', '-c', 'printf "ready\\n"; read -r lifetime'],
+    ['--what=handle-lid-switch', '--mode=block', '--who=Ohippo', '--why=Ohippo 合盖不休眠', 'sh', '-c', 'printf "ready\\n"; read -r lifetime'],
     { stdio: ['pipe', 'pipe', 'pipe'] },
   );
   linuxInhibitChild = child;

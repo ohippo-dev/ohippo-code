@@ -33,8 +33,8 @@ function fixture(t, failAt = '') {
   for (const name of ['hdiutil', 'codesign', 'xcrun', 'spctl', 'ditto']) {
     fs.writeFileSync(path.join(bin, name), mockTool, { mode: 0o755 });
   }
-  fs.writeFileSync(path.join(dist, 'KimiCodePreview-test.dmg'), 'fixture');
-  fs.writeFileSync(path.join(dist, 'KimiCodePreview-test.zip'), 'fixture');
+  fs.writeFileSync(path.join(dist, 'OhippoPreview-test.dmg'), 'fixture');
+  fs.writeFileSync(path.join(dist, 'OhippoPreview-test.zip'), 'fixture');
   const log = path.join(dir, 'tools.log');
   return {
     dist,
@@ -88,7 +88,7 @@ for (const mode of ['missing-dmg', 'missing-zip', 'extra-dmg', 'extra-zip']) {
   void test(`rejects ${mode} before verification`, t => {
     const f = fixture(t);
     const [action, extension] = mode.split('-');
-    if (action === 'missing') fs.unlinkSync(path.join(f.dist, `KimiCodePreview-test.${extension}`));
+    if (action === 'missing') fs.unlinkSync(path.join(f.dist, `OhippoPreview-test.${extension}`));
     else fs.writeFileSync(path.join(f.dist, `extra.${extension}`), 'fixture');
     const result = f.run();
     assert.notEqual(result.status, 0);

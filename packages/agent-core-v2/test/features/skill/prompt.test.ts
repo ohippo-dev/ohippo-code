@@ -43,7 +43,7 @@ describe('skill prompt metadata text', () => {
     ).toBe('/review src /security');
     expect(
       promptMetadataTextFromBundledSkills({
-        input: [{ type: 'text', text: '[review](kimi-code://skill/review)' }],
+        input: [{ type: 'text', text: '[review](ohippo://skill/review)' }],
         clientMetadata: [{ display_text: '' }],
         skills: [{ name: 'review' }],
       }),

@@ -40,7 +40,7 @@ const child = spawn(
 );
 
 child.on('error', (error) => {
-  console.error(`Failed to start Kimi Code dev CLI: ${error.message}`);
+  console.error(`Failed to start Ohippo dev CLI: ${error.message}`);
   process.exit(1);
 });
 

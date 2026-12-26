@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { computeHostCompat } from './pr-preview-compat.mjs';
 
 const DEFAULT_DESKTOP_ROOT = fileURLToPath(new URL('..', import.meta.url));
-const PREVIEW_PACKAGE_NAME = '@moonshot-ai/kimi-code-desktop-preview';
-const REPOSITORY_FULL_NAME = 'MoonshotAI/kimi-code';
+const PREVIEW_PACKAGE_NAME = '@ohippo/kimi-code-desktop-preview';
+const REPOSITORY_FULL_NAME = 'ohippo-dev/ohippo-code';
 const RUNTIME_PROVIDED_MODULES = new Set([
   ...builtinModules,
   ...builtinModules.map((name) => `node:${name}`),
@@ -160,7 +160,7 @@ export async function stagePrPreviewPackage(options) {
   const packageJson = {
     name: PREVIEW_PACKAGE_NAME,
     version: `${compat.desktopVersion}-pr.${pr}.${commitSha.slice(0, 7)}`,
-    description: 'Kimi Code Desktop PR preview runtime bundle',
+    description: 'Ohippo Desktop PR preview runtime bundle',
     license: 'Apache-2.0',
     repository: {
       type: 'git',

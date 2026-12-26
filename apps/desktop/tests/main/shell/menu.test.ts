@@ -87,7 +87,7 @@ function submenuItems(item: MenuItemConstructorOptions): MenuItemConstructorOpti
 }
 
 function appMenuItems(template: MenuItemConstructorOptions[]): MenuItemConstructorOptions[] {
-  const appMenu = template.find((item) => item.label === 'Kimi Code');
+  const appMenu = template.find((item) => item.label === 'Ohippo');
   expect(appMenu).toBeDefined();
   return submenuItems(appMenu as MenuItemConstructorOptions);
 }
@@ -210,8 +210,8 @@ describe('menuTemplate', () => {
   });
   it('restores the standard macOS app-menu roles with bilingual labels', () => {
     for (const [locale, labels] of [
-      ['zh', ['服务', '隐藏 Kimi Code', '隐藏其他', '全部显示']],
-      ['en', ['Services', 'Hide Kimi Code', 'Hide Others', 'Show All']],
+      ['zh', ['服务', '隐藏 Ohippo', '隐藏其他', '全部显示']],
+      ['en', ['Services', 'Hide Ohippo', 'Hide Others', 'Show All']],
     ] as const) {
       const items = appMenuItems(menuTemplate(true, locale));
       for (const [index, role] of ['services', 'hide', 'hideOthers', 'unhide'].entries()) {
@@ -280,12 +280,12 @@ describe('menuTemplate', () => {
 
   it('labels the about/quit roles bilingually (role defaults would show the package name)', () => {
     const zhItems = submenuItems(menuTemplate(true, 'zh')[0] as MenuItemConstructorOptions);
-    expect(zhItems.find((item) => item.role === 'about')).toMatchObject({ label: '关于 Kimi Code' });
-    expect(zhItems.find((item) => item.role === 'quit')).toMatchObject({ label: '退出 Kimi Code' });
+    expect(zhItems.find((item) => item.role === 'about')).toMatchObject({ label: '关于 Ohippo' });
+    expect(zhItems.find((item) => item.role === 'quit')).toMatchObject({ label: '退出 Ohippo' });
 
     const enItems = submenuItems(menuTemplate(true, 'en')[0] as MenuItemConstructorOptions);
-    expect(enItems.find((item) => item.role === 'about')).toMatchObject({ label: 'About Kimi Code' });
-    expect(enItems.find((item) => item.role === 'quit')).toMatchObject({ label: 'Quit Kimi Code' });
+    expect(enItems.find((item) => item.role === 'about')).toMatchObject({ label: 'About Ohippo' });
+    expect(enItems.find((item) => item.role === 'quit')).toMatchObject({ label: 'Quit Ohippo' });
   });
 
   it('drops the windowMenu role on other platforms (its expanded Close item would conflict with Ctrl+W)', () => {
@@ -641,7 +641,7 @@ describe('Retry Connection', () => {
     click();
   }
 
-  it('reconnects the main window to the Kimi Code service and tells the renderer', () => {
+  it('reconnects the main window to the Ohippo service and tells the renderer', () => {
     const win = { webContents: {} };
     mocks.getMainWindow.mockReturnValueOnce(win);
     clickRetry(menuTemplate(true, 'en'));
@@ -705,27 +705,24 @@ describe('menu telemetry', () => {
     clickItem(helpItems.find((item) => item.id === 'help-console'));
     expect(mocks.trackDesktopEvent).toHaveBeenCalledWith('menu_action', { action: 'help-console' });
     await vi.waitFor(() => expect(mocks.openExternal).toHaveBeenCalledTimes(2));
-    expect(mocks.openExternal).toHaveBeenCalledWith('https://www.kimi.ai/code/docs/');
-    expect(mocks.openExternal).toHaveBeenCalledWith('https://www.kimi.ai/code/console?from=kimi_code_desktop');
+    expect(mocks.openExternal).toHaveBeenCalledWith('https://ohippo.dev/docs');
+    expect(mocks.openExternal).toHaveBeenCalledWith('https://ohippo.dev');
   });
 
-  it.each([
-    ['help-docs', '/code/docs/'],
-    ['help-console', '/code/console?from=kimi_code_desktop'],
-  ])('opens %s in the current region after a region change', async (id, path) => {
+  it('opens the same Ohippo links after a region change', async () => {
     const { setServerRegionSource } = await import('../../../src/main/server/region');
     setServerRegionSource(mocks.origin);
-    const item = walkItems(menuTemplate(true, 'en')).find((entry) => entry.id === id);
+    const item = walkItems(menuTemplate(true, 'en')).find((entry) => entry.id === 'help-docs');
     clickItem(item);
     await vi.waitFor(() => {
-      expect(mocks.openExternal).toHaveBeenCalledExactlyOnceWith(`https://www.kimi.ai${path}`);
+      expect(mocks.openExternal).toHaveBeenCalledExactlyOnceWith('https://ohippo.dev/docs');
     });
 
     mocks.region = 'mainland-cn';
     clickItem(item);
     await vi.waitFor(() => {
       expect(mocks.openExternal).toHaveBeenCalledTimes(2);
-      expect(mocks.openExternal).toHaveBeenLastCalledWith(`https://www.kimi.com${path}`);
+      expect(mocks.openExternal).toHaveBeenLastCalledWith('https://ohippo.dev/docs');
     });
   });
 
@@ -842,7 +839,7 @@ describe('buildMenu platform selection', () => {
   it('keeps the macOS template on darwin', () => {
     Object.defineProperty(process, 'platform', { value: 'darwin', enumerable: true, configurable: true });
     buildMenu();
-    expect(lastBuiltTemplate()[0]?.label).toBe('Kimi Code');
+    expect(lastBuiltTemplate()[0]?.label).toBe('Ohippo');
   });
 });
 

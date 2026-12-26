@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { expect, it } from 'vitest';
 
 const ROOT = import.meta.dirname;
-const ALLOWED = [/^vitest$/, /^node:/, /^@moonshot-ai\/testkit\/(model|kap|fixtures|vitest|vitest\/preset)$/, /^@moonshot-ai\/kap-server$/];
+const ALLOWED = [/^vitest$/, /^node:/, /^@ohippo\/testkit\/(model|kap|fixtures|vitest|vitest\/preset)$/, /^@ohippo\/kap-server$/];
 
 it('drives the product only through the KAP server entry and the testkit', async () => {
   const offending: string[] = [];

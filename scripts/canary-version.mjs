@@ -24,7 +24,7 @@ if (process.argv.includes('--stamp')) {
       const output = join(dir, 'status.json');
       execFileSync('pnpm', ['changeset', 'status', '--output', output], { stdio: ['ignore', 'ignore', 'inherit'] });
       const status = JSON.parse(readFileSync(output, 'utf8'));
-      return status.releases.find((entry) => entry.name === 'kimi-code-app')?.newVersion;
+      return status.releases.find((entry) => entry.name === 'ohippo-desktop')?.newVersion;
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -35,7 +35,7 @@ if (process.argv.includes('--stamp')) {
       calculated = resolveChangesetVersion();
     } else if (existsSync('.changeset/release-plan.json')) {
       const plan = JSON.parse(readFileSync('.changeset/release-plan.json', 'utf8'));
-      const planned = plan.branch === branch ? plan.packages.find((entry) => entry.name === 'kimi-code-app') : undefined;
+      const planned = plan.branch === branch ? plan.packages.find((entry) => entry.name === 'ohippo-desktop') : undefined;
       if (planned?.version === pkg.version) calculated = planned.version;
     }
     if (!calculated) throw new Error('No desktop changesets or matching release plan');

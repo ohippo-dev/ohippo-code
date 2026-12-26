@@ -1,6 +1,6 @@
 export default {
   browserDetails: '操作参数',
-  allowOp: '允许 Kimi Code {verb} {name}',
+  allowOp: '允许 Ohippo {verb} {name}',
   opVerb: {
     read: '读取',
     grep: '搜索',

@@ -31,7 +31,7 @@ const { segments, toggleSegment, moveSegment } = useBrowserTabTitle();
 const tokenBarRef = ref<HTMLElement | null>(null);
 
 const { visibleWorkspace: visibleWs } = useWorkspaceViews();
-const sampleWorkspaceRoot = computed(() => visibleWs.value?.root || '/work/kimi-code-app');
+const sampleWorkspaceRoot = computed(() => visibleWs.value?.root || '/work/ohippo-app');
 const sampleWorkspaceName = computed(() => visibleWs.value?.name || null);
 const sampleSessionTitle = computed(() => {
   const sid = sessionsStore().activeSessionId;

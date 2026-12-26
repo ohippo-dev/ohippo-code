@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { OpenSessionLinkKey, type OpenSessionLink, type ResolveOpenSessionLink } from '@ohippo/app-core/contracts';
 import ComposerText from '../../src/transcript/ComposerText.vue';
 
-const TEXT = 'compare with [Fix login](kimi-code://sessions/session_1)';
+const TEXT = 'compare with [Fix login](ohippo://sessions/session_1)';
 
 let app: App | null = null;
 let host: HTMLDivElement | null = null;

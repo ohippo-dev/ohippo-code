@@ -501,7 +501,7 @@ describe('reply feedback form and close telemetry', () => {
     await clickDown();
     const reason = await waitForReasons('Incorrect or incomplete');
     const guide = detailDialog().querySelector('a[aria-label="Learn more about what you submit"]');
-    expect(guide?.getAttribute('href')).toBe('https://www.kimi.com/code/docs/en/kimi-code/feedback.html');
+    expect(guide?.getAttribute('href')).toBe('https://ohippo.dev/docs');
     const consent = [...detailDialog().querySelectorAll('label')].find(label => label.textContent === 'Also submit this conversation')?.querySelector('input');
     expect(consent).toBeDefined();
     expect(consent?.checked).toBe(false);

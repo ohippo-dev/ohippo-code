@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PACKAGE_NAME = '@moonshot-ai/kimi-code';
+export const PACKAGE_NAME = 'ohippo';
 const TAG_PREFIX = `${PACKAGE_NAME}@`;
 const CLI_PACKAGE_JSON = new URL('../apps/ohippo-code/package.json', import.meta.url);
 const BASE_RE = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
@@ -86,12 +86,12 @@ const NATIVE_TARGETS = ['linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64'
 export function requiredCanaryReleaseAssets() {
   return [
     ...NATIVE_TARGETS.flatMap((target) => [
-      `kimi-code-${target}.zip`,
-      `kimi-code-${target}.zip.sha256`,
-      `kimi-code-${target}.zst`,
-      `kimi-code-${target}.zst.sha256`,
-      `kimi-code-${target}.tar.gz`,
-      `kimi-code-${target}.tar.gz.sha256`,
+      `ohippo-${target}.zip`,
+      `ohippo-${target}.zip.sha256`,
+      `ohippo-${target}.zst`,
+      `ohippo-${target}.zst.sha256`,
+      `ohippo-${target}.tar.gz`,
+      `ohippo-${target}.tar.gz.sha256`,
     ]),
     'manifest.json',
     'canary.json',
@@ -187,7 +187,7 @@ function select() {
 
 function version() {
   const run = JSON.parse(execFileSync('gh', ['api', `repos/${env('GITHUB_REPOSITORY')}/actions/runs/${env('GITHUB_RUN_ID')}`], { encoding: 'utf8' }));
-  const outputDir = mkdtempSync(join(tmpdir(), 'kimi-code-canary-'));
+  const outputDir = mkdtempSync(join(tmpdir(), 'ohippo-canary-'));
   try {
     const result = computeCanaryVersion({
       baseVersion: resolveCanaryBaseVersion({

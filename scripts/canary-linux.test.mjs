@@ -21,8 +21,8 @@ for (const canary of [false, true]) {
       process.env.KIMI_DESKTOP_CANARY = String(canary);
       delete require.cache[configPath];
       const config = require(configPath);
-      const executable = canary ? 'kimi-code-canary' : 'kimi-code';
-      const appId = canary ? 'com.kimi.code.desktop.canary' : 'com.kimi.code.desktop';
+      const executable = canary ? 'ohippo-canary' : 'ohippo';
+      const appId = canary ? 'dev.ohippo.desktop.canary' : 'dev.ohippo.desktop';
       assert.equal(config.linux.executableName, executable);
       assert.deepEqual(config.linux.target, ['AppImage', 'deb', 'rpm']);
       if (canary) {
@@ -30,22 +30,22 @@ for (const canary of [false, true]) {
         assert.equal(config.rpm.packageName, executable);
         assert.equal(config.linux.icon, 'build/icon-canary.png');
         assert.deepEqual(config.protocols, [
-          { name: 'Kimi Code Canary', role: 'Viewer', schemes: ['kimi-code-canary'] },
+          { name: 'Ohippo Canary', role: 'Viewer', schemes: ['ohippo-canary'] },
         ]);
         assert.equal(config.publish[0].channel, 'canary');
       } else {
         assert.equal(config.deb.packageName, undefined);
         assert.equal(config.rpm.packageName, undefined);
         assert.deepEqual(config.protocols, [
-          { name: 'Kimi Code', role: 'Viewer', schemes: ['kimi-code'] },
+          { name: 'Ohippo', role: 'Viewer', schemes: ['ohippo'] },
         ]);
         assert.equal(config.publish[0].channel, 'latest');
       }
       mkdirSync(join(directory, 'resources'));
-      writeFileSync(join(directory, 'resources/app-update.yml'), 'updaterCacheDirName: kimi-code-app-updater\n');
+      writeFileSync(join(directory, 'resources/app-update.yml'), 'updaterCacheDirName: ohippo-desktop-updater\n');
       const appInfo = Object.create(AppInfo.prototype);
       Object.defineProperties(appInfo, {
-        name: { value: 'kimi-code-app' },
+        name: { value: 'ohippo-desktop' },
         version: { value: '1.1.0-canary.120' },
         productName: { value: config.productName },
         productFilename: { value: config.productName },
@@ -70,7 +70,7 @@ for (const canary of [false, true]) {
         assert.ok(target.fpm[0].endsWith(`=/usr/share/metainfo/${appId}.metainfo.xml`));
       }
       const rebuilt = await getAppUpdatePublishConfiguration(packager, null, 1, false);
-      assert.equal(rebuilt.updaterCacheDirName, `${canary ? 'kimi-code-canary' : 'kimi-code-app'}-updater`);
+      assert.equal(rebuilt.updaterCacheDirName, `${canary ? 'ohippo-canary' : 'ohippo-desktop'}-updater`);
       assert.equal(config.extraMetadata.desktopName, `${executable}.desktop`);
       assert.equal(config.linux.syncDesktopName, true);
       const targetHelper = new LinuxTargetHelper(packager);
@@ -80,7 +80,7 @@ for (const canary of [false, true]) {
       assert.match(desktopEntry, new RegExp(`^StartupWMClass=${executable}$`, 'm'));
       assert.match(desktopEntry, new RegExp(`^MimeType=x-scheme-handler/${executable};$`, 'm'));
       const updater = readFileSync(join(directory, 'resources/app-update.yml'), 'utf8');
-      assert.equal(updater, `updaterCacheDirName: ${canary ? 'kimi-code-canary' : 'kimi-code-app'}-updater\n`);
+      assert.equal(updater, `updaterCacheDirName: ${canary ? 'ohippo-canary' : 'ohippo-desktop'}-updater\n`);
     } finally {
       if (previous === undefined) delete process.env.KIMI_DESKTOP_CANARY;
       else process.env.KIMI_DESKTOP_CANARY = previous;

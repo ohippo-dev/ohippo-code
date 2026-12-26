@@ -78,7 +78,7 @@ describe('streamingLinkAction', () => {
     });
 
     it('swallows skill links (routed by the tooltip singleton once settled)', () => {
-      expect(streamingLinkAction('kimi-code://skill/deploy', true)).toEqual({ type: 'swallow' });
+      expect(streamingLinkAction('ohippo://skill/deploy', true)).toEqual({ type: 'swallow' });
     });
   });
 

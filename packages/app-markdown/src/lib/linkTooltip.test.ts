@@ -326,7 +326,7 @@ describe('linkTooltip singleton (ensureLinkTooltip)', () => {
     expect(linkTooltipAnchorOf(makeLink('https://example.com/x'))?.getAttribute('href')).toBe('https://example.com/x');
     expect(linkTooltipAnchorOf(makeLink('http://example.com'))).not.toBeNull();
     expect(linkTooltipAnchorOf(makeLink('/relative/path'))).toBeNull();
-    expect(linkTooltipAnchorOf(makeLink('kimi-code://skill/deploy'))).toBeNull();
+    expect(linkTooltipAnchorOf(makeLink('ohippo://skill/deploy'))).toBeNull();
     expect(linkTooltipAnchorOf(makeLink('mailto:user@example.com'))).toBeNull();
 
     const orphan = new StubEl('a');

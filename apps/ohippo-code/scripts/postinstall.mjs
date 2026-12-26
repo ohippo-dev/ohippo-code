@@ -64,5 +64,5 @@ async function main() {
 
 main().catch((err) => {
   const message = err instanceof Error ? err.message : String(err);
-  notify(`[kimi-code] postinstall warning: ${message}`);
+  notify(`[ohippo] postinstall warning: ${message}`);
 });

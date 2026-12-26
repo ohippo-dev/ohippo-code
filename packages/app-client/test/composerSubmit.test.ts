@@ -257,7 +257,7 @@ describe('decideComposerSubmit — single skill pill auto-activation', () => {
   });
 
   it('an explicit known command wins over the pill', () => {
-    const text = '/compact [deploy](kimi-code://skill/deploy)';
+    const text = '/compact [deploy](ohippo://skill/deploy)';
     const plan = decideComposerSubmit(activation({ text, rewritten: text }));
     expect(plan).toMatchObject({ kind: 'builtin-command', cmd: text });
   });
@@ -267,8 +267,8 @@ describe('decideComposerSubmit — multi skill pill bundled activation', () => {
   const REVIEW = { name: 'review', description: 'Review it' };
   const activation = (partial: Partial<SubmitDecisionInput> = {}) =>
     input({
-      text: 'check this [deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)',
-      rewritten: 'check this [deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)',
+      text: 'check this [deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)',
+      rewritten: 'check this [deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)',
       skillMentions: [{ name: 'deploy' }, { name: 'review' }],
       skills: [DEPLOY, REVIEW],
       ...partial,
@@ -278,15 +278,15 @@ describe('decideComposerSubmit — multi skill pill bundled activation', () => {
     const plan = decideComposerSubmit(activation());
     expect(plan).toEqual({
       kind: 'multi-skill-activation',
-      text: 'check this [deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)',
+      text: 'check this [deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)',
       skills: [{ name: 'deploy' }, { name: 'review' }],
       restoreText:
-        'check this [deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)',
+        'check this [deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)',
       editText:
-        'check this [deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)',
+        'check this [deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)',
       attachments: [],
       historyText:
-        'check this [deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)',
+        'check this [deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)',
     });
   });
 
@@ -383,13 +383,13 @@ describe('decideComposerSubmit — multi skill pill bundled activation', () => {
   });
 
   it('an explicit known command wins over the pills', () => {
-    const text = '/compact [deploy](kimi-code://skill/deploy) [review](kimi-code://skill/review)';
+    const text = '/compact [deploy](ohippo://skill/deploy) [review](ohippo://skill/review)';
     const plan = decideComposerSubmit(activation({ text, rewritten: text }));
     expect(plan).toMatchObject({ kind: 'builtin-command', cmd: text });
   });
 
   it('an explicit UNRESOLVED `/skill:<name>` token owns the message (bundled activation must not hijack it)', () => {
-    const text = '/skill:missing [deploy](kimi-code://skill/deploy) [review](kimi-code://skill/review)';
+    const text = '/skill:missing [deploy](ohippo://skill/deploy) [review](ohippo://skill/review)';
     const plan = decideComposerSubmit(activation({ text, rewritten: text }));
     expect(plan).toMatchObject({ kind: 'unresolved-skill-command', cmd: text });
   });

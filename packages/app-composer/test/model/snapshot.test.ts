@@ -100,7 +100,7 @@ describe('composer document snapshots', () => {
     const parsed = parseComposerSnapshot(JSON.parse(JSON.stringify(createComposerSnapshot(doc, [], []))))!;
     const restored = composerSnapshotDocument(parsed);
     expect(restored.firstChild!.firstChild!.attrs).toMatchObject({ kind: 'session', path: 'session_1' });
-    expect(docToText(restored)).toBe('[修复登录跳转](kimi-code://sessions/session_1)');
+    expect(docToText(restored)).toBe('[修复登录跳转](ohippo://sessions/session_1)');
   });
 
   it('restores media-only attachments and their order independently of inline reference order', () => {

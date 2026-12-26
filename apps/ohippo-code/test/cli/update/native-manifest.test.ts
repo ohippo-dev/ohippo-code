@@ -24,14 +24,14 @@ function mockFetch(response: {
 
 const MANIFEST_BODY = JSON.stringify({
   version: VERSION,
-  tag: `@moonshot-ai/kimi-code@${VERSION}`,
+  tag: `ohippo@${VERSION}`,
   platforms: {
     'win32-x64': {
-      filename: `kimi-code-win32-x64.zip`,
+      filename: `ohippo-win32-x64.zip`,
       checksum: 'a'.repeat(64),
     },
     'darwin-arm64': {
-      filename: `kimi-code-darwin-arm64.zip`,
+      filename: `ohippo-darwin-arm64.zip`,
       checksum: 'b'.repeat(64),
     },
   },
@@ -64,15 +64,15 @@ describe('fetchNativeReleaseManifest', () => {
       version: VERSION,
       platforms: {
         'linux-x64': {
-          filename: 'kimi-code-linux-x64',
+          filename: 'ohippo-linux-x64',
           checksum: 'a'.repeat(64),
-          compressed: { filename: 'kimi-code-linux-x64.zst', checksum: 'b'.repeat(64) },
+          compressed: { filename: 'ohippo-linux-x64.zst', checksum: 'b'.repeat(64) },
         },
       },
     });
     const manifest = await fetchNativeReleaseManifest(VERSION, mockFetch({ ok: true, status: 200, body }));
     expect(manifest.platforms['linux-x64']?.compressed).toEqual({
-      filename: 'kimi-code-linux-x64.zst',
+      filename: 'ohippo-linux-x64.zst',
       checksum: 'b'.repeat(64),
     });
   });
@@ -82,28 +82,28 @@ describe('fetchNativeReleaseManifest', () => {
       version: VERSION,
       platforms: {
         'linux-x64': {
-          filename: 'kimi-code-linux-x64',
+          filename: 'ohippo-linux-x64',
           checksum: 'a'.repeat(64),
-          zstd: { file: 'kimi-code-linux-x64.zst', sha256: 'b'.repeat(64) },
+          zstd: { file: 'ohippo-linux-x64.zst', sha256: 'b'.repeat(64) },
         },
       },
     });
     const manifest = await fetchNativeReleaseManifest(VERSION, mockFetch({ ok: true, status: 200, body }));
     expect(manifest.platforms['linux-x64']).toEqual({
-      filename: 'kimi-code-linux-x64',
+      filename: 'ohippo-linux-x64',
       checksum: 'a'.repeat(64),
-      zstd: { file: 'kimi-code-linux-x64.zst', sha256: 'b'.repeat(64) },
+      zstd: { file: 'ohippo-linux-x64.zst', sha256: 'b'.repeat(64) },
     });
   });
 
   it.each([
     { file: '', sha256: 'b'.repeat(64) },
-    { file: 'kimi-code-linux-x64.zst', sha256: 'invalid' },
+    { file: 'ohippo-linux-x64.zst', sha256: 'invalid' },
   ])('rejects an invalid zstd artifact pointer: %j', async (zstd) => {
     const body = JSON.stringify({
       version: VERSION,
       platforms: {
-        'linux-x64': { filename: 'kimi-code-linux-x64', checksum: 'a'.repeat(64), zstd },
+        'linux-x64': { filename: 'ohippo-linux-x64', checksum: 'a'.repeat(64), zstd },
       },
     });
     await expect(
@@ -133,7 +133,7 @@ describe('fetchNativeReleaseManifest', () => {
   it('throws on a malformed checksum', async () => {
     const body = JSON.stringify({
       version: VERSION,
-      platforms: { 'win32-x64': { filename: 'kimi-code-win32-x64.zip', checksum: 'xyz' } },
+      platforms: { 'win32-x64': { filename: 'ohippo-win32-x64.zip', checksum: 'xyz' } },
     });
     await expect(
       fetchNativeReleaseManifest(VERSION, mockFetch({ ok: true, status: 200, body })),
@@ -174,7 +174,7 @@ describe('selectPlatformEntry', () => {
   const manifest = {
     version: VERSION,
     platforms: {
-      'win32-x64': { filename: 'kimi-code-win32-x64.zip', checksum: 'a'.repeat(64) },
+      'win32-x64': { filename: 'ohippo-win32-x64.zip', checksum: 'a'.repeat(64) },
     },
   };
 
@@ -194,8 +194,8 @@ describe('selectPlatformEntry', () => {
 describe('url helpers', () => {
   it('builds the manifest and binary URLs from the binaries base', () => {
     expect(nativeManifestUrl(VERSION)).toBe(`${kimiCodeCdnBinariesBase()}/${VERSION}/manifest.json`);
-    expect(nativeBinaryUrl(VERSION, 'kimi-code-win32-x64.zip')).toBe(
-      `${kimiCodeCdnBinariesBase()}/${VERSION}/kimi-code-win32-x64.zip`,
+    expect(nativeBinaryUrl(VERSION, 'ohippo-win32-x64.zip')).toBe(
+      `${kimiCodeCdnBinariesBase()}/${VERSION}/ohippo-win32-x64.zip`,
     );
   });
 });

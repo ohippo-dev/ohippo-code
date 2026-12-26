@@ -24,14 +24,14 @@ for (const pkg of plan.packages) {
     throw new Error(`Release plan no longer matches ${pkg.path}`);
   }
 }
-const cli = plan.packages.find((entry) => entry.name === '@moonshot-ai/kimi-code');
+const cli = plan.packages.find((entry) => entry.name === 'ohippo');
 if (command === 'check-cli-retry') {
   const tag = process.env.RELEASE_TAG;
   if (!cli || tag !== `${cli.name}@${cli.version}`) throw new Error('CLI tag does not match the release plan');
   if (!verifyTag(tag)) throw new Error(`Missing tag for ${tag}`);
   const release = JSON.parse(execFileSync('gh', ['release', 'view', tag, '--repo', repo, '--json', 'assets'], { encoding: 'utf8' }));
   const uploaded = new Set(release.assets.filter(asset => asset.state === 'uploaded' && asset.size > 0).map(asset => asset.name));
-  const files = readdirSync('dist-native-release').filter(name => name.startsWith('kimi-code-'));
+  const files = readdirSync('dist-native-release').filter(name => name.startsWith('ohippo-'));
   if (files.length === 0) throw new Error('No native release files to upload');
   const complete = uploaded.has('manifest.json') && files.every(name => uploaded.has(name));
   appendFileSync(process.env.GITHUB_OUTPUT, `complete=${complete}\n`);
@@ -57,12 +57,12 @@ if (command === 'prepare-cli') {
     const heading = `## ${cli.version}`;
     const notes = changelog.split(/(?=^## )/m).find((section) => section.split(/\r?\n/, 1)[0] === heading);
     if (!notes) throw new Error(`Missing changelog entry for ${tag}`);
-    execFileSync('gh', ['release', 'create', tag, '--repo', repo, '--verify-tag', '--draft', '--title', `Kimi Code CLI ${cli.version}`, '--notes-file', '-', ...(cli.version.includes('-') ? ['--prerelease'] : [])], { input: `${notes.trimEnd()}\n`, stdio: ['pipe', 'inherit', 'inherit'] });
+    execFileSync('gh', ['release', 'create', tag, '--repo', repo, '--verify-tag', '--draft', '--title', `Ohippo CLI ${cli.version}`, '--notes-file', '-', ...(cli.version.includes('-') ? ['--prerelease'] : [])], { input: `${notes.trimEnd()}\n`, stdio: ['pipe', 'inherit', 'inherit'] });
   }
   process.exit(0);
 }
-const packages = plan.packages.filter((pkg) => pkg.name === 'kimi-code-app');
-if (packages.length > 1) throw new Error('Release plan lists kimi-code-app more than once');
+const packages = plan.packages.filter((pkg) => pkg.name === 'ohippo-desktop');
+if (packages.length > 1) throw new Error('Release plan lists ohippo-desktop more than once');
 if (packages.length === 0) {
   if (command === 'prepare') appendFileSync(process.env.GITHUB_OUTPUT, 'build=false\n');
   process.exit(0);
@@ -90,7 +90,7 @@ function findRelease(tag) {
 }
 
 function tagFor(pkg) {
-  return `kimi-code-desktop@${pkg.version}`;
+  return `ohippo-desktop@${pkg.version}`;
 }
 
 function verifyTag(tag) {
@@ -115,11 +115,11 @@ if (command === 'check') {
       const notes = sections.find((section) => section.split(/\r?\n/, 1)[0] === heading);
       if (!notes) throw new Error(`Missing changelog entry for ${tag}`);
       const sources = `[Windows Bash sources](https://github.com/${repo}/releases/download/${tag}/Windows-Bash-Sources.tar)`;
-      execFileSync('gh', ['release', 'create', tag, '--repo', repo, '--verify-tag', '--draft', '--title', `Kimi Code Desktop ${pkg.version}`, '--notes-file', '-', ...(pkg.version.includes('-') ? ['--prerelease'] : [])], { input: `${notes.trimEnd()}\n\n${sources}\n`, stdio: ['pipe', 'inherit', 'inherit'] });
+      execFileSync('gh', ['release', 'create', tag, '--repo', repo, '--verify-tag', '--draft', '--title', `Ohippo Desktop ${pkg.version}`, '--notes-file', '-', ...(pkg.version.includes('-') ? ['--prerelease'] : [])], { input: `${notes.trimEnd()}\n\n${sources}\n`, stdio: ['pipe', 'inherit', 'inherit'] });
       release = findRelease(tag);
       if (!release) throw new Error(`Release ${tag} was not created`);
     }
-    if (pkg.name === 'kimi-code-app') {
+    if (pkg.name === 'ohippo-desktop') {
       appendFileSync(process.env.GITHUB_OUTPUT, `build=${release.isDraft}\ntag=${tag}\n`);
     }
   }

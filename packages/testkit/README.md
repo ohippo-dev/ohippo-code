@@ -1,6 +1,6 @@
 # @ohippo/testkit
 
-Shared test infrastructure for this repository: a protocol-level fake model, fake Kimi managed services, a driver for the Kimi Agent Protocol (KAP), and the fixtures around them. The package depends on no `@moonshot-ai/*` package, so the tests of any package can use it. Code that needs a product package, such as the server, is passed in by the caller.
+Shared test infrastructure for this repository: a protocol-level fake model, fake Kimi managed services, a driver for the Kimi Agent Protocol (KAP), and the fixtures around them. The package depends on no `@ohippo/*` package, so the tests of any package can use it. Code that needs a product package, such as the server, is passed in by the caller.
 
 | Import | What it provides |
 |---|---|

@@ -116,7 +116,7 @@ await test('imports: anything outside the allowlist is rejected, including produ
     '@ohippo/testkit/kap',
     '@ohippo/testkit/vitest',
     '@ohippo/testkit',
-    '@moonshot-ai/a-package-added-next-year',
+    '@ohippo/a-package-added-next-year',
     'vitest',
     'ws',
     'node:http',
@@ -136,7 +136,7 @@ await test('imports: anything outside the allowlist is rejected, including produ
   assert.deepEqual(importPatterns(SUPPORT, text), rejected);
   const [first] = importFindings(SUPPORT, text);
   assert.deepEqual({ file: first.file, line: first.line, rule: first.rule, match: first.match }, { file: SUPPORT, line: 1, rule: 'imports', match: '@ohippo/kap-server' });
-  assert.match(first.instead, /@moonshot-ai\/testkit\/model/);
+  assert.match(first.instead, /@ohippo\/testkit\/model/);
 });
 
 await test('imports: the editor SDK, the virtual terminal, node-pty and child_process are limited to the drivers that need them', () => {

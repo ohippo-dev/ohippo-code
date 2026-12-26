@@ -8,11 +8,11 @@ const PACKAGE_ROOT = join(import.meta.dirname, '..');
 it('depends on no product package, so every package can use it', async () => {
   const manifest = JSON.parse(await readFile(join(PACKAGE_ROOT, 'package.json'), 'utf8')) as Record<string, Record<string, string> | undefined>;
   const declared = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'].flatMap((field) => Object.keys(manifest[field] ?? {}));
-  expect(declared.filter((name) => name.startsWith('@moonshot-ai/'))).toEqual([]);
+  expect(declared.filter((name) => name.startsWith('@ohippo/') || name.startsWith('@moonshot-ai/'))).toEqual([]);
   const offending: string[] = [];
   for (const file of await sourceFiles(join(PACKAGE_ROOT, 'src'))) {
     for (const specifier of importSpecifiers(await readFile(file, 'utf8'))) {
-      if (specifier.startsWith('@moonshot-ai/') || specifier.startsWith('.')) offending.push(`${relative(PACKAGE_ROOT, file)} imports ${specifier}`);
+      if (specifier.startsWith('@ohippo/') || specifier.startsWith('@moonshot-ai/') || specifier.startsWith('.')) offending.push(`${relative(PACKAGE_ROOT, file)} imports ${specifier}`);
     }
   }
   expect(offending).toEqual([]);

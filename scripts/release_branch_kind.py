@@ -5,7 +5,7 @@
 补丁分支，故 judge() 在主判据（merge-base 命中 tag commit）之外还有回退判据。
 unknown 绝不猜成别的。
 
-用法：release_branch_kind.py --repo MoonshotAI/kimi-code --branch release/2026-10-23 --format json
+用法：release_branch_kind.py --repo ohippo-dev/ohippo-code --branch release/2026-10-23 --format json
 退出码：0 = hotfix/weekly；2 = unknown（stderr 写明原因）。凭证：GH_TOKEN。
 缓存：--cache-dir 按分支 HEAD 缓存判定（release 分支不 rebase，HEAD 不变永久有效）。
 """
@@ -229,7 +229,7 @@ def write_cache(cache_dir, repo, branch, head, result):
 
 def main():
     ap = argparse.ArgumentParser(description="判定 release 分支性质（hotfix/weekly/unknown）")
-    ap.add_argument("--repo", required=True, help="owner/name，如 MoonshotAI/kimi-code")
+    ap.add_argument("--repo", required=True, help="owner/name，如 ohippo-dev/ohippo-code")
     ap.add_argument("--branch", required=True, help="如 release/2026-10-23")
     ap.add_argument("--base", default="main", help="主判据对照分支（默认 main）")
     ap.add_argument("--format", choices=("json", "text"), default="json")

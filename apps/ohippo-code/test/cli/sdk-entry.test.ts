@@ -5,7 +5,7 @@ import * as lite from '@ohippo/kimi-code-sdk/lite';
 import { expect, it } from 'vitest';
 
 const srcRoot = resolve(import.meta.dirname, '..', '..', 'src');
-const MAIN_ENTRY_STATEMENT = /^(import|export)\s+(type\s+)?([^;]*?)\s+from\s+'@moonshot-ai\/kimi-code-sdk';/gm;
+const MAIN_ENTRY_STATEMENT = /^(import|export)\s+(type\s+)?([^;]*?)\s+from\s+'@ohippo\/kimi-code-sdk';/gm;
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

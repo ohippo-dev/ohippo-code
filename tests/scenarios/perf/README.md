@@ -52,15 +52,15 @@
 
 ```sh
 pnpm sync:web
-pnpm --filter @moonshot-ai/kimi-code run build
-npm install --prefix /tmp/kimi-perf-release --ignore-scripts --no-audit --no-fund @moonshot-ai/kimi-code@latest
+pnpm --filter ohippo run build
+npm install --prefix /tmp/kimi-perf-release --ignore-scripts --no-audit --no-fund ohippo@latest
 ```
 
 然后在仓库根目录运行：
 
 ```sh
 TESTKIT_CLI_BUILD=dist \
-PERF_RELEASE_ENTRY=/tmp/kimi-perf-release/node_modules/@moonshot-ai/kimi-code/dist/main.mjs \
+PERF_RELEASE_ENTRY=/tmp/kimi-perf-release/node_modules/ohippo/dist/main.mjs \
 pnpm exec vitest run --config tests/scenarios/perf/vitest.config.ts
 ```
 

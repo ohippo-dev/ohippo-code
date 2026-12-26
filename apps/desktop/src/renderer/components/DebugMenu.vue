@@ -35,7 +35,7 @@ const buildInfo = (() => {
   return { version, sha, short: sha === '' ? '' : sha.slice(0, 8), built };
 })();
 
-const commitUrl = buildInfo.sha === '' ? '' : `https://github.com/MoonshotAI/kimi-code/commit/${buildInfo.sha}`;
+const commitUrl = buildInfo.sha === '' ? '' : `https://github.com/ohippo-dev/ohippo-code/commit/${buildInfo.sha}`;
 
 function openCommit(): void {
   if (commitUrl === '') return;
@@ -198,7 +198,7 @@ function openActivePr(): void {
   const active = prPreview.active.value;
   if (active === null) return;
   closeMenu();
-  window.open(`https://github.com/MoonshotAI/kimi-code/pull/${active.pr}`, '_blank', 'noopener');
+  window.open(`https://github.com/ohippo-dev/ohippo-code/pull/${active.pr}`, '_blank', 'noopener');
 }
 
 function openPrPreviewModal(): void {

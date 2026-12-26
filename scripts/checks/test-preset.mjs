@@ -12,8 +12,8 @@ const ROOT_CONFIG = 'vitest.config.ts';
 const EXCEPTIONS_FILE = 'scripts/checks/test-preset.json';
 const CONFIG_FILE = /(?:^|\/)vitest(?:\.[\w-]+)?\.config\.[cm]?[jt]s$/;
 const PRESET_ENTRY = '@ohippo/testkit/vitest/preset';
-const PRESET_IMPORT = /import\s*\{[^}]*\buseIsolatedTestProcess\b[^}]*\}\s*from\s*['"](?:@moonshot-ai\/testkit\/vitest\/preset|#\/vitest\/preset)['"]/;
-const FULL_ENTRY_IMPORT = /^\s*import\s+(?!type\s)[^'";]*?['"](?:@moonshot-ai\/testkit\/vitest|#\/vitest\/index)['"]/m;
+const PRESET_IMPORT = /import\s*\{[^}]*\buseIsolatedTestProcess\b[^}]*\}\s*from\s*['"](?:@ohippo\/testkit\/vitest\/preset|#\/vitest\/preset)['"]/;
+const FULL_ENTRY_IMPORT = /^\s*import\s+(?!type\s)[^'";]*?['"](?:@ohippo\/testkit\/vitest|#\/vitest\/index)['"]/m;
 const PRESET_CALL = /^useIsolatedTestProcess\(/m;
 
 export function loadsPreset(text) {

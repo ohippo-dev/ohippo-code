@@ -219,7 +219,7 @@ describe('CliSessionImportDialog', () => {
     expect(dirRows()).toHaveLength(1);
     expect(dirRows()[0]!.textContent).toContain('mira');
 
-    searchInput.value = 'kimi-code://sessions/s3';
+    searchInput.value = 'ohippo://sessions/s3';
     searchInput.dispatchEvent(new Event('input'));
     await vi.advanceTimersByTimeAsync(200);
     await nextTick();

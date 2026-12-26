@@ -10,7 +10,7 @@ import {
 } from '../../../src/features/mention/skillActivation';
 import { createComposerSnapshot, composerSnapshotDocument, docToText, serializeMention, textToDoc } from '../../../src/model';
 
-const PILL_ARGS = '[deploy](kimi-code://skill/deploy) 帮我发一版';
+const PILL_ARGS = '[deploy](ohippo://skill/deploy) 帮我发一版';
 const BARE_ARGS = '帮我发一版';
 
 describe('skillActivationHasPill', () => {
@@ -24,12 +24,12 @@ describe('skillActivationHasPill', () => {
 
   it('false when the pill names a DIFFERENT skill', () => {
     expect(
-      skillActivationHasPill({ name: 'deploy', args: '[release](kimi-code://skill/release) go' }),
+      skillActivationHasPill({ name: 'deploy', args: '[release](ohippo://skill/release) go' }),
     ).toBe(false);
   });
 
   it('false when args carry extra skill links (revival would degrade)', () => {
-    const args = '[deploy](kimi-code://skill/deploy) and [release](kimi-code://skill/release)';
+    const args = '[deploy](ohippo://skill/deploy) and [release](ohippo://skill/release)';
     expect(skillActivationHasPill({ name: 'deploy', args })).toBe(false);
   });
 
@@ -63,7 +63,7 @@ describe('skillActivationEditText', () => {
   });
 
   it('args with extra skill links take the command form (no pill revival)', () => {
-    const args = '[deploy](kimi-code://skill/deploy) and [release](kimi-code://skill/release)';
+    const args = '[deploy](ohippo://skill/deploy) and [release](ohippo://skill/release)';
     expect(skillActivationEditText({ name: 'deploy', args }, { revivePill: true })).toBe(
       `/skill:deploy ${args}`,
     );
@@ -109,7 +109,7 @@ describe('same-name skill variants', () => {
   });
 
   it('pins a legacy pathless pill to its resolved path when the default is unknown', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const act = { ...secondary, args: legacy };
 
     expect(skillActivationHasPill(act)).toBe(true);
@@ -118,7 +118,7 @@ describe('same-name skill variants', () => {
   });
 
   it('pins a legacy pathless pill to its resolved path when the default changes', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const act = { ...secondary, args: `${legacy} src/app.ts` };
 
     expect(skillActivationEditText(act, { revivePill: true, defaultPath: primary.path })).toBe(
@@ -127,7 +127,7 @@ describe('same-name skill variants', () => {
   });
 
   it('pins bundled legacy pills to their resolved variants when the default is unknown', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const text = `${legacy} then ${secondaryPill}`;
 
     expect(skillActivationsBubbleText(acts, text)).toBe(text);
@@ -138,7 +138,7 @@ describe('same-name skill variants', () => {
   });
 
   it('rejects bundled pathless pills whose same-name variants are ambiguous', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const text = `${legacy} then ${legacy}`;
 
     expect(skillActivationsEditText(acts, text, { revivePill: true })).toBeNull();
@@ -147,7 +147,7 @@ describe('same-name skill variants', () => {
 
   it('restores uniquely named legacy activations when their defaults are available', () => {
     const legacyActs = [{ name: 'deploy' }, { name: 'review' }];
-    const text = '[deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)';
+    const text = '[deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)';
     const opts = {
       revivePill: true,
       defaultPath: (name: string) => `/work/A/${name}/SKILL.md`,
@@ -158,7 +158,7 @@ describe('same-name skill variants', () => {
   });
 
   it('pins bundled legacy pills to a known non-default variant', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const text = `${legacy} then ${legacy}`;
     const opts = { revivePill: true, defaultPath: () => primary.path };
 
@@ -169,7 +169,7 @@ describe('same-name skill variants', () => {
   });
 
   it('prefers an unclaimed variant over the current default for bundled legacy pills', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const text = `${legacy} then ${secondaryPill}`;
     const opts = { revivePill: true, defaultPath: () => secondary.path };
 
@@ -178,7 +178,7 @@ describe('same-name skill variants', () => {
   });
 
   it('pins skill mentions inside composer snapshots without dropping metadata', () => {
-    const legacy = '[deploy](kimi-code://skill/deploy)';
+    const legacy = '[deploy](ohippo://skill/deploy)';
     const snapshot = createComposerSnapshot(
       textToDoc(`${legacy} then ${secondaryPill}`, { reviveMentions: true }),
       [],
@@ -195,7 +195,7 @@ describe('same-name skill variants', () => {
 
 describe('skillActivationsEditText', () => {
   const ACTS = [{ name: 'deploy' }, { name: 'review' }];
-  const TEXT = '[deploy](kimi-code://skill/deploy) then [review](kimi-code://skill/review)';
+  const TEXT = '[deploy](ohippo://skill/deploy) then [review](ohippo://skill/review)';
 
   it('refills verbatim when every activation revives as a pill', () => {
     expect(skillActivationsEditText(ACTS, TEXT, { revivePill: true })).toBe(TEXT);
@@ -214,14 +214,14 @@ describe('skillActivationsEditText', () => {
 
   it('stays non-editable for a single-item bundled origin', () => {
     const acts = [{ name: 'deploy' }];
-    const text = '[deploy](kimi-code://skill/deploy)';
+    const text = '[deploy](ohippo://skill/deploy)';
     expect(skillActivationsEditText(acts, text, { revivePill: true })).toBeNull();
     expect(canUndoSkillActivations(acts, text, { revivePill: true })).toBe(false);
   });
 
   it('replays a single deduped activation when two same-name pills preserve the bundled path', () => {
     const acts = [{ name: 'deploy' }];
-    const text = '[deploy](kimi-code://skill/deploy) [deploy](kimi-code://skill/deploy)';
+    const text = '[deploy](ohippo://skill/deploy) [deploy](ohippo://skill/deploy)';
     expect(skillActivationsEditText(acts, text, { revivePill: true })).toBe(text);
     expect(canUndoSkillActivations(acts, text, { revivePill: true })).toBe(true);
   });
@@ -242,7 +242,7 @@ describe('skillActivationsEditText', () => {
   });
 
   it('does not replay a duplicate-pill bundle whose text will be intercepted as a command', () => {
-    const pill = '[deploy](kimi-code://skill/deploy)';
+    const pill = '[deploy](ohippo://skill/deploy)';
     const acts = [{ name: 'deploy' }];
     for (const text of [
       `/compact ${pill} ${pill}`,
@@ -263,26 +263,26 @@ describe('skillActivationsEditText', () => {
   });
 
   it('stays non-editable when the text carries an EXTRA reference-only pill (resend would activate it)', () => {
-    const extraPill = `${TEXT} and [cleanup](kimi-code://skill/cleanup)`;
+    const extraPill = `${TEXT} and [cleanup](ohippo://skill/cleanup)`;
     expect(skillActivationsEditText(ACTS, extraPill, { revivePill: true })).toBeNull();
     expect(canUndoSkillActivations(ACTS, extraPill, { revivePill: true })).toBe(false);
   });
 
   it('ALLOWS extra occurrences of an already-active name (the submit dedupes by name)', () => {
-    const duped = '[deploy](kimi-code://skill/deploy) [deploy](kimi-code://skill/deploy) [review](kimi-code://skill/review)';
+    const duped = '[deploy](ohippo://skill/deploy) [deploy](ohippo://skill/deploy) [review](ohippo://skill/review)';
     expect(skillActivationsEditText([{ name: 'deploy' }, { name: 'review' }], duped, { revivePill: true })).toBe(duped);
     expect(canUndoSkillActivations([{ name: 'deploy' }, { name: 'review' }], duped, { revivePill: true })).toBe(true);
   });
 
   it('rejects replay when the source pill order differs from the activation order', () => {
-    const reversed = '[review](kimi-code://skill/review) [deploy](kimi-code://skill/deploy)';
+    const reversed = '[review](ohippo://skill/review) [deploy](ohippo://skill/deploy)';
     expect(skillActivationsEditText(ACTS, reversed, { revivePill: true })).toBeNull();
     expect(canUndoSkillActivations(ACTS, reversed, { revivePill: true })).toBe(false);
   });
 
   it('REJECTS when the origin itself carries a duplicated activation name (resend dedupe would collapse it)', () => {
     const foreignDupes = [{ name: 'deploy' }, { name: 'deploy' }];
-    const twoPills = '[deploy](kimi-code://skill/deploy) x [deploy](kimi-code://skill/deploy)';
+    const twoPills = '[deploy](ohippo://skill/deploy) x [deploy](ohippo://skill/deploy)';
     expect(skillActivationsEditText(foreignDupes, twoPills, { revivePill: true })).toBeNull();
     expect(canUndoSkillActivations(foreignDupes, twoPills, { revivePill: true })).toBe(false);
   });
@@ -291,18 +291,18 @@ describe('skillActivationsEditText', () => {
 describe('skillActivationsBubbleText', () => {
   it('shows structured args behind an in-text pill (the args otherwise vanish from the bubble)', () => {
     const acts = [{ name: 'deploy', args: 'to prod' }];
-    const text = '[deploy](kimi-code://skill/deploy)';
-    expect(skillActivationsBubbleText(acts, text)).toBe('[deploy](kimi-code://skill/deploy) to prod');
+    const text = '[deploy](ohippo://skill/deploy)';
+    expect(skillActivationsBubbleText(acts, text)).toBe('[deploy](ohippo://skill/deploy) to prod');
   });
 
   it('does not duplicate args the text already carries verbatim', () => {
     const acts = [{ name: 'deploy', args: 'to prod' }];
-    const text = '[deploy](kimi-code://skill/deploy) to prod';
+    const text = '[deploy](ohippo://skill/deploy) to prod';
     expect(skillActivationsBubbleText(acts, text)).toBe(text);
   });
 
   it('does not mistake an adjacent word containing short args for the args itself', () => {
-    const pill = '[deploy](kimi-code://skill/deploy)';
+    const pill = '[deploy](ohippo://skill/deploy)';
     expect(skillActivationsBubbleText([{ name: 'deploy', args: 'prod' }], `${pill} production notes`)).toBe(
       `${pill} prod production notes`,
     );
@@ -313,24 +313,24 @@ describe('skillActivationsBubbleText', () => {
 
   it('still synthesizes a pill (with args) for activations the text does not name', () => {
     const acts = [{ name: 'deploy' }, { name: 'review', args: 'strict' }];
-    const text = '[deploy](kimi-code://skill/deploy)';
+    const text = '[deploy](ohippo://skill/deploy)';
     expect(skillActivationsBubbleText(acts, text)).toBe(
-      '[deploy](kimi-code://skill/deploy) [review](kimi-code://skill/review) strict',
+      '[deploy](ohippo://skill/deploy) [review](ohippo://skill/review) strict',
     );
   });
 
   it('inserts partially missing pills in structured activation order', () => {
-    const deploy = '[deploy](kimi-code://skill/deploy)';
-    const review = '[review](kimi-code://skill/review)';
+    const deploy = '[deploy](ohippo://skill/deploy)';
+    const review = '[review](ohippo://skill/review)';
     expect(
       skillActivationsBubbleText([{ name: 'deploy' }, { name: 'review' }], review),
-    ).toBe(`[deploy](kimi-code://skill/deploy) ${review}`);
+    ).toBe(`[deploy](ohippo://skill/deploy) ${review}`);
     expect(
       skillActivationsBubbleText(
         [{ name: 'deploy' }, { name: 'review' }, { name: 'test' }],
         review,
       ),
-    ).toBe(`[deploy](kimi-code://skill/deploy) ${review} [test](kimi-code://skill/test)`);
+    ).toBe(`[deploy](ohippo://skill/deploy) ${review} [test](ohippo://skill/test)`);
     expect(
       skillActivationsBubbleText(
         [{ name: 'deploy', args: 'to prod' }, { name: 'review' }],
@@ -341,15 +341,15 @@ describe('skillActivationsBubbleText', () => {
 
   it('does not count the args inside the pill’s hidden link target as visible', () => {
     const acts = [{ name: 'deploy', args: 'deploy' }];
-    const text = '[deploy](kimi-code://skill/deploy)';
+    const text = '[deploy](ohippo://skill/deploy)';
     expect(skillActivationsBubbleText(acts, text)).toBe(
-      '[deploy](kimi-code://skill/deploy) deploy',
+      '[deploy](ohippo://skill/deploy) deploy',
     );
   });
 
   it('preserves a structured mention arg unless its full link is already adjacent', () => {
-    const deploy = '[deploy](kimi-code://skill/deploy)';
-    const review = '[review](kimi-code://skill/review)';
+    const deploy = '[deploy](ohippo://skill/deploy)';
+    const review = '[review](ohippo://skill/review)';
     const acts = [{ name: 'deploy', args: review }];
     expect(skillActivationsBubbleText(acts, `${deploy} review`)).toBe(
       `${deploy} ${review} review`,
@@ -361,12 +361,12 @@ describe('skillActivationsBubbleText', () => {
 
   it('returns the text verbatim when nothing needs arguing about', () => {
     const acts = [{ name: 'deploy' }];
-    const text = '[deploy](kimi-code://skill/deploy) go';
+    const text = '[deploy](ohippo://skill/deploy) go';
     expect(skillActivationsBubbleText(acts, text)).toBe(text);
   });
 
   it('binds same-named activations to their own pills in occurrence order', () => {
-    const pill = '[deploy](kimi-code://skill/deploy)';
+    const pill = '[deploy](ohippo://skill/deploy)';
     expect(
       skillActivationsBubbleText(
         [{ name: 'deploy', args: 'one' }, { name: 'deploy', args: 'two' }],
@@ -382,7 +382,7 @@ describe('skillActivationsBubbleText', () => {
   });
 
   it('lets an args-free activation consume its pill before binding later args', () => {
-    const pill = '[deploy](kimi-code://skill/deploy)';
+    const pill = '[deploy](ohippo://skill/deploy)';
     expect(
       skillActivationsBubbleText(
         [{ name: 'deploy' }, { name: 'deploy', args: 'to prod' }],
@@ -392,8 +392,8 @@ describe('skillActivationsBubbleText', () => {
   });
 
   it('does not bind later args to a Skill pill synthesized inside earlier args', () => {
-    const deploy = '[deploy](kimi-code://skill/deploy)';
-    const review = '[review](kimi-code://skill/review)';
+    const deploy = '[deploy](ohippo://skill/deploy)';
+    const review = '[review](ohippo://skill/review)';
     expect(
       skillActivationsBubbleText(
         [
@@ -405,20 +405,20 @@ describe('skillActivationsBubbleText', () => {
     ).toBe(`${deploy} consult ${review} then ${review} strict`);
   });
 
-  it('locates a non-canonical pill by its link range ([发布](kimi-code://skill/deploy)) — no double pill', () => {
-    const text = '发 [发布](kimi-code://skill/deploy) 一版';
+  it('locates a non-canonical pill by its link range ([发布](ohippo://skill/deploy)) — no double pill', () => {
+    const text = '发 [发布](ohippo://skill/deploy) 一版';
     expect(skillActivationsBubbleText([{ name: 'deploy', args: 'to prod' }], text)).toBe(
-      '发 [发布](kimi-code://skill/deploy) to prod 一版',
+      '发 [发布](ohippo://skill/deploy) to prod 一版',
     );
   });
 
   it('does not mistake args equal to ANOTHER skill pill’s URL tail for visible text', () => {
-    const text = '[deploy](kimi-code://skill/deploy) x [review](kimi-code://skill/review)';
+    const text = '[deploy](ohippo://skill/deploy) x [review](ohippo://skill/review)';
     expect(
       skillActivationsBubbleText(
-        [{ name: 'deploy', args: 'kimi-code://skill/review' }, { name: 'review' }],
+        [{ name: 'deploy', args: 'ohippo://skill/review' }, { name: 'review' }],
         text,
       ),
-    ).toBe('[deploy](kimi-code://skill/deploy) kimi-code://skill/review x [review](kimi-code://skill/review)');
+    ).toBe('[deploy](ohippo://skill/deploy) ohippo://skill/review x [review](ohippo://skill/review)');
   });
 });

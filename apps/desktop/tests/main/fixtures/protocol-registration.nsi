@@ -1,13 +1,13 @@
 Unicode true
 !include "LogicLib.nsh"
-!define APP_EXECUTABLE_FILENAME "Kimi Code.exe"
+!define APP_EXECUTABLE_FILENAME "Ohippo.exe"
 !include "${PROTOCOL_INCLUDE}"
 
 Name "Protocol registration test"
 OutFile "${TEST_OUTPUT}"
 RequestExecutionLevel user
 SilentInstall silent
-InstallDir "$TEMP\Kimi Protocol Test"
+InstallDir "$TEMP\Ohippo Protocol Test"
 Var installMode
 
 Section

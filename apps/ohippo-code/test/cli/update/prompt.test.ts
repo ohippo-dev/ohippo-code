@@ -76,7 +76,7 @@ describe('promptForInstallChoice', () => {
         sourceChannel: 'latest',
         target: { channel: 'canary', version: '2.3.3-canary.20261028012345-0123456' },
       },
-      installCommand: 'npm install -g @moonshot-ai/kimi-code@2.3.3-canary.20261028012345-0123456',
+      installCommand: 'npm install -g ohippo@2.3.3-canary.20261028012345-0123456',
       installSource: 'npm-global',
       input,
       output,

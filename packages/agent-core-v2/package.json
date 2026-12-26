@@ -5,14 +5,14 @@
   "description": "The unified agent engine for Kimi (v2 — DI Scope architecture)",
   "license": "MIT",
   "author": "Moonshot AI",
-  "homepage": "https://github.com/MoonshotAI/kimi-code/tree/main/packages/agent-core-v2#readme",
+  "homepage": "https://github.com/ohippo-dev/ohippo-code/tree/main/packages/agent-core-v2#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MoonshotAI/kimi-code.git",
+    "url": "git+https://github.com/ohippo-dev/ohippo-code.git",
     "directory": "packages/agent-core-v2"
   },
   "bugs": {
-    "url": "https://github.com/MoonshotAI/kimi-code/issues"
+    "url": "https://github.com/ohippo-dev/ohippo-code/issues"
   },
   "keywords": [
     "kimi",

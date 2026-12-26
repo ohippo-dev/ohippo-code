@@ -106,7 +106,7 @@ async function collectAssetRoot({
 
 export async function collectWebAssets({ appRoot, target }) {
   const buildCommand =
-    'pnpm --filter @moonshot-ai/kimi-web run build && pnpm --filter ohippo run build';
+    'pnpm --filter ohippo-desktop run build:web && node apps/ohippo-code/scripts/sync-web-dist.mjs';
   return collectAssetRoot({
     appRoot,
     target,

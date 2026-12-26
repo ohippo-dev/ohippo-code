@@ -1,5 +1,5 @@
-export const PR_PREVIEW_REPO_FULL_NAME = 'MoonshotAI/kimi-code';
-export const PR_PREVIEW_PACKAGE_NAME = '@moonshot-ai/kimi-code-desktop-preview';
+export const PR_PREVIEW_REPO_FULL_NAME = 'ohippo-dev/ohippo-code';
+export const PR_PREVIEW_PACKAGE_NAME = '@ohippo/kimi-code-desktop-preview';
 
 export interface HostCompatFingerprint {
   desktopVersion: string;

@@ -181,7 +181,7 @@ it('copies the raw ID and link separately and ignores obsolete ID actions after 
     expect(copyTextToClipboard).toHaveBeenCalledExactlyOnceWith('B');
     menu.onSelect(actionId(menu, 'header.copySessionLink'));
     await vi.runAllTimersAsync();
-    expect(vi.mocked(copyTextToClipboard).mock.calls).toEqual([['B'], ['kimi-code://sessions/B']]);
+    expect(vi.mocked(copyTextToClipboard).mock.calls).toEqual([['B'], ['ohippo://sessions/B']]);
 
     activeSessionId.value = 'A';
     await nextTick();
@@ -198,7 +198,7 @@ it('copies the session deep link from the menu', () => {
   vi.mocked(copyTextToClipboard).mockResolvedValue(true);
   const { app, menu } = mountHeader();
   menu.onSelect(actionId(menu, 'header.copySessionLink'));
-  expect(copyTextToClipboard).toHaveBeenCalledExactlyOnceWith('kimi-code://sessions/A');
+  expect(copyTextToClipboard).toHaveBeenCalledExactlyOnceWith('ohippo://sessions/A');
   app.unmount();
 });
 
@@ -214,7 +214,7 @@ it('copies the current session link and ignores old menu selections across A →
     menu.onSelect(originalA);
     expect(copyTextToClipboard).not.toHaveBeenCalled();
     menu.onSelect(fromB);
-    expect(copyTextToClipboard).toHaveBeenCalledExactlyOnceWith('kimi-code://sessions/B');
+    expect(copyTextToClipboard).toHaveBeenCalledExactlyOnceWith('ohippo://sessions/B');
 
     activeSessionId.value = 'A';
     await nextTick();
@@ -224,8 +224,8 @@ it('copies the current session link and ignores old menu selections across A →
     expect(copyTextToClipboard).toHaveBeenCalledTimes(1);
     menu.onSelect(reopenedA);
     expect(vi.mocked(copyTextToClipboard).mock.calls).toEqual([
-      ['kimi-code://sessions/B'],
-      ['kimi-code://sessions/A'],
+      ['ohippo://sessions/B'],
+      ['ohippo://sessions/A'],
     ]);
   } finally {
     app.unmount();
@@ -255,7 +255,7 @@ it('does not tell B that its link was copied when the clipboard finishes copying
     copyLink();
     await vi.runAllTimersAsync();
     expect(showOverlay).toHaveBeenCalledWith(expect.arrayContaining(['header.copied']));
-    expect(copyTextToClipboard).toHaveBeenLastCalledWith('kimi-code://sessions/B');
+    expect(copyTextToClipboard).toHaveBeenLastCalledWith('ohippo://sessions/B');
   } finally {
     app.unmount();
     vi.useRealTimers();

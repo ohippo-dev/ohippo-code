@@ -88,7 +88,7 @@ describe('attachment link — parse/serialize round-trip', () => {
   it('rejects an empty attId tail and non-attachment links', () => {
     expect(parseAttachmentLinks('[x](kimi-code-composer://attachments/)')).toEqual([]);
     expect(parseAttachmentLinks('[a.ts](src/a.ts)')).toEqual([]);
-    expect(parseAttachmentLinks('[deploy](kimi-code://skill/deploy)')).toEqual([]);
+    expect(parseAttachmentLinks('[deploy](ohippo://skill/deploy)')).toEqual([]);
     expect(parseAttachmentLinks('![a.ts](kimi-code-composer://attachments/abc12345)')).toEqual([]);
   });
 
@@ -314,7 +314,7 @@ describe('rewriteAttachmentLinksForSubmit', () => {
   });
 
   it('never touches mention links or plain text', () => {
-    const text = '[a.ts](src/a.ts) [deploy](kimi-code://skill/deploy) 普通 (文本)';
+    const text = '[a.ts](src/a.ts) [deploy](ohippo://skill/deploy) 普通 (文本)';
     expect(rewriteAttachmentLinksForSubmit(text, { fileAttIds: ['aaaaaaaa'], mediaAttIds: [] })).toBe(text);
   });
 
@@ -353,7 +353,7 @@ describe('stripAttachmentLinks', () => {
   });
 
   it('never touches mention links or other text', () => {
-    const text = '[a.ts](src/a.ts) [deploy](kimi-code://skill/deploy) 普通 (文本)';
+    const text = '[a.ts](src/a.ts) [deploy](ohippo://skill/deploy) 普通 (文本)';
     expect(stripAttachmentLinks(text)).toBe(text);
   });
 
@@ -383,7 +383,7 @@ describe('removeAttachmentLinks (the bare work-mode command match)', () => {
   });
 
   it('never touches mention links or other text', () => {
-    const text = '/btw [a.ts](src/a.ts) [deploy](kimi-code://skill/deploy) 普通 (文本)';
+    const text = '/btw [a.ts](src/a.ts) [deploy](ohippo://skill/deploy) 普通 (文本)';
     expect(removeAttachmentLinks(text)).toBe(text);
     expect(removeAttachmentLinks('hello world')).toBe('hello world');
   });
@@ -410,7 +410,7 @@ describe('offsetAttachmentLinkIndices (the steer merge renumbering)', () => {
   });
 
   it('never touches mention links or other text', () => {
-    const text = '[a.ts](src/a.ts) [deploy](kimi-code://skill/deploy) 普通 (文本)';
+    const text = '[a.ts](src/a.ts) [deploy](ohippo://skill/deploy) 普通 (文本)';
     expect(offsetAttachmentLinkIndices(text, 3)).toBe(text);
   });
 

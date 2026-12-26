@@ -1,7 +1,7 @@
 import { log, type Logger } from '@ohippo/kimi-code-sdk/lite';
 import { track as trackTelemetry, type TelemetryProperties } from '@ohippo/kimi-telemetry';
 
-import { INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS } from '#/constant/app';
+import { INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS, NPM_PACKAGE_NAME } from '#/constant/app';
 
 import { refreshUpdateCache } from '#/cli/update/refresh';
 import { decideUpdate, formatUpdateChannelWarning, resolveUpdateChannel } from '#/cli/update/select';
@@ -154,7 +154,7 @@ export async function handleUpgrade(
     });
     logUpgradeWarn(deps.logger, 'manual upgrade install failed', { ...logBase, error });
     deps.stderr.write(
-      `warning: failed to install @moonshot-ai/kimi-code@${target.version}: ` +
+      `warning: failed to install ${NPM_PACKAGE_NAME}@${target.version}: ` +
         `${formatErrorMessage(error)}\n`,
     );
     return 1;

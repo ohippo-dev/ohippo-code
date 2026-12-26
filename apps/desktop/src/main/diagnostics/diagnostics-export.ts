@@ -15,7 +15,7 @@ import { getMainWindow } from '../window/window-registry';
 import { showMainWindow } from '../window/main-window';
 import type { FeedbackDiagnosticsArchive } from '../../shared/feedback-diagnostics';
 
-const CORE_LOG_PATTERN = /^kimi-code\.log(\.\d+)?$/;
+const CORE_LOG_PATTERN = /^(?:ohippo|kimi-code)\.log(\.\d+)?$/;
 const LAUNCH_STATE_PATTERN = /^desktop-launch-[a-z]+\.json$/;
 const FEEDBACK_ARCHIVE_LIMIT_BYTES = 100 * 1024 * 1024;
 

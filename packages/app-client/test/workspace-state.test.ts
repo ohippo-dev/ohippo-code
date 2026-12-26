@@ -2559,7 +2559,7 @@ describe('useWorkspaceState — snapshot prompt recovery', () => {
     const saveGoalSpy = vi.spyOn(modeStore(), 'saveGoalModeToStorage');
     const ws = createWorkspaceRig(deps);
     const prompt = ws.createPromptEnvelope({
-      text: 'ship with [deploy](kimi-code://skill/deploy) and [review](kimi-code://skill/review)',
+      text: 'ship with [deploy](ohippo://skill/deploy) and [review](ohippo://skill/review)',
       skills: [{ name: 'deploy' }, { name: 'review' }],
     });
 
@@ -2718,7 +2718,7 @@ describe('useWorkspaceState — snapshot prompt recovery', () => {
     const ws = createWorkspaceRig(promptDeps());
 
     const outcome = await ws.steerPrompt(ws.createPromptEnvelope({
-      text: 'live [deploy](kimi-code://skill/deploy)',
+      text: 'live [deploy](ohippo://skill/deploy)',
       skills: [{ name: 'deploy' }],
     }));
 
@@ -2762,7 +2762,7 @@ describe('useWorkspaceState — snapshot prompt recovery', () => {
     resetClientState();
     const ws = createWorkspaceRig(promptDeps({ activity: computed(() => 'idle') }));
 
-    await ws.steerPrompt(ws.createPromptEnvelope({ text: 'see [Elsewhere](kimi-code://sessions/session_elsewhere)' }));
+    await ws.steerPrompt(ws.createPromptEnvelope({ text: 'see [Elsewhere](ohippo://sessions/session_elsewhere)' }));
 
     expect(apiMock.getSession).toHaveBeenCalledOnce();
     expect(apiMock.submitPrompt).toHaveBeenCalledOnce();

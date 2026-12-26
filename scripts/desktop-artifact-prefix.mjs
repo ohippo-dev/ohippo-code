@@ -8,5 +8,5 @@ const branch = (process.env.GITHUB_REF_NAME ?? '')
   .replace(/^[.-]+|[.-]+$/g, '')
   .slice(0, 160) || 'ref';
 const channel = process.env.PREVIEW === 'true' ? 'preview-' : process.env.CANARY === 'true' ? 'canary-' : '';
-const prefix = override || `kimi-code-${channel}${branch}`;
+const prefix = override || `ohippo-desktop-${channel}${branch}`;
 process.stdout.write(`prefix=${prefix}\n`);

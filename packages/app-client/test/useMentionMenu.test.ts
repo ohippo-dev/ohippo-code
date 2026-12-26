@@ -1201,7 +1201,7 @@ describe('useMentionMenu — pill-boundary token detection', () => {
   });
 
   const SKILL = { name: 'goal', description: '', path: '/skills/goal/SKILL.md', source: 'builtin' };
-  const AFTER_PILL = '[x](kimi-code://skill/x)@g';
+  const AFTER_PILL = '[x](ohippo://skill/x)@g';
 
   it('detects the @token typed right after a pill', () => {
     const { mention } = setup(AFTER_PILL, undefined, { skills: [SKILL], runStart: 24 });
@@ -1228,7 +1228,7 @@ describe('useMentionMenu — pill-boundary token detection', () => {
   });
 
   it('a whitespace-delimited token inside the post-pill run still works', () => {
-    const text = '[x](kimi-code://skill/x) ask @go';
+    const text = '[x](ohippo://skill/x) ask @go';
     const { mention } = setup(text, undefined, { skills: [SKILL], runStart: 25 });
     mention.update();
     expect(mention.skillItems.value.map((s) => s.skill.name)).toEqual(['goal']);

@@ -42,22 +42,22 @@ afterEach(() => {
 describe('pasting a bare session address', () => {
   it('becomes a session pill titled with the known session title', () => {
     const editor = mountEditor({ sessionLinks: { title: (id) => (id === 'session_1' ? 'Fix login' : undefined) } });
-    paste(editor, 'see kimi-code://sessions/session_1');
+    paste(editor, 'see ohippo://sessions/session_1');
     expect(sessionPills(editor)).toEqual([{ name: 'Fix login', path: 'session_1' }]);
-    expect(editor.getText()).toBe('see [Fix login](kimi-code://sessions/session_1)');
+    expect(editor.getText()).toBe('see [Fix login](ohippo://sessions/session_1)');
   });
 
   it('names an unknown session by its id until its title loads, without adding an undo step', async () => {
     let resolveTitle!: (title: string | undefined) => void;
     const loadTitle = vi.fn(() => new Promise<string | undefined>((resolve) => { resolveTitle = resolve; }));
     const editor = mountEditor({ sessionLinks: { title: () => undefined, loadTitle } });
-    paste(editor, 'kimi-code://sessions/session_old');
+    paste(editor, 'ohippo://sessions/session_old');
     expect(loadTitle).toHaveBeenCalledExactlyOnceWith('session_old');
     expect(sessionPills(editor)).toEqual([{ name: 'session_old', path: 'session_old' }]);
 
     resolveTitle('Old work');
     await vi.waitFor(() => expect(sessionPills(editor)).toEqual([{ name: 'Old work', path: 'session_old' }]));
-    expect(editor.getText()).toBe('[Old work](kimi-code://sessions/session_old)');
+    expect(editor.getText()).toBe('[Old work](ohippo://sessions/session_old)');
 
     expect(runComposerMenuEdit(editor.dom, 'undo')).toBe(true);
     expect(editor.getText()).toBe('');
@@ -66,7 +66,7 @@ describe('pasting a bare session address', () => {
   it('keeps the id as the name when the title cannot be loaded', async () => {
     const loadTitle = vi.fn(async () => undefined);
     const editor = mountEditor({ sessionLinks: { title: () => undefined, loadTitle } });
-    paste(editor, 'kimi-code://sessions/session_gone');
+    paste(editor, 'ohippo://sessions/session_gone');
     await Promise.resolve();
     expect(sessionPills(editor)).toEqual([{ name: 'session_gone', path: 'session_gone' }]);
   });
@@ -76,8 +76,8 @@ describe('pasting a bare session address', () => {
     ['the host does not resolve session links', {}],
   ])('stays plain text when %s', (_name, options) => {
     const editor = mountEditor(options);
-    paste(editor, 'kimi-code://sessions/session_1');
+    paste(editor, 'ohippo://sessions/session_1');
     expect(sessionPills(editor)).toEqual([]);
-    expect(editor.getText()).toBe('kimi-code://sessions/session_1');
+    expect(editor.getText()).toBe('ohippo://sessions/session_1');
   });
 });

@@ -671,7 +671,7 @@ describe('linux lid sleep prevention', () => {
     expect(state).toEqual({ system: 'prevent-app-suspension', lid: true, lidSupported: true });
     expect(spawnMock).toHaveBeenLastCalledWith(
       'systemd-inhibit',
-      ['--what=handle-lid-switch', '--mode=block', '--who=Kimi Code', '--why=Kimi Code 合盖不休眠', 'sh', '-c', 'printf "ready\\n"; read -r lifetime'],
+      ['--what=handle-lid-switch', '--mode=block', '--who=Ohippo', '--why=Ohippo 合盖不休眠', 'sh', '-c', 'printf "ready\\n"; read -r lifetime'],
       { stdio: ['pipe', 'pipe', 'pipe'] },
     );
 

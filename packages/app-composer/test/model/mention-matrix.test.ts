@@ -124,7 +124,7 @@ describe('mention wire matrix — structural path shapes', () => {
   it('keeps non-ASCII paths literal in the wire (copy/readability)', () => {
     expect(serializeMention({ kind: 'file', name: '稿件.md', path: 'docs/稿件.md' })).toBe('[稿件.md](docs/稿件.md)');
     expect(serializeMention({ kind: 'file', name: '稿 件.md', path: '第一/稿 件.md' })).toBe('[稿 件.md](第一/稿%20件.md)');
-    expect(serializeMention({ kind: 'skill', name: '翻译 助手', path: '' })).toBe('[翻译 助手](kimi-code://skill/翻译%20助手)');
+    expect(serializeMention({ kind: 'skill', name: '翻译 助手', path: '' })).toBe('[翻译 助手](ohippo://skill/翻译%20助手)');
   });
 
   it('covers the adversarial shapes the old positional ladder existed for', () => {

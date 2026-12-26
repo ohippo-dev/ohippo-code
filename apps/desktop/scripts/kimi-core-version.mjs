@@ -10,7 +10,7 @@ const CANDIDATES = [
 
 const pkgPath = CANDIDATES.find((candidate) => existsSync(candidate));
 if (pkgPath === undefined) {
-  throw new Error(`kimi-code CLI package.json not found; tried:\n${CANDIDATES.join('\n')}`);
+  throw new Error(`ohippo CLI package.json not found; tried:\n${CANDIDATES.join('\n')}`);
 }
 
 export const KIMI_CORE_VERSION = JSON.parse(readFileSync(pkgPath, 'utf-8')).version;

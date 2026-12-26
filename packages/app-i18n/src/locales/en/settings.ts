@@ -408,7 +408,7 @@ export default {
   prPreviewPhaseExtracting: 'Extracting…',
   prPreviewPhaseVerifying: 'Verifying compatibility…',
   prPreviewPhaseReady: 'Restarting…',
-  prPreviewErrInvalidPr: 'Enter a valid PR number or a MoonshotAI/kimi-code pull request URL.',
+  prPreviewErrInvalidPr: 'Enter a valid PR number or an ohippo-dev/ohippo-code pull request URL.',
   prPreviewErrNotFound: 'Pull request not found. Check the PR number and try again.',
   prPreviewErrForkBlocked: 'External fork pull requests cannot be previewed for security ({detail}).',
   prPreviewErrNotReady: 'Preview bundle for commit {detail} is not published yet. Wait for the pkg.pr.new check on the PR to finish.',

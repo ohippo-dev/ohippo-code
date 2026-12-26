@@ -322,7 +322,7 @@ describe('runUpdatePreflight', () => {
     expect(detectInstallSource).toHaveBeenCalledTimes(1);
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-      ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['install', '-g', 'ohippo@0.5.0'],
       {
         detached: true,
         stdio: 'ignore',
@@ -388,16 +388,16 @@ describe('runUpdatePreflight', () => {
     await expect(runUpdatePreflight('0.4.0', options)).resolves.toBe('exit');
     expect(mocks.promptForInstallChoice).toHaveBeenCalledWith(
       expect.objectContaining({
-        installCommand: 'npm install -g @moonshot-ai/kimi-code@0.5.0',
+        installCommand: 'npm install -g ohippo@0.5.0',
         installSource: 'npm-global',
       }),
     );
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-      ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['install', '-g', 'ohippo@0.5.0'],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
-    expect(stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.5.0');
+    expect(stdout.join('')).toContain('Updated ohippo to 0.5.0');
   });
 
   it('refreshes a stale cached target before showing the foreground install prompt', async () => {
@@ -415,15 +415,15 @@ describe('runUpdatePreflight', () => {
     expect(mocks.promptForInstallChoice).toHaveBeenCalledWith(
       expect.objectContaining({
         plan: upgradePlan('latest', '0.7.0'),
-        installCommand: 'npm install -g @moonshot-ai/kimi-code@0.7.0',
+        installCommand: 'npm install -g ohippo@0.7.0',
       }),
     );
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-      ['install', '-g', '@moonshot-ai/kimi-code@0.7.0'],
+      ['install', '-g', 'ohippo@0.7.0'],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
-    expect(stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.7.0');
+    expect(stdout.join('')).toContain('Updated ohippo to 0.7.0');
   });
 
   it('falls back to the cached foreground prompt target when the refresh hangs', async () => {
@@ -443,7 +443,7 @@ describe('runUpdatePreflight', () => {
       expect(mocks.promptForInstallChoice).toHaveBeenCalledWith(
         expect.objectContaining({
           plan: upgradePlan('latest', '0.6.0'),
-          installCommand: 'npm install -g @moonshot-ai/kimi-code@0.6.0',
+          installCommand: 'npm install -g ohippo@0.6.0',
         }),
       );
     } finally {
@@ -462,7 +462,7 @@ describe('runUpdatePreflight', () => {
     await runUpdatePreflight('0.4.0', options);
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"pnpm.cmd"' : 'pnpm',
-      ['add', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['add', '-g', 'ohippo@0.5.0'],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
   });
@@ -481,7 +481,7 @@ describe('runUpdatePreflight', () => {
       await runUpdatePreflight('0.4.0', options);
       expect(mocks.spawn).toHaveBeenCalledWith(
         '"pnpm.cmd"',
-        ['add', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+        ['add', '-g', 'ohippo@0.5.0'],
         { stdio: 'inherit', shell: true },
       );
     } finally {
@@ -500,7 +500,7 @@ describe('runUpdatePreflight', () => {
     await runUpdatePreflight('0.4.0', options);
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"yarn.cmd"' : 'yarn',
-      ['global', 'add', '@moonshot-ai/kimi-code@0.5.0'],
+      ['global', 'add', 'ohippo@0.5.0'],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
   });
@@ -516,7 +516,7 @@ describe('runUpdatePreflight', () => {
     await runUpdatePreflight('0.4.0', options);
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"bun.exe"' : 'bun',
-      ['add', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['add', '-g', 'ohippo@0.5.0'],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
   });
@@ -551,7 +551,7 @@ describe('runUpdatePreflight', () => {
         ['__update_download', '0.5.0', '--manual'],
         expect.objectContaining({ stdio: 'inherit' }),
       );
-      expect(stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.5.0');
+      expect(stdout.join('')).toContain('Updated ohippo to 0.5.0');
     } finally {
       Object.defineProperty(process, 'platform', { value: originalPlatform });
     }
@@ -574,7 +574,7 @@ describe('runUpdatePreflight', () => {
         ['__update_download', '0.5.0', '--manual'],
         expect.objectContaining({ stdio: 'inherit' }),
       );
-      expect(stdout.join('')).toContain('Updated @moonshot-ai/kimi-code to 0.5.0');
+      expect(stdout.join('')).toContain('Updated ohippo to 0.5.0');
       expect(stdout.join('')).not.toContain('Auto-update is not supported');
     } finally {
       Object.defineProperty(process, 'platform', { value: originalPlatform });
@@ -610,7 +610,7 @@ describe('runUpdatePreflight', () => {
     mocks.detectInstallSource.mockResolvedValue('unsupported');
     const { stdout, options } = captureOutput();
     await expect(runUpdatePreflight('0.4.0', options)).resolves.toBe('continue');
-    expect(stdout.join('')).toContain('npm install -g @moonshot-ai/kimi-code@0.5.0');
+    expect(stdout.join('')).toContain('npm install -g ohippo@0.5.0');
     expect(mocks.spawn).not.toHaveBeenCalled();
   });
 
@@ -635,7 +635,7 @@ describe('runUpdatePreflight', () => {
     const { stdout, stderr, options } = captureOutput();
     await expect(runUpdatePreflight('0.4.0', options)).resolves.toBe('continue');
     expect(stderr.join('')).toContain('warning: failed to install');
-    expect(stdout.join('')).not.toContain('Updated @moonshot-ai/kimi-code');
+    expect(stdout.join('')).not.toContain('Updated ohippo');
   });
 
   it('spawns the resolved absolute path instead of the bare command name', async () => {
@@ -654,7 +654,7 @@ describe('runUpdatePreflight', () => {
     expect(mocks.resolveCommandPath).toHaveBeenCalledWith(process.platform === 'win32' ? 'npm.cmd' : 'npm');
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? `"${resolvedCommand}"` : resolvedCommand,
-      ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['install', '-g', 'ohippo@0.5.0'],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
   });
@@ -672,7 +672,7 @@ describe('runUpdatePreflight', () => {
 
     expect(mocks.spawn).not.toHaveBeenCalled();
     expect(stderr.join('')).toContain('warning: failed to install');
-    expect(stdout.join('')).not.toContain('Updated @moonshot-ai/kimi-code');
+    expect(stdout.join('')).not.toContain('Updated ohippo');
   });
 
   it('records a background install failure without spawning when the package manager cannot be resolved', async () => {
@@ -710,7 +710,7 @@ describe('runUpdatePreflight', () => {
     expect(promptForInstallChoice).not.toHaveBeenCalled();
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-      ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['install', '-g', 'ohippo@0.5.0'],
       {
         detached: true,
         stdio: 'ignore',
@@ -753,7 +753,7 @@ describe('runUpdatePreflight', () => {
       await expect(runUpdatePreflight('0.4.0', options)).resolves.toBe('continue');
       expect(mocks.spawn).toHaveBeenCalledWith(
         '"npm.cmd"',
-        ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+        ['install', '-g', 'ohippo@0.5.0'],
         { detached: true, stdio: 'ignore', shell: true, windowsHide: true },
       );
     } finally {
@@ -868,7 +868,7 @@ describe('runUpdatePreflight', () => {
     expect(promptForInstallChoice).not.toHaveBeenCalled();
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-      ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+      ['install', '-g', 'ohippo@0.5.0'],
       {
         detached: true,
         stdio: 'ignore',
@@ -1128,7 +1128,7 @@ describe('runUpdatePreflight', () => {
 
       expect(mocks.spawn).toHaveBeenCalledWith(
         process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-        ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+        ['install', '-g', 'ohippo@0.5.0'],
         {
           detached: true,
           stdio: 'ignore',
@@ -1259,7 +1259,7 @@ describe('runUpdatePreflight', () => {
 
       expect(mocks.spawn).toHaveBeenCalledWith(
         process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-        ['install', '-g', '@moonshot-ai/kimi-code@0.5.0'],
+        ['install', '-g', 'ohippo@0.5.0'],
         {
           detached: true,
           stdio: 'ignore',
@@ -1351,7 +1351,7 @@ describe('runUpdatePreflight', () => {
 
       expect(mocks.spawn).toHaveBeenCalledWith(
         process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-        ['install', '-g', `@moonshot-ai/kimi-code@${NEXT_CANARY}`],
+        ['install', '-g', `ohippo@${NEXT_CANARY}`],
         {
           detached: true,
           stdio: 'ignore',
@@ -1559,7 +1559,7 @@ describe('runForcedUpgradePreflight', () => {
     }));
     expect(mocks.spawn).toHaveBeenCalledWith(
       process.platform === 'win32' ? '"npm.cmd"' : 'npm',
-      ['install', '-g', `@moonshot-ai/kimi-code@${target}`],
+      ['install', '-g', `ohippo@${target}`],
       { stdio: 'inherit', shell: process.platform === 'win32' ? true : undefined },
     );
   });

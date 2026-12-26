@@ -21,7 +21,7 @@ for (const [platform, channelFile, extension, artifact] of [
     });
     const oldVersion = '1.0.5-canary.107.1.gaaaaaaaa';
     const newVersion = '1.0.5-canary.108.1.gbbbbbbbb';
-    const filename = (version) => `KimiCodeCanary-${version}-${artifact}`;
+    const filename = (version) => `OhippoCanary-${version}-${artifact}`;
     const requests = [];
     const manifest = `version: ${newVersion}\nfiles:\n  - url: binaries/${newVersion}/${filename(newVersion)}\n    sha512: checksum\npath: binaries/${newVersion}/${filename(newVersion)}\n`;
     const provider = new GenericProvider(
@@ -57,7 +57,7 @@ for (const [type, suffix] of [['Deb', 'linux-amd64.deb'], ['Rpm', 'linux-x86_64.
     assert.equal(updater.isUpdaterActive(), true);
     const version = '1.1.0-canary.2';
     const files = ['linux-x86_64.AppImage', 'linux-amd64.deb', 'linux-x86_64.rpm'].map((ending) => ({
-      url: `binaries/${version}/KimiCodeCanary-${version}-${ending}`, sha512: 'checksum',
+      url: `binaries/${version}/OhippoCanary-${version}-${ending}`, sha512: 'checksum',
     }));
     const provider = new GenericProvider(
       { url: 'https://code.kimi.com/kimi-code/desktop/', channel: 'canary' },

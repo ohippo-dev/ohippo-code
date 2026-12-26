@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const compiler = process.env['KIMI_NSIS_PATH'];
 const enabled = process.platform === 'win32' && compiler !== undefined && existsSync(compiler);
-const registryPath = `Software\\Classes\\kimi-code-protocol-test-${randomUUID()}`;
+const registryPath = `Software\\Classes\\ohippo-protocol-test-${randomUUID()}`;
 const registryKey = `HKCU\\${registryPath}`;
 const desktopRoot = fileURLToPath(new URL('../../../', import.meta.url));
 
@@ -52,14 +52,14 @@ describe.skipIf(!enabled)('Windows installer protocol lifecycle', () => {
     const first = join(directory, 'first install');
     const second = join(directory, 'second install');
     run(install, first);
-    expect(command()).toContain(`"${first}\\Kimi Code.exe" "%1"`);
+    expect(command()).toContain(`"${first}\\Ohippo.exe" "%1"`);
     expect(execFileSync('reg.exe', ['query', registryKey, '/v', 'URL Protocol'], {
       encoding: 'utf8', windowsHide: true,
     })).toContain('REG_SZ');
     run(install, second);
-    expect(command()).toContain(`"${second}\\Kimi Code.exe" "%1"`);
+    expect(command()).toContain(`"${second}\\Ohippo.exe" "%1"`);
     run(uninstall, first);
-    expect(command()).toContain(`"${second}\\Kimi Code.exe" "%1"`);
+    expect(command()).toContain(`"${second}\\Ohippo.exe" "%1"`);
     run(uninstall, second);
     expect(spawnSync('reg.exe', ['query', registryKey], { windowsHide: true }).status).not.toBe(0);
   }, 30_000);
@@ -67,8 +67,8 @@ describe.skipIf(!enabled)('Windows installer protocol lifecycle', () => {
 
 describe('installer channel isolation', () => {
   it.each([
-    ['stable', 'false', 'false', 'build/installer-stable.nsh', ['kimi-code']],
-    ['canary', 'true', 'false', 'build/installer-canary.nsh', ['kimi-code-canary']],
+    ['stable', 'false', 'false', 'build/installer-stable.nsh', ['ohippo']],
+    ['canary', 'true', 'false', 'build/installer-canary.nsh', ['ohippo-canary']],
     ['preview', 'false', 'true', 'build/installer.nsh', []],
   ] as const)('assigns isolated protocol hooks and schemes for %s', (_channel, canary, preview, expectedInclude, expectedSchemes) => {
     const output = execFileSync(process.execPath, ['-e',
@@ -85,8 +85,8 @@ describe('installer channel isolation', () => {
 
   it('defines an isolated Windows registry key for Canary without touching stable', () => {
     const canaryInclude = readFileSync(join(desktopRoot, 'build/installer-canary.nsh'), 'utf8');
-    expect(canaryInclude).toContain('Software\\Classes\\kimi-code-canary');
-    expect(canaryInclude).not.toContain('Software\\Classes\\kimi-code"');
+    expect(canaryInclude).toContain('Software\\Classes\\ohippo-canary');
+    expect(canaryInclude).not.toContain('Software\\Classes\\ohippo"');
   });
 
   it('lets uninstall continue when lid-close power settings cannot be restored automatically', () => {

@@ -38,7 +38,7 @@ export function changesetProblems(config, files) {
       }
       if (ignored.has(name)) {
         problems.push(
-          `${file}: ${name} is in ${CONFIG_FILE} "ignore", so changeset version never consumes this file; write the entry for the affected product (@moonshot-ai/kimi-code, kimi-code-app or kimi-code) instead`,
+          `${file}: ${name} is in ${CONFIG_FILE} "ignore", so changeset version never consumes this file; write the entry for the affected product (ohippo, ohippo-desktop or kimi-code) instead`,
         );
       }
     }

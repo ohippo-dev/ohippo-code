@@ -318,7 +318,7 @@ describe('tray telemetry', () => {
         unread: 1,
         items: [{ sessionId: 's1', title: '设计 Dock 菜单', unread: true, approvals: 0, questions: 0 }],
         recentItems: [
-          { sessionId: 's2', title: '修复登录态过期', workspaceName: 'kimi-code', updatedAt: '2026-12-13T09:00:00.000Z' },
+          { sessionId: 's2', title: '修复登录态过期', workspaceName: 'ohippo', updatedAt: '2026-12-13T09:00:00.000Z' },
           { sessionId: 's3', title: '整理发布说明', workspaceName: '', updatedAt: '2026-12-13T08:00:00.000Z' },
         ],
       }),
@@ -331,11 +331,11 @@ describe('tray telemetry', () => {
       '设计 Dock 菜单 · 未读',
       'separator',
       '最近会话',
-      '修复登录态过期 · kimi-code',
+      '修复登录态过期 · ohippo',
       '整理发布说明',
       'separator',
       '新建会话',
-      '打开 Kimi Code',
+      '打开 Ohippo',
       '重新加载界面',
       'separator',
       '导出诊断信息…',
@@ -344,7 +344,7 @@ describe('tray telemetry', () => {
       '退出',
       '强制退出',
     ]);
-    clickItem(trayTemplate.find((item) => item.label === '修复登录态过期 · kimi-code'));
+    clickItem(trayTemplate.find((item) => item.label === '修复登录态过期 · ohippo'));
     expect(actions.openSession).toHaveBeenCalledWith('s2');
     clickItem(trayTemplate.find((item) => item.label === '新建会话'));
     expect(actions.newChat).toHaveBeenCalledOnce();
@@ -367,9 +367,9 @@ describe('tray telemetry', () => {
     const actions = fakeActions();
     createTray(actions);
     setTrayLocale('zh');
-    clickItem(lastTemplate().find((item) => item.label === '打开 Kimi Code'));
+    clickItem(lastTemplate().find((item) => item.label === '打开 Ohippo'));
     setTrayLocale('en');
-    clickItem(lastTemplate().find((item) => item.label === 'Open Kimi Code'));
+    clickItem(lastTemplate().find((item) => item.label === 'Open Ohippo'));
     expect(actions.showMainWindow).toHaveBeenCalledTimes(2);
   });
 
@@ -379,7 +379,7 @@ describe('tray telemetry', () => {
     createTray(actions);
     setTrayAttention(attention({ unread: 2, approvals: 1 }));
     const template = lastTemplate();
-    clickItem(template.find((item) => item.label === 'Open Kimi Code'));
+    clickItem(template.find((item) => item.label === 'Open Ohippo'));
     expect(actions.showMainWindow).toHaveBeenCalledOnce();
     expect(mocks.trackDesktopEvent).toHaveBeenCalledWith('tray_action', {
       action: 'show-window',
@@ -440,7 +440,7 @@ describe('tray telemetry', () => {
     const { createTray } = await importTray();
     const actions = fakeActions();
     createTray(actions);
-    clickItem(lastTemplate().find((item) => item.label === 'Open Kimi Code'));
+    clickItem(lastTemplate().find((item) => item.label === 'Open Ohippo'));
     expect(mocks.trackDesktopEvent).toHaveBeenCalledWith('tray_action', {
       action: 'show-window',
       pending_count: 0,

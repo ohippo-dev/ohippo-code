@@ -156,43 +156,43 @@ importers:
       '@iconify-json/tabler':
         specifier: ^1.2.35
         version: 1.2.46
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../../packages/agent-core-v2
-      '@moonshot-ai/app-client':
+      '@ohippo/app-client':
         specifier: workspace:*
         version: link:../../packages/app-client
-      '@moonshot-ai/app-components':
+      '@ohippo/app-components':
         specifier: workspace:*
         version: link:../../packages/app-components
-      '@moonshot-ai/app-composer':
+      '@ohippo/app-composer':
         specifier: workspace:*
         version: link:../../packages/app-composer
-      '@moonshot-ai/app-core':
+      '@ohippo/app-core':
         specifier: workspace:*
         version: link:../../packages/app-core
-      '@moonshot-ai/app-i18n':
+      '@ohippo/app-i18n':
         specifier: workspace:*
         version: link:../../packages/app-i18n
-      '@moonshot-ai/app-markdown':
+      '@ohippo/app-markdown':
         specifier: workspace:*
         version: link:../../packages/app-markdown
-      '@moonshot-ai/app-ui':
+      '@ohippo/app-ui':
         specifier: workspace:*
         version: link:../../packages/app-ui
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../../packages/kap-server
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../../packages/account
-      '@moonshot-ai/kimi-code-sdk':
+      '@ohippo/kimi-code-sdk':
         specifier: workspace:^
         version: link:../../packages/node-sdk
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../packages/testkit
-      '@moonshot-ai/vite-preset':
+      '@ohippo/vite-preset':
         specifier: workspace:*
         version: link:../../packages/vite-preset
       '@rive-app/canvas':
@@ -289,51 +289,51 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
 
-  apps/kimi-code:
+  apps/ohippo-code:
     devDependencies:
-      '@moonshot-ai/acp-server':
+      '@ohippo/acp-server':
         specifier: workspace:^
         version: link:../../packages/acp-server
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../../packages/agent-core-v2
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../../packages/kap-server
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../../packages/account
-      '@moonshot-ai/kimi-code-product':
+      '@ohippo/kimi-code-product':
         specifier: workspace:^
         version: link:../../packages/product
-      '@moonshot-ai/kimi-code-sdk':
+      '@ohippo/kimi-code-sdk':
         specifier: workspace:^
         version: link:../../packages/node-sdk
-      '@moonshot-ai/kimi-telemetry':
+      '@ohippo/kimi-telemetry':
         specifier: workspace:^
         version: link:../../packages/telemetry
-      '@moonshot-ai/migration-legacy':
+      '@ohippo/migration-legacy':
         specifier: workspace:^
         version: link:../../packages/migration-legacy
-      '@moonshot-ai/pi-tui':
+      '@ohippo/pi-tui':
         specifier: workspace:^
         version: link:../../packages/pi-tui
-      '@moonshot-ai/remote-control':
+      '@ohippo/remote-control':
         specifier: workspace:^
         version: link:../../packages/remote-control
-      '@moonshot-ai/session-import':
+      '@ohippo/session-import':
         specifier: workspace:^
         version: link:../../packages/session-import
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../packages/testkit
-      '@moonshot-ai/tree-sitter-bash':
+      '@ohippo/tree-sitter-bash':
         specifier: workspace:^
         version: link:../../packages/tree-sitter-bash
-      '@moonshot-ai/vis-server':
+      '@ohippo/vis-server':
         specifier: workspace:^
         version: link:../vis/server
-      '@moonshot-ai/vis-web':
+      '@ohippo/vis-web':
         specifier: workspace:*
         version: link:../vis/web
       '@types/pngjs':
@@ -415,10 +415,10 @@ importers:
       '@hono/node-server':
         specifier: ^1.13.7
         version: 1.19.14(hono@4.12.14)
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../../../packages/agent-core-v2
-      '@moonshot-ai/core':
+      '@ohippo/core':
         specifier: workspace:^
         version: link:../../../packages/core
       hono:
@@ -428,7 +428,7 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../../packages/testkit
       '@types/yauzl':
@@ -465,7 +465,7 @@ importers:
         specifier: ^7.5.2
         version: 7.14.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../../packages/testkit
       '@tailwindcss/vite':
@@ -504,16 +504,16 @@ importers:
       '@fontsource-variable/inter':
         specifier: 5.2.8
         version: 5.2.8
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../../packages/account
-      '@moonshot-ai/kimi-code-sdk':
+      '@ohippo/kimi-code-sdk':
         specifier: workspace:^
         version: link:../../packages/node-sdk
-      '@moonshot-ai/kimi-telemetry':
+      '@ohippo/kimi-telemetry':
         specifier: workspace:^
         version: link:../../packages/telemetry
-      '@moonshot-ai/migration-legacy':
+      '@ohippo/migration-legacy':
         specifier: workspace:^
         version: link:../../packages/migration-legacy
       '@radix-ui/react-accordion':
@@ -598,7 +598,7 @@ importers:
         specifier: ^5
         version: 5.0.14(@types/react@19.2.14)(immer@11.1.11)(react@19.2.5)(use-sync-external-store@1.6.0(react@19.2.5))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../packages/testkit
       '@tailwindcss/vite':
@@ -696,7 +696,7 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/proper-lockfile':
@@ -708,20 +708,20 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: 1.5.0
         version: 1.5.0(zod@4.3.6)
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@ohippo/core':
         specifier: workspace:^
         version: link:../core
-      '@moonshot-ai/klient':
+      '@ohippo/klient':
         specifier: workspace:^
         version: link:../klient
     devDependencies:
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../kap-server
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
 
@@ -742,21 +742,21 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.29.0
         version: 1.29.0(zod@4.3.6)
-      '@moonshot-ai/core':
-        specifier: workspace:^
-        version: link:../core
-      '@moonshot-ai/kimi-code-account':
-        specifier: workspace:^
-        version: link:../account
-      '@moonshot-ai/tree-sitter-bash':
-        specifier: workspace:^
-        version: link:../tree-sitter-bash
       '@mozilla/readability':
         specifier: ^0.6.0
         version: 0.6.0
       '@noble/hashes':
         specifier: ^2.0.0
         version: 2.4.0
+      '@ohippo/core':
+        specifier: workspace:^
+        version: link:../core
+      '@ohippo/kimi-code-account':
+        specifier: workspace:^
+        version: link:../account
+      '@ohippo/tree-sitter-bash':
+        specifier: workspace:^
+        version: link:../tree-sitter-bash
       ajv:
         specifier: ^8.18.0
         version: 8.18.0
@@ -839,7 +839,7 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/cross-spawn':
@@ -887,16 +887,16 @@ importers:
 
   packages/app-client:
     dependencies:
-      '@moonshot-ai/app-composer':
+      '@ohippo/app-composer':
         specifier: workspace:^
         version: link:../app-composer
-      '@moonshot-ai/app-core':
+      '@ohippo/app-core':
         specifier: workspace:^
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@ohippo/app-i18n':
         specifier: workspace:^
         version: link:../app-i18n
-      '@moonshot-ai/app-ui':
+      '@ohippo/app-ui':
         specifier: workspace:^
         version: link:../app-ui
       photoswipe:
@@ -912,10 +912,10 @@ importers:
         specifier: 4.6.5
         version: 4.6.5(vue@3.5.35(typescript@6.0.2))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@ohippo/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       typescript:
@@ -942,22 +942,22 @@ importers:
       '@lobehub/icons-static-svg':
         specifier: ^1.95.0
         version: 1.103.0
-      '@moonshot-ai/app-client':
+      '@ohippo/app-client':
         specifier: workspace:*
         version: link:../app-client
-      '@moonshot-ai/app-composer':
+      '@ohippo/app-composer':
         specifier: workspace:*
         version: link:../app-composer
-      '@moonshot-ai/app-core':
+      '@ohippo/app-core':
         specifier: workspace:*
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@ohippo/app-i18n':
         specifier: workspace:*
         version: link:../app-i18n
-      '@moonshot-ai/app-markdown':
+      '@ohippo/app-markdown':
         specifier: workspace:*
         version: link:../app-markdown
-      '@moonshot-ai/app-ui':
+      '@ohippo/app-ui':
         specifier: workspace:*
         version: link:../app-ui
       '@rive-app/canvas':
@@ -979,10 +979,10 @@ importers:
         specifier: ^11.4.5
         version: 11.4.22(vue@3.5.35(typescript@6.0.2))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@ohippo/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       shiki:
@@ -1003,7 +1003,7 @@ importers:
       '@lobehub/icons-static-svg':
         specifier: ^1.95.0
         version: 1.103.0
-      '@moonshot-ai/app-core':
+      '@ohippo/app-core':
         specifier: workspace:^
         version: link:../app-core
       immer:
@@ -1037,13 +1037,13 @@ importers:
         specifier: 14.0.1
         version: 14.0.1
     devDependencies:
-      '@moonshot-ai/app-ui':
+      '@ohippo/app-ui':
         specifier: workspace:*
         version: link:../app-ui
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@ohippo/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       linkedom:
@@ -1070,12 +1070,12 @@ importers:
       '@fontsource-variable/schibsted-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
-      '@moonshot-ai/kimi-code-product':
-        specifier: workspace:^
-        version: link:../product
       '@noble/hashes':
         specifier: ^2.0.0
         version: 2.4.0
+      '@ohippo/kimi-code-product':
+        specifier: workspace:^
+        version: link:../product
       diff:
         specifier: 9.0.0
         version: 9.0.0
@@ -1089,13 +1089,13 @@ importers:
         specifier: ^3.28.2
         version: 3.29.5
     devDependencies:
-      '@moonshot-ai/app-i18n':
+      '@ohippo/app-i18n':
         specifier: workspace:^
         version: link:../app-i18n
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../kap-server
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       shiki:
@@ -1123,7 +1123,7 @@ importers:
         specifier: ^11.4.5
         version: 11.4.22(vue@3.5.35(typescript@6.0.2))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       typescript:
@@ -1141,16 +1141,16 @@ importers:
 
   packages/app-markdown:
     dependencies:
-      '@moonshot-ai/app-composer':
+      '@ohippo/app-composer':
         specifier: workspace:^
         version: link:../app-composer
-      '@moonshot-ai/app-core':
+      '@ohippo/app-core':
         specifier: workspace:*
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@ohippo/app-i18n':
         specifier: workspace:*
         version: link:../app-i18n
-      '@moonshot-ai/app-ui':
+      '@ohippo/app-ui':
         specifier: workspace:*
         version: link:../app-ui
       katex:
@@ -1166,10 +1166,10 @@ importers:
         specifier: ^2.9.0
         version: 2.9.1
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@ohippo/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       stream-markdown-parser:
@@ -1193,17 +1193,17 @@ importers:
 
   packages/app-ui:
     dependencies:
-      '@moonshot-ai/app-core':
+      '@ohippo/app-core':
         specifier: workspace:^
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@ohippo/app-i18n':
         specifier: workspace:*
         version: link:../app-i18n
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@ohippo/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       typescript:
@@ -1261,7 +1261,7 @@ importers:
       '@copilotkit/aimock':
         specifier: 1.47.0
         version: 1.47.0(vitest@4.1.4)
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       pino:
@@ -1276,19 +1276,19 @@ importers:
       '@fastify/swagger':
         specifier: ^9.7.0
         version: 9.7.0
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@ohippo/core':
         specifier: workspace:^
         version: link:../core
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../account
-      '@moonshot-ai/kimi-code-product':
+      '@ohippo/kimi-code-product':
         specifier: workspace:^
         version: link:../product
-      '@moonshot-ai/remote-control':
+      '@ohippo/remote-control':
         specifier: workspace:^
         version: link:../remote-control
       bcryptjs:
@@ -1322,7 +1322,7 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/bcryptjs':
@@ -1343,20 +1343,20 @@ importers:
 
   packages/klient:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@ohippo/core':
         specifier: workspace:^
         version: link:../core
       zod:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../kap-server
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/ws':
@@ -1371,7 +1371,7 @@ importers:
 
   packages/migration-legacy:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
       smol-toml:
@@ -1381,7 +1381,7 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
 
@@ -1406,25 +1406,25 @@ importers:
       '@google/genai':
         specifier: ^1.49.0
         version: 1.49.0(@modelcontextprotocol/sdk@1.29.0(zod@4.3.6))
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@ohippo/core':
         specifier: workspace:^
         version: link:../core
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../kap-server
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../account
-      '@moonshot-ai/kimi-code-product':
+      '@ohippo/kimi-code-product':
         specifier: workspace:^
         version: link:../product
-      '@moonshot-ai/klient':
+      '@ohippo/klient':
         specifier: workspace:^
         version: link:../klient
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/yazl':
@@ -1458,10 +1458,10 @@ importers:
 
   packages/product:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../account
       semver:
@@ -1471,7 +1471,7 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/semver':
@@ -1480,10 +1480,10 @@ importers:
 
   packages/remote-control:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@ohippo/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/kimi-code-account':
+      '@ohippo/kimi-code-account':
         specifier: workspace:^
         version: link:../account
       https-proxy-agent:
@@ -1493,7 +1493,7 @@ importers:
         specifier: ^8.18.0
         version: 8.20.0
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@types/ws':
@@ -1502,13 +1502,13 @@ importers:
 
   packages/session-import:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
 
   packages/telemetry:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
 
@@ -1548,7 +1548,7 @@ importers:
 
   packages/tree-sitter-bash:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       tree-sitter-bash:
@@ -1560,7 +1560,7 @@ importers:
 
   packages/vite-preset:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../testkit
       '@vitejs/plugin-vue':
@@ -1584,10 +1584,10 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: 1.5.0
         version: 1.5.0(zod@4.3.6)
-      '@moonshot-ai/pi-tui':
+      '@ohippo/pi-tui':
         specifier: workspace:^
         version: link:../../packages/pi-tui
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../packages/testkit
       '@playwright/test':
@@ -1611,10 +1611,10 @@ importers:
 
   tests/scenarios:
     devDependencies:
-      '@moonshot-ai/kap-server':
+      '@ohippo/kap-server':
         specifier: workspace:^
         version: link:../../packages/kap-server
-      '@moonshot-ai/testkit':
+      '@ohippo/testkit':
         specifier: workspace:^
         version: link:../../packages/testkit
 
@@ -16495,7 +16495,7 @@ snapshots:
       obug: 2.1.1
       std-env: 4.0.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.4(@types/node@24.19.2)(@vitest/coverage-v8@4.1.4)(jsdom@26.1.0)(msw@2.15.0(@types/node@24.19.2)(typescript@7.0.2))(vite@6.4.6(@types/node@24.19.2)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
+      vitest: 4.1.4(@types/node@24.19.2)(@vitest/coverage-v8@4.1.4)(jsdom@26.1.0)(msw@2.15.0(@types/node@24.19.2)(typescript@6.0.2))(vite@6.4.6(@types/node@24.19.2)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
 
   '@vitest/expect@4.1.4':
     dependencies:

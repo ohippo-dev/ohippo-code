@@ -61,11 +61,11 @@ describe('fileProtocolPrivilegesDisabled', () => {
 
 describe('electronFuseBinary', () => {
   it('points at the Electron framework on macOS and the executable elsewhere', () => {
-    const contents = resolve('/Applications/Kimi Code.app/Contents');
-    expect(electronFuseBinary(join(contents, 'MacOS', 'Kimi Code'), 'darwin'))
+    const contents = resolve('/Applications/Ohippo.app/Contents');
+    expect(electronFuseBinary(join(contents, 'MacOS', 'Ohippo'), 'darwin'))
       .toBe(join(contents, 'Frameworks', 'Electron Framework.framework', 'Electron Framework'));
-    expect(electronFuseBinary('C:\\Program Files\\Kimi Code\\Kimi Code.exe', 'win32')).toBe('C:\\Program Files\\Kimi Code\\Kimi Code.exe');
-    expect(electronFuseBinary('/opt/Kimi Code/kimi-code-app', 'linux')).toBe('/opt/Kimi Code/kimi-code-app');
+    expect(electronFuseBinary('C:\\Program Files\\Ohippo\\Ohippo.exe', 'win32')).toBe('C:\\Program Files\\Ohippo\\Ohippo.exe');
+    expect(electronFuseBinary('/opt/Ohippo/ohippo-app', 'linux')).toBe('/opt/Ohippo/ohippo-app');
   });
 });
 

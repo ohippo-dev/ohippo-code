@@ -26,7 +26,7 @@ await test('the global hook cannot discover the caller’s launchers or login sh
 });
 
 const version = '2.10.1';
-const name = '@moonshot-ai/kimi-code';
+const name = 'ohippo';
 const html = '<script src="/boot.js"></script><script type="module" src="./assets/main.js?rev=5#x"></script>' +
   '<link rel="stylesheet" href="/assets/main.css"><link rel="icon" href="/favicon.ico">';
 
@@ -35,7 +35,7 @@ function fixture(t, changes = {}) {
   t.after(() => rmSync(work, { recursive: true, force: true }));
   const root = join(work, 'package');
   const files = {
-    'package.json': JSON.stringify({ name, version, bin: { kimi: 'dist/main.mjs' }, scripts: { postinstall: 'node scripts/postinstall.mjs' } }),
+    'package.json': JSON.stringify({ name, version, bin: { ohippo: 'dist/main.mjs' }, scripts: { postinstall: 'node scripts/postinstall.mjs' } }),
     'dist/main.mjs': '#!/usr/bin/env node\n',
     'scripts/postinstall.mjs': 'export {}',
     'web-dist/index.html': html,
@@ -90,7 +90,7 @@ await test('HTML comments, remote URLs, and icons cannot satisfy a local module 
 await test('repacking can reorder development dependencies but not conditional exports or runtime assets', t => {
   const check = (deps, conditions, script = 'start()') => {
     const manifest = {
-      name, version, bin: { kimi: 'dist/main.mjs' }, scripts: { postinstall: 'node scripts/postinstall.mjs' },
+      name, version, bin: { ohippo: 'dist/main.mjs' }, scripts: { postinstall: 'node scripts/postinstall.mjs' },
       devDependencies: deps, exports: conditions, engines: { node: '>=24.15.0' },
     };
     const { file } = fixture(t, {

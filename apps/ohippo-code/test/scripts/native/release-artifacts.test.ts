@@ -19,8 +19,8 @@ const manifestScript = resolve(appRoot, 'scripts/native/produce-manifest.mjs');
 const artifactsDir = resolve(appRoot, 'dist-native/artifacts');
 const onWindows = process.platform === 'win32';
 const target = onWindows ? 'win32-test-zip-artifact' : 'test-zip-artifact';
-const executableName = onWindows ? 'kimi.exe' : 'kimi';
-const bareBinaryName = onWindows ? `kimi-code-${target}.exe` : `kimi-code-${target}`;
+const executableName = onWindows ? 'ohippo.exe' : 'ohippo';
+const bareBinaryName = onWindows ? `ohippo-${target}.exe` : `ohippo-${target}`;
 const fakeBinary = resolve(appRoot, 'dist-native/bin', target, executableName);
 
 function sha256(bytes: Buffer | string): string {
@@ -97,12 +97,12 @@ describe('native release artifacts', () => {
   afterEach(() => {
     rmSync(resolve(appRoot, 'dist-native/bin', target), { recursive: true, force: true });
     for (const name of [
-      `kimi-code-${target}.zip`,
-      `kimi-code-${target}.zip.sha256`,
-      `kimi-code-${target}.zst`,
-      `kimi-code-${target}.zst.sha256`,
-      `kimi-code-${target}.tar.gz`,
-      `kimi-code-${target}.tar.gz.sha256`,
+      `ohippo-${target}.zip`,
+      `ohippo-${target}.zip.sha256`,
+      `ohippo-${target}.zst`,
+      `ohippo-${target}.zst.sha256`,
+      `ohippo-${target}.tar.gz`,
+      `ohippo-${target}.tar.gz.sha256`,
       'manifest.json',
     ]) {
       rmSync(resolve(artifactsDir, name), { force: true });
@@ -119,14 +119,14 @@ describe('native release artifacts', () => {
       env: { ...process.env, KIMI_CODE_BUILD_TARGET: target },
     });
 
-    const archivePath = resolve(artifactsDir, `kimi-code-${target}.zip`);
+    const archivePath = resolve(artifactsDir, `ohippo-${target}.zip`);
     const checksumPath = `${archivePath}.sha256`;
     expect(existsSync(archivePath)).toBe(true);
     expect(existsSync(checksumPath)).toBe(true);
     expect(zipEntryNames(archivePath)).toEqual([executableName]);
     expect(readZipEntry(archivePath, executableName).toString('utf-8')).toBe(binaryContent);
     expect(readFileSync(checksumPath, 'utf-8')).toBe(
-      `${sha256(readFileSync(archivePath))}  kimi-code-${target}.zip\n`,
+      `${sha256(readFileSync(archivePath))}  ohippo-${target}.zip\n`,
     );
   });
 
@@ -139,14 +139,14 @@ describe('native release artifacts', () => {
       env: { ...process.env, KIMI_CODE_BUILD_TARGET: target },
     });
 
-    await execFileAsync(process.execPath, [manifestScript, artifactsDir, '@moonshot-ai/kimi-code@0.5.0']);
+    await execFileAsync(process.execPath, [manifestScript, artifactsDir, 'ohippo@0.5.0']);
 
-    const zstBytes = readFileSync(resolve(artifactsDir, `kimi-code-${target}.zst`));
+    const zstBytes = readFileSync(resolve(artifactsDir, `ohippo-${target}.zst`));
     expect(zstdDecompressSync(zstBytes).toString('utf-8')).toBe(binaryContent);
-    const tarballPath = resolve(artifactsDir, `kimi-code-${target}.tar.gz`);
+    const tarballPath = resolve(artifactsDir, `ohippo-${target}.tar.gz`);
     expect(existsSync(tarballPath)).toBe(true);
     expect(readFileSync(`${tarballPath}.sha256`, 'utf-8')).toBe(
-      `${sha256(readFileSync(tarballPath))}  kimi-code-${target}.tar.gz\n`,
+      `${sha256(readFileSync(tarballPath))}  ohippo-${target}.tar.gz\n`,
     );
 
     const manifest = JSON.parse(
@@ -161,12 +161,12 @@ describe('native release artifacts', () => {
     };
     expect(manifest).toEqual({
       version: '0.5.0',
-      tag: '@moonshot-ai/kimi-code@0.5.0',
+      tag: 'ohippo@0.5.0',
       platforms: {
         [target]: {
           filename: bareBinaryName,
           checksum: sha256(Buffer.from(binaryContent)),
-          compressed: { filename: `kimi-code-${target}.zst`, checksum: sha256(zstBytes) },
+          compressed: { filename: `ohippo-${target}.zst`, checksum: sha256(zstBytes) },
         },
       },
     });
@@ -177,15 +177,15 @@ describe('native release artifacts', () => {
     try {
       const binaryContent = Buffer.from('fake windows binary');
       const zip = new ZipFile();
-      zip.addBuffer(binaryContent, 'kimi.exe');
+      zip.addBuffer(binaryContent, 'ohippo.exe');
       zip.end();
       await pipeline(
         zip.outputStream,
-        createWriteStream(join(releaseDir, 'kimi-code-win32-x64.zip')),
+        createWriteStream(join(releaseDir, 'ohippo-win32-x64.zip')),
       );
       await writeFile(
-        join(releaseDir, 'kimi-code-win32-x64.zip.sha256'),
-        `${'b'.repeat(64)}  kimi-code-win32-x64.zip\n`,
+        join(releaseDir, 'ohippo-win32-x64.zip.sha256'),
+        `${'b'.repeat(64)}  ohippo-win32-x64.zip\n`,
       );
 
       await execFileAsync(process.execPath, [manifestScript, releaseDir, 'v0.5.0']);
@@ -198,9 +198,9 @@ describe('native release artifacts', () => {
       };
       const entry = manifest.platforms['win32-x64'];
       if (entry === undefined) throw new Error('missing win32-x64 manifest entry');
-      expect(entry.filename).toBe('kimi-code-win32-x64.exe');
+      expect(entry.filename).toBe('ohippo-win32-x64.exe');
       expect(entry.checksum).toBe(sha256(binaryContent));
-      expect(entry.compressed.filename).toBe('kimi-code-win32-x64.zst');
+      expect(entry.compressed.filename).toBe('ohippo-win32-x64.zst');
     } finally {
       rmSync(releaseDir, { recursive: true, force: true });
     }
@@ -208,11 +208,11 @@ describe('native release artifacts', () => {
 
   it('merges one manifest per release target and rejects missing or mismatched fragments', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'native-fragments-'));
-    const tag = '@moonshot-ai/kimi-code@1.2.3';
+    const tag = 'ohippo@1.2.3';
     const targets = ['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64', 'win32-arm64', 'win32-x64'];
     const merge = () => execFileAsync(process.execPath, [resolve(appRoot, 'scripts/native/merge-platform-manifests.mjs'), dir, tag]);
     try {
-      const platforms = Object.fromEntries(targets.map(target => [target, { filename: `kimi-code-${target}` }]));
+      const platforms = Object.fromEntries(targets.map(target => [target, { filename: `ohippo-${target}` }]));
       for (const target of targets) {
         await writeFile(join(dir, `manifest-${target}.json`), JSON.stringify({ tag, version: '1.2.3', platforms: { [target]: platforms[target] } }));
       }

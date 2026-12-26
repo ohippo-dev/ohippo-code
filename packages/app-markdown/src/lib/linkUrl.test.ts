@@ -117,6 +117,6 @@ describe('linkUrlParts', () => {
     expect(linkUrlParts('//example.com/x')).toBeNull();
     expect(linkUrlParts('https://')).toBeNull();
     expect(linkUrlParts('/relative/path')).toBeNull();
-    expect(linkUrlParts('kimi-code://skill/deploy')).toBeNull();
+    expect(linkUrlParts('ohippo://skill/deploy')).toBeNull();
   });
 });

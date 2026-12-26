@@ -16,7 +16,7 @@ if (!inputDir || !tag) {
   process.exit(1);
 }
 
-const version = tag.replace(/^@moonshot-ai\/kimi-code@/, '').replace(/^v/, '');
+const version = tag.replace(/^ohippo@/, '').replace(/^v/, '');
 
 for (const tool of ['unzip', 'zstd', 'tar']) {
   try {
@@ -37,18 +37,18 @@ async function sha256File(path) {
 }
 
 const entries = await readdir(inputDir);
-const sumFiles = entries.filter((f) => /^kimi-code-[a-z0-9-]+\.zip\.sha256$/.test(f));
+const sumFiles = entries.filter((f) => /^ohippo-[a-z0-9-]+\.zip\.sha256$/.test(f));
 if (sumFiles.length === 0) {
-  fail(`No kimi-code-<target>.zip.sha256 files found in ${inputDir}`);
+  fail(`No ohippo-<target>.zip.sha256 files found in ${inputDir}`);
 }
 
 const platforms = {};
 for (const sumFile of sumFiles.sort()) {
-  const target = basename(sumFile, '.sha256').replace(/^kimi-code-/, '').replace(/\.zip$/, '');
-  const zipName = `kimi-code-${target}.zip`;
-  const exeName = target.startsWith('win32') ? 'kimi.exe' : 'kimi';
-  const binaryName = target.startsWith('win32') ? `kimi-code-${target}.exe` : `kimi-code-${target}`;
-  const artifactBase = `kimi-code-${target}`;
+  const target = basename(sumFile, '.sha256').replace(/^ohippo-/, '').replace(/\.zip$/, '');
+  const zipName = `ohippo-${target}.zip`;
+  const exeName = target.startsWith('win32') ? 'ohippo.exe' : 'ohippo';
+  const binaryName = target.startsWith('win32') ? `ohippo-${target}.exe` : `ohippo-${target}`;
+  const artifactBase = `ohippo-${target}`;
   const zstName = `${artifactBase}.zst`;
   const tarballName = `${artifactBase}.tar.gz`;
 

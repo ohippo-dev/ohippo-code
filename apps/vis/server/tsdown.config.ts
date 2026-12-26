@@ -11,6 +11,6 @@ export default defineConfig({
   plugins: [rawTextPlugin()],
   alias: esmEntryAlias,
   deps: {
-    alwaysBundle: [/^@moonshot-ai\/agent-core-v2/],
+    alwaysBundle: [/^@ohippo\/agent-core-v2/],
   },
 });
