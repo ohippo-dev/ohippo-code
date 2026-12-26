@@ -5,7 +5,7 @@
     "url": "git+https://github.com/ohippo-dev/ohippo-code.git",
     "directory": "apps/ohippo-code"
   },
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "The Starting Point for Next-Gen Agents",
   "license": "MIT",
   "author": "Moonshot AI",
