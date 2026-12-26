@@ -27,7 +27,7 @@ import { killAllTerminals, waitForTerminalExits } from '../terminal/manager';
 import { scheduleBrowserReceiptPruning } from '../browser/browser-receipts';
 import { initScreenshot, shutdownScreenshot } from '../screenshot/controller';
 import { initAutoUpdater } from '../release/updater';
-import { isCanaryVersion, isPreviewVersion, windowsAppId } from '../release/release-channel';
+import { windowsAppId } from '../release/release-channel';
 import { parseLaunchArgs } from '../shell/jump-list';
 import { handleDeepLink, extractDeepLink, registerDeepLinkScheme } from './deep-link';
 import { trackDesktopEvent } from '../diagnostics/track';

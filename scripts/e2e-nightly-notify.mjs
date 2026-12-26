@@ -193,9 +193,10 @@ export function button(text, url, type = 'default') {
   return { tag: 'button', type, text: { tag: 'plain_text', content: text }, url };
 }
 
-function commitLine({ sha, subject }) {
+function commitLine({ sha, subject, by }) {
   const pull = PULL_REQUEST.exec(subject);
-  return pull === null ? `· ${sha.slice(0, 9)} ${shortened(subject)}` : `· #${pull[2]} ${shortened(pull[1])}`;
+  const line = pull === null ? `· ${sha.slice(0, 9)} ${shortened(subject)}` : `· #${pull[2]} ${shortened(pull[1])}`;
+  return by ? `${line} (${by})` : line;
 }
 
 function runLink(base) {

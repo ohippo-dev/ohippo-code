@@ -14,6 +14,12 @@ export async function commitsBetween({ get, repo, base, head }) {
   return {
     status,
     total: total ?? commits.length,
-    commits: commits.map(entry => ({ sha: entry.sha, subject: entry.commit.message.split('\n')[0] })),
+    commits: commits.map(entry => ({ sha: entry.sha, subject: entry.commit.message.split('\n')[0], ...(entry.author?.login ? { author: entry.author.login } : {}) })),
   };
+}
+
+export const SELF_TESTS_LEFT_OUT = 'Leave the driver self-tests to the nightly run';
+
+export function ranSelfTests(jobs) {
+  return !jobs.some(job => job.steps?.some(step => step.name === SELF_TESTS_LEFT_OUT && step.conclusion === 'success'));
 }

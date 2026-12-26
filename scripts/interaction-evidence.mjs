@@ -112,7 +112,7 @@ export function checkMeasurements(profile, commit, results, metrics, platform = 
         continue;
       }
       const note = stalls.value ? `, ${stalls.value}/4 at least 1 s` : '';
-      lines.push(`${metric}: ${timing.baseline.toFixed(1)} ΓåÆ ${timing.value.toFixed(1)} ms (${ratio.value.toFixed(2)}├ù, ${hits.value}/4 over both limits${note})`);
+      lines.push(`${metric}: ${timing.baseline.toFixed(1)} → ${timing.value.toFixed(1)} ms (${ratio.value.toFixed(2)}×, ${hits.value}/4 over both limits${note})`);
     }
   }
   if (problems.length) throw new Error(`Missing, incomplete or suspect interaction evidence: ${problems.join(', ')}`);
@@ -125,7 +125,7 @@ export function interactionProblems(record, documents) {
     const profile = /Performance \((daily|web|desktop|sessions|macos|windows)\)$/.exec(job.name)?.[1];
     if (profile === undefined) continue;
     if (job.conclusion !== 'success') {
-      problems.push(`Σ║ñΣ║ÆµÇºΦâ╜ ${profile} µ£¬ΘÇÜΦ┐ç∩╝îµƒÑτ£ïσ»╣σ║öΣ╜£Σ╕ÜσÆîΘªûµ¼íµá╖µ£¼`);
+      problems.push(`交互性能 ${profile} 未通过，查看对应作业和首次样本`);
       continue;
     }
     const source = `e2e-results-interaction-${profile}`;

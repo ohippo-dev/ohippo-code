@@ -4,7 +4,7 @@ import { delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import { inspectArchive, integrityOf, stageArchive, verifyInstalled } from './cli-archive.mjs';
+import { inspectArchive, stageArchive, verifyInstalled } from './cli-archive.mjs';
 import { exerciseInstalled } from './cli-exercise.mjs';
 import { outputTail, report, resultsOf, run } from './results.mjs';
 

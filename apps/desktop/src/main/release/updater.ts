@@ -556,7 +556,6 @@ export function initAutoUpdater(restart: UpdateRestartDeps): void {
   }
   const versionChannel = updateChannelFromVersion(app.getVersion());
   let channel = versionChannel;
-  let channelResolved = false;
   if (channel === 'canary') autoUpdater.allowPrerelease = true;
   autoUpdater.allowDowngrade = false;
   const isSupported = autoUpdater.isUpdateSupported.bind(autoUpdater);
@@ -584,10 +583,8 @@ export function initAutoUpdater(restart: UpdateRestartDeps): void {
             const configured = await fetchConfiguredUpdateChannel();
             channel = configured === 'canary' || configured === 'stable' ? configured : 'latest';
             if (channel === 'canary') autoUpdater.allowPrerelease = true;
-            channelResolved = true;
             return channel;
           } catch {
-            channelResolved = true;
             return channel;
           }
         }

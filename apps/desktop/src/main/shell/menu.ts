@@ -8,7 +8,7 @@ import { connect } from '../server/connect';
 import { getTraceRecorder } from '../diagnostics/trace';
 import { exportDiagnostics, openLogsFolder } from '../diagnostics/diagnostics-export';
 import { reportExternalLinkFailure } from './external-links';
-import { refreshServerRegion, serverRegionProfile, whenServerRegionSource } from '../server/region';
+import { refreshServerRegion, whenServerRegionSource } from '../server/region';
 import { requestUpdateCheck, UPDATE_CHECK_TIMED_OUT } from '../release/updater';
 import { trackDesktopEvent } from '../diagnostics/track';
 import { isLinuxNativeTitleBar } from '../app/ui-state';
@@ -202,7 +202,6 @@ const MENU_STRINGS: Record<TrayLocale, MenuStrings> = {
 };
 
 function helpLinks(): { docs: string; console: string } {
-  const { siteBase } = serverRegionProfile();
   return {
     docs: 'https://ohippo.dev/docs',
     console: 'https://ohippo.dev',

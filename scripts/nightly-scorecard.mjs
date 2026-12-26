@@ -63,12 +63,12 @@ export function readMetricDocuments(dir) {
     const name = relative(dir, path);
     try {
       const document = JSON.parse(readFileSync(path, 'utf8'));
-      if (document?.schema !== METRICS_SCHEMA || typeof document.source !== 'string' || typeof document.commit !== 'string' || !DOCUMENT_PLATFORMS.has(document.platform) || !Array.isArray(document.metrics)) throw new Error(`Σ╕ìµÿ» schema ${METRICS_SCHEMA} τÜäµîçµáçµûçΣ╗╢`);
+      if (document?.schema !== METRICS_SCHEMA || typeof document.source !== 'string' || typeof document.commit !== 'string' || !DOCUMENT_PLATFORMS.has(document.platform) || !Array.isArray(document.metrics)) throw new Error(`不是 schema ${METRICS_SCHEMA} 的指标文件`);
       const broken = document.metrics.filter(entry => !isMetric(entry));
-      if (broken.length > 0) throw new Error(`${broken.length} µ¥íµîçµáçτÜäσ¡ùµ«╡Σ╕ìσ»╣∩╝îΣ╛ïσªé ${JSON.stringify(broken[0]).slice(0, 120)}`);
+      if (broken.length > 0) throw new Error(`${broken.length} 条指标的字段不对，例如 ${JSON.stringify(broken[0]).slice(0, 120)}`);
       documents.push(document);
     } catch (error) {
-      problems.push(`${name}∩╝Ü${error.message}`);
+      problems.push(`${name}：${error.message}`);
     }
   }
   return { documents, problems };
@@ -170,7 +170,7 @@ function missingServices(record) {
       }
     }
     for (const [pair, count] of Object.entries(result.missingServices ?? {})) {
-      if (!/^[\w.-]+ ΓåÆ [\w.-]+$/.test(pair) || !Number.isSafeInteger(count) || count <= 0) continue;
+      if (!/^[\w.-]+ → [\w.-]+$/.test(pair) || !Number.isSafeInteger(count) || count <= 0) continue;
       totals.set(pair, (totals.get(pair) ?? 0) + count);
     }
   }
@@ -184,50 +184,50 @@ function percent(value) {
 
 function controlSummary(documents, commit, failures) {
   const matches = documents.filter(doc => doc.source === 'unit-coverage-control' && doc.commit === commit && doc.platform === 'linux');
-  if (matches.length !== 1) return 'σÉîµ£║σ»╣τàºτ╝║σñ▒µêûµùáµ│òµá╕σ»╣';
+  if (matches.length !== 1) return '同机对照缺失或无法核对';
   const values = ['passed', 'failed', 'unknown', 'success'].map(key => {
     const items = matches[0].metrics.filter(item => item.name === `unit.coverage.control_${key}`);
     return items.length === 1 ? items[0].value : undefined;
   });
   const [passed, failed, unknown, success] = values;
   if (!values.every(n => Number.isSafeInteger(n) && n >= 0) || passed + failed + unknown !== failures
-    || ![0, 1].includes(success) || (success && failed)) return 'σÉîµ£║σ»╣τàºΦ«íµò░Σ╕ìΣ╕ÇΦç┤';
-  const warning = success ? '' : '∩╝îσ»╣τàºσæ╜Σ╗ñµ£¬ΘÇÜΦ┐ç';
-  return `σÉîµ£║µ£¬µÅÆµí⌐σ»╣τàºΣ╕¡ ${passed} µ¥íΘÇÜΦ┐ç∩╝î${failed} µ¥íΣ╗ìσñ▒Φ┤Ñ∩╝î${unknown} µ¥íΦ»üµì«Σ╕ìΦ╢│${warning}`;
+    || ![0, 1].includes(success) || (success && failed)) return '同机对照计数不一致';
+  const warning = success ? '' : '，对照命令未通过';
+  return `同机未插桩对照中 ${passed} 条通过，${failed} 条仍失败，${unknown} 条证据不足${warning}`;
 }
 
 function evidenceLines(execution, repeat, interrupted, brokenJobs) {
   if (!execution) return [];
   const { scenario, 'self-test': self, 'driver-test': driver } = execution.groups;
   const status = (failed, ran, expected) => {
-    if (failed) return `ΘªûΦ╖æσñ▒Φ┤Ñ ${failed} µ¥í`;
-    return execution.complete && ran && ran === expected ? `${ran} µ¥íΘÇÜΦ┐ç` : `σ╖▓µá╕σ»╣ ${ran} µ¥í∩╝îΦ»üµì«Σ╕ìΦ╢│`;
+    if (failed) return `首跑失败 ${failed} 条`;
+    return execution.complete && ran && ran === expected ? `${ran} 条通过` : `已核对 ${ran} 条，证据不足`;
   };
   const lines = [
-    `Σ║ºσôüσ£║µÖ»∩╝Ü${status(scenario.failed, scenario.ran, scenario.expected)}`,
-    `Θ⌐▒σè¿µúÇµƒÑ∩╝Ü${status(self.failed + driver.failed, self.ran + driver.ran, self.expected + driver.expected)}`,
-    `µëºΦíîσ«îµò┤µÇº∩╝Üσ╕╕Φºä${execution.complete ? 'Θ╜Éσà¿' : 'Σ╕ìσ«îµò┤'}${repeat ? repeat.problems.length ? 'πÇüΘó¥σñûΘçìσñìΣ╕ìσ«îµò┤' : 'πÇüΘó¥σñûΘçìσñìΘ╜Éσà¿' : ''}`,
+    `产品场景：${status(scenario.failed, scenario.ran, scenario.expected)}`,
+    `驱动检查：${status(self.failed + driver.failed, self.ran + driver.ran, self.expected + driver.expected)}`,
+    `执行完整性：常规${execution.complete ? '齐全' : '不完整'}${repeat ? repeat.problems.length ? '、额外重复不完整' : '、额外重复齐全' : ''}`,
   ];
   const finders = brokenJobs.filter(job => isFinder(job.name));
-  if (finders.length) lines.push(`µÄóτ┤óπÇüΘçìσñìµêûµÇºΦâ╜σ╝éσ╕╕ ${finders.length} Σ╕¬Σ╜£Σ╕Ü`);
-  if (interrupted?.length) lines.push(`Σ╕¡µû¡ ${interrupted.length} τëç∩╝î${interrupted.filter(s => s.source).length} τëçµ£ëσÅ»µá╕σ»╣τÜäΦ┐¢σ║ª∩╝îµ£¬ΦíÑσàÑΘÇÜΦ┐çτÄç`);
+  if (finders.length) lines.push(`探索、重复或性能异常 ${finders.length} 个作业`);
+  if (interrupted?.length) lines.push(`中断 ${interrupted.length} 片，${interrupted.filter(s => s.source).length} 片有可核对的进度，未补入通过率`);
   return lines;
 }
 
 function headline({ evidence, nights, green, streak, cases, unstable, problems, execution, coverageFailures, control, missingHistory }) {
-  const parts = [`${execution ? 'σ╕╕ΦºäσÑùΣ╗╢' : ''}Φ┐æ ${nights} µÖÜσà¿τ╗┐ ${green} µÖÜ∩╝êτ¢«µáç ${percent(GREEN_RATE_TARGET)}∩╝ë`];
-  if (streak > 0) parts.push(`σ╖▓Φ┐₧τ║ó ${streak} µÖÜ`);
+  const parts = [`${execution ? '常规套件' : ''}近 ${nights} 晚全绿 ${green} 晚（目标 ${percent(GREEN_RATE_TARGET)}）`];
+  if (streak > 0) parts.push(`已连红 ${streak} 晚`);
   parts.push(...evidence);
-  if (execution?.complete === false) parts.push('σ╕╕Φºä E2E τ╗ôµ₧£Σ╕ìσ«îµò┤∩╝îµÜéσü£Φ«íτ«ùσ╜ôµÖÜΘÇÜΦ┐çτÄç');
-  else if (cases.length > 0) parts.push(`Σ╗èµÖÜ E2E τö¿Σ╛ïΘÇÜΦ┐çτÄç ${cases.map(([platform, counts]) => {
+  if (execution?.complete === false) parts.push('常规 E2E 结果不完整，暂停计算当晚通过率');
+  else if (cases.length > 0) parts.push(`今晚 E2E 用例通过率 ${cases.map(([platform, counts]) => {
     const passed = counts.ran - counts.failed;
-    return `${PLATFORMS[platform] ?? platform} ${percent(passed / counts.ran)}${execution ? `∩╝ê${passed}/${counts.ran}∩╝ë` : ''}`;
-  }).join('πÇü')}`);
-  parts.push(`Φ┐æ ${nights} µÖÜµù╢τ║óµù╢τ╗┐τÜäτö¿Σ╛ï ${unstable} µ¥í`);
-  if (coverageFailures) parts.push(`µÅÆµí⌐σìòµ╡ï ${coverageFailures} µ¥íσñ▒Φ┤Ñ∩╝î${control}`);
-  if (missingHistory) parts.push(`${missingHistory} µ¼íσÄåσÅ▓Φ«░σ╜òτ╝║σñ▒`);
-  if (problems > 0) parts.push(`µ£ë ${problems} Θí╣µò░µì«µ▓íΦ»╗σà¿∩╝îΦºüΦ┐ÉΦíîΘí╡µæÿΦªü`);
-  return `Φ«░σêåσìí∩╝Ü${parts.join('∩╝¢')}`;
+    return `${PLATFORMS[platform] ?? platform} ${percent(passed / counts.ran)}${execution ? `（${passed}/${counts.ran}）` : ''}`;
+  }).join('、')}`);
+  parts.push(`近 ${nights} 晚时红时绿的用例 ${unstable} 条`);
+  if (coverageFailures) parts.push(`插桩单测 ${coverageFailures} 条失败，${control}`);
+  if (missingHistory) parts.push(`${missingHistory} 次历史记录缺失`);
+  if (problems > 0) parts.push(`有 ${problems} 项数据没读全，见运行页摘要`);
+  return `记分卡：${parts.join('；')}`;
 }
 
 export function scorecard({ record: original, history, metricDocuments = [], problems: readProblems = [], featureMap, catalog }) {
@@ -236,11 +236,11 @@ export function scorecard({ record: original, history, metricDocuments = [], pro
   const execution = catalog || featureMap ? checkExecution(original, catalog, map?.scenarios) : original.execution;
   const record = { ...original, execution };
   const nights = [record, ...history.slice(0, EARLIER_NIGHTS)];
-  const problems = [...readProblems, ...(execution?.problems ?? []), ...(map?.problems ?? []).map(problem => `σèƒΦâ╜σ£░σ¢╛∩╝Ü${problem}`)];
+  const problems = [...readProblems, ...(execution?.problems ?? []), ...(map?.problems ?? []).map(problem => `功能地图：${problem}`)];
   problems.push(...interactionProblems(record, metricDocuments));
-  if (mismatch) problems.push('σèƒΦâ╜σ£░σ¢╛Σ╕ÄΦ┐ÉΦíîτÜäµÅÉΣ║ñΣ╕ìΣ╕ÇΦç┤∩╝îµ£¬Φ«íτ«ùµùàτ¿ïΦªåτ¢û');
+  if (mismatch) problems.push('功能地图与运行的提交不一致，未计算旅程覆盖');
   const runCatalog = catalog?.commit === record.run.sha ? catalog : undefined;
-  if (featureMap !== undefined && runCatalog === undefined) problems.push('τö¿Σ╛ïτ¢«σ╜òτ╝║σñ▒πÇüµùáµ│òΦ»╗σÅûµêûΣ╕ìσ▒₧Σ║ÄΦ┐Öµ¼íΦ┐ÉΦíîτÜäµÅÉΣ║ñ∩╝îµùàτ¿ïΦªåτ¢ûσ╛àµá╕σ«₧');
+  if (featureMap !== undefined && runCatalog === undefined) problems.push('用例目录缺失、无法读取或不属于这次运行的提交，旅程覆盖待核实');
   const repeatExecution = runCatalog?.repeat ? checkRepeats(record, runCatalog) : undefined;
   if (repeatExecution) problems.push(...repeatExecution.problems);
   if ((catalog?.reports && execution?.complete === false) || repeatExecution?.problems.length) {
@@ -306,7 +306,7 @@ export function scorecard({ record: original, history, metricDocuments = [], pro
     nights: nights.map(night => ({ id: night.run.id, sha: night.run.sha, createdAt: night.run.createdAt, green: night.missing === true ? null : greenNight(night) })),
     headline: headline({
       evidence, nights: known.length, green, streak, cases, unstable: window.unstable, execution,
-      problems: problems.filter(problem => !/^σëì \d+ µ¼íσ«Üµù╢Φ┐ÉΦíîΘçîµ£ë \d+ µ¼íτÜäΦ«░σ╜òµ▓íΦ»╗σê░/.test(problem)).length,
+      problems: problems.filter(problem => !/^前 \d+ 次定时运行里有 \d+ 次的记录没读到/.test(problem)).length,
       missingHistory: nights.length - known.length,
       coverageFailures,
       control: coverageFailures ? controlSummary(metricDocuments, record.run.sha, coverageFailures) : undefined,
@@ -322,7 +322,7 @@ export function scorecard({ record: original, history, metricDocuments = [], pro
 }
 
 const COVERAGE_METRICS = new Set(['features.count', 'features.tested_rate', 'features.e2e_rate', 'e2e.journeys.cells', 'e2e.journeys.coverage']);
-const NIGHT_STATES = { true: 'τ╗┐', false: 'τ║ó', null: 'µ▓íµ£ëΦ«░σ╜ò' };
+const NIGHT_STATES = { true: '绿', false: '红', null: '没有记录' };
 
 function value(entry) {
   if (entry.kind === 'ratio' && entry.unit === 'ratio') return percent(entry.value);
@@ -333,7 +333,7 @@ function labelText(labels) {
   const text = Object.entries(labels)
     .map(([key, entry]) => `${key}=${entry}`)
     .join(', ');
-  return text === '' ? 'ΓÇö' : text.replaceAll('|', String.raw`\|`);
+  return text === '' ? '—' : text.replaceAll('|', String.raw`\|`);
 }
 
 export function scorecardMarkdown(card) {
@@ -342,45 +342,45 @@ export function scorecardMarkdown(card) {
   const own = card.metrics.filter(entry => headlineNames.has(entry.name));
   const others = card.metrics.filter(entry => !entry.name.startsWith('interaction.') && !headlineNames.has(entry.name) && !COVERAGE_METRICS.has(entry.name));
   const counts = new Map();
-  for (const entry of others) counts.set(`${entry.labels.source ?? 'e2e'} ┬╖ ${entry.name}`, (counts.get(`${entry.labels.source ?? 'e2e'} ┬╖ ${entry.name}`) ?? 0) + 1);
+  for (const entry of others) counts.set(`${entry.labels.source ?? 'e2e'} · ${entry.name}`, (counts.get(`${entry.labels.source ?? 'e2e'} · ${entry.name}`) ?? 0) + 1);
   const lines = [
-    '## µ»ÅµÖÜΦ«░σêåσìí',
+    '## 每晚记分卡',
     '',
     card.headline,
     '',
-    ...(card.execution ? ['σ╕╕ΦºäσÑùΣ╗╢τÜäσà¿τ╗┐τ╗ƒΦ«íµ▓┐τö¿σÄƒσÅúσ╛äπÇéσ╝òµôÄΘÜÅµ£║µÄóτ┤óπÇüΘó¥σñûΘçìσñìΣ╕ÄµÇºΦâ╜µúÇµƒÑσìòτï¼µèÑσæèπÇéΣ║ºσôüσ£║µÖ»σñ▒Φ┤ÑΣ╗ìΘ£Çσî║σêåΣ║ºσôüπÇüΘ⌐▒σè¿σÆîτÄ»σóâσÄƒσ¢áπÇé', ''] : []),
+    ...(card.execution ? ['常规套件的全绿统计沿用原口径。引擎随机探索、额外重复与性能检查单独报告。产品场景失败仍需区分产品、驱动和环境原因。', ''] : []),
     ...executionMarkdown(card.execution),
     ...(card.interruptedShards?.length ? [
-      '### Σ╕¡µû¡σêåτëçτÜäµùÑσ┐ùµùüΦ»ü', '',
-      'σÅ¬Φ«íτ¢«σ╜òσÅèµ£¼µ¼íσ░¥Φ»òΦâ╜µá╕σ«₧τÜäΦ┐¢σ║ª∩╝îΣ╕ìµ¢┐Σ╗úσ«îµò┤µèÑσæèπÇéµ£¬τí«Φ«ñσîàµï¼Σ╕¡µû¡πÇüµäÅσñûΦ╖│Φ┐çσÆîµ£¬µö╢σê░τ╗êµÇüτÜäτö¿Σ╛ïπÇé', '',
-      ...card.interruptedShards.map(item => `- ${item.job} ┬╖ ${item.source
-        ? `ΘÇéτö¿ ${item.applicable}∩╝îΘÇÜΦ┐ç ${item.passed}∩╝îσñ▒Φ┤Ñ ${item.failed}∩╝îµ£¬τí«Φ«ñ ${item.unconfirmed}∩╝êσ╖▓σÉ»σè¿µ£¬σ«îµêÉ ${item.unfinished}∩╝îµäÅσñûΦ╖│Φ┐ç ${item.skipped}∩╝îµùáσÉ»σè¿Φ»üµì« ${item.noStartEvidence}∩╝ë`
-        : 'µ£¬σÅûσ╛ùσÅ»Σ┐íΦ┐¢σ║ª'}`), '',
+      '### 中断分片的日志旁证', '',
+      '只计目录及本次尝试能核实的进度，不替代完整报告。未确认包括中断、意外跳过和未收到终态的用例。', '',
+      ...card.interruptedShards.map(item => `- ${item.job} · ${item.source
+        ? `适用 ${item.applicable}，通过 ${item.passed}，失败 ${item.failed}，未确认 ${item.unconfirmed}（已启动未完成 ${item.unfinished}，意外跳过 ${item.skipped}，无启动证据 ${item.noStartEvidence}）`
+        : '未取得可信进度'}`), '',
     ] : []),
     ...(card.repeatExecution ? [
-      `Θó¥σñûΘçìσñìµëºΦíî ${card.repeatExecution.ran}/${card.repeatExecution.expected} µ¼í∩╝î${card.repeatExecution.problems.length ? 'Φ»üµì«Σ╕ìΦ╢│' : 'Φ«░σ╜òΘ╜Éσà¿'}πÇé`, '',
+      `额外重复执行 ${card.repeatExecution.ran}/${card.repeatExecution.expected} 次，${card.repeatExecution.problems.length ? '证据不足' : '记录齐全'}。`, '',
     ] : []),
     ...(versions.length ? [
-      '### Desktop σ«ëΦúàΘ¬îΦ»üτëêµ£¼', '',
-      ...versions.map(({ labels }) => `- ${labels.platform} ┬╖ ${labels.version ?? 'τëêµ£¼µ£¬τƒÑ'}`),
-      ...(new Set(versions.map(item => item.labels.version)).size > 1 ? ['σÉäτ│╗τ╗ƒσ«ëΦúàτÜä canary τëêµ£¼Σ╕ìσÉî∩╝îΦ»╖µîëσ╣│σÅ░µá╕σ»╣τ╗ôµ₧£πÇé'] : []), '',
+      '### Desktop 安装验证版本', '',
+      ...versions.map(({ labels }) => `- ${labels.platform} · ${labels.version ?? '版本未知'}`),
+      ...(new Set(versions.map(item => item.labels.version)).size > 1 ? ['各系统安装的 canary 版本不同，请按平台核对结果。'] : []), '',
     ] : []),
     ...(card.missingServices?.length ? [
-      '### σ╕╕Φºäσìòµ╡ïτÜäµ£¬µ│¿σåîΣ╛¥Φ╡û', '',
-      'µîëµ╢êΦ┤╣ΦÇàσÆîΣ╛¥Φ╡ûµ▒çµÇ╗σÉäτ│╗τ╗ƒτÜäµùÑσ┐ùΦíî∩╝îΣ┐¥τòÖσÄƒµùÑσ┐ùπÇéσÅ»ΘÇëΣ╛¥Φ╡ûΣ╣ƒΣ╝ÜΦºªσÅæ∩╝îµ¼íµò░Σ╕ìΦ«íΣ╕║τö¿Σ╛ïσñ▒Φ┤ÑπÇé', '',
-      '| µ╢êΦ┤╣ΦÇà ΓåÆ Σ╛¥Φ╡û | Φíîµò░ | µ╢ëσÅèτÜäµ╡ïΦ»òµûçΣ╗╢ |', '|---|---:|---|',
-      ...card.missingServices.map(([pair, count, files = []]) => `| ${pair} | ${count} | ${files.join('πÇü') || 'µ£¬σ«ÜΣ╜ì'} |`), '',
+      '### 常规单测的未注册依赖', '',
+      '按消费者和依赖汇总各系统的日志行，保留原日志。可选依赖也会触发，次数不计为用例失败。', '',
+      '| 消费者 → 依赖 | 行数 | 涉及的测试文件 |', '|---|---:|---|',
+      ...card.missingServices.map(([pair, count, files = []]) => `| ${pair} | ${count} | ${files.join('、') || '未定位'} |`), '',
     ] : []),
     ...interactionSummary(card.metrics, card.problems),
-    `σëìσçáµÖÜ∩╝Ü${card.nights.map(night => `${night.createdAt.slice(0, 10)} ${NIGHT_STATES[String(night.green)]}`).join('∩╝î')}`,
+    `前几晚：${card.nights.map(night => `${night.createdAt.slice(0, 10)} ${NIGHT_STATES[String(night.green)]}`).join('，')}`,
     '',
-    '| µîçµáç | τ╗┤σ║ª | σÇ╝ |',
+    '| 指标 | 维度 | 值 |',
     '|---|---|---|',
     ...own.map(entry => `| \`${entry.name}\` | ${labelText(entry.labels)} | ${value(entry)} |`),
   ];
   if (counts.size > 0) {
-    lines.push('', 'σà╢Σ╗ûΣ╕ôΘóÿσÆîΣ╜£Σ╕ÜΣ║ñµ¥ÑτÜäµîçµáç∩╝êσ«îµò┤τÜäσ£¿ artifact `nightly-scorecard` τÜä `scorecard.json` Θçî∩╝ë∩╝Ü', '', ...[...counts].map(([name, count]) => `- ${name}∩╝Ü${count} µ¥í`));
+    lines.push('', '其他专题和作业交来的指标（完整的在 artifact `nightly-scorecard` 的 `scorecard.json` 里）：', '', ...[...counts].map(([name, count]) => `- ${name}：${count} 条`));
   }
-  if (card.problems.length > 0) lines.push('', 'µ▓íΦ»╗σà¿τÜäµò░µì«∩╝Ü', '', ...card.problems.map(problem => `- ${problem}`));
+  if (card.problems.length > 0) lines.push('', '没读全的数据：', '', ...card.problems.map(problem => `- ${problem}`));
   return `${lines.join('\n')}\n${card.featureCoverage === undefined ? '' : `\n${featureCoverageMarkdown(card.featureCoverage)}`}`;
 }

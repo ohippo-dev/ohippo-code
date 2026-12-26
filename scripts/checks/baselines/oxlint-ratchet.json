@@ -253,7 +253,6 @@
     "packages/app-components/src/chat/tool-calls/EditTool.vue": 1,
     "packages/app-components/src/chat/tool-calls/ReadTool.vue": 1,
     "packages/app-components/src/composer/Composer.vue": 6,
-    "packages/app-components/test/slashMenuPointer.test.ts": 1,
     "packages/app-composer/src/model/inlineLinks.ts": 2,
     "packages/app-composer/src/model/positionMapping.ts": 2,
     "packages/app-composer/src/model/schema.ts": 2,

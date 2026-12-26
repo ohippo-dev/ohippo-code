@@ -127,8 +127,6 @@ test.for(([
 
 const TICKING_COMMAND = `${WRITE_SYSTEM_PID}; i=0; while true; do i=$((i+1)); echo "request $i" || exit 1; echo $i > ticks; sleep 0.2; done`;
 
-const killCommand = (pid: number): boolean => process.kill(process.platform === 'win32' ? pid : -pid, 'SIGKILL');
-
 async function withTickingCommand(
   model: ModelFixtures['model'],
   keepAlive: boolean,
