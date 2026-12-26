@@ -35,7 +35,7 @@ for (const size of [131_072, 262_144]) {
         if (index > 0) expectSummary(compaction, summaries[index - 1]!, summaries.slice(0, index - 1));
         const first = model.requests('main')[index + 1]!;
         expectSummary(first, summary, [...summaries.slice(0, index), ...Object.values(files).map(text => text.trim())]);
-        expect(first.texts('user').filter(text => text === task), 'check').toHaveLength(1);
+        expect(first.texts('user').filter(text => text === task), '重启后任务消息只出现一次').toHaveLength(1);
       }
 
       await product.restart();
@@ -55,10 +55,10 @@ for (const size of [131_072, 262_144]) {
       expectCompactionChain(model, ['main', 'compaction', 'rebuilt', 'compaction', 'rebuilt', 'compaction', 'rebuilt', 'main', 'compaction', 'rebuilt', 'main']);
       const requests = model.requests('main');
       expectSummary(requests[4]!, summaries[2]!, summaries.slice(0, 2));
-      expect(requests[4]!.texts('assistant').filter(Boolean), 'check').toEqual(['Index complete.']);
+      expect(requests[4]!.texts('assistant').filter(Boolean), '重启后只带着压缩前最后的回答').toEqual(['Index complete.']);
       for (const request of requests.slice(5)) {
         expectSummary(request, manual, [...summaries, 'Index complete.', 'Review successful.']);
-        expect(request.texts('user').filter(text => text === task || text === review), 'check').toEqual([task, review]);
+        expect(request.texts('user').filter(text => text === task || text === review), '每个请求里任务和复查消息各出现一次、顺序不变').toEqual([task, review]);
       }
     },
   );

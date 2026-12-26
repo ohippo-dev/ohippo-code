@@ -50,12 +50,12 @@ for (const { size, ratio, reserve, threshold } of windows) {
 
       expectCompactionChain(model, ['main', 'main', 'compaction', 'rebuilt', 'main']);
       const compaction = model.requests('compaction')[0]!;
-      expect(compaction.texts('tool')[0], 'check').toContain('Eastbound E19');
+      expect(compaction.texts('tool')[0], '压缩请求带着工具读到的内容').toContain('Eastbound E19');
       expectTrailingStub(compaction);
-      expect(compaction.rawBody.includes('Westbound W45'), 'check').toBe(false);
+      expect(compaction.rawBody.includes('Westbound W45'), '压缩请求里没有后面才读的内容').toBe(false);
       for (const request of model.requests('main').slice(2)) {
         expectSummary(request, summary, ['Eastbound E19', 'Westbound W45']);
-        expect(request.texts('user').filter(text => text === question), 'check').toHaveLength(1);
+        expect(request.texts('user').filter(text => text === question), '问题在请求里只出现一次').toHaveLength(1);
       }
     },
   );

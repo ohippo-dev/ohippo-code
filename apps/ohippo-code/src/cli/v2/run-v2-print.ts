@@ -85,11 +85,11 @@ import {
   PROMPT_CLEANUP_TIMEOUT_MS,
   PROMPT_FILE_HISTORY_TIMEOUT_MS,
   PROMPT_READER_CHECK_TIMEOUT_MS,
+  ohippoTelemetryEndpoint,
 } from '#/constant/app';
 import { drainStdio, readerGone, tolerateClosedReader } from '#/cli/headless-exit';
 import { WORKTREE_LISTED_FILES, WORKTREE_SHORT_SHA_LENGTH } from '#/constant/worktree';
 import { currentKimiRegionResolution } from '#/utils/region';
-import { ohippoTelemetryEndpoint } from '#/constant/app';
 import { isDirectory, resumeElsewhereHint } from '#/utils/session-directory';
 
 import {

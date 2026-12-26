@@ -8,7 +8,8 @@ This page documents the changes in each Kimi Code CLI release.
 
 ## 1.0.4 (2026-12-26)
 
-### Fixes
+### Bug Fixes
+
 - Sync upstream Kimi Code changes into Ohippo while preserving Ohippo branding and package identity.
 - Fix release-smoke/install-path contracts, e2e plan parsing, and desktop canary packaging metadata for CI.
 

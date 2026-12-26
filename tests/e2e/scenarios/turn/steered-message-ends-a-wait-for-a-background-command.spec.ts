@@ -41,7 +41,7 @@ scenario(
     await product.expectTask({ description, status: 'done', output: 'done' });
 
     expect(answer.userTextsSinceReply, '改成插话后，排队消息单独交给模型').toEqual([steered]);
-    expect(answer.texts('tool').join('\n'), 'after steering interrupts the wait, the model receives an interrupted result').toContain('output_status: interrupted');
+    expect(answer.texts('tool').join('\n'), '引导打断等待后，模型收到中断结果').toContain('output_status: interrupted');
     expect(built.userTextsSinceReply.join('\n'), '后台命令完成后，模型仍收到对应完成通知').toContain(`${description} completed.`);
     expect(built.texts('user').filter((text) => text.includes(steered)), '后台完成通知回合里，之前的插话只保留一次').toHaveLength(1);
     expect(model.requests('main').map((request) => request.state), '排队、插话和后台通知的四个模型请求均正常完成').toEqual(['finished', 'finished', 'finished', 'finished']);

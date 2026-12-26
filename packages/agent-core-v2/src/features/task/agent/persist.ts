@@ -17,7 +17,6 @@ const OUTPUT_LOG_KEY = 'output.log';
 const MAX_RECENT_FAILURES = 64;
 const MAX_ERROR_CHARS = 1024;
 const textDecoder = new TextDecoder();
-const textEncoder = new TextEncoder();
 
 export interface AgentTaskPersistenceRoot {
   readonly dir: string;

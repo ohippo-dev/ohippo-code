@@ -27,19 +27,19 @@ scenario(
     await product.expectReply('Dispatch approved.');
 
     const entries = model.promptCache().filter(entry => entry.role === 'main' || entry.role === 'compaction');
-    expect(entries.map(entry => entry.role), 'check').toEqual(['main', 'compaction', 'compaction', 'main', 'main']);
-    expect(entries.map(entry => entry.rejected), 'check').toEqual([false, true, false, false, false]);
-    expect(entries.map(entry => entry.baseline), 'check').toEqual([undefined, entries[0]!.request, entries[0]!.request, entries[0]!.request, entries[3]!.request]);
-    expect(entries.map(entry => entry.break?.part), 'check').toEqual([undefined, undefined, 'history', 'history', undefined]);
-    expect(entries[2]!.explanation, 'check').toBe(reason);
-    expect(entries[3]!.explanation, 'check').toBe('the history restarts after compaction');
+    expect(entries.map(entry => entry.role), '请求角色顺序符合预期').toEqual(['main', 'compaction', 'compaction', 'main', 'main']);
+    expect(entries.map(entry => entry.rejected), '只有第一次压缩被拒绝').toEqual([false, true, false, false, false]);
+    expect(entries.map(entry => entry.baseline), '缓存基线符合预期').toEqual([undefined, entries[0]!.request, entries[0]!.request, entries[0]!.request, entries[3]!.request]);
+    expect(entries.map(entry => entry.break?.part), '只有历史部分的缓存失效').toEqual([undefined, undefined, 'history', 'history', undefined]);
+    expect(entries[2]!.explanation, '说明里给出被拒绝的原因').toBe(reason);
+    expect(entries[3]!.explanation, '说明里指出压缩后历史重新开始').toBe('the history restarts after compaction');
     const [full, retry] = model.requests('compaction');
-    expect(full!.texts('user'), 'check').toContain(task);
-    expect(retry!.view.messages.length, 'check').toBeLessThan(full!.view.messages.length);
-    expect(retry!.texts('assistant'), 'check').toContain('Manifest drafted.');
+    expect(full!.texts('user'), '第一次压缩带着任务').toContain(task);
+    expect(retry!.view.messages.length, '重试的消息更少').toBeLessThan(full!.view.messages.length);
+    expect(retry!.texts('assistant'), '重试仍带着之前的回答').toContain('Manifest drafted.');
     for (const request of model.requests('main').slice(1)) {
       expectSummary(request, summary, ['Manifest drafted.']);
-      expect(request.texts('user').filter(text => text === task), 'check').toHaveLength(1);
+      expect(request.texts('user').filter(text => text === task), '任务在请求里只出现一次').toHaveLength(1);
     }
   },
 );

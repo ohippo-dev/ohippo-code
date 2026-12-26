@@ -21,7 +21,7 @@ scenario(
     const preview = await model.hold('preview').reached();
     expectSummary(preview, summary);
     await product.restartDuringTurn();
-    expect(preview.state, 'check').toBe('aborted');
+    expect(preview.state, '回复预览停在中断状态').toBe('aborted');
     await product.waitIdle();
     await product.send(correction);
     await product.waitIdle();
@@ -32,11 +32,11 @@ scenario(
     await product.expectReply('No file saved.');
     await workspace.expectMissing('report.txt');
     expectCompactionChain(model, ['main', 'compaction', 'rebuilt', 'main', 'main']);
-    expect(model.requests('compaction')[0]!.rawBody.includes(correction), 'check').toBe(false);
-    expect(model.requests('main')[3]!.texts('assistant'), 'check').toContain('Kept in memory.');
+    expect(model.requests('compaction')[0]!.rawBody.includes(correction), '压缩请求里没有后面的更正').toBe(false);
+    expect(model.requests('main')[3]!.texts('assistant'), '重启后带着已保存的回答').toContain('Kept in memory.');
     for (const request of model.requests('main').slice(2)) {
       expectSummary(request, summary, ['Report preview complete.']);
-      expect(request.texts('user').filter(text => text === correction), 'check').toHaveLength(1);
+      expect(request.texts('user').filter(text => text === correction), '更正在请求里只出现一次').toHaveLength(1);
     }
   },
 );

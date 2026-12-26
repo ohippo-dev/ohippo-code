@@ -45,13 +45,13 @@ scenario(
     const before = model.requests('main')[2]!;
     const fork = model.requests('main')[3]!;
     expectSummary(before, source, ['Draft complete.']);
-    expect(before.texts('tool').join('\n'), 'check').toContain('North quay N47');
+    expect(before.texts('tool').join('\n'), '分叉前的请求带着读到的内容').toContain('North quay N47');
     const shared = inheritedPrefix(before);
-    expect(JSON.stringify(inheritedPrefix(fork, shared.messages.length)) === JSON.stringify(shared), 'check').toBe(true);
+    expect(JSON.stringify(inheritedPrefix(fork, shared.messages.length)) === JSON.stringify(shared), '分叉沿用相同的缓存前缀').toBe(true);
     expectSummary(fork, source, ['Draft complete.']);
-    expect(fork.texts('tool'), 'check').toEqual(before.texts('tool'));
-    expect(fork.texts('assistant').filter(Boolean), 'check').toEqual(['The port is available.']);
-    expect(fork.userTextsSinceReply, 'check').toEqual([alternate]);
+    expect(fork.texts('tool'), '分叉的工具结果和原会话一致').toEqual(before.texts('tool'));
+    expect(fork.texts('assistant').filter(Boolean), '分叉只带着分叉点之前的回答').toEqual(['The port is available.']);
+    expect(fork.userTextsSinceReply, '上次回答之后只有新的提问').toEqual([alternate]);
 
     await product.compact();
     await product.send('Is the train ready?');
@@ -73,20 +73,20 @@ scenario(
     const requests = model.requests('main');
     for (const request of [requests[4]!, requests[6]!]) {
       expectSummary(request, branch, [source, 'North quay N47', 'The ship is ready.']);
-      expect(request.texts('user'), 'check').toContain(alternate);
+      expect(request.texts('user'), '请求带着分叉里的提问').toContain(alternate);
     }
     expectSummary(requests[5]!, source, [alternate, branch, 'Rail route selected.', 'The train is ready.']);
-    expect(requests[6]!.texts('assistant'), 'check').toContain('The train is ready.');
+    expect(requests[6]!.texts('assistant'), '原会话带着自己的回答').toContain('The train is ready.');
 
     const entries = model.promptCache().filter(entry => entry.role === 'main' || entry.role === 'compaction');
-    expect(entries.map(entry => entry.role), 'check').toEqual(['main', 'compaction', 'main', 'main', 'main', 'compaction', 'main', 'main', 'main']);
+    expect(entries.map(entry => entry.role), '请求角色顺序符合预期').toEqual(['main', 'compaction', 'main', 'main', 'main', 'compaction', 'main', 'main', 'main']);
     const a = entries[0]!.cacheKey;
     const b = entries[4]!.cacheKey;
-    expect(b, 'check').not.toBe(a);
-    expect(entries.map(entry => entry.cacheKey), 'check').toEqual([a, a, a, a, b, b, b, a, b]);
-    expect(entries.map(entry => entry.baseline), 'check').toEqual([
+    expect(b, '分叉和原会话的缓存键不同').not.toBe(a);
+    expect(entries.map(entry => entry.cacheKey), '缓存键顺序符合预期').toEqual([a, a, a, a, b, b, b, a, b]);
+    expect(entries.map(entry => entry.baseline), '缓存基线符合预期').toEqual([
       undefined, entries[0]!.request, entries[0]!.request, entries[2]!.request, undefined, entries[4]!.request, entries[4]!.request, entries[3]!.request, entries[6]!.request,
     ]);
-    expect(entries.map(entry => entry.break?.part), 'check').toEqual([undefined, undefined, 'history', undefined, undefined, undefined, 'history', undefined, undefined]);
+    expect(entries.map(entry => entry.break?.part), '只有压缩时历史部分的缓存失效').toEqual([undefined, undefined, 'history', undefined, undefined, undefined, 'history', undefined, undefined]);
   },
 );

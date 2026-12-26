@@ -16,7 +16,7 @@ scenario(
     await product.send(task);
     await product.waitIdle();
     await product.expectReply('The first draft is ready.');
-    expect(model.requests('compaction'), 'check').toHaveLength(0);
+    expect(model.requests('compaction'), '此时还没有发起压缩').toHaveLength(0);
     await product.send(correction);
     await product.waitIdle();
     await product.expectReply('Route updated.');
@@ -26,22 +26,22 @@ scenario(
     await product.expectReply('Inland only.');
 
     const attempts = model.requests('compaction');
-    expect(attempts, 'check').toHaveLength(2);
-    expect(attempts[0]!.texts('user'), 'check').toContain(task);
-    expect(attempts[1]!.view.messages.length, 'check').toBeLessThan(attempts[0]!.view.messages.length);
+    expect(attempts, '压缩共尝试两次').toHaveLength(2);
+    expect(attempts[0]!.texts('user'), '第一次压缩带着任务').toContain(task);
+    expect(attempts[1]!.view.messages.length, '第二次压缩的消息更少').toBeLessThan(attempts[0]!.view.messages.length);
     for (const attempt of attempts) {
-      expect(attempt.rawBody.includes(correction), 'check').toBe(false);
-      expect(attempt.texts('assistant'), 'check').toContain('The first draft is ready.');
+      expect(attempt.rawBody.includes(correction), '压缩请求里没有待处理的更正').toBe(false);
+      expect(attempt.texts('assistant'), '压缩请求带着之前的回答').toContain('The first draft is ready.');
     }
     for (const request of model.requests('main').slice(1)) {
       expectSummary(request, summary, [partial, 'The first draft is ready.']);
-      expect(request.texts('user').filter(text => text === correction), 'check').toHaveLength(1);
-      expect(request.rawBody.indexOf(correction), 'check').toBeGreaterThan(request.rawBody.indexOf(summary));
+      expect(request.texts('user').filter(text => text === correction), '更正在请求里只出现一次').toHaveLength(1);
+      expect(request.rawBody.indexOf(correction), '更正排在摘要之后').toBeGreaterThan(request.rawBody.indexOf(summary));
     }
     const entries = model.promptCache().filter(entry => entry.role === 'main' || entry.role === 'compaction');
-    expect(entries.map(entry => entry.role), 'check').toEqual(['main', 'compaction', 'compaction', 'main', 'main']);
-    expect(entries.map(entry => entry.rejected), 'check').toEqual([false, false, false, false, false]);
-    expect(entries.map(entry => entry.baseline), 'check').toEqual([undefined, entries[0]!.request, entries[0]!.request, entries[0]!.request, entries[3]!.request]);
-    expect(entries.map(entry => entry.break?.part), 'check').toEqual([undefined, undefined, 'history', 'history', undefined]);
+    expect(entries.map(entry => entry.role), '请求角色顺序符合预期').toEqual(['main', 'compaction', 'compaction', 'main', 'main']);
+    expect(entries.map(entry => entry.rejected), '没有请求被拒绝').toEqual([false, false, false, false, false]);
+    expect(entries.map(entry => entry.baseline), '缓存基线符合预期').toEqual([undefined, entries[0]!.request, entries[0]!.request, entries[0]!.request, entries[3]!.request]);
+    expect(entries.map(entry => entry.break?.part), '只有历史部分的缓存失效').toEqual([undefined, undefined, 'history', 'history', undefined]);
   },
 );

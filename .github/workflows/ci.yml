@@ -200,6 +200,9 @@ jobs:
       - name: Check npm command resolution and installation evidence
         if: ${{ !cancelled() }}
         run: node --test scripts/release-smoke/install-path.test.mjs
+      - name: Test root check scripts
+        if: ${{ !cancelled() }}
+        run: node --test 'scripts/check-*.test.mjs'
       - name: Validate changed desktop update notes
         if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.event_name == 'push') }}
         env:
