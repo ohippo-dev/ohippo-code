@@ -51,7 +51,6 @@ import { RPCError } from '@ohippo/klient';
 
 import type { AcpClient } from './acp-client';
 import type { IAcpConnection } from './acp-fs';
-import { buildTerminalAuthMethod, TERMINAL_AUTH_METHOD } from './auth-methods';
 import { acpMcpServersToConfigRecord } from './convert';
 import { log } from './log';
 import { isAcpModeId, type AcpModeId } from './modes';
@@ -86,8 +85,6 @@ export type SlashCommandsResolver =
 export interface AcpServerOptions {
   readonly agentInfo?: Implementation;
   readonly disableAuth?: boolean;
-  readonly terminalAuthEnv?: Readonly<Record<string, string>>;
-  readonly terminalAuthLegacyCommand?: string;
   readonly resolveMediaStore?: (sessionId: string) => ISessionMediaStore | undefined;
   readonly resolveSessionMode?: (sessionId: string) => AcpModeId | undefined;
   readonly resolveMainAgentBus: (sessionId: string) => IEventBus | undefined;
@@ -99,8 +96,6 @@ export class AcpServer {
   private clientCapabilities: ClientCapabilities | undefined;
   private readonly agentInfo: Implementation | undefined;
   private readonly disableAuth: boolean;
-  private readonly terminalAuthEnv: Readonly<Record<string, string>> | undefined;
-  private readonly terminalAuthLegacyCommand: string | undefined;
   private readonly resolveMediaStore: ((sessionId: string) => ISessionMediaStore | undefined) | undefined;
   private readonly resolveSessionMode: AcpServerOptions['resolveSessionMode'];
   private readonly resolveMainAgentBus: AcpServerOptions['resolveMainAgentBus'];
@@ -118,8 +113,6 @@ export class AcpServer {
   ) {
     this.agentInfo = opts.agentInfo;
     this.disableAuth = opts.disableAuth ?? false;
-    this.terminalAuthEnv = opts.terminalAuthEnv;
-    this.terminalAuthLegacyCommand = opts.terminalAuthLegacyCommand;
     this.resolveMediaStore = opts.resolveMediaStore;
     this.resolveSessionMode = opts.resolveSessionMode;
     this.resolveMainAgentBus = opts.resolveMainAgentBus;
@@ -167,14 +160,7 @@ export class AcpServer {
     return {
       protocolVersion: negotiated.protocolVersion,
       agentCapabilities,
-      authMethods: [
-        this.terminalAuthEnv !== undefined || this.terminalAuthLegacyCommand !== undefined
-          ? buildTerminalAuthMethod({
-              env: this.terminalAuthEnv,
-              legacyCommand: this.terminalAuthLegacyCommand,
-            })
-          : TERMINAL_AUTH_METHOD,
-      ],
+      authMethods: [],
       ...(this.agentInfo ? { agentInfo: this.agentInfo } : {}),
       _meta: { steering: { supported: true } },
     };

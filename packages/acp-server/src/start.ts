@@ -120,8 +120,6 @@ export async function runAcpServerWithStream(
   const server = new AcpServer(client, klient, acpConnection, {
     agentInfo: opts.agentInfo,
     disableAuth: opts.disableAuth,
-    terminalAuthEnv: opts.terminalAuthEnv,
-    terminalAuthLegacyCommand: opts.terminalAuthLegacyCommand,
     slashCommands: opts.slashCommands,
     agentProfile: opts.agentProfile,
     resolveSessionMode: (sessionId) => {

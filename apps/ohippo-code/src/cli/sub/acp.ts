@@ -6,10 +6,8 @@ import { resolveLaunchPaths } from '#/cli/launch-paths';
 import type { CLIOptions } from '#/cli/options';
 import { signalExitCode } from '#/cli/run-prompt';
 import { getVersion } from '#/cli/version';
-import { KIMI_CODE_HOME_ENV, PROMPT_CLEANUP_TIMEOUT_MS } from '#/constant/app';
+import { PROMPT_CLEANUP_TIMEOUT_MS } from '#/constant/app';
 import { getDataDir } from '#/utils/paths';
-
-import { parseRegionFlag, runLoginFlow } from './login-flow';
 
 const ACP_SHUTDOWN_SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const;
 
@@ -17,13 +15,7 @@ export function registerAcpCommand(parent: Command): void {
   parent
     .command('acp')
     .description('Run Ohippo as an Agent Client Protocol (ACP) server over stdio.')
-    .option(
-      '--login',
-      'Run the device-code login flow then exit (entry point for ACP terminal-auth).',
-      false,
-    )
-    .option('--region <region>', 'Login region used together with --login: "mainland-cn" (kimi.com) or "global" (kimi.ai).')
-    .action(async (opts: { login?: boolean; region?: string }) => {
+    .action(async () => {
       const rootOptions = parent.opts<{
         environment?: string;
         environmentCwd?: string;
@@ -43,23 +35,11 @@ export function registerAcpCommand(parent: Command): void {
         );
         process.exit(1);
       }
-      if (opts.login === true) {
-        await runLoginFlow({
-          region: opts.region === undefined ? undefined : parseRegionFlag(opts.region),
-        });
-        return;
-      }
       const launch = await resolveLaunchSelection({
         agent: rootOptions.agent,
         agentFiles: rootOptions.agentFile ?? [],
         skillsDirs: rootOptions.skillsDir ?? [],
       });
-      const sandboxHome = process.env[KIMI_CODE_HOME_ENV];
-      const terminalAuthEnv =
-        sandboxHome !== undefined && sandboxHome.length > 0
-          ? { [KIMI_CODE_HOME_ENV]: sandboxHome }
-          : undefined;
-      const legacyCommand = process.argv[1];
       const shutdown = new AbortController();
       let exitCode = 0;
       const onSignal = (signal: NodeJS.Signals): void => {
@@ -78,10 +58,6 @@ export function registerAcpCommand(parent: Command): void {
         await runAcpServer({
           homeDir: getDataDir(),
           agentInfo: { name: 'Ohippo CLI', version: getVersion() },
-          ...(terminalAuthEnv ? { terminalAuthEnv } : {}),
-          ...(legacyCommand !== undefined && legacyCommand.length > 0
-            ? { terminalAuthLegacyCommand: legacyCommand }
-            : {}),
           ...launch,
           signal: shutdown.signal,
         });
