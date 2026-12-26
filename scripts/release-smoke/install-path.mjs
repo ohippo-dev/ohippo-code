@@ -44,13 +44,13 @@ function commandPath({ env, cwd }, name) {
 
 export function resolveCommand(fixture) {
   const { prefix, legacy } = fixture;
-  const found = commandPath(fixture, 'kimi');
+  const found = commandPath(fixture, 'ohippo');
   if (!found) return 'missing';
-  const old = join(legacy, 'kimi');
+  const old = join(legacy, 'ohippo');
   if (found === old && realpathSync(found) === old && readFileSync(old, 'utf8') === legacyCommand) return 'legacy';
   const target = join(installedPackageDir(prefix, 'global'), 'dist', 'main.mjs');
   if (found === installedBin(prefix, 'global') && realpathSync(found) === target) return 'installed';
-  throw new Error('Refusing to run kimi outside the two controlled entries');
+  throw new Error('Refusing to run ohippo outside the two controlled entries');
 }
 
 function versionOf(command, { cwd, env }) {
@@ -58,12 +58,12 @@ function versionOf(command, { cwd, env }) {
 }
 
 export function legacyBackup(fixture) {
-  const backup = join(fixture.legacy, 'kimi-legacy');
+  const backup = join(fixture.legacy, 'ohippo-legacy');
   const stat = lstatSync(backup, { throwIfNoEntry: false });
   if (!stat) return false;
-  const found = commandPath(fixture, 'kimi-legacy');
+  const found = commandPath(fixture, 'ohippo-legacy');
   if (!stat.isFile() || found !== backup || readFileSync(backup, 'utf8') !== legacyCommand ||
-      versionOf('kimi-legacy', fixture) !== 'legacy-fixture') {
+      versionOf('ohippo-legacy', fixture) !== 'legacy-fixture') {
     throw new Error('Legacy backup exists but is not the original, runnable command');
   }
   return true;
@@ -85,7 +85,7 @@ async function printByName(home, fixture) {
     const answer = 'The command works.';
     model.script(say(answer));
     const log = join(home.root, 'network.log');
-    const { stdout } = await exec('kimi', ['-p', prompt], {
+    const { stdout } = await exec('ohippo', ['-p', prompt], {
       cwd: fixture.cwd, timeout: 45000,
       env: {
         ...fixture.env, KIMI_CODE_TRUST_WORKSPACE: '1', KIMI_CODE_BASE_URL: KIMI_SERVICE_URL,
@@ -109,7 +109,7 @@ async function installAndRepair(spec, { cwd, env }, version) {
     'kimi --version',
     'npm install -g "$1"',
     NPM_PATH_REPAIR + ' || exit 1',
-    'command -v kimi',
+    'command -v ohippo',
   ].join('\n');
   const { stdout } = await exec('/bin/bash', ['--noprofile', '--norc', '-c', script, 'bash', spec], { cwd, env, timeout: 90000 });
   const output = stdout.trim().split(/\r?\n/);
@@ -124,12 +124,12 @@ async function observe(row, npm, spec, reference, policy, documented) {
   try {
     const fixture = installEnvironment(home, npm);
     const { prefix, legacy, env, cwd } = fixture;
-    const old = join(legacy, 'kimi');
+    const old = join(legacy, 'ohippo');
     if (resolveCommand(fixture) !== 'missing') throw new Error('Unexpected initial PATH');
     if (reference.previous && (!row.migration || documented)) {
       row.stage = 'upgrade';
       await exec(process.execPath, [npm, 'install', '--global', '--prefix', prefix, '--no-fund', '--no-audit', `${PACKAGE}@${reference.previous}`], { cwd, env, timeout: 90000 });
-      if (resolveCommand(fixture) !== 'installed' || versionOf('kimi', fixture) !== reference.previous) {
+      if (resolveCommand(fixture) !== 'installed' || versionOf('ohippo', fixture) !== reference.previous) {
         throw new Error('The old CLI was not reachable before upgrading');
       }
       row.previousBundle = digest(join(installedPackageDir(prefix, 'global'), 'dist', 'main.mjs'));
@@ -151,8 +151,8 @@ async function observe(row, npm, spec, reference, policy, documented) {
     if (row.direct !== reference.version) throw new Error('Direct CLI printed an unexpected version');
     row.stage = 'path';
     row.after = resolveCommand(fixture);
-    if (row.after === 'missing') throw new Error('No kimi entry on PATH');
-    row.byName = versionOf('kimi', fixture);
+    if (row.after === 'missing') throw new Error('No ohippo entry on PATH');
+    row.byName = versionOf('ohippo', fixture);
     row.backup = legacyBackup(fixture);
     if (!documented && row.migration && row.after === 'legacy' && row.byName === 'legacy-fixture' && !row.backup) {
       row.status = 'legacy-first';
@@ -219,7 +219,7 @@ async function main() {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, ['### npm command resolution', ...lines, ''].join('\n'));
   }
   process.exitCode = values['check-repair'] ? verificationExitCode(report) : report.rawExitCode;
-  if (report.rawExitCode === 2) console.warn('::warning::Bare npm install left the old kimi command first on PATH (raw exit 2)');
+  if (report.rawExitCode === 2) console.warn('::warning::Bare npm install left the old ohippo command first on PATH (raw exit 2)');
 }
 
 export function verificationExitCode({ rawExitCode, documented }) {

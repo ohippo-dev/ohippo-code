@@ -6,11 +6,12 @@ outline: 2
 
 本页记录 Kimi Code CLI 每个版本的变更内容。
 
-## 1.0.4?2026-12-26?
+## 1.0.4 (2026-12-26)
 
-### ??
-- ??? Kimi Code ????? Ohippo????? Ohippo ???????
-- ?? release-smoke/install-path ???e2e plan ??????? Canary ???????? CI ???
+### Fixes
+
+- Sync upstream Kimi Code changes into Ohippo while preserving Ohippo branding and package identity.
+- Fix release-smoke/install-path contracts, e2e plan parsing, and desktop canary packaging metadata for CI.
 
 ## 1.0.1（2026-12-22）
 
@@ -22,9 +23,9 @@ outline: 2
 
 ## 1.0.0（2026-12-22）
 
-### 优化
+### Polish
 
-- 将 CLI 与桌面端的更新、横幅公告和发布说明切换到 Ohippo 更新服务。
+- Switch CLI and desktop updates, banner announcements, and release notes to the Ohippo updates server.
 
 ## 2.10.1（2026-12-15）
 

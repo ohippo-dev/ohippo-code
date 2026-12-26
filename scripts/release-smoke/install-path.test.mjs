@@ -29,7 +29,7 @@ await test('a working absolute bin does not guarantee a migration on PATH', { sk
   assert.ok(f.env.PATH.split(delimiter).every(path => path.startsWith(realpathSync(root) + '/')));
   assert.equal(f.env.SHELL, undefined);
   assert.equal(resolveCommand(f), 'missing');
-  const old = join(f.legacy, 'kimi');
+  const old = join(f.legacy, 'ohippo');
   writeFileSync(old, legacyCommand, { mode: 0o755 });
   const bin = installedBin(f.prefix, 'global');
   const entry = join(installedPackageDir(f.prefix, 'global'), 'dist', 'main.mjs');
@@ -40,10 +40,10 @@ await test('a working absolute bin does not guarantee a migration on PATH', { sk
   const version = command => execFileSync(command, ['--version'], { env: f.env, cwd: root, encoding: 'utf8' }).trim();
   assert.equal(version(bin), 'current');
   assert.equal(resolveCommand(f), 'legacy');
-  assert.equal(version('kimi'), 'legacy-fixture');
-  renameSync(old, join(f.legacy, 'kimi-legacy'));
+  assert.equal(version('ohippo'), 'legacy-fixture');
+  renameSync(old, join(f.legacy, 'ohippo-legacy'));
   assert.equal(resolveCommand(f), 'installed');
-  assert.equal(version('kimi'), 'current');
+  assert.equal(version('ohippo'), 'current');
   symlinkSync(process.execPath, old);
   assert.throws(() => resolveCommand(f), /Refusing/);
 });
@@ -52,7 +52,7 @@ await test('the preserved command must still run by name', { skip: process.platf
   const root = mkdtempSync(join(tmpdir(), 'npm backup é-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const f = installEnvironment({ root, home: root, workspace: root, dataDir: root }, process.execPath);
-  const backup = join(f.legacy, 'kimi-legacy');
+  const backup = join(f.legacy, 'ohippo-legacy');
   assert.equal(legacyBackup(f), false);
   writeFileSync(backup, legacyCommand, { mode: 0o644 });
   assert.throws(() => legacyBackup(f));
