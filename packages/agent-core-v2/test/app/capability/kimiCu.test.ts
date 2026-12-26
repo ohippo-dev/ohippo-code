@@ -4,6 +4,7 @@ import path from 'node:path';
 import { Readable, Writable } from 'node:stream';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createAssetDownload } from '@ohippo/testkit/services';
 import { deferred } from '@ohippo/testkit/fixtures';
 import { nextTimeout } from '@ohippo/testkit/vitest/timers';
 

@@ -39,7 +39,7 @@ export function projectsOf(config) {
   });
 }
 
-function kindOf(file) {
+export function kindOf(file) {
   if (file.startsWith('scenarios/')) return 'scenario';
   if (file.startsWith('self-test/')) return 'self-test';
   return 'driver-test';

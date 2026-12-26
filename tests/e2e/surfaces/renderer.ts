@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
 
 import { usingClipboard } from './clipboard';
+import { dropFile } from './drop-file';
+import { reach } from './reach';
 import { TIMEOUTS, until, WaitTimeoutError } from '@ohippo/testkit/fixtures';
 import type { Locator, Page } from '@playwright/test';
 
@@ -28,6 +30,7 @@ import {
   type Control,
   type ChangedLines,
   type SessionBadge,
+  type SessionListView,
   type SubagentConversation,
   type SubagentExpectation,
   type SwarmMemberStatus,
@@ -2231,6 +2234,10 @@ export class RendererSurface implements Omit<DriverActionsOn<'desktop' | 'web'>,
     const chooser = this.page.waitForEvent('filechooser', { timeout: TIMEOUTS.wait });
     await this.press(verb, 'Files in the Add menu', composerArea.getByRole('menuitem', { name: ADD_FILES }));
     await (await chooser).setFiles(file);
+    return this.shownAttachment(name);
+  }
+
+  private shownAttachment(name: string): Promise<'rail' | 'inline'> {
     const railed = this.railedAttachment(name);
     const inline = this.composer().locator(`[data-attachment-name=${quoted(name)}]`);
     return this.wait(`the message input to show the attachment ${JSON.stringify(name)}`, async () => {
@@ -2911,11 +2918,12 @@ export class RendererSurface implements Omit<DriverActionsOn<'desktop' | 'web'>,
     const name = this.workspaceName();
     if ((await this.projectGroup(name).count()) > 0) throw new Error(`addWorkspace() found the project ${JSON.stringify(name)} already in the sidebar; remove it first.\n${await this.describe()}`);
     await this.press('addWorkspace()', NEW_PROJECT, this.sidebar().getByRole('button', { name: NEW_PROJECT, exact: true }));
-    await this.createProject('addWorkspace()');
+    await this.createProject('addWorkspace()', this.workspace);
   }
 
-  private async createProject(verb: string): Promise<void> {
-    const name = this.workspaceName();
+  private async createProject(verb: string, folder: string, ...more: readonly string[]): Promise<void> {
+    const name = basename(folder);
+    const folders = [folder, ...more];
     const dialog = this.page.getByRole('dialog', { name: NEW_PROJECT_DIALOG });
     await this.press(verb, ADD_FOLDERS, dialog.getByRole('button', { name: ADD_FOLDERS, exact: true }));
     const picker = this.page.getByRole('dialog', { name: ADD_PROJECT_DIALOG });
@@ -2924,16 +2932,19 @@ export class RendererSurface implements Omit<DriverActionsOn<'desktop' | 'web'>,
     await this.wait(`${ADD_PROJECT_DIALOG} to open its first folder`, async () =>
       (await path.inputValue({ timeout: TIMEOUTS.wait }).catch(() => '')) !== '' && (await picker.getByText(LOADING_FOLDERS, { exact: true }).count()) === 0 ? true : undefined,
     );
-    try {
-      await path.fill(this.workspace, { timeout: TIMEOUTS.wait });
-    } catch (cause) {
-      throw new Error(`${verb} could not type the folder into ${ADD_PROJECT_DIALOG}: ${reasonOf(cause)}\n${await this.describe()}`, { cause });
+    for (const one of folders) {
+      try {
+        await path.fill(one, { timeout: TIMEOUTS.wait });
+      } catch (cause) {
+        throw new Error(`${verb} could not type the folder into ${ADD_PROJECT_DIALOG}: ${reasonOf(cause)}\n${await this.describe()}`, { cause });
+      }
+      await this.wait(`${ADD_PROJECT_DIALOG} to accept the typed folder`, async () =>
+        (await path.inputValue({ timeout: TIMEOUTS.wait }).catch(() => '')) === one && (await add.isVisible()) ? true : undefined,
+      );
+      await this.press(verb, 'Add', add);
     }
-    await this.wait(`${ADD_PROJECT_DIALOG} to accept the typed folder`, async () =>
-      (await path.inputValue({ timeout: TIMEOUTS.wait }).catch(() => '')) === this.workspace && (await add.isVisible()) ? true : undefined,
-    );
-    await this.press(verb, 'Add', add);
-    await this.press(verb, ADD_ONE_FOLDER, picker.getByRole('button', { name: ADD_ONE_FOLDER, exact: true }));
+    const addAll = folders.length === 1 ? ADD_ONE_FOLDER : `Add folders (${String(folders.length)})`;
+    await this.press(verb, addAll, picker.getByRole('button', { name: addAll, exact: true }));
     await this.wait(`${ADD_PROJECT_DIALOG} to hand the folder to ${NEW_PROJECT_DIALOG}`, async () => ((await picker.count()) === 0 ? true : undefined));
     await this.press(verb, 'Create', dialog.getByRole('button', { name: 'Create', exact: true }));
     await this.wait(`the sidebar to list the project ${JSON.stringify(name)}`, async () => ((await this.projectGroup(name).count()) === 1 && !(await dialog.isVisible()) ? true : undefined));
@@ -3568,7 +3579,7 @@ export class RendererSurface implements Omit<DriverActionsOn<'desktop' | 'web'>,
     const verb = 'sendWithoutProject()';
     const { ask, before } = await this.sendIntoGate(verb, text, WORKSPACE_REQUIRED_DIALOG, 'a project');
     await this.press(verb, `the ${NEW_PROJECT_DIALOG} button of ${JSON.stringify(WORKSPACE_REQUIRED_DIALOG)}`, ask.getByRole('button', { name: NEW_PROJECT_DIALOG, exact: true }));
-    await this.createProject(verb);
+    await this.createProject(verb, this.workspace);
     try {
       await until(`the product to send ${JSON.stringify(text)} in the new project`, () => this.messageAfter(before, text), { timeoutMs: TIMEOUTS.server });
     } catch (cause) {

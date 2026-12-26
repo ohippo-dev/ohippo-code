@@ -473,6 +473,8 @@ export function firstPromptOf(title: string): string {
   return title.startsWith(IMPORTED_TITLE) ? title.slice(IMPORTED_TITLE.length) : title;
 }
 
+export type SessionListView = 'flat' | 'grouped';
+
 export type SessionBadge = 'unread' | 'approval' | 'question' | 'none';
 
 export type TaskStatus = 'running' | 'done' | 'failed' | 'stopped';

@@ -2717,6 +2717,11 @@ export class TuiDriver implements SurfaceDriver<'tui'> {
     this.recalled = undefined;
   }
 
+  private async command(text: string): Promise<void> {
+    this.write(paste(text));
+    this.write(KEYS.enter);
+  }
+
   private async enter(text: string, screen: Screen): Promise<void> {
     this.prompted = true;
     this.turn = { since: screen };

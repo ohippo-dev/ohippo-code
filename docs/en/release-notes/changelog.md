@@ -16,6 +16,8 @@ This page documents the changes in each Kimi Code CLI release.
 
 ## 1.0.0 (2026-12-22)
 
+### Polish
+
 - Switch CLI and desktop updates, banner announcements, and release notes to the Ohippo updates server.
 
 ## 2.10.1 (2026-12-15)

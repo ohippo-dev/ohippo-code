@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+﻿import { createHmac } from 'node:crypto';
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,29 +19,29 @@ const BEIJING_OFFSET = 8 * 60 * 60 * 1000;
 const TRIAGE_NAME = /^[\p{L}\p{N}_.-]+$/u;
 
 const PLATFORMS = { linux: 'Linux', win32: 'Windows', darwin: 'macOS' };
-const ARTIFACT_NODES = new Map([['e2e-results-artifacts-linux-node-lts', '最新 LTS Node']]);
+const ARTIFACT_NODES = new Map([['e2e-results-artifacts-linux-node-lts', 'µ£Çµû░ LTS Node']]);
 
-const EVENTS = { schedule: '定时运行', workflow_dispatch: '手动运行', push: '合并后运行', pull_request: 'PR 上运行' };
-const REHEARSAL = '【测试】';
+const EVENTS = { schedule: 'σ«Üµù╢Φ┐ÉΦíî', workflow_dispatch: 'µëïσè¿Φ┐ÉΦíî', push: 'σÉêσ╣╢σÉÄΦ┐ÉΦíî', pull_request: 'PR Σ╕èΦ┐ÉΦíî' };
+const REHEARSAL = 'πÇÉµ╡ïΦ»òπÇæ';
 const RUN_ID = /^\d+$/;
 
-const CONCLUSIONS = { failure: '失败', cancelled: '被取消', timed_out: '超时', action_required: '等人批准', neutral: '结果不明' };
+const CONCLUSIONS = { failure: 'σñ▒Φ┤Ñ', cancelled: 'Φó½σÅûµ╢ê', timed_out: 'Φ╢àµù╢', action_required: 'τ¡ëΣ║║µë╣σçå', neutral: 'τ╗ôµ₧£Σ╕ìµÿÄ' };
 
-const CASE_STATUSES = { failed: '', timedOut: '（超时）', interrupted: '（被中断）' };
+export const CASE_STATUSES = { failed: '', timedOut: ' (timed out)', interrupted: ' (interrupted)' };
 
-const VERDICTS = ['每次都复现', '时有时无', '复跑都通过', '没有复跑'];
+const VERDICTS = ['µ»Åµ¼íΘâ╜σñìτÄ░', 'µù╢µ£ëµù╢µùá', 'σñìΦ╖æΘâ╜ΘÇÜΦ┐ç', 'µ▓íµ£ëσñìΦ╖æ'];
 export const UNIT_JOBS = ['Windows unit tests', 'macOS unit tests', 'Linux unit tests on the latest LTS Node'];
 export const COVERAGE_JOB = 'Unit test coverage';
 export const ARTIFACT_JOB = 'Release artifacts';
 const PARTS = [
-  { key: 'e2e', title: 'E2E', fullResults: '运行页的摘要里', candidates: true },
-  { key: 'repeat', title: '每条用例重复跑三遍（找竞态，每晚轮到七分之一的场景文件）', fullResults: '运行页的摘要里', candidates: false },
-  { key: 'unit', title: '单元测试', fullResults: '各片作业的日志里', candidates: true },
-  { key: 'artifacts', title: '发布产物', fullResults: '各作业的日志里', candidates: true },
-  { key: 'perf', title: '性能（和上一个发布版比、长会话）', fullResults: '作业的日志里', candidates: true },
+  { key: 'e2e', title: 'E2E', fullResults: 'Φ┐ÉΦíîΘí╡τÜäµæÿΦªüΘçî', candidates: true },
+  { key: 'repeat', title: 'µ»Åµ¥íτö¿Σ╛ïΘçìσñìΦ╖æΣ╕ëΘüì∩╝êµë╛τ½₧µÇü∩╝îµ»ÅµÖÜΦ╜«σê░Σ╕âσêåΣ╣ïΣ╕ÇτÜäσ£║µÖ»µûçΣ╗╢∩╝ë', fullResults: 'Φ┐ÉΦíîΘí╡τÜäµæÿΦªüΘçî', candidates: false },
+  { key: 'unit', title: 'σìòσàâµ╡ïΦ»ò', fullResults: 'σÉäτëçΣ╜£Σ╕ÜτÜäµùÑσ┐ùΘçî', candidates: true },
+  { key: 'artifacts', title: 'σÅæσ╕âΣ║ºτë⌐', fullResults: 'σÉäΣ╜£Σ╕ÜτÜäµùÑσ┐ùΘçî', candidates: true },
+  { key: 'perf', title: 'µÇºΦâ╜∩╝êσÆîΣ╕èΣ╕ÇΣ╕¬σÅæσ╕âτëêµ»öπÇüΘò┐Σ╝ÜΦ»¥∩╝ë', fullResults: 'Σ╜£Σ╕ÜτÜäµùÑσ┐ùΘçî', candidates: true },
 ];
 const MARK_ORDER = ['new', 'persistent', 'flaky', 'gap', 'unknown'];
-const MARK_NAMES = { new: '新出现', persistent: '连红', flaky: '偶发', gap: '中间缺记录', unknown: '之前几晚没有记录' };
+const MARK_NAMES = { new: 'µû░σç║τÄ░', persistent: 'Φ┐₧τ║ó', flaky: 'σü╢σÅæ', gap: 'Σ╕¡Θù┤τ╝║Φ«░σ╜ò', unknown: 'Σ╣ïσëìσçáµÖÜµ▓íµ£ëΦ«░σ╜ò' };
 const PULL_REQUEST = /^(.*?)\s*\(#(\d+)\)$/;
 
 function settled(conclusion) {
@@ -78,39 +78,39 @@ function resultsIn(path, name) {
   try {
     parsed = JSON.parse(readFileSync(path, 'utf8'));
   } catch (error) {
-    return { unreadable: `${name}：${error.message}` };
+    return { unreadable: `${name}∩╝Ü${error.message}` };
   }
   const shaped = typeof parsed?.platform === 'string' && Array.isArray(parsed.errors) && Array.isArray(parsed.failures) && (parsed.shard === null || typeof parsed.shard?.total === 'number');
   if (!shaped || (parsed.cases !== undefined && (!Array.isArray(parsed.cases) || !parsed.cases.every(validCase)))
-      || parsed.failures.some(failure => typeof failure?.title !== 'string')) return { unreadable: `${name}：不是 run-summary 写出的结果格式` };
+      || parsed.failures.some(failure => typeof failure?.title !== 'string')) return { unreadable: `${name}∩╝ÜΣ╕ìµÿ» run-summary σåÖσç║τÜäτ╗ôµ₧£µá╝σ╝Å` };
   const [folder, ...inside] = name.split(/[\\/]/);
   return inside.length === 0 ? parsed : { ...parsed, source: folder };
 }
 
 function placeOf(result, label) {
-  const shard = result.shard === null ? '' : `（第 ${result.shard.current}/${result.shard.total} 片）`;
+  const shard = result.shard === null ? '' : `∩╝êτ¼¼ ${result.shard.current}/${result.shard.total} τëç∩╝ë`;
   const platform = PLATFORMS[result.platform] ?? result.platform;
   const node = ARTIFACT_NODES.get(result.source);
-  return `${node === undefined ? `${platform} ` : `${platform}（${node}）`}· ${label}${shard}`;
+  return `${node === undefined ? `${platform} ` : `${platform}∩╝ê${node}∩╝ë`}┬╖ ${label}${shard}`;
 }
 
-function shortened(text) {
+export function shortened(text) {
   const line = text.replaceAll(/\s+/g, ' ').trim();
-  return line.length > LONGEST_NOTE ? `${line.slice(0, LONGEST_NOTE)}…` : line;
+  return line.length > LONGEST_NOTE ? `${line.slice(0, LONGEST_NOTE)}ΓÇª` : line;
 }
 
 function rerunTag(rerun, policy) {
-  if (rerun === undefined) return policy === undefined ? '没有复跑' : `没有复跑：一个作业只复跑前 ${policy.most} 条`;
-  if (rerun.error !== undefined) return '复跑出错';
+  if (rerun === undefined) return policy === undefined ? 'µ▓íµ£ëσñìΦ╖æ' : `µ▓íµ£ëσñìΦ╖æ∩╝ÜΣ╕ÇΣ╕¬Σ╜£Σ╕ÜσÅ¬σñìΦ╖æσëì ${policy.most} µ¥í`;
+  if (rerun.error !== undefined) return 'σñìΦ╖æσç║ΘöÖ';
   const done = rerun.failed + rerun.passed;
-  if (done === 0) return '复跑没跑完';
-  return `复现 ${rerun.failed}/${done}${rerun.unfinished > 0 ? `，另 ${rerun.unfinished} 次没跑完` : ''}`;
+  if (done === 0) return 'σñìΦ╖æµ▓íΦ╖æσ«î';
+  return `σñìτÄ░ ${rerun.failed}/${done}${rerun.unfinished > 0 ? `∩╝îσÅª ${rerun.unfinished} µ¼íµ▓íΦ╖æσ«î` : ''}`;
 }
 
 function verdict(rerun) {
-  if (rerun === undefined || rerun.error !== undefined || rerun.failed + rerun.passed === 0) return '没有复跑';
-  if (rerun.passed === 0) return '每次都复现';
-  return rerun.failed === 0 ? '复跑都通过' : '时有时无';
+  if (rerun === undefined || rerun.error !== undefined || rerun.failed + rerun.passed === 0) return 'µ▓íµ£ëσñìΦ╖æ';
+  if (rerun.passed === 0) return 'µ»Åµ¼íΘâ╜σñìτÄ░';
+  return rerun.failed === 0 ? 'σñìΦ╖æΘâ╜ΘÇÜΦ┐ç' : 'µù╢µ£ëµù╢µùá';
 }
 
 function evidence(failure) {
@@ -120,21 +120,21 @@ function evidence(failure) {
 function verdictLine(failures) {
   const counts = failures.map(failure => verdict(evidence(failure)));
   const parts = VERDICTS.map(name => [name, counts.filter(count => count === name).length]).filter(([, count]) => count > 0);
-  return `同一提交上复跑的结果（只用来判断能不能稳定复现，作业照样算失败）：${parts.map(([name, count]) => `${name} ${count} 条`).join('，')}`;
+  return `σÉîΣ╕ÇµÅÉΣ║ñΣ╕èσñìΦ╖æτÜäτ╗ôµ₧£∩╝êσÅ¬τö¿µ¥Ñσêñµû¡Φâ╜Σ╕ìΦâ╜τ¿│σ«ÜσñìτÄ░∩╝îΣ╜£Σ╕Üτàºµá╖τ«ùσñ▒Φ┤Ñ∩╝ë∩╝Ü${parts.map(([name, count]) => `${name} ${count} µ¥í`).join('∩╝î')}`;
 }
 
 function caseLine({ title, status, note, rerun, repeats }, policy, mark) {
   const said = shortened(note);
-  const tag = repeats === undefined ? rerunTag(rerun, policy) : `重复 ${repeats.total} 遍红 ${repeats.failed} 遍`;
-  return `· ${mark === undefined ? '' : `[${markText(mark)}]`}[${tag}] ${title}${CASE_STATUSES[status] ?? `（${status}）`}${said === '' ? '' : `：${said}`}`;
+  const tag = repeats === undefined ? rerunTag(rerun, policy) : `Θçìσñì ${repeats.total} Θüìτ║ó ${repeats.failed} Θüì`;
+  return `┬╖ ${mark === undefined ? '' : `[${markText(mark)}]`}[${tag}] ${title}${CASE_STATUSES[status] ?? `∩╝ê${status}∩╝ë`}${said === '' ? '' : `∩╝Ü${said}`}`;
 }
 
 function groupedCases(results, markOf) {
   const groups = new Map();
   const add = (place, line) => groups.set(place, [...(groups.get(place) ?? []), line]);
   for (const result of results) {
-    const label = result.repeatEach > 1 ? project => `${project}，每条 ${result.repeatEach} 遍` : project => project;
-    for (const error of result.errors) add(placeOf(result, '用例以外的错误'), `· ${shortened(error)}`);
+    const label = result.repeatEach > 1 ? project => `${project}∩╝îµ»Åµ¥í ${result.repeatEach} Θüì` : project => project;
+    for (const error of result.errors) add(placeOf(result, 'τö¿Σ╛ïΣ╗ÑσñûτÜäΘöÖΦ»»'), `┬╖ ${shortened(error)}`);
     for (const failure of result.failures) add(placeOf(result, label(failure.project)), caseLine(failure, result.rerun, markOf(result, failure)));
   }
   return [...groups].toSorted(([left], [right]) => left.localeCompare(right));
@@ -151,8 +151,8 @@ function crossNightLine(results, markOf, earlier) {
   if (marks.length === 0) return [];
   const counts = MARK_ORDER.map(kind => [MARK_NAMES[kind], marks.filter(mark => mark.kind === kind).length]).filter(([, count]) => count > 0);
   const lost = earlier.filter(night => night.missing === true).length;
-  const compared = `对照前 ${earlier.length - lost} 晚的记录${lost > 0 ? `，另有 ${lost} 晚没读到` : ''}`;
-  return [`跨夜比较（${compared}）：${counts.map(([name, count]) => `${name} ${count} 条`).join('，')}`];
+  const compared = `σ»╣τàºσëì ${earlier.length - lost} µÖÜτÜäΦ«░σ╜ò${lost > 0 ? `∩╝îσÅªµ£ë ${lost} µÖÜµ▓íΦ»╗σê░` : ''}`;
+  return [`Φ╖¿σñ£µ»öΦ╛â∩╝ê${compared}∩╝ë∩╝Ü${counts.map(([name, count]) => `${name} ${count} µ¥í`).join('∩╝î')}`];
 }
 
 function caseLines(groups, fullResults) {
@@ -165,12 +165,12 @@ function caseLines(groups, fullResults) {
     listed += Math.min(room, cases.length);
     left += Math.max(0, cases.length - room);
   }
-  if (left > 0) lines.push(`……另有 ${left} 条没列出，完整的结果在${fullResults}`);
+  if (left > 0) lines.push(`ΓÇªΓÇªσÅªµ£ë ${left} µ¥íµ▓íσêùσç║∩╝îσ«îµò┤τÜäτ╗ôµ₧£σ£¿${fullResults}`);
   return lines;
 }
 
 function jobLine({ name, conclusion, step }) {
-  return `· ${name}：${CONCLUSIONS[conclusion] ?? conclusion}${step === undefined ? '' : `，在「${step}」这一步`}`;
+  return `┬╖ ${name}∩╝Ü${CONCLUSIONS[conclusion] ?? conclusion}${step === undefined ? '' : `∩╝îσ£¿πÇî${step}πÇìΦ┐ÖΣ╕Çµ¡Ñ`}`;
 }
 
 function beijingDate(timestamp) {
@@ -181,45 +181,45 @@ function lark(text) {
   return { tag: 'div', text: { tag: 'lark_md', content: text } };
 }
 
-function heading(text) {
+export function heading(text) {
   return lark(`**${text}**`);
 }
 
-function plain(lines) {
+export function plain(lines) {
   return { tag: 'div', text: { tag: 'plain_text', content: lines.join('\n') } };
 }
 
-function button(text, url, type = 'default') {
+export function button(text, url, type = 'default') {
   return { tag: 'button', type, text: { tag: 'plain_text', content: text }, url };
 }
 
 function commitLine({ sha, subject }) {
   const pull = PULL_REQUEST.exec(subject);
-  return pull === null ? `· ${sha.slice(0, 9)} ${shortened(subject)}` : `· #${pull[2]} ${shortened(pull[1])}`;
+  return pull === null ? `┬╖ ${sha.slice(0, 9)} ${shortened(subject)}` : `┬╖ #${pull[2]} ${shortened(pull[1])}`;
 }
 
 function runLink(base) {
-  return `[${EVENTS[base.event] ?? base.event} · ${base.sha.slice(0, 9)}](${base.url})`;
+  return `[${EVENTS[base.event] ?? base.event} ┬╖ ${base.sha.slice(0, 9)}](${base.url})`;
 }
 
 function candidateLines(run, { jobs, base, status, total, commits }, listed) {
-  const names = jobs.join('、');
-  if (base === undefined) return [plain([`${names}：最近 ${MOST_NIGHTS} 次每晚运行和上次全绿的合并后运行里都没有通过的记录，列不出候选提交`])];
-  if (status === 'identical') return [lark(`${names}：上次通过的${runLink(base)}测的就是这个提交，之后没有新提交。`)];
-  if (status === 'behind' || status === 'diverged') return [lark(`${names}：上次通过的${runLink(base)}不在这个提交之前，列不出候选提交。`)];
+  const names = jobs.join('πÇü');
+  if (base === undefined) return [plain([`${names}∩╝Üµ£ÇΦ┐æ ${MOST_NIGHTS} µ¼íµ»ÅµÖÜΦ┐ÉΦíîσÆîΣ╕èµ¼íσà¿τ╗┐τÜäσÉêσ╣╢σÉÄΦ┐ÉΦíîΘçîΘâ╜µ▓íµ£ëΘÇÜΦ┐çτÜäΦ«░σ╜ò∩╝îσêùΣ╕ìσç║σÇÖΘÇëµÅÉΣ║ñ`])];
+  if (status === 'identical') return [lark(`${names}∩╝ÜΣ╕èµ¼íΘÇÜΦ┐çτÜä${runLink(base)}µ╡ïτÜäσ░▒µÿ»Φ┐ÖΣ╕¬µÅÉΣ║ñ∩╝îΣ╣ïσÉÄµ▓íµ£ëµû░µÅÉΣ║ñπÇé`)];
+  if (status === 'behind' || status === 'diverged') return [lark(`${names}∩╝ÜΣ╕èµ¼íΘÇÜΦ┐çτÜä${runLink(base)}Σ╕ìσ£¿Φ┐ÖΣ╕¬µÅÉΣ║ñΣ╣ïσëì∩╝îσêùΣ╕ìσç║σÇÖΘÇëµÅÉΣ║ñπÇé`)];
   const fresh = commits.filter(({ sha }) => !listed.has(sha));
   const shown = fresh.slice(0, Math.max(0, MOST_COMMITS - listed.size));
   for (const { sha } of shown) listed.add(sha);
   const repeated = commits.length - fresh.length;
   const left = total - repeated - shown.length;
-  const lines = [...(repeated > 0 ? [`上面已列出的 ${repeated} 个不再重复`] : []), ...shown.map(commitLine), ...(left > 0 ? [`……另有 ${left} 个提交，完整的列表点「查看全部」`] : [])];
-  const since = lark(`${names}：从上次通过的${runLink(base)}算起 ${total} 个提交，[查看全部](${run.repository.html_url}/compare/${base.sha}...${run.head_sha})`);
+  const lines = [...(repeated > 0 ? [`Σ╕èΘ¥óσ╖▓σêùσç║τÜä ${repeated} Σ╕¬Σ╕ìσåìΘçìσñì`] : []), ...shown.map(commitLine), ...(left > 0 ? [`ΓÇªΓÇªσÅªµ£ë ${left} Σ╕¬µÅÉΣ║ñ∩╝îσ«îµò┤τÜäσêùΦí¿τé╣πÇîµƒÑτ£ïσà¿Θâ¿πÇì`] : [])];
+  const since = lark(`${names}∩╝ÜΣ╗ÄΣ╕èµ¼íΘÇÜΦ┐çτÜä${runLink(base)}τ«ùΦ╡╖ ${total} Σ╕¬µÅÉΣ║ñ∩╝î[µƒÑτ£ïσà¿Θâ¿](${run.repository.html_url}/compare/${base.sha}...${run.head_sha})`);
   return lines.length === 0 ? [since] : [since, plain(lines)];
 }
 
-function candidateSection(run, candidates, inPart) {
-  const title = heading('上次通过以来的提交');
-  if (candidates.error !== undefined) return [title, plain([`没能读到候选提交：${shortened(candidates.error)}`])];
+export function candidateSection(run, candidates, inPart) {
+  const title = heading('Commits since the last pass');
+  if (candidates.error !== undefined) return [title, plain([`Could not list candidate commits: ${shortened(candidates.error)}`])];
   const groups = candidates.groups.map(group => ({ ...group, jobs: group.jobs.filter(inPart) })).filter(group => group.jobs.length > 0);
   const listed = new Set();
   return groups.length === 0 ? [] : [title, ...groups.flatMap(group => candidateLines(run, group, listed))];
@@ -230,12 +230,12 @@ export function triageUser(value) {
   return value;
 }
 
-function triageRequest(user, url) {
+export function triageRequest(user, url) {
   return {
     tag: 'div',
     text: {
       tag: 'lark_md',
-      content: `@${triageUser(user)} 看到这条消息后，请立刻打开这次运行 [${url}](${url})，分析报错的根因是哪个 PR 引入的，然后 @ 提这个 PR 的人，让对方去修。`,
+      content: `@${triageUser(user)} τ£ïσê░Φ┐Öµ¥íµ╢êµü»σÉÄ∩╝îΦ»╖τ½ïσê╗µëôσ╝ÇΦ┐Öµ¼íΦ┐ÉΦíî [${url}](${url})∩╝îσêåµ₧ÉµèÑΘöÖτÜäµá╣σ¢áµÿ»σô¬Σ╕¬ PR σ╝òσàÑτÜä∩╝îτä╢σÉÄ @ µÅÉΦ┐ÖΣ╕¬ PR τÜäΣ║║∩╝îΦ«⌐σ»╣µû╣σÄ╗Σ┐«πÇé`,
     },
   };
 }
@@ -260,19 +260,19 @@ function caseSection(results, fullResults, history) {
   const lines = caseLines(groups, fullResults);
   const reran = failures.length > 0 && (results.some(result => result.rerun !== undefined) || failures.some(failure => failure.repeats !== undefined));
   const header = [...(reran ? [verdictLine(failures)] : []), ...crossNightLine(results, markOf, earlier)];
-  return [heading(failures.length > 0 ? `没通过的用例（${failures.length} 条）` : '用例以外的错误'), plain([...header, ...lines])];
+  return [heading(failures.length > 0 ? `µ▓íΘÇÜΦ┐çτÜäτö¿Σ╛ï∩╝ê${failures.length} µ¥í∩╝ë` : 'τö¿Σ╛ïΣ╗ÑσñûτÜäΘöÖΦ»»'), plain([...header, ...lines])];
 }
 
 function partSection(run, part, jobs, results, candidates, history) {
   const ran = jobs.filter(job => job.status === 'completed' && job.conclusion !== 'skipped');
   const { broken, skipped } = jobReport(jobs);
   const cases = caseSection(results, part.fullResults, history);
-  if (broken.length === 0 && cases.length === 0) return ran.length === 0 ? [] : [{ tag: 'hr' }, lark(`**【${part.title}】**${ran.length} 个作业全部通过`)];
-  const elements = [{ tag: 'hr' }, lark(`**【${part.title}】**`)];
+  if (broken.length === 0 && cases.length === 0) return ran.length === 0 ? [] : [{ tag: 'hr' }, lark(`**πÇÉ${part.title}πÇæ**${ran.length} Σ╕¬Σ╜£Σ╕Üσà¿Θâ¿ΘÇÜΦ┐ç`)];
+  const elements = [{ tag: 'hr' }, lark(`**πÇÉ${part.title}πÇæ**`)];
   if (broken.length > 0) {
     const lines = broken.map(jobLine);
-    if (skipped > 0) lines.push(`另有 ${skipped} 个作业被跳过，没有运行`);
-    elements.push(heading(`没通过的作业（${broken.length} 个）`), plain(lines));
+    if (skipped > 0) lines.push(`σÅªµ£ë ${skipped} Σ╕¬Σ╜£Σ╕ÜΦó½Φ╖│Φ┐ç∩╝îµ▓íµ£ëΦ┐ÉΦíî`);
+    elements.push(heading(`µ▓íΘÇÜΦ┐çτÜäΣ╜£Σ╕Ü∩╝ê${broken.length} Σ╕¬∩╝ë`), plain(lines));
   }
   elements.push(...cases);
   if (candidates !== undefined && part.candidates) elements.push(...candidateSection(run, candidates, name => partOf(name) === part.key));
@@ -283,21 +283,21 @@ export function failureCard({ run, jobs, results, triage, rehearsal = false, can
   if (!somethingFailed(jobs, results)) return undefined;
   const readable = results.filter(result => result.unreadable === undefined);
   const unreadable = results.filter(result => result.unreadable !== undefined);
-  const elements = [plain([`${run.head_branch}@${run.head_sha.slice(0, 9)} · ${EVENTS[run.event] ?? run.event}`, ...(scorecardLine === undefined ? [] : [scorecardLine])])];
+  const elements = [plain([`${run.head_branch}@${run.head_sha.slice(0, 9)} ┬╖ ${EVENTS[run.event] ?? run.event}`, ...(scorecardLine === undefined ? [] : [scorecardLine])])];
   for (const part of PARTS) {
     const partJobs = jobs.filter(job => partOf(job.name) === part.key);
     elements.push(...partSection(run, part, partJobs, readable.filter(result => resultPart(result) === part.key), candidates, history));
   }
-  if (unreadable.length > 0) elements.push({ tag: 'hr' }, plain(['结果文件没读全，有些用例没有列出', ...unreadable.map(result => `· ${shortened(result.unreadable)}`)]));
+  if (unreadable.length > 0) elements.push({ tag: 'hr' }, plain(['τ╗ôµ₧£µûçΣ╗╢µ▓íΦ»╗σà¿∩╝îµ£ëΣ║¢τö¿Σ╛ïµ▓íµ£ëσêùσç║', ...unreadable.map(result => `┬╖ ${shortened(result.unreadable)}`)]));
   elements.push(
     { tag: 'hr' },
-    { tag: 'note', elements: [{ tag: 'plain_text', content: '各作业的报告和失败附件在运行页的 Artifacts 里' }] },
-    { tag: 'action', actions: [button('查看这次运行', run.html_url, 'primary')] },
+    { tag: 'note', elements: [{ tag: 'plain_text', content: 'σÉäΣ╜£Σ╕ÜτÜäµèÑσæèσÆîσñ▒Φ┤ÑΘÖäΣ╗╢σ£¿Φ┐ÉΦíîΘí╡τÜä Artifacts Θçî' }] },
+    { tag: 'action', actions: [button('µƒÑτ£ïΦ┐Öµ¼íΦ┐ÉΦíî', run.html_url, 'primary')] },
   );
   if (triage !== undefined) elements.push(triageRequest(triage, run.html_url));
   return {
     config: { wide_screen_mode: true },
-    header: { template: 'red', title: { tag: 'plain_text', content: `${rehearsal ? REHEARSAL : ''}每晚测试没通过 · ${beijingDate(run.run_started_at ?? run.created_at)}` } },
+    header: { template: 'red', title: { tag: 'plain_text', content: `${rehearsal ? REHEARSAL : ''}µ»ÅµÖÜµ╡ïΦ»òµ▓íΘÇÜΦ┐ç ┬╖ ${beijingDate(run.run_started_at ?? run.created_at)}` } },
     elements,
   };
 }
@@ -342,12 +342,12 @@ export function githubClient({ token, repo, apiUrl = 'https://api.github.com', f
 
 export function unknownOutcomeCard({ runUrl, reason, triage, rehearsal = false }) {
   const elements = [
-    plain(['通知作业没能读到这次运行的结果，不知道有没有作业没通过。', `原因：${shortened(reason)}`]),
+    plain(['ΘÇÜτƒÑΣ╜£Σ╕Üµ▓íΦâ╜Φ»╗σê░Φ┐Öµ¼íΦ┐ÉΦíîτÜäτ╗ôµ₧£∩╝îΣ╕ìτƒÑΘüôµ£ëµ▓íµ£ëΣ╜£Σ╕Üµ▓íΘÇÜΦ┐çπÇé', `σÄƒσ¢á∩╝Ü${shortened(reason)}`]),
     { tag: 'hr' },
-    { tag: 'action', actions: [button('查看这次运行', runUrl, 'primary')] },
+    { tag: 'action', actions: [button('µƒÑτ£ïΦ┐Öµ¼íΦ┐ÉΦíî', runUrl, 'primary')] },
   ];
   if (triage !== undefined) elements.push(triageRequest(triage, runUrl));
-  return { config: { wide_screen_mode: true }, header: { template: 'orange', title: { tag: 'plain_text', content: `${rehearsal ? REHEARSAL : ''}每晚测试：没能读到结果` } }, elements };
+  return { config: { wide_screen_mode: true }, header: { template: 'orange', title: { tag: 'plain_text', content: `${rehearsal ? REHEARSAL : ''}µ»ÅµÖÜµ╡ïΦ»ò∩╝Üµ▓íΦâ╜Φ»╗σê░τ╗ôµ₧£` } }, elements };
 }
 
 async function basesFor(github, run, names) {
@@ -386,7 +386,7 @@ async function earlierNights(loadHistory, run) {
   try {
     return await loadHistory(run);
   } catch (error) {
-    return { history: [], problems: [`没能读到前几晚的记录：${shortened(error.message)}`] };
+    return { history: [], problems: [`µ▓íΦâ╜Φ»╗σê░σëìσçáµÖÜτÜäΦ«░σ╜ò∩╝Ü${shortened(error.message)}`] };
   }
 }
 
@@ -410,7 +410,7 @@ export async function notify({ runId, runUrl, resultsDir, resultsDownloadFailed 
   try {
     const run = await github.run(runId);
     const jobs = await github.jobs(runId, run.run_attempt);
-    const results = [...readResults(resultsDir), ...(resultsDownloadFailed ? [{ unreadable: '下载 e2e-results-* artifact 失败' }] : [])];
+    const results = [...readResults(resultsDir), ...(resultsDownloadFailed ? [{ unreadable: 'Σ╕ïΦ╜╜ e2e-results-* artifact σñ▒Φ┤Ñ' }] : [])];
     const record = nightRecord({ run, jobs, results });
     const partial = await interruptedShards({ jobs, github, catalog, run });
     if (partial.length) record.interruptedShards = partial;
@@ -487,7 +487,7 @@ async function main() {
     return { history, problems };
   };
   const read = values['metrics-dir'] === undefined ? { documents: [], problems: [] } : readMetricDocuments(values['metrics-dir']);
-  const metrics = values['metrics-download-failed'] ? { ...read, problems: [...read.problems, '下载 nightly-metrics-* artifact 失败'] } : read;
+  const metrics = values['metrics-download-failed'] ? { ...read, problems: [...read.problems, 'Σ╕ïΦ╜╜ nightly-metrics-* artifact σñ▒Φ┤Ñ'] } : read;
   const write = ({ record, scorecard: card }) => {
     for (const [path, content] of [
       [values['record-out'], record],

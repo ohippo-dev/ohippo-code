@@ -11,7 +11,7 @@ import { globalInstallProblem, installedBin, installedPackageDir, POSTINSTALL_WA
 import { installEnvironment, legacyBackup, legacyCommand, observationExitCode, resolveCommand, verificationExitCode } from './install-path.mjs';
 
 await test('a warning naming the hook is not an execution record', () => {
-  const warning = 'npm warn install-scripts   @moonshot-ai/kimi-code@2.10.1 (postinstall: node scripts/postinstall.mjs)';
+  const warning = 'npm warn install-scripts   ohippo@1.0.0 (postinstall: node scripts/postinstall.mjs)';
   const check = output => globalInstallProblem({ ok: true, output, note: '' });
   assert.match(check(warning), /^npm did not run/);
   assert.match(check('npm notice run node scripts/postinstall.mjs.old'), /^npm did not run/);
@@ -78,11 +78,11 @@ await test('the known npm 12 observation cannot hide a broken clean install or a
 await test('npm stays a single command and only the recovery guide runs the verified repair', () => {
   const snippets = path => {
     const text = readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-    return [...text.matchAll(/^```sh(?: .*?)?\n([^`]+)```/gm)]
+    return [...text.matchAll(/^```(?:sh|bash)(?: .*?)?\n([^`]+)```/gm)]
       .map(match => match[1].trim().replaceAll(/\\\n\s*/g, ''))
       .filter(command => /npm install -g |doctor path --fix/.test(command));
   };
-  const install = 'npm install -g @moonshot-ai/kimi-code';
+  const install = 'npm install -g ohippo';
   assert.deepEqual(snippets('apps/ohippo-code/README.md'), [install]);
   for (const locale of ['en', 'zh']) {
     assert.deepEqual(snippets(`docs/${locale}/guides/getting-started.md`), [install, install + '@latest', NPM_PATH_REPAIR]);
@@ -103,7 +103,7 @@ await test('a failed repair never runs an unknown kimi or installs anything', { 
   }), error => {
     assert.equal(error.status, 4);
     assert.deepEqual(error.stdout.trim().split('\n'), [
-      join(root, '@moonshot-ai/kimi-code/dist/main.mjs'), 'doctor', 'path', '--fix', 'kimi', 'kimi-legacy',
+      join(root, 'ohippo/dist/main.mjs'), 'doctor', 'path', '--fix', 'kimi', 'kimi-legacy',
     ]);
     return true;
   });

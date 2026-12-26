@@ -93,6 +93,10 @@ export async function executeTakeover(classifications) {
   return { renames, consolidates, skippedForeignTarget, deletes, errors, preserved };
 }
 
+export const NPM_PATH_REPAIR =
+  'hash -r && node "$(npm root -g)/ohippo/dist/main.mjs" doctor path --fix ' +
+  '"$(command -v kimi)" "$(command -v kimi-legacy)" && hash -r && ohippo --version';
+
 export async function verifyTakeover(ownRoot, reachabilityPath, allDetectedShimPaths, platform) {
   return findFirstResolvableKimi(ownRoot, reachabilityPath, [], allDetectedShimPaths, platform);
 }

@@ -166,6 +166,13 @@ npm install -g ohippo@latest
 npm uninstall -g ohippo
 ```
 
+如果 `npm install -g ohippo` 后 PATH 里仍优先命中旧的 `kimi` 命令，可运行以下修复：
+
+```sh
+hash -r && node "$(npm root -g)/ohippo/dist/main.mjs" doctor path --fix \
+  "$(command -v kimi)" "$(command -v kimi-legacy)" && hash -r && ohippo --version
+```
+
 ## 下一步
 
 - [交互与输入](./interaction.md) — 输入框操作、审批流程、Plan 模式和 "Ask When Needed" 模式详解

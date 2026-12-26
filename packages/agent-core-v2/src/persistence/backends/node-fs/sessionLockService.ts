@@ -86,6 +86,14 @@ export class SessionLockService extends SessionLockHolds {
     return !this.published.has(token) || this.isTokenOnDisk(sessionId, token);
   }
 
+  protected isTokenOnDisk(sessionId: string, token: string): boolean {
+    try {
+      return this.readHolder(this.lockPath(sessionId))?.token === token;
+    } catch {
+      return true;
+    }
+  }
+
   protected unpublish(sessionId: string, token: string): void {
     this.published.delete(token);
     try {
