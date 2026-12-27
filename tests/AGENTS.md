@@ -19,7 +19,7 @@
 | # | 命中条件 | 放哪 |
 |---|---|---|
 | S1 | 测试、夹具或驱动自己假绿或漏报 | 修测试工具，再补一个反例：旧工具上它假绿，新工具上它报错。`tests/e2e/self-test/`、`packages/testkit/test/` |
-| S2 | 确定性测试造不出来：要真实模型、真实的第三方服务或人的判断；或者根因在流程上 | 在 PR 中说明原因；需要人工判断的行为放进[评审清单](../contributing/skills/review-pr/surfaces.md)；流程问题改对应流程。 |
+| S2 | 确定性测试造不出来：要真实模型、真实的第三方服务或人的判断；或者根因在流程上 | 在 PR 中说明原因；需要人工判断的行为放进评审清单；流程问题改对应流程。 |
 | S3 | 权限和安全：某种模式、工具、目标的组合该问没问、该拒没拒，或者鉴权被绕过 | 走真实规则和策略链的测试，表驱动列出对抗变体：`packages/agent-core-v2/test/agent/` 下的 `permissionRules/`、`permissionPolicy/`、`toolApproval/`；服务端鉴权在 `packages/kap-server/test/` |
 | S4 | 要已发布版本写的数据、迁移，或者进程被强杀 | 已发布版本写的会话 `tests/scenarios/released-sessions.test.ts`，新语料用 `pnpm qa:capture-released <版本>` 生成；冷恢复 `tests/scenarios/cold-recovery.test.ts`；或者用 `KapProcess` 起真进程的 KAP 场景。同一版本的正常重启不算，走第二步 |
 | S5 | 要多个客户端、断线重连，或者比较实时和回放 | `tests/scenarios/replay.test.ts`、`packages/app-core/test/replay/`、`packages/app-core/test/reconnect/` |

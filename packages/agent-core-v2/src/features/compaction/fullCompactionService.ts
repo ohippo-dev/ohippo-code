@@ -9,8 +9,17 @@ import { contextFromHistoryEntry, historyFromContextPreservingToolNotes } from '
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { ISessionTokenCountingService } from '#/features/tokenCounting/session/sessionTokenCounting';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
-import { llmErrorName, llmErrorRequestId, type LlmOutcome } from '@ohippo/core/llm/response';
-import { retryBackoffDelay, sleepForRetry } from '#/_base/utils/retry';
+import {
+  llmErrorName,
+  llmErrorRequestId,
+  type FinishInfo,
+  type LlmErrorMessage,
+  type LlmOutcome,
+} from '@ohippo/core/llm/response';
+import type { LlmResponseValidator } from '@ohippo/core/llm/policy/policy';
+import type { LlmRecovery } from '@ohippo/core/llm/policy/recovery';
+import { onAbort } from '@ohippo/core/utils/abort';
+import { retryBackoffDelay } from '#/_base/utils/retry';
 import { IAgentLoopService, type LoopSuspensionBarrier } from '#/agent/loop/loop';
 import { newMessageId } from '#/agent/contextMemory/messageId';
 import type { StepStoppingEvent, StepStoppingVerdict } from '@ohippo/core/loop/index';
@@ -27,19 +36,25 @@ import type { WireLineRange } from '#/wire/record';
 import { IWireService } from '#/wire/wire';
 import {
   APIContextOverflowError,
-  APIEmptyResponseError,
   APIStatusError,
   errorDiagnostics,
   errorFromLlmMessage,
   isLlmErrorMessage,
   isRetryableGenerateError,
 } from '#/features/providerCatalog/catalog/errors';
-import { createToolMessage, createUserMessage, type Message, type ToolMessage } from '@ohippo/core/llm/message';
+import {
+  createToolMessage,
+  createUserMessage,
+  isVacuousContentPart,
+  type AssistantMessage,
+  type Message,
+  type ToolMessage,
+} from '@ohippo/core/llm/message';
 import { grandTotal, inputTotal, usageSourceOf, type TokenUsage } from '@ohippo/core/llm/usage';
 import { IEventBus } from '#/app/event/eventBus';
 import type { CompactionFailedEvent, CompactionFinishedEvent } from '#/app/telemetry/events';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
-import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toKimiErrorPayload, unwrapErrorCause } from "#/errors";
+import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toKimiErrorPayload } from "#/errors";
 import type { KimiErrorPayload } from "#/_base/errors/serialize";
 import { AgentErrorEvent } from '#/features/mcp/agent/mcpEvents';
 import { IEventDispatcher } from '#/state/eventDispatcher';
@@ -82,6 +97,12 @@ const OVERFLOW_CONTEXT_SAFETY_RATIO = 0.85;
 const OVERFLOW_STATUS_RECOVERY_RATIO = 0.5;
 const MAX_COMPACTION_OVERFLOW_SHRINK_ATTEMPTS = 3;
 const COMPACTION_OVERFLOW_SHRINK_RATIOS = [0.7, 0.5, 0.35] as const;
+const MAX_COMPACTION_SUMMARY_CORRECTIONS = 1;
+const MAX_SUMMARY_WRAPPER_OVERHEAD_CHARS = 32;
+const COMPACTION_TOOL_CALL_REJECTION_TEXT =
+  '<system>ERROR: Tool execution is disabled during context compaction.</system>\nDo NOT call any tools. Every message before the compaction prompt is historical conversation to summarize — do NOT answer or execute it. Output ONLY the complete handoff summary wrapped in <summary>...</summary> tags.';
+const COMPACTION_INVALID_SUMMARY_RETRY_TEXT =
+  'Your previous reply did not contain a valid <summary>...</summary> block. Every message before the compaction prompt is historical conversation to summarize — do NOT answer or execute it, and do NOT call any tools. Output ONLY the complete handoff summary wrapped in <summary>...</summary> tags.';
 
 type CompactionTelemetryProperties = Pick<
   CompactionFinishedEvent,
@@ -106,6 +127,13 @@ interface ScheduledManualCompaction {
   cancelled: boolean;
 }
 
+interface SummaryRequest {
+  readonly messages: Message[];
+  readonly estimatedTokens: number;
+  readonly usedTokens: number | undefined;
+  readonly squeezedByWindow: boolean;
+}
+
 interface CompactionAttemptResult {
   readonly summary: string;
   readonly summaryOutputTokens?: number;
@@ -117,6 +145,13 @@ class CompactionTruncatedError extends Error {
   constructor() {
     super('Compaction response was truncated before producing a complete summary.');
     this.name = 'CompactionTruncatedError';
+  }
+}
+
+class CompactionInvalidSummaryError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'CompactionInvalidSummaryError';
   }
 }
 
@@ -155,6 +190,8 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
   private heldCompactionGates = 0;
   private lastAutoCompactionCompletedAt = 0;
   private readonly settledWaiters = new Set<() => void>();
+  private readonly applyBoundaryWaiters = new Set<() => void>();
+  private applyBoundaryDepth = 0;
 
   constructor(
     @ISessionTokenCountingService private readonly tokenCounting: ISessionTokenCountingService,
@@ -743,11 +780,13 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
     signal: AbortSignal,
   ): Promise<StepStoppingVerdict | undefined> {
     this.recordOverflowRecovery(error);
-    const didStartCompaction = this.beginAutoCompaction();
-    if (!didStartCompaction && !this._compacting) return undefined;
-
-    await this.block(signal, turnId);
-    if (signal.aborted) return undefined;
+    const blocked = await this.atApplyBoundary(async () => {
+      const didStartCompaction = this.beginAutoCompaction();
+      if (!didStartCompaction && !this._compacting) return false;
+      await this.block(signal, turnId);
+      return true;
+    });
+    if (!blocked || signal.aborted) return undefined;
     return { type: 'continue', cause: { by: 'full-compaction', reason: 'retry' } };
   }
 
@@ -765,8 +804,46 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
 
   private async beforeStep(signal: AbortSignal, turnId?: number): Promise<void> {
     this.activeTurnId = turnId;
-    this.checkAutoCompaction();
-    await this.block(signal, turnId);
+    await this.atApplyBoundary(async () => {
+      this.checkAutoCompaction();
+      await this.block(signal, turnId);
+    });
+  }
+
+  private async atApplyBoundary<T>(run: () => Promise<T>): Promise<T> {
+    this.applyBoundaryDepth += 1;
+    for (const wake of Array.from(this.applyBoundaryWaiters)) wake();
+    try {
+      return await run();
+    } finally {
+      this.applyBoundaryDepth -= 1;
+    }
+  }
+
+  private async acquireApplyBoundary(
+    active: ActiveCompaction,
+    source: CompactionBeginData['source'],
+    signal: AbortSignal,
+  ): Promise<IDisposable | undefined> {
+    const loop = this.loopService.loop;
+    while (true) {
+      signal.throwIfAborted();
+      if (this._compacting !== active) throw compactionCancelledReason(active);
+      if (this.applyBoundaryDepth > 0 || source === 'manual') return undefined;
+      const status = loop.state.status;
+      if (status === 'idle') return this.loopService.acquireGate();
+      if (status !== 'running') return undefined;
+      await new Promise<void>((resolve) => {
+        const abortListener = onAbort(signal, () => wake());
+        const wake = (): void => {
+          this.applyBoundaryWaiters.delete(wake);
+          abortListener[Symbol.dispose]();
+          resolve();
+        };
+        this.applyBoundaryWaiters.add(wake);
+        void loop.waitForIdle().then(wake, wake);
+      });
+    }
   }
 
   private async afterStep(): Promise<void> {
@@ -931,215 +1008,339 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
       const instruction = renderCompactionInstruction({ customInstruction: data.instruction });
 
       const maxAttempts = resolvedModel.compactionMaxAttempts ?? MAX_COMPACTION_RETRY_ATTEMPTS;
-      let attempt: CompactionAttemptResult | undefined;
       let historyForModel: readonly ContextMessage[] = prefixToSummarize;
       let droppedCount = 0;
-      let overflowShrinkCount = 0;
-      let requestAttempts = 0;
-      let cacheProbePending = true;
+      let shrinkCount = 0;
+      let attemptsUsed = 1;
       const instructionMessage = createUserMessage(instruction);
+      const instructionTokens = this.tokenCounting.estimateMessage(instructionMessage);
       const tokenProfile = buildHistoryTokenProfile(
         prefixToSummarize,
         this.requestTokens([]),
         (message) => this.tokenCounting.estimateMessage(message),
       );
-      while (true) {
-        const messagesToCompact = historyForModel;
+      const measureSummaryRequest = (messagesToCompact: readonly ContextMessage[]): SummaryRequest => {
         const activeToolStubs =
           anchorIndex >= 0 && messagesToCompact.at(-1) === anchor ? toolStubs : [];
         const messages: Message[] = [...messagesToCompact, ...activeToolStubs, instructionMessage];
         const profiledRequestTokens = tokenProfile.estimateRequest(messages);
-        const instructionTokens = this.tokenCounting.estimateMessage(instructionMessage);
         const activeToolStubTokens =
           activeToolStubs.length === toolStubs.length
             ? toolStubTokens
             : this.tokenCounting.estimateMessages(activeToolStubs);
-        const estimatedCompactionRequestTokens =
+        const estimatedTokens =
           messagesToCompact.length === prefixToSummarize.length
             ? Math.max(
                 tokensBefore + activeToolStubTokens + instructionTokens,
                 profiledRequestTokens,
               )
             : profiledRequestTokens;
-        const effectiveMaxTokens = this.getEffectiveMaxContextTokens();
-        const usedContextTokens = compactionRequestUsedTokens({
+        const usedTokens = compactionRequestUsedTokens({
           anchorUsage: anchor?.usage,
           toolStubTokens: activeToolStubTokens,
           instructionTokens,
-          estimatedRequestTokens: estimatedCompactionRequestTokens,
-          maxTokens: effectiveMaxTokens,
+          estimatedRequestTokens: estimatedTokens,
+          maxTokens: this.getEffectiveMaxContextTokens(),
           droppedCount,
         });
-        const outputSqueezedByWindow =
+        const squeezedByWindow =
           maxContextTokens > 0 &&
-          usedContextTokens !== undefined &&
+          usedTokens !== undefined &&
           compactionMaxOutputSize !== undefined &&
-          maxContextTokens - usedContextTokens < compactionMaxOutputSize;
-        requestAttempts += 1;
+          maxContextTokens - usedTokens < compactionMaxOutputSize;
+        return {
+          messages: historyFromContextPreservingToolNotes(messages),
+          estimatedTokens,
+          usedTokens,
+          squeezedByWindow,
+        };
+      };
+      let summaryRequest = measureSummaryRequest(historyForModel);
 
-        try {
-          thinkingEffort = this.loopService.resolveModelContext().thinkingLevel;
-          const outcome = await this.loopService.requester.with({
-            model: { maxOutputTokens: this.loopService.resolveMaxOutputTokens(compactionMaxOutputSize) },
-            content: { messages: historyFromContextPreservingToolNotes(messages), usedTokens: usedContextTokens },
-            attributes: {
-              kind: 'compaction',
-              turnId: active.originTurnId,
-              logFields: { droppedCount },
-              promptCacheProbe: cacheProbePending ? 'compaction' : undefined,
-            },
-            policy: { retry: { maxAttemptsPerStep: 1 } },
-          }).generate({}, {
-            signal,
-            onEvent: (event) => {
-              if (event.type === 'llm.delta.request_id') active.trace = { requestId: event.requestId };
-            },
-          });
-          active.trace = { requestId: outcome.requestId ?? active.trace?.requestId };
-          if (outcome.type === 'failed') throw errorFromLlmMessage(outcome.error, outcome.diagnostics);
-          if (outcome.type === 'aborted') {
-            const message = outcome.reason instanceof Error ? outcome.reason.message : 'The operation was aborted.';
-            throw new DOMException(message, 'AbortError');
-          }
-          cacheProbePending = false;
-          attempt = collectSummary(outcome, thinkingEffort);
-          break;
-        } catch (error) {
-          const unwrappedError = unwrapErrorCause(error);
-          const isContextOverflow = this.shouldRecoverFromContextOverflow(
-            error,
-            estimatedCompactionRequestTokens,
-          );
+      const truncation: LlmErrorMessage = {
+        kind: 'provider',
+        message: new CompactionTruncatedError().message,
+        retryable: false,
+      };
+      const rejections = new WeakSet<LlmErrorMessage>();
+      const invalidResponses = new WeakMap<
+        LlmErrorMessage,
+        {
+          readonly message: AssistantMessage;
+          readonly reason: 'tool_calls' | 'malformed_summary';
+        }
+      >();
+      let correctionCount = 0;
+      const validate: LlmResponseValidator = ({ message, finish }) => {
+        if (finish?.finishReason === 'truncated') return truncation;
+        const parsed = parseCompactionSummary(message, finish);
+        if (parsed.ok) return undefined;
+        if (parsed.reason === 'empty') {
+          const empty: LlmErrorMessage = {
+            kind: 'empty_response',
+            message: 'The compaction response did not contain a non-empty summary.',
+            finishReason: null,
+            rawFinishReason: null,
+            retryable: true,
+          };
+          rejections.add(empty);
+          return empty;
+        }
+        const invalid: LlmErrorMessage = {
+          kind: 'provider',
+          name: 'CompactionInvalidSummaryError',
+          message:
+            parsed.reason === 'tool_calls'
+              ? 'Compaction response attempted to call tools instead of producing a summary.'
+              : 'Compaction response did not contain a valid <summary>...</summary> block.',
+          retryable: false,
+        };
+        invalidResponses.set(invalid, { message, reason: parsed.reason });
+        return invalid;
+      };
+      const recovery: LlmRecovery = {
+        propose: (ctx) => {
+          if (signal.aborted) return undefined;
+          const error = ctx.error;
+          const isContextOverflow = this.shouldRecoverFromContextOverflow(error, summaryRequest.estimatedTokens);
           const truncatedForLackOfRoom =
-            outputSqueezedByWindow &&
-            (error instanceof CompactionTruncatedError ||
-              (unwrappedError instanceof APIEmptyResponseError &&
-                (unwrappedError.finishReason === 'truncated' || unwrappedError.rawFinishReason === 'length')));
+            summaryRequest.squeezedByWindow &&
+            (error === truncation ||
+              (error.kind === 'empty_response' &&
+                (error.finishReason === 'truncated' || error.rawFinishReason === 'length')));
           if (isContextOverflow || truncatedForLackOfRoom) {
-            if (isContextOverflow) this.observeContextOverflow(estimatedCompactionRequestTokens);
-            overflowShrinkCount += 1;
+            if (isContextOverflow) this.observeContextOverflow(summaryRequest.estimatedTokens);
             if (
-              overflowShrinkCount > MAX_COMPACTION_OVERFLOW_SHRINK_ATTEMPTS ||
-              requestAttempts >= maxAttempts ||
-              messagesToCompact.length <= 1
+              shrinkCount >= MAX_COMPACTION_OVERFLOW_SHRINK_ATTEMPTS ||
+              attemptsUsed >= maxAttempts ||
+              historyForModel.length <= 1
             ) {
-              throw error;
+              return undefined;
             }
-            const before = messagesToCompact.length;
-            historyForModel = shrinkCompactionHistoryAfterOverflow(
-              messagesToCompact,
-              overflowShrinkCount,
+            const shrunk = shrinkCompactionHistoryAfterOverflow(
+              historyForModel,
+              shrinkCount + 1,
               tokenProfile.estimateMessage,
             );
-            if (historyForModel.length === 0) throw error;
-            droppedCount += before - historyForModel.length;
+            if (shrunk.length === 0) return undefined;
+            droppedCount += historyForModel.length - shrunk.length;
+            historyForModel = shrunk;
+            shrinkCount += 1;
+            attemptsUsed += 1;
             retryCount = 0;
-            continue;
+            correctionCount = 0;
+            summaryRequest = measureSummaryRequest(historyForModel);
+            const next = summaryRequest;
+            const nextDroppedCount = droppedCount;
+            return {
+              strategy: 'compaction',
+              action: 'shrink',
+              rewrite: (request) => ({
+                ...request,
+                content: { ...request.content, messages: next.messages, usedTokens: next.usedTokens },
+                attributes: {
+                  ...request.attributes,
+                  logFields: { ...request.attributes?.logFields, droppedCount: nextDroppedCount },
+                },
+              }),
+            };
           }
-          if (!isRetryableGenerateError(unwrappedError)) {
-            throw error;
+          const invalidResponse = invalidResponses.get(error);
+          if (invalidResponse !== undefined) {
+            if (
+              correctionCount >= MAX_COMPACTION_SUMMARY_CORRECTIONS ||
+              attemptsUsed >= maxAttempts
+            ) {
+              return undefined;
+            }
+            const followUpMessages = buildCompactionCorrectionMessages(
+              invalidResponse.message,
+              invalidResponse.reason,
+            );
+            const followUpTokens = this.tokenCounting.estimateMessages(followUpMessages);
+            const nextEstimatedTokens = summaryRequest.estimatedTokens + followUpTokens;
+            const nextUsedTokens =
+              summaryRequest.usedTokens === undefined
+                ? undefined
+                : summaryRequest.usedTokens + followUpTokens;
+            const nextSqueezedByWindow =
+              maxContextTokens > 0 &&
+              nextUsedTokens !== undefined &&
+              compactionMaxOutputSize !== undefined &&
+              maxContextTokens - nextUsedTokens < compactionMaxOutputSize;
+            summaryRequest = {
+              messages: [...summaryRequest.messages, ...followUpMessages],
+              estimatedTokens: nextEstimatedTokens,
+              usedTokens: nextUsedTokens,
+              squeezedByWindow: nextSqueezedByWindow,
+            };
+            correctionCount += 1;
+            attemptsUsed += 1;
+            retryCount += 1;
+            return {
+              strategy: 'compaction',
+              action:
+                invalidResponse.reason === 'tool_calls'
+                  ? 'reject_tool_calls'
+                  : 'reject_invalid_summary',
+              rewrite: (request) => ({
+                ...request,
+                content: {
+                  ...request.content,
+                  messages: [...request.content.messages, ...followUpMessages],
+                  usedTokens:
+                    request.content.usedTokens === undefined
+                      ? nextUsedTokens
+                      : request.content.usedTokens + followUpTokens,
+                },
+              }),
+            };
           }
-          if (requestAttempts >= maxAttempts) {
-            throw error;
-          }
-          await sleepForRetry(retryBackoffDelay(retryCount), signal);
+          if (error === truncation) return undefined;
+          if (!rejections.has(error) && ctx.request.policy?.retry?.infiniteRetry === true) return undefined;
+          if (attemptsUsed >= maxAttempts) return undefined;
+          if (!isRetryableGenerateError(errorFromLlmMessage(error))) return undefined;
+          attemptsUsed += 1;
+          const delayMs = retryBackoffDelay(retryCount);
           retryCount += 1;
-        }
-      }
-
-      if (attempt === undefined) {
-        throw new APIEmptyResponseError(
-          'The compaction response did not contain a usable summary.',
-        );
-      }
-
-      if (!historySafeToCompact(this.loopService.rawHistory(), originalRaw)) {
-        throw this.discardForChangedHistory(active);
-      }
-
-      const summary = await this.postProcessSummary(attempt.summary);
-      const wireLines = await this.captureWireLines();
-      signal.throwIfAborted();
-      const recoveryFooter = this.renderRecoveryFooter(wireLines);
-      const summaryText = buildCompactionSummaryText(summary);
-      const contextSummary = recoveryFooter === undefined ? summaryText : `${summaryText}\n\n${recoveryFooter}`;
-      const summaryOutputTokens =
-        attempt.summaryOutputTokens === undefined
-          ? undefined
-          : attempt.summaryOutputTokens +
-            (recoveryFooter === undefined ? 0 : this.tokenCounting.estimateText(recoveryFooter));
-      const dropped = droppedCount === 0 ? undefined : droppedCount;
-      this.loopService.flushReminders();
-      const currentRaw = this.loopService.rawHistory();
-      if (!historySafeToCompact(currentRaw, originalRaw)) {
-        throw this.discardForChangedHistory(active);
-      }
-      const currentHistory = currentRaw.map((entry) => contextFromHistoryEntry(entry));
-      const protectedTailStart = compactionProtectedTailStart(currentHistory, originalRaw.length);
-      const budget = this.strategy.postCompactionMessageBudget(this.postCompactionOverheadTokens());
-      const postCompactionBudget = Number.isFinite(budget) ? budget : undefined;
-      const compacted = buildContextCompactionShape(currentHistory, {
-        summary,
-        contextSummary,
-        compactedCount,
-        tokensBefore,
-        droppedCount: dropped,
-        postCompactionBudget,
-        protectedTailStart,
-        retentionStrategy: this.strategy.retentionStrategy.id,
-      }, {
-        text: (text) => this.tokenCounting.estimateText(text),
-        message: (message) => this.tokenCounting.estimateMessage(message),
-        messages: (messages) => this.tokenCounting.estimateMessages(messages),
-      }, this.strategy.retentionStrategy);
-      let tokensAfter = compacted.tokensAfter;
-      if (!this.loopService.replaceHistory(historyFromContextPreservingToolNotes(compacted.messages), 'compaction', () => {
-        tokensAfter = this.tokenCounting.statusSize(agentContextOfScope(this.agent));
-        void this.dispatcher.dispatch(new ContextApplyCompaction({
-          agentId: this.agent.agentId,
-          summary: compacted.summary,
-          contextSummary: compacted.contextSummary,
-          compactedCount: compacted.compactedCount,
-          tokensBefore: compacted.tokensBefore,
-          tokensAfter,
-          summaryOutputTokens,
-          keptUserMessageCount: compacted.keptUserMessageCount,
-          keptHeadUserMessageCount: compacted.keptHeadUserMessageCount,
-          appendedInjectionCount: compacted.appendedInjectionCount,
-          droppedCount: dropped,
-          postCompactionBudget: compacted.postCompactionBudget,
-          protectedTailStart: compacted.protectedTailStart,
-          retentionStrategy: compacted.retentionStrategy,
-          wireLines,
-        }));
-        void this.dispatcher.dispatch(
-          new AgentStatusUpdated({
-            agentId: this.agent.agentId,
-            contextTokens: tokensAfter,
-          }),
-        );
-      })) {
-        throw new Error2(ErrorCodes.INTERNAL, 'Loop rejected compacted history');
-      }
-      const { messages: _messages, ...shape } = compacted;
-      const result = { ...shape, tokensAfter };
-
-      const properties: CompactionFinishedEvent = {
-        turn_id: active.originTurnId,
-        source: data.source,
-        tokens_before: result.tokensBefore,
-        tokens_after: result.tokensAfter,
-        duration_ms: Date.now() - startedAt,
-        compacted_count: result.compactedCount,
-        dropped_count: result.droppedCount,
-        retry_count: retryCount,
-        round: 1,
-        thinking_effort: thinkingEffort,
-        request_id: attempt.requestId,
-        ...usageTelemetry(attempt.usage),
+          return { strategy: 'compaction', action: 'retry', delayMs };
+        },
       };
-      this.telemetry.track2('compaction_finished', properties);
-      return result;
+
+      thinkingEffort = this.loopService.resolveModelContext().thinkingLevel;
+      const outcome = await this.loopService.requester.with({
+        model: { maxOutputTokens: this.loopService.resolveMaxOutputTokens(compactionMaxOutputSize) },
+        content: { messages: summaryRequest.messages, usedTokens: summaryRequest.usedTokens },
+        attributes: {
+          kind: 'compaction',
+          turnId: active.originTurnId,
+          logFields: { droppedCount },
+          promptCacheProbe: 'compaction',
+        },
+        policy: { retry: { maxAttemptsPerStep: 1 }, recoveries: [recovery], validate },
+      }).generate({}, {
+        signal,
+        onEvent: (event) => {
+          if (event.type === 'llm.delta.request_id') active.trace = { requestId: event.requestId };
+        },
+      });
+      active.trace = { requestId: outcome.requestId ?? active.trace?.requestId };
+      if (outcome.type === 'failed') {
+        if (outcome.error === truncation) throw new CompactionTruncatedError();
+        if (invalidResponses.has(outcome.error)) {
+          throw new CompactionInvalidSummaryError(outcome.error.message);
+        }
+        throw errorFromLlmMessage(outcome.error, outcome.diagnostics);
+      }
+      if (outcome.type === 'aborted') {
+        const message = outcome.reason instanceof Error ? outcome.reason.message : 'The operation was aborted.';
+        throw new DOMException(message, 'AbortError');
+      }
+      thinkingEffort = this.loopService.resolveModelContext().thinkingLevel;
+      const attempt = collectSummary(outcome, thinkingEffort);
+
+      const applyGate = await this.acquireApplyBoundary(active, data.source, signal);
+      try {
+        if (!historySafeToCompact(this.loopService.rawHistory(), originalRaw)) {
+          throw this.discardForChangedHistory(active);
+        }
+
+        const summary = await this.postProcessSummary(attempt.summary);
+        const wireLines = await this.captureWireLines();
+        signal.throwIfAborted();
+        const recoveryFooter = this.renderRecoveryFooter(wireLines);
+        const summaryText = buildCompactionSummaryText(summary);
+        const contextSummary = recoveryFooter === undefined ? summaryText : `${summaryText}\n\n${recoveryFooter}`;
+        const summaryOutputTokens =
+          attempt.summaryOutputTokens === undefined
+            ? undefined
+            : attempt.summaryOutputTokens +
+              (recoveryFooter === undefined ? 0 : this.tokenCounting.estimateText(recoveryFooter));
+        const dropped = droppedCount === 0 ? undefined : droppedCount;
+        this.loopService.flushReminders();
+        const currentRaw = this.loopService.rawHistory();
+        if (!historySafeToCompact(currentRaw, originalRaw)) {
+          throw this.discardForChangedHistory(active);
+        }
+        const currentHistory = currentRaw.map((entry) => contextFromHistoryEntry(entry));
+        const protectedTailStart = compactionProtectedTailStart(currentHistory, originalRaw.length);
+        const budget = this.strategy.postCompactionMessageBudget(this.postCompactionOverheadTokens());
+        const postCompactionBudget = Number.isFinite(budget) ? budget : undefined;
+        const compacted = buildContextCompactionShape(currentHistory, {
+          summary,
+          contextSummary,
+          compactedCount,
+          tokensBefore,
+          droppedCount: dropped,
+          postCompactionBudget,
+          protectedTailStart,
+          retentionStrategy: this.strategy.retentionStrategy.id,
+        }, {
+          text: (text) => this.tokenCounting.estimateText(text),
+          message: (message) => this.tokenCounting.estimateMessage(message),
+          messages: (messages) => this.tokenCounting.estimateMessages(messages),
+        }, this.strategy.retentionStrategy);
+        let tokensAfter = compacted.tokensAfter;
+        if (!this.loopService.replaceHistory(historyFromContextPreservingToolNotes(compacted.messages), 'compaction', () => {
+          tokensAfter = this.tokenCounting.statusSize(agentContextOfScope(this.agent));
+          void this.dispatcher.dispatch(new ContextApplyCompaction({
+            agentId: this.agent.agentId,
+            summary: compacted.summary,
+            contextSummary: compacted.contextSummary,
+            compactedCount: compacted.compactedCount,
+            tokensBefore: compacted.tokensBefore,
+            tokensAfter,
+            summaryOutputTokens,
+            keptUserMessageCount: compacted.keptUserMessageCount,
+            keptHeadUserMessageCount: compacted.keptHeadUserMessageCount,
+            appendedInjectionCount: compacted.appendedInjectionCount,
+            droppedCount: dropped,
+            postCompactionBudget: compacted.postCompactionBudget,
+            protectedTailStart: compacted.protectedTailStart,
+            retentionStrategy: compacted.retentionStrategy,
+            wireLines,
+          }));
+          void this.dispatcher.dispatch(
+            new AgentStatusUpdated({
+              agentId: this.agent.agentId,
+              contextTokens: tokensAfter,
+            }),
+          );
+        }, {
+          keepFrom: compacted.compactedCount,
+          fields: {
+            compaction: {
+              compactedCount: compacted.compactedCount,
+              ...(compacted.protectedTailStart === undefined ? {} : { protectedTailStart: compacted.protectedTailStart }),
+              ...(dropped === undefined ? {} : { droppedCount: dropped }),
+            },
+          },
+        })) {
+          throw new Error2(ErrorCodes.INTERNAL, 'Loop rejected compacted history');
+        }
+        const { messages: _messages, ...shape } = compacted;
+        const result = { ...shape, tokensAfter };
+
+        const properties: CompactionFinishedEvent = {
+          turn_id: active.originTurnId,
+          source: data.source,
+          tokens_before: result.tokensBefore,
+          tokens_after: result.tokensAfter,
+          summary_chars: attempt.summary.length,
+          duration_ms: Date.now() - startedAt,
+          compacted_count: result.compactedCount,
+          dropped_count: result.droppedCount,
+          retry_count: retryCount,
+          round: 1,
+          thinking_effort: thinkingEffort,
+          request_id: attempt.requestId,
+          ...usageTelemetry(attempt.usage),
+        };
+        this.telemetry.track2('compaction_finished', properties);
+        return result;
+      } finally {
+        applyGate?.dispose();
+      }
     } catch (error) {
       if (isAbortError(error)) throw error;
       const properties: CompactionFailedEvent = {
@@ -1378,30 +1579,98 @@ function findRequestId(error: unknown): string | undefined {
   return findAPIStatusError(error)?.requestId ?? undefined;
 }
 
+type ParsedCompactionSummary =
+  | { readonly ok: true; readonly summary: string; readonly rawText: string }
+  | { readonly ok: false; readonly reason: 'empty' | 'tool_calls' | 'malformed_summary' };
+
+function parseCompactionSummary(
+  message: AssistantMessage,
+  finish: FinishInfo | undefined,
+): ParsedCompactionSummary {
+  if (message.toolCalls.length > 0 || finish?.finishReason === 'tool_calls') {
+    return { ok: false, reason: 'tool_calls' };
+  }
+  const rawText = message.content
+    .flatMap((part) => (part.type === 'text' ? [part.text] : []))
+    .join('')
+    .trim();
+  if (rawText.length === 0) {
+    return { ok: false, reason: 'empty' };
+  }
+  const leadingOpen = /^<summary>\s*/i.exec(rawText);
+  if (leadingOpen !== null) {
+    const lastClose = findLastClosingSummaryTag(rawText, leadingOpen[0].length);
+    if (lastClose < 0) return { ok: false, reason: 'malformed_summary' };
+    const summary = rawText.slice(leadingOpen[0].length, lastClose).trim();
+    if (summary.length === 0) return { ok: false, reason: 'malformed_summary' };
+    return { ok: true, summary, rawText };
+  }
+  const trailingClose = /<\/summary>$/i.exec(rawText);
+  if (trailingClose !== null) {
+    const lineOpen = /(?:^|\r?\n)[ \t]*<summary>\s*/i.exec(rawText);
+    if (lineOpen !== null && lineOpen.index + lineOpen[0].length <= trailingClose.index) {
+      const summary = rawText
+        .slice(lineOpen.index + lineOpen[0].length, trailingClose.index)
+        .trim();
+      if (summary.length === 0) return { ok: false, reason: 'malformed_summary' };
+      return { ok: true, summary, rawText };
+    }
+  }
+  const standaloneOpen = /\r?\n<summary>[ \t]*(?:\r?\n|$)/i.exec(rawText);
+  if (
+    standaloneOpen !== null &&
+    !isInsideMarkdownFence(rawText, standaloneOpen.index) &&
+    findLastClosingSummaryTag(rawText, standaloneOpen.index + standaloneOpen[0].length) < 0
+  ) {
+    return { ok: false, reason: 'malformed_summary' };
+  }
+  return { ok: true, summary: rawText, rawText };
+}
+
+function findLastClosingSummaryTag(text: string, fromIndex: number): number {
+  const index = text.toLowerCase().lastIndexOf('</summary>');
+  return index >= fromIndex ? index : -1;
+}
+
+function isInsideMarkdownFence(text: string, position: number): boolean {
+  const fences = text.slice(0, position).match(/^ {0,3}(?:```|~~~)/gm);
+  return fences !== null && fences.length % 2 === 1;
+}
+
+function buildCompactionCorrectionMessages(
+  message: AssistantMessage,
+  reason: 'tool_calls' | 'malformed_summary',
+): Message[] {
+  if (reason === 'tool_calls' && message.toolCalls.length > 0) {
+    return [
+      message,
+      ...message.toolCalls.map((call) =>
+        createToolMessage(call.id, COMPACTION_TOOL_CALL_REJECTION_TEXT, { isError: true }),
+      ),
+    ];
+  }
+  const hasAssistantContent = message.content.some((part) => !isVacuousContentPart(part));
+  return hasAssistantContent
+    ? [message, createUserMessage(COMPACTION_INVALID_SUMMARY_RETRY_TEXT)]
+    : [createUserMessage(COMPACTION_INVALID_SUMMARY_RETRY_TEXT)];
+}
+
 function collectSummary(
   outcome: Extract<LlmOutcome, { type: 'done' }>,
   thinkingEffort: ProfileModelContext['thinkingLevel'],
 ): CompactionAttemptResult {
-  if (outcome.finish?.finishReason === 'truncated') {
-    throw new CompactionTruncatedError();
-  }
-
   const hasThinking =
     thinkingEffort !== 'off' ||
     outcome.message.content.some((part) => part.type === 'think');
-  const summary = outcome.message.content
-    .filter((part) => part.type === 'text')
-    .map((part) => part.text)
-    .join('')
-    .trim();
-  if (summary.length === 0) {
-    throw new APIEmptyResponseError(
-      'The compaction response did not contain a non-empty summary.',
-    );
-  }
-
+  const parsed = parseCompactionSummary(outcome.message, outcome.finish);
+  const summary = parsed.ok ? parsed.summary : '';
+  const wrapperOverheadChars = parsed.ok ? parsed.rawText.length - parsed.summary.length : 0;
   const summaryOutputTokens =
-    !hasThinking && usageSourceOf(outcome.usage) === 'remote' ? outcome.usage.output : undefined;
+    !hasThinking &&
+    usageSourceOf(outcome.usage) === 'remote' &&
+    wrapperOverheadChars <= MAX_SUMMARY_WRAPPER_OVERHEAD_CHARS
+      ? outcome.usage.output
+      : undefined;
 
   return {
     summary,

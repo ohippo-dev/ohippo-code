@@ -1,3 +1,5 @@
+export { createAssetDownload } from '#/services/download';
+export { startOAuthServer, type OAuthWireReply } from '#/services/oauth-server';
 export type { HoldOutcome } from '#/services/hold';
 export {
   createKimiServices,

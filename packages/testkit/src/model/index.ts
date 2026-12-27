@@ -10,7 +10,7 @@ export type { PlaybackSink } from '#/model/playback';
 export type { IncomingRequest } from '#/model/transport';
 export type { FileUpload, UploadState } from '#/model/uploads';
 export type { BuiltInLaneName, Lane, LaneMatcher, RoleOf } from '#/model/lanes';
-export type { CacheBreakOptions, CacheBreakPart, PromptCacheBreak, PromptCacheEntry, PromptDifferenceOptions, PromptRegion } from '#/model/prompt-cache';
+export type { CacheBreakOptions, CacheBreakPart, PromptBoundary, PromptCacheBreak, PromptCacheEntry, PromptDifferenceOptions, PromptRegion } from '#/model/prompt-cache';
 export {
   FAKE_PROVIDER_DEFAULTS,
   fakeModelConfig,
@@ -60,7 +60,6 @@ export {
   taskStop,
   todoList,
   updateGoal,
-  waitFor,
   write,
   writePlan,
   type AgentArgs,
@@ -75,9 +74,9 @@ export {
   type QuestionOption,
   type ReadArgs,
   type SkillArgs,
+  type TaskOutputArgs,
   type TaskStopArgs,
   type TodoItem,
-  type WaitForArgs,
   type WriteArgs,
 } from '#/model/tools';
 export type * from '#/model/types';

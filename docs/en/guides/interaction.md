@@ -29,7 +29,7 @@ After pasting, the input box shows a placeholder that you can edit like normal t
 
 When a pasted image or video is saved in the session, Kimi Code sends its filename to the configured model provider. In a local execution environment, it also sends the absolute path of the saved copy so the agent can use it in a tool call. In a remote execution environment, the attachment stays on the Kimi Code host.
 
-If a conversation accumulates more than 20 MB of media, the oldest images and videos are omitted from requests automatically, and a warning is shown when this happens.
+If a conversation accumulates more than 20 MB of media, the oldest images and videos are omitted from requests automatically.
 
 With Kimi models, the combined duration of all videos in a single request cannot exceed 500 seconds (8 minutes 20 seconds), including videos kept from earlier messages. When the total exceeds this limit, older videos are omitted from the request automatically with a warning, while their saved local paths remain available. Trim or split a video longer than 500 seconds into shorter clips before pasting it.
 
@@ -151,7 +151,7 @@ The input box remains usable while the agent is thinking or calling tools, and s
 
 Queued messages stay in the queue through follow-up turns triggered by background-task notifications, and are sent in order only after the engine has drained all pending turns.
 
-When the agent is waiting for background tasks through `WaitFor`, sending a message with `Enter` steers it in and ends that wait early; messages already queued when the wait starts are steered in automatically as well. If the queue holds a shell command or a skill, automatic steering is skipped and the queue and new input stay queued until the turn ends. Press `Ctrl-S` to manually steer non-shell inputs from the editor and the queue. Background tasks keep running and existing tool results are preserved. If other foreground tools remain in the same batch, the agent processes your message after they return.
+When the agent is waiting for background tasks through a positive-timeout `TaskOutput` call, sending a message with `Enter` steers it in and ends that wait early; messages already queued when the wait starts are steered in automatically as well. If the queue holds a shell command or a skill, automatic steering is skipped and the queue and new input stay queued until the turn ends. Press `Ctrl-S` to manually steer non-shell inputs from the editor and the queue. Background tasks keep running and existing tool results are preserved. If other foreground tools remain in the same batch, the agent processes your message after they return.
 
 ## External editor
 

@@ -1,7 +1,7 @@
 {
   "features": [
     {"id": "C01", "feature": "启动 kimi，确认工作区信任后进入交互", "surfaces": ["cli"], "risk": "P0", "sources": ["setup:workspaceTrust"], "tests": ["apps/ohippo-code/test/cli/run-shell.test.ts", "apps/ohippo-code/test/tui/kimi-tui-startup.test.ts"]},
-    {"id": "C02", "feature": "kimi login --region …：设备码登录", "surfaces": ["cli"], "risk": "P0", "sources": ["cli:login", "cli:login --region", "cli:acp --login", "cli:acp --region", "verb:signIn"], "tests": ["apps/ohippo-code/test/cli/login.test.ts"]},
+    {"id": "C02", "feature": "kimi login --region …：设备码登录", "surfaces": ["cli"], "risk": "P0", "sources": ["cli:login", "cli:login --region", "verb:signIn"], "tests": ["apps/ohippo-code/test/cli/login.test.ts"]},
     {"id": "C03", "feature": "kimi web：启动本地服务，取得地址并进入 Web UI", "surfaces": ["cli"], "risk": "P0", "sources": ["cli:web"], "tests": ["apps/ohippo-code/test/cli/web/web.test.ts", "apps/ohippo-code/test/cli/web/foreground-shutdown.test.ts"]},
     {"id": "C04", "feature": "kimi rc / kimi web --remote-control：通过中继提供远程入口", "surfaces": ["cli"], "risk": "P1", "sources": ["cli:rc", "cli:web --remote-control"], "tests": ["apps/ohippo-code/test/cli/web/web.test.ts", "packages/remote-control/test/fake-relay-contract.test.ts"], "note": "隧道注册、断线和转发可用本地假中继验证。"},
     {"id": "C05", "feature": "kimi acp：以 stdio 启动编辑器宿主并正常退出", "surfaces": ["cli"], "risk": "P0", "sources": ["cli:acp"], "tests": ["apps/ohippo-code/test/cli/acp.test.ts", "apps/ohippo-code/test/cli/acp-shutdown.test.ts"]},

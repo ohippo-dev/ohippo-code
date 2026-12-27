@@ -26,8 +26,8 @@ const props = defineProps<{
 const emit = defineEmits<{ complete: []; loginSuccess: []; addProvider: [] }>();
 
 // Ohippo: the Moonshot login step is removed; the wizard has a single step.
-const STEPS = ['preferences'] as const;
 type WizardStep = 'preferences' | 'login';
+const STEPS: readonly WizardStep[] = ['preferences'];
 const stepIndex = ref(0);
 const step = computed<WizardStep>(() => STEPS[stepIndex.value] ?? 'preferences');
 

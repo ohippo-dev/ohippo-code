@@ -1,20 +1,20 @@
 import { isAbsolute, join, resolve } from 'node:path';
 
-import type { LoopEmitted } from '@ohippo/core/loop/index';
-
 import { ref, type LiveRef } from '#/_base/di/instantiation';
 import { Disposable, toDisposable } from '#/_base/di/lifecycle';
 import { type ISessionScopeHandle } from '#/_base/di/scope';
 import { ILogService } from '#/_base/log/log';
 import { userCancellationReason } from '#/_base/utils/abort';
 import { IAgentReminderService } from '#/features/reminder/reminderService';
+import { IAgentTodoService } from '#/features/todo/todoService';
 import { IAgentLifecycleService } from '#/session/agentLifecycle/agentLifecycle';
-import { lastUserMessage, onCoreTurnLifecycle } from '#/agent/loop/coreLoopEvent';
+import { onCoreTurnLifecycle } from '#/agent/loop/coreLoopEvent';
 import { IAgentLoopService, type LoopNotifyHandle } from '#/agent/loop/loop';
-import { ToolsSettled } from '#/agent/loop/turnOps';
+import { ToolsSettled, TurnEnded } from '#/agent/loop/turnOps';
 import { IAgentModeMutexService } from '#/agent/modeMutex/modeMutex';
 import { WarningIssued } from '#/agent/profile/profileOps';
 import { PromptSubmitted } from '#/agent/prompt/promptEvents';
+import { ContextUndone } from '#/agent/undo/undoService';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import { IAgentStateService } from '#/agent/state/agentState';
 import {
@@ -62,6 +62,7 @@ import {
   listBaseDirtyEntries,
   mapWithConcurrency,
   resolveTowerRepoRoot,
+  selectMissionReview,
   TOWER_GIT_CONCURRENCY,
   TowerProtocolError,
 } from './protocol/index';
@@ -173,6 +174,7 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
     @IAgentLifecycleService private readonly agentLifecycle: IAgentLifecycleService | undefined,
     @ISessionPermissionModeCoordinator
     permissionModeCoordinator: ISessionPermissionModeCoordinator | undefined,
+    @IAgentTodoService private readonly todo: IAgentTodoService | undefined,
   ) {
     super();
     this.agentState.contributeState(towerKey);
@@ -190,6 +192,7 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
         this.restoreTowerTools();
         if (this.isActive) {
           await this.modeMutex.current?.beforeTowerEnter();
+          await this.clearTodosForTowerSafely('restore');
         }
         this.reconcileTowerProjection();
       }),
@@ -221,6 +224,13 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
         void this.clearTowerAgentDeath(event.subagentId);
       }),
     );
+    this._register(
+      eventBus.subscribe(ContextUndone, (event) => {
+        if (this.agentCtx.agentId !== 'main' || event.agentId !== this.agentCtx.agentId) return;
+        if (!this.isActive) return;
+        void this.clearTodosForTowerSafely('undo');
+      }),
+    );
     if (sessionBus !== undefined) {
       this._register(
         sessionBus.subscribe(TowerInboxSent, (event) => {
@@ -243,28 +253,29 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
             this.wakeTurnBatch = this.inboxWakeLastNotified;
             this.consecutiveAutoWakes += 1;
           },
-          onEnded: (event, envelope) => {
-            if (this.agentCtx.agentId !== 'main') return;
-            if (envelope.agentId !== this.agentCtx.agentId) return;
-            if (event.turnId === this.wakeTurnId) {
-              this.wakeTurnId = undefined;
-              if (!this.wakeAbortedForUserPrompt) {
-                this.wakeTurnBatch = undefined;
-                this.settleWakeTurnOutcome(event);
-              }
-              return;
-            }
-            if (!this.wakeAbortedForUserPrompt) return;
-            if (this.loop === undefined || this.loop.snapshot().queue.length > 0) return;
-            this.wakeAbortedForUserPrompt = false;
-            const batch = this.wakeTurnBatch;
-            this.wakeTurnBatch = undefined;
-            if (batch !== undefined) this.requeueInboxWake(batch);
-            this.scheduleInboxWake();
-          },
         },
-        { fallbackMessage: () => lastUserMessage(this.loop.rawHistory()) },
       ),
+    );
+    this._register(
+      this.dispatcher.onDidDispatch(TurnEnded, (ended) => {
+        if (this.agentCtx.agentId !== 'main') return;
+        if (ended.agentId !== this.agentCtx.agentId) return;
+        if (ended.turnId === this.wakeTurnId) {
+          this.wakeTurnId = undefined;
+          if (!this.wakeAbortedForUserPrompt) {
+            this.wakeTurnBatch = undefined;
+            this.settleWakeTurnOutcome(ended);
+          }
+          return;
+        }
+        if (!this.wakeAbortedForUserPrompt) return;
+        if (this.loop === undefined || this.loop.snapshot().queue.length > 0) return;
+        this.wakeAbortedForUserPrompt = false;
+        const batch = this.wakeTurnBatch;
+        this.wakeTurnBatch = undefined;
+        if (batch !== undefined) this.requeueInboxWake(batch);
+        this.scheduleInboxWake();
+      }),
     );
     this._register(
       eventBus.subscribe(PromptSubmitted, (event) => {
@@ -382,11 +393,6 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
             );
           }
           if ((args as { readonly run_in_background?: unknown }).run_in_background === true) return undefined;
-          const backgroundAvailable =
-            this.toolPolicy.isToolActive('TaskList') &&
-            this.toolPolicy.isToolActive('TaskOutput') &&
-            this.toolPolicy.isToolActive('TaskStop');
-          if (!backgroundAvailable) return undefined;
           return rejectToolCall(
             context,
             denyToolExecution(
@@ -526,9 +532,24 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
     }
     await this.adoptTowerRoster();
     await this.modeMutex.current?.beforeTowerEnter();
+    await this.clearTodosForTower();
     this.lastPublished = true;
     this.dispatchEnter();
     return { entered: true };
+  }
+
+  private async clearTodosForTower(): Promise<void> {
+    if (this.agentCtx.agentId !== 'main' || this.todo === undefined) return;
+    if (this.todo.get().length === 0) return;
+    await this.todo.clear();
+  }
+
+  private async clearTodosForTowerSafely(reason: 'restore' | 'undo'): Promise<void> {
+    try {
+      await this.clearTodosForTower();
+    } catch (error) {
+      this.log.warn(`tower: failed to clear todos after ${reason}`, { error });
+    }
   }
 
   private async prepareUserBase(base: string): Promise<void> {
@@ -810,7 +831,8 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
   private overloadWakeFailures = 0;
   private quotaWakeFailures = 0;
   private wakePause: { readonly reason: TowerWakeFailureKind; readonly until: number } | undefined;
-  private reconcileStalledInbox = false;
+  private readonly reconcileUnreadWokeIds = new Set<string>();
+  private reconcileUnreadPending = false;
 
   autoWakeState(): TowerAutoWakeState {
     return {
@@ -843,14 +865,14 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
     return this.wakePause !== undefined && Date.now() < this.wakePause.until;
   }
 
-  private settleWakeTurnOutcome(event: Extract<LoopEmitted, { type: 'turn.ended' }>): void {
+  private settleWakeTurnOutcome(ended: TurnEnded): void {
     if (!this.isActive) return;
-    if (event.outcome.type === 'done') {
+    if (ended.reason === 'completed') {
       this.clearWakePause();
       return;
     }
-    if (event.outcome.type !== 'failed') return;
-    const failure = readTowerWakeFailure(event.outcome.error);
+    if (ended.reason !== 'failed') return;
+    const failure = readTowerWakeFailure(ended.error);
     if (failure === undefined) return;
     this.consecutiveAutoWakes = Math.max(0, this.consecutiveAutoWakes - 1);
     let backoffMs: number;
@@ -905,7 +927,8 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
     this.reconcileTimer = undefined;
     this.reconcilePending.clear();
     this.reconcileAlerted.clear();
-    this.reconcileStalledInbox = false;
+    this.reconcileUnreadWokeIds.clear();
+    this.reconcileUnreadPending = false;
   }
 
   private mainIdle(): boolean {
@@ -937,13 +960,15 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
         this.reconcilePending.clear();
         return;
       }
-      const hasIncoming = await store.hasIncomingUnread();
+      const unreadIncomingIds = await store.incomingUnreadIds();
+      const hasIncoming = unreadIncomingIds.length > 0;
       if (this.wakePause !== undefined) {
         if (this.isProviderWakePaused()) return;
         const reason = this.wakePause.reason;
         this.wakePause = undefined;
         this.reconcilePending.clear();
-        this.reconcileStalledInbox = hasIncoming;
+        for (const id of unreadIncomingIds) this.reconcileUnreadWokeIds.delete(id);
+        this.reconcileUnreadPending = hasIncoming;
         this.log.info(`tower: retrying automatic inbox wake after ${reason} backoff`);
         if (this.inboxWakeItems.length > 0) {
           this.scheduleInboxWake();
@@ -963,23 +988,31 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
         this.scheduleInboxWake();
         return;
       }
-      if (hasIncoming) {
-        this.reconcilePending.clear();
-        if (!this.reconcileStalledInbox) {
-          this.reconcileStalledInbox = true;
+      const unreadSet = new Set(unreadIncomingIds);
+      for (const id of this.reconcileUnreadWokeIds) {
+        if (!unreadSet.has(id)) this.reconcileUnreadWokeIds.delete(id);
+      }
+      const newUnreadIds = unreadIncomingIds.filter((id) => !this.reconcileUnreadWokeIds.has(id));
+      if (newUnreadIds.length > 0) {
+        if (!this.reconcileUnreadPending) {
+          this.reconcileUnreadPending = true;
           return;
         }
-        this.reconcileStalledInbox = false;
-        this.enqueueInboxWake({
-          key: `reconcile:unread-inbox:${new Date().toISOString()}`,
-          from: TOWER_RECONCILE_SENDER,
-          subject:
-            'incoming tower inbox message(s) are still unread while the tower is idle — read and route with tower.inbox.list()/tower.inbox.ack() (via TowerExec)',
-        });
+        this.reconcileUnreadPending = false;
+        for (const id of unreadIncomingIds) this.reconcileUnreadWokeIds.add(id);
+        this.enqueueInboxWake(
+          {
+            key: `reconcile:unread-inbox:${newUnreadIds.toSorted().join(',')}`,
+            from: TOWER_RECONCILE_SENDER,
+            subject:
+              'incoming tower inbox message(s) are still unread while the tower is idle — read and route with tower.inbox.list()/tower.inbox.ack() (via TowerExec)',
+          },
+          true,
+        );
         this.scheduleInboxWake();
         return;
       }
-      this.reconcileStalledInbox = false;
+      this.reconcileUnreadPending = false;
       const reviewsByBranch = new Map(
         await mapWithConcurrency(
           state.missions.filter(
@@ -1006,6 +1039,8 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
               (Number.isNaN(spawnedAt) || review.mtimeMs >= spawnedAt),
           );
         },
+        hasReviewFor: (mission) =>
+          selectMissionReview(state, mission, reviewsByBranch.get(mission.branch) ?? []) !== undefined,
         loopView: (agentId) => {
           const handle = lifecycle.handleOf(agentId);
           if (handle === undefined) return { idle: true, fingerprint: 'cold' };
@@ -1116,7 +1151,10 @@ export class AgentTowerService extends Disposable implements IAgentTowerService 
     }
     if (this.inboxWakeItems.length === 0) return;
     if (this.isProviderWakePaused()) return;
-    if (this.consecutiveAutoWakes >= TOWER_AUTO_WAKE_LIMIT) {
+    if (
+      this.consecutiveAutoWakes >= TOWER_AUTO_WAKE_LIMIT &&
+      !this.inboxWakeItems.some((item) => item.from !== TOWER_RECONCILE_SENDER)
+    ) {
       if (!this.autoWakePaused) {
         this.log.warn(
           `tower: pausing automatic inbox wakes after ${String(this.consecutiveAutoWakes)} wake turns without progress; will retry after cooldown`,

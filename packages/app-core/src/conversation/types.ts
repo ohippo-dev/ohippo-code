@@ -59,6 +59,7 @@ export interface ConversationRequestDebug {
   readonly usage?: ConversationUsage;
   readonly timing?: ConversationRequestTiming;
   readonly provider?: string;
+  readonly protocol?: string;
   readonly model?: string;
   readonly request_id?: string;
 }
@@ -266,6 +267,7 @@ export interface ConversationTurnHeader {
   readonly error?: ConversationError;
   readonly retry?: ConversationRetry;
   readonly turn_number?: number;
+  readonly prompt_ids?: readonly string[];
   readonly started_at: string;
   readonly ended_at?: string;
   readonly duration_ms?: number;

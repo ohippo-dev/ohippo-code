@@ -12,11 +12,7 @@ import type {
 } from '@ohippo/agent-core-v2/agent/loop/turnEvents';
 import type { SessionActivityState } from '@ohippo/agent-core-v2/session/sessionActivity/sessionActivity';
 import type { PermissionMode } from '@ohippo/agent-core-v2/agent/permissionPolicy/types';
-import type {
-  IAgentLoopService,
-  PromptLaunchResult,
-  SteerResult,
-} from '@ohippo/agent-core-v2/agent/loop/loop';
+import type { IAgentLoopService } from '@ohippo/agent-core-v2/agent/loop/loop';
 import type { IAgentShellCommandService } from '@ohippo/agent-core-v2/agent/shellCommand/shellCommand';
 import type { IAgentSkillService } from '@ohippo/agent-core-v2/features/skill/skillService';
 import type { ContentPart } from '@ohippo/agent-core-v2/human/message';
@@ -332,7 +328,12 @@ import {
 } from '../src/contract/global/workspaces.js';
 
 import type { AssertWire, MutableDeep } from './helpers/typeAssert.js';
-import type { AgentFacade, AgentSteerEntry } from '../src/core/facade/agent.js';
+import type {
+  AgentFacade,
+  AgentSteerEntry,
+  PromptLaunchResult,
+  SteerResult,
+} from '../src/core/facade/agent.js';
 import { IProviderCatalogService } from '@ohippo/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 type AssertEngineToWire<TSchema extends z.ZodType, TEngine> = [MutableDeep<TEngine>] extends [

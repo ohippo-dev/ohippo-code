@@ -1,12 +1,24 @@
+import type { AltScreenSearchComponent } from "./alt-screen-search.ts";
 import { TextSelection } from "./alt-screen-selection.ts";
+import type { TerminalColorMode } from "./colors.ts";
 import { applyEscapeCodes, type ParsedLine, type Pen, parseAnsiLine } from "./dom/ansi-line.ts";
 import { CellBuffer, CONTINUATION, SPACE } from "./dom/cell-buffer.ts";
-import { endDocumentFrame, paintTopLayer, paintTree, TuiDocument, topLayerRects } from "./dom/document.ts";
-import type { Element, Rect } from "./dom/element.ts";
+import { Dialog } from "./dom/dialog.ts";
+import {
+	endDocumentFrame,
+	paintTopLayer,
+	paintTree,
+	setTerminalColors,
+	TuiDocument,
+	topLayerRects,
+} from "./dom/document.ts";
+import { type Element, type Rect, topLayerOf } from "./dom/element.ts";
+import type { TuiPointerEvent } from "./dom/events.ts";
 import { FramePresenter } from "./dom/frame-presenter.ts";
+import { paintHighlights, setHighlights } from "./dom/highlight.ts";
 import { type FrameLayer, type ImagePlacement, placeImageLine, uncoveredImages } from "./dom/image-placement.ts";
 import { LegacyComponentBridge } from "./dom/legacy-bridge.ts";
-import { DocumentPointer } from "./dom/pointer.ts";
+import { DocumentPointer, type PointerRoute } from "./dom/pointer.ts";
 import { type ElementPoint, ElementSelectionModel } from "./dom/selection.ts";
 import {
 	getScrollbarPaint,
@@ -17,27 +29,41 @@ import {
 	type ScrollbarPaint,
 	scrollbarGlyph,
 } from "./layout.ts";
-import { isImageLine } from "./terminal-image.ts";
+import type { TerminalColors } from "./terminal-colors.ts";
+import { getTerminalColorMode, isImageLine } from "./terminal-image.ts";
 import type { Terminal } from "./terminal.ts";
 import { type Component, CURSOR_MARKER, type ScreenPatch, type TuiMouseEvent, type TuiStopOptions } from "./tui.ts";
 import {
 	AltScreenTuiBase,
+	createSearchIndexSymbol,
+	openedSearchSymbol,
 	type ScreenFrame,
-	type SearchHighlightRange,
+	type SearchBox,
+	type SearchBoxActions,
+	type SearchIndex,
+	showSearchBoxSymbol,
 	type TuiAltScreenOptions,
 } from "./tui-alt-screen.ts";
+import { ElementSearchIndex, SearchBoxElement, type SearchBoxPart } from "./tui-dom-search.ts";
 import { ansiCodeLength } from "./utils.ts";
 
-export type TuiDomScreenOptions = Pick<
-	TuiAltScreenOptions,
-	| "openUrl"
-	| "refocusMouseGuardMs"
-	| "copyOnSelect"
-	| "wheelScrollLines"
-	| "onRightClickPaste"
-	| "scrollToEndIndicator"
-	| "copySelection"
->;
+export interface TuiDomScreenOptions
+	extends Pick<
+		TuiAltScreenOptions,
+		| "openUrl"
+		| "refocusMouseGuardMs"
+		| "copyOnSelect"
+		| "wheelScrollLines"
+		| "onRightClickPaste"
+		| "scrollToEndIndicator"
+		| "copySelection"
+	> {
+	/** The colors the terminal shows, which colors are written down to. Defaults to what the environment reports. */
+	colorMode?: TerminalColorMode;
+}
+
+/** How long a terminal has to report its colors before frames are painted without the ones it has not reported. */
+const TERMINAL_COLORS_TIMEOUT_MS = 1000;
 
 class StyleCodes {
 	private readonly codes: string;
@@ -104,15 +130,18 @@ class FrameCache<T> {
  *
  * The component tree the TUI itself holds - the layout root, or its children inside a scrolling viewport - is
  * projected onto elements of the document, which lay it out into the frame TuiAltScreen lays out for the same tree.
- * Everything else works as in TuiAltScreen, on that frame, except text selection: it selects the text of the elements,
- * as a browser selects the text of a page. Each frame paints the rows of the components, then the document's own
- * elements over them, then the scroll bars, search highlights and selection, then the jump-to-end label and overlays,
- * then the document's top layer, and the flash messages over all of them. Pointer events over the top layer go to the
- * document; the others go to the components as in TuiAltScreen.
+ * Everything else works as in TuiAltScreen, on that frame, except text selection and search. Selection selects the
+ * text of the elements, as a browser selects the text of a page, and of a dialog. Search finds matches in the text of
+ * the elements in the primary scroll view and highlights them where the elements show that text, and its box is an
+ * element of the top layer, above all else there. Each frame paints the rows of the components, then the document's
+ * own elements over them and the search highlights on their text, then the scroll bars and selection, then the
+ * jump-to-end label and overlays, then the document's top layer, with the selection in a dialog right over the
+ * dialog, and the flash messages over all of them. Pointer events over the top layer go to the document; the others
+ * go to the components as in TuiAltScreen.
  */
 export class TuiDomScreen extends AltScreenTuiBase {
 	readonly document: TuiDocument;
-	private readonly presenter = new FramePresenter();
+	private readonly presenter: FramePresenter;
 	private readonly bridge = new LegacyComponentBridge({ requestViewRender: () => this.requestViewRender() });
 	private buffer: CellBuffer | undefined;
 	private previousBuffer: CellBuffer | undefined;
@@ -121,16 +150,20 @@ export class TuiDomScreen extends AltScreenTuiBase {
 	private contentRows = new FrameCache(parseAnsiLine);
 	private readonly patchLines = new FrameCache(parseWithPaddingCell);
 	private readonly scrollbarGlyphs = new FrameCache(parseScrollbarGlyph);
-	private searchStyles: { readonly match: StyleCodes; readonly current: StyleCodes } | undefined;
 	private images: readonly ImagePlacement[] = [];
 	private contentOffset = 0;
+	/** Counts the layouts that read the content anew, rather than the output of the frame before. */
+	private contentLayouts = 0;
+	private searchBox: SearchBoxElement | undefined;
 	private readonly selectionModel: ElementSelectionModel;
 	private readonly pointer: DocumentPointer;
 	protected override readonly textSelection: TextSelection<ElementPoint>;
 
 	constructor(terminal: Terminal, options: TuiDomScreenOptions = {}) {
 		super(terminal, undefined, undefined, options);
+		this.presenter = new FramePresenter(options.colorMode ?? getTerminalColorMode());
 		this.document = new TuiDocument({ requestRender: () => this.requestRender() });
+		this.onTerminalColorSchemeChange(() => this.queryDocumentColors());
 		this.selectionModel = new ElementSelectionModel(this.document, () => this.buffer);
 		this.textSelection = new TextSelection(this.selectionModel);
 		this.pointer = new DocumentPointer(this.document);
@@ -144,8 +177,16 @@ export class TuiDomScreen extends AltScreenTuiBase {
 		return this.bridge.elementOf(component);
 	}
 
-	protected override handleDocumentPointer(event: TuiMouseEvent, hostBusy: boolean): boolean {
-		if (event.type === "click") return false;
+	/** Closes the open modal dialogs first, top one first: they make the page inert, and the search is for the page. */
+	override openSearch(query?: string): void {
+		for (const element of topLayerOf(this.document.root).toReversed()) {
+			if (element instanceof Dialog) element.close();
+		}
+		super.openSearch(query);
+	}
+
+	protected override handleDocumentPointer(event: TuiMouseEvent, hostBusy: boolean): PointerRoute {
+		if (event.type === "click") return "host";
 		return this.pointer.handle(
 			{
 				type: event.type,
@@ -163,6 +204,17 @@ export class TuiDomScreen extends AltScreenTuiBase {
 
 	protected override pointerLeftTerminal(): void {
 		this.pointer.leave();
+	}
+
+	protected override afterTerminalStart(): void {
+		super.afterTerminalStart();
+		this.queryDocumentColors();
+	}
+
+	/** Asks the terminal for the colors that colors with an opacity are mixed with. */
+	private queryDocumentColors(): void {
+		const update = (colors: TerminalColors) => setTerminalColors(this.document, colors);
+		void this.queryTerminalColors({ timeoutMs: TERMINAL_COLORS_TIMEOUT_MS, onLateReply: update }).then(update);
 	}
 
 	protected override beforeTerminalStop(options: TuiStopOptions): void {
@@ -183,8 +235,88 @@ export class TuiDomScreen extends AltScreenTuiBase {
 		height: number,
 		reusableOutput: LayoutRenderCache | undefined,
 	): LayoutFrame {
+		if (reusableOutput === undefined) this.contentLayouts++;
+		this.searchBox?.raise();
 		const projected = this.getLayoutRoot() === undefined && this.children.length === 0 ? undefined : root;
 		return this.bridge.layout(this.document, projected, width, height, reusableOutput);
+	}
+
+	/** @internal Searches the text of the elements in the primary scroll view, rather than lines rendered for it. */
+	override [createSearchIndexSymbol](): SearchIndex {
+		return new ElementSearchIndex(this.document, () => this.contentLayouts);
+	}
+
+	/**
+	 * @internal Shows the search box in the document's top layer, above what the top layer shows after it. The search
+	 * component keeps its place in the overlay stack, where it takes the keyboard focus and gives it back as an overlay
+	 * does, but renders no lines there.
+	 */
+	override [showSearchBoxSymbol](component: AltScreenSearchComponent, actions: SearchBoxActions): SearchBox {
+		const box = new SearchBoxElement(
+			component,
+			(width) => this.resolveFakeCursors([component.renderInput(width)])[0]!,
+			(event, part) => this.pressSearchBox(box, component, actions, event, part),
+		);
+		component.rendersBox = false;
+		const overlay = super[showSearchBoxSymbol](component, actions);
+		this.searchBox = box;
+		box.show(this.document);
+		return {
+			focus: () => {
+				box.raise();
+				overlay.focus();
+			},
+			isFocused: () => overlay.isFocused(),
+			hide: () => {
+				box.hide();
+				if (this.searchBox === box) this.searchBox = undefined;
+				overlay.hide();
+			},
+			getBounds: () => undefined,
+			update: () => box.update(Math.max(1, this.terminal.columns)),
+		};
+	}
+
+	/**
+	 * Does what a press on the search box overlay of TuiAltScreen does: the buttons go to the next or previous match,
+	 * the query takes the caret and the focus, the main button anywhere else on the box ends the selection, and the
+	 * right button pastes where TuiAltScreen pastes on a right click.
+	 */
+	private pressSearchBox(
+		box: SearchBoxElement,
+		component: AltScreenSearchComponent,
+		actions: SearchBoxActions,
+		event: TuiPointerEvent,
+		part: SearchBoxPart,
+	): void {
+		if (event.button === "right") {
+			if (!event.shiftKey && !event.altKey && !event.ctrlKey) actions.pasteOnRightClick();
+			return;
+		}
+		if (event.button !== "left") return;
+		if (part === "previous" || part === "next") {
+			actions.navigate(part === "previous" ? -1 : 1);
+			return;
+		}
+		if (part === "input") {
+			const rect = box.getBoundingClientRect();
+			const result = component.handleMouse({
+				type: "press",
+				button: "left",
+				x: event.x - rect.x,
+				y: event.y - rect.y,
+				screenX: event.x,
+				screenY: event.y - this.contentOffset,
+				width: rect.width,
+				height: rect.height,
+				shift: event.shiftKey,
+				alt: event.altKey,
+				ctrl: event.ctrlKey,
+			});
+			if (result?.focus) this.setFocus(component);
+		}
+		actions.clearSelection();
+		this.requestRender();
 	}
 
 	protected override drawFrame(frame: ScreenFrame): void {
@@ -218,17 +350,27 @@ export class TuiDomScreen extends AltScreenTuiBase {
 			const row = image.row - contentOffset;
 			contentImages.push({ ...image, row, covers: { ...covers, y: covers.y - contentOffset } });
 		}
+		const search = this[openedSearchSymbol]();
+		const index = search?.index;
+		setHighlights(
+			this.document,
+			search && index instanceof ElementSearchIndex ? index.highlights(search.matches, search.current) : undefined,
+		);
+		paintHighlights(this.document, buffer);
 		for (const paint of scrollbars) this.paintScrollbar(buffer, paint, frame.content);
 
 		moveRowsUp(buffer, contentOffset);
-		this.highlightSearchCells(buffer, frame.searchHighlights);
 		const selected = this.textSelection.range();
-		if (selected) this.selectionModel.highlight(selected, buffer, contentOffset);
+		const selectedLayer = selected && this.selectionModel.layerOf(selected);
+		if (selected && !selectedLayer) this.selectionModel.highlight(selected, buffer, contentOffset);
 		const layers: FrameLayer[] = [{ images: contentImages, boxes: [] }];
 		if (frame.scrollToEndIndicator) this.drawPatch(buffer, frame.scrollToEndIndicator);
 		for (const overlay of frame.overlays) layers.push(this.drawPatch(buffer, overlay));
-		const popovers = topLayerRects(this.document, contentOffset).map(({ rect }) => rect);
-		const topLayerCursor = paintTopLayer(this.document, buffer, contentOffset, layers);
+		const screen = { x: 0, y: 0, width, height };
+		const popovers = topLayerRects(this.document, contentOffset).map(({ rect, modal }) => (modal ? screen : rect));
+		const topLayerCursor = paintTopLayer(this.document, buffer, contentOffset, layers, (element) => {
+			if (selected && element === selectedLayer) this.selectionModel.highlight(selected, buffer, contentOffset);
+		});
 		endDocumentFrame(this.document);
 		for (const flash of frame.flashes) this.drawPatch(buffer, flash);
 		const images = uncoveredImages(layers);
@@ -318,25 +460,6 @@ export class TuiDomScreen extends AltScreenTuiBase {
 			const cell = base + paint.column;
 			buffer.chars[cell] = glyph.char;
 			glyph.style.restyle(buffer, cell);
-		}
-	}
-
-	private highlightSearchCells(
-		buffer: CellBuffer,
-		highlights: ReadonlyMap<number, readonly SearchHighlightRange[]>,
-	): void {
-		if (highlights.size === 0) return;
-		this.searchStyles ??= {
-			match: new StyleCodes(leadingCodes(this.searchMatchStyle("x"))),
-			current: new StyleCodes(leadingCodes(this.searchCurrentMatchStyle("x"))),
-		};
-		for (const [row, ranges] of highlights) {
-			for (const range of ranges) {
-				const style = range.current ? this.searchStyles.current : this.searchStyles.match;
-				const base = row * buffer.width;
-				const end = base + Math.min(range.endCol, buffer.width);
-				for (let index = base + Math.max(0, range.startCol); index < end; index++) style.restyle(buffer, index);
-			}
 		}
 	}
 

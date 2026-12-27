@@ -1,10 +1,21 @@
-import { readFileSync } from 'node:fs';
+﻿import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const workflow = new URL('../../.github/workflows/e2e.yml', import.meta.url);
 
 function projectsOf(args) {
-  return [...args.matchAll(/--project=([\w-]+)/g)].map(match => match[1]);
+  return [...String(args).matchAll(/--project=([\w-]+)/g)].map(match => match[1]);
+}
+
+function shardsOf(job) {
+  const shard = job.strategy?.matrix?.shard;
+  if (Array.isArray(shard)) return shard;
+  if (typeof shard === 'string') {
+    const arrays = [...shard.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].split(',').map(s => Number(s.trim())).filter(Number.isFinite));
+    const picked = arrays.at(-1);
+    if (picked?.length) return picked;
+  }
+  return [1];
 }
 
 export function repeatPlan(day) {
@@ -22,7 +33,7 @@ const tuiVariant = "${{ matrix.variant && format(' {0}', matrix.variant) || '' }
 function pushJob(job, name) {
   const limit = job['timeout-minutes'];
   if (Number.isInteger(limit)) return { name, minutes: limit };
-  const expression = /^\$\{\{\s*(.+?)\s+&&\s+\d+\s+\|\|\s+(\d+)\s*\}\}$/.exec(limit);
+  const expression = /^\$\{\{\s*(.+?)\s+&&\s+\d+\s+\|\|\s+(\d+)\s*\}\}$/.exec(String(limit));
   return { name, minutes: expression?.[1] === extendedRun ? Number(expression[2]) : null };
 }
 
@@ -41,7 +52,7 @@ export function reportPlan({ macos = true, yaml = readFileSync(workflow, 'utf8')
   }
   for (const job of ['acp', 'desktop', 'web']) {
     const suite = jobs[job].steps.find(step => step.id === 'suite');
-    const shards = jobs[job].strategy?.matrix.shard ?? [1];
+    const shards = shardsOf(jobs[job]);
     for (const shard of shards) {
       const name = jobs[job].name?.replace('${{ matrix.shard }}', String(shard));
       add('linux', job, projectsOf(suite.run), shard, shards.length, pushJob(jobs[job], name));
@@ -50,7 +61,7 @@ export function reportPlan({ macos = true, yaml = readFileSync(workflow, 'utf8')
   for (const os of macos ? ['windows', 'macos'] : ['windows']) {
     const suite = jobs[os].steps.find(step => step.id === 'suite');
     for (const row of jobs[os].strategy.matrix.include) {
-      const command = suite.run.replace(/\$\{\{\s*matrix\.(\w+)\s*\}\}/g, (_, key) => row[key] ?? '');
+      const command = String(suite.run).replace(/\$\{\{\s*matrix\.(\w+)\s*\}\}/g, (_, key) => row[key] ?? '');
       add(os === 'windows' ? 'win32' : 'darwin', `${os}-${row.surface}`, projectsOf(command), row.shard, row.shards);
     }
   }
@@ -61,9 +72,13 @@ export function scenarioInventoryProblems(cases, scenarios) {
   const listed = new Set(scenarios.map(item => `scenarios/${item.file}`));
   const discovered = new Set(cases.filter(item => item.kind === 'scenario').map(item => item.file));
   return [
-    ...[...listed].filter(file => !discovered.has(file)).map(file => `功能地图已登记但目录未发现 ${file}`),
-    ...[...discovered].filter(file => !listed.has(file)).map(file => `目录已发现但功能地图未登记 ${file}`),
+    ...[...listed].filter(file => !discovered.has(file)).map(file => `Scenario listed but not found: ${file}`),
+    ...[...discovered].filter(file => !listed.has(file)).map(file => `Scenario found but not listed: ${file}`),
   ];
+}
+
+export function caseKey(platform, project, file, title) {
+  return JSON.stringify([platform, project, file, title]);
 }
 
 export function expectedCases(catalog) {
@@ -82,7 +97,7 @@ export function expectedCases(catalog) {
       if (platform === 'win32' && entry.file === 'surfaces/tui-pty.spec.ts') continue;
       if (!entry.projects.some(option => option.project === name && option.runs)) continue;
       const key = caseKey(platform, name, entry.file, entry.title);
-      if (expected.has(key)) problems.push(`目录重复 ${key}`);
+      if (expected.has(key)) problems.push(`Duplicate case: ${key}`);
       expected.set(key, entry.kind);
       const action = /^(\w+) (positive|negative): /.exec(entry.title);
       if (entry.kind !== 'self-test' || !action) continue;
@@ -90,14 +105,10 @@ export function expectedCases(catalog) {
       if (!pairs.has(id)) pairs.set(id, new Set());
       pairs.get(id).add(action[2]);
     }
-    if (before === expected.size) problems.push(`${project} 没有适用用例`);
+    if (before === expected.size) problems.push(`${project} has no applicable cases`);
   }
   for (const [id, kinds] of pairs) {
-    if (kinds.size !== 2) problems.push(`${id} 缺少正例或反例`);
+    if (kinds.size !== 2) problems.push(`${id} is missing a positive or negative case`);
   }
   return { expected, combinations: pairs.size, problems };
-}
-
-export function caseKey(platform, project, file, title) {
-  return JSON.stringify([platform, project, file, title]);
 }

@@ -1,18 +1,10 @@
 import { createI18n, type I18n } from 'vue-i18n';
 import en from './locales/en';
 
-export const messages = { en };
+export const messages: { en: typeof en; zh?: typeof en } = { en };
 
-const LOCALE_STORAGE_KEY = 'kimi-locale';
 
 export function detect(): 'en' | 'zh' {
-  let stored: string | null = null;
-  try {
-    stored = globalThis.localStorage?.getItem(LOCALE_STORAGE_KEY) ?? null;
-  } catch {
-    stored = null;
-  }
-  void stored;
   return 'en';
 }
 

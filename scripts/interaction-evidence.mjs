@@ -1,4 +1,4 @@
-const groups = {
+﻿const groups = {
   daily: ['stream', 'terminal', 'continuation', 'worktree'],
   web: ['history', 'reading', 'background', 'recovery', 'instrument'],
   desktop: ['history', 'stream', 'reading', 'background', 'recovery', 'continuation', 'worktree'],
@@ -125,7 +125,7 @@ export function interactionProblems(record, documents) {
     const profile = /Performance \((daily|web|desktop|sessions|macos|windows)\)$/.exec(job.name)?.[1];
     if (profile === undefined) continue;
     if (job.conclusion !== 'success') {
-      problems.push(`Interaction performance ${profile} failed; check its job and first sample`);
+      problems.push(`交互性能 ${profile} 未通过，查看对应作业和首次样本`);
       continue;
     }
     const source = `e2e-results-interaction-${profile}`;
@@ -156,18 +156,18 @@ export function interactionSummary(metrics, problems = []) {
     if (metric.name.endsWith('.stalls') && metric.value > 0) row.pauses.push(`${name} ${metric.value}/4`);
     if (metric.name.endsWith('.over')) {
       const key = name.split('.').at(-1);
-      row.budgets.push(`${name} ${metric.value}/4 (≥ ${worktreeLimits[key]} ms)`);
+      row.budgets.push(`${name} ${metric.value}/4 (>= ${worktreeLimits[key]} ms)`);
     }
     if (metric.name === 'interaction.cost.bytes') row.costs++;
     rows.set(profile, row);
   }
   if (!rows.size) return [];
-  const lines = ['### Interaction performance', '', 'Versions are compared in four pairs on the same machine. A suspected regression needs at least three pairs over both thresholds. Worktree restore is budgeted over four candidate runs. Operations reaching one second are listed separately; startup and loading may exceed it. See data problems on this page for missing reports.', ''];
+  const lines = ['### Interaction performance', '', 'Version comparisons use four same-machine pairs. A suspected regression is flagged only when at least three pairs cross both limits. Worktree recovery uses a fixed time budget. One-second pauses are listed separately.', ''];
   for (const [profile, row] of rows) {
     const incomplete = problems.some(problem => problem.startsWith(`Interaction performance ${profile} `));
-    const status = incomplete ? 'incomplete evidence' : 'none';
-    const budgets = row.budgets.length ? `Restore over budget: ${row.budgets.join(', ')}. ` : '';
-    lines.push(`- ${profile} · ${row.signals} timing metrics${row.costs ? `, request cost for ${row.costs} protocols` : ''}. Suspected regressions: ${row.suspects.join(', ') || status}. ${budgets}Reached one second: ${row.pauses.join(', ') || status}.`);
+    const status = incomplete ? 'evidence incomplete' : 'none';
+    const budgets = row.budgets.length ? `Over budget ${row.budgets.join(', ')}. ` : '';
+    lines.push(`- ${profile} · ${row.signals} timing signals${row.costs ? `, ${row.costs} protocol request costs` : ''}. Suspected regressions: ${row.suspects.join(', ') || status}. ${budgets}Reached 1 s: ${row.pauses.join(', ') || status}.`);
   }
   return [...lines, ''];
 }

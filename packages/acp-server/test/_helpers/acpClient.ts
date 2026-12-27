@@ -37,6 +37,9 @@ export async function createTestClient(opts: {
   disableAuth?: boolean;
   extraSeeds?: RunAcpServerOptions['extraSeeds'];
   slashCommands?: RunAcpServerOptions['slashCommands'];
+  skillDirs?: RunAcpServerOptions['skillDirs'];
+  agentFiles?: RunAcpServerOptions['agentFiles'];
+  agentProfile?: RunAcpServerOptions['agentProfile'];
 }): Promise<TestClient> {
   const toAgent = new PassThrough();
   const toClient = new PassThrough();
@@ -46,6 +49,9 @@ export async function createTestClient(opts: {
     disableAuth: opts.disableAuth ?? true,
     extraSeeds: opts.extraSeeds,
     slashCommands: opts.slashCommands,
+    skillDirs: opts.skillDirs,
+    agentFiles: opts.agentFiles,
+    agentProfile: opts.agentProfile,
   });
 
   let nextId = 1;

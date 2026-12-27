@@ -191,7 +191,9 @@ function fakeFs(
       if (c === undefined) throw enoent(p);
       return typeof c === 'string' ? c : c.toString('utf8');
     },
-    writeText: async () => {},
+    writeText: async (p, content) => {
+      fileMap.set(p, content);
+    },
     appendText: async () => {},
     readBytes: async (p, n, offset = 0) => {
       const c = fileMap.get(resolveSymlinks(p));
@@ -416,6 +418,7 @@ function defaultGitStub(): IGitService {
     pullRequest: async () => null,
     pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
     findWorkTree: async () => null,
+    currentBranch: async () => null,
   };
 }
 
@@ -602,6 +605,7 @@ describe('WorkspaceFsService.gitStatus', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({}, emptyHandler, [], git);
     const result = await fs.gitStatus({ paths: ['src/a.ts'] });
@@ -626,6 +630,7 @@ describe('WorkspaceFsService.gitStatus', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({ '/extra/placeholder': '' }, emptyHandler, [], git, [], undefined, {}, ['/extra']);
 
@@ -650,6 +655,7 @@ describe('WorkspaceFsService.gitStatus', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession(
       { 'sub/link/file.ts': '', '/outside/file.ts': '' },
@@ -702,6 +708,7 @@ describe('WorkspaceFsService.gitStatus', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({ '/placeholder': '' }, emptyHandler, [], git, [], undefined, {}, ['/']);
 
@@ -721,6 +728,7 @@ describe('WorkspaceFsService.gitStatus', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({}, emptyHandler, [], git);
     await expect(fs.gitStatus({})).rejects.toMatchObject({ code: 'fs.git_unavailable' });
@@ -754,6 +762,7 @@ describe('WorkspaceFsService git batches', () => {
       },
       diff: async () => ({ path: '', diff: '', truncated: false }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession(
       { '/a/placeholder': '', '/b/placeholder': '', '/c/placeholder': '' },
@@ -801,6 +810,7 @@ describe('WorkspaceFsService git batches', () => {
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       diff: async () => ({ path: '', diff: '', truncated: false }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const roots = ['__proto__', '/missing-env', '/invalid-cwd', '/conflict', '/unavailable', '/handshake'];
     const files = Object.fromEntries(roots.filter(root => root.startsWith('/')).map(root => [`${root}/placeholder`, '']));
@@ -851,6 +861,7 @@ describe('WorkspaceFsService.diff', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({ 'src/a.ts': 'content' }, emptyHandler, [], git);
     const result = await fs.diff({ path: 'src/a.ts' });
@@ -874,6 +885,7 @@ describe('WorkspaceFsService.diff', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({ '/extra/src/a.ts': 'content' }, emptyHandler, [], git, [], undefined, {}, ['/extra']);
 
@@ -895,6 +907,7 @@ describe('WorkspaceFsService.diff', () => {
       pullRequest: async () => null,
       pullRequestLookup: async () => ({ pullRequest: null, status: 'none' }),
       findWorkTree: async () => null,
+      currentBranch: async () => null,
     };
     const fs = makeSession({ '/extra/src/a.ts': 'content' }, emptyHandler, [], git, [], undefined, {}, ['/extra']);
 
@@ -3623,6 +3636,134 @@ describe('WorkspaceFsService.list', () => {
     const names = result.items.map((i) => i.name).toSorted();
     expect(names).toEqual(['README.md', 'src']);
     expect(result.items.find((i) => i.name === 'src')?.kind).toBe('directory');
+  });
+
+  it.each([
+    {
+      rules: 'anchored directories',
+      gitignore: '/*\n!/*.md\n!/docs/\n',
+      root: ['README.md', 'docs'],
+      docs: ['a.md', 'img'],
+    },
+    {
+      rules: 'every directory and one extension',
+      gitignore: '*\n!*/\n!*.md\n',
+      root: ['README.md', 'build', 'docs'],
+      docs: ['a.md', 'img'],
+    },
+    {
+      rules: 'nested paths',
+      gitignore: '/*\n!/docs/\n/docs/*\n!/docs/img/\n',
+      root: ['docs'],
+      docs: ['img'],
+    },
+  ])('lists directories that .gitignore re-includes by $rules', async ({ gitignore, root, docs }) => {
+    const fs = makeSession(
+      {
+        '.gitignore': gitignore,
+        'README.md': '',
+        'main.ts': '',
+        'docs/a.md': '',
+        'docs/img/b.png': '',
+        'build/out.js': '',
+      },
+      emptyHandler,
+    );
+    const listed = await fs.list({
+      path: '.',
+      depth: 2,
+      limit: 200,
+      show_hidden: false,
+      follow_gitignore: true,
+      sort: 'name_asc',
+      include_git_status: false,
+    });
+    expect(listed.items.map((i) => i.name).toSorted()).toEqual(root);
+    expect(listed.children_by_path?.['docs']?.map((i) => i.name).toSorted()).toEqual(docs);
+
+    const suggested = await fs.search({ query: '', limit: 50, follow_gitignore: true });
+    expect(suggested.items.map((i) => i.name).toSorted()).toEqual(root);
+  });
+
+  it('applies directory-only .gitignore rules to directories and symlinks but not to files', async () => {
+    const fs = makeSession(
+      { '.gitignore': 'out/\nlink/\ncache/\n', 'out/a.js': '', 'real/a.ts': '', cache: '' },
+      emptyHandler,
+      [],
+      defaultGitStub(),
+      [],
+      undefined,
+      { link: '/repo/real' },
+    );
+    const listed = await fs.list({
+      path: '.',
+      depth: 1,
+      limit: 200,
+      show_hidden: false,
+      follow_gitignore: true,
+      sort: 'name_asc',
+      include_git_status: false,
+    });
+    expect(listed.items.map((i) => i.name).toSorted()).toEqual(['cache', 'real']);
+  });
+
+  it('applies .gitignore edits to the next listing', async () => {
+    const hostFs = fakeFs({ '.gitignore': '', 'src/a.ts': '', 'dist/a.js': '' });
+    const fs = makeRemoteSession({}, emptyHandler, [], 'local', '/home/test', hostFs);
+    const names = async () => {
+      const listed = await fs.list({
+        path: '.',
+        depth: 1,
+        limit: 200,
+        show_hidden: false,
+        follow_gitignore: true,
+        sort: 'name_asc',
+        include_git_status: false,
+      });
+      const suggested = await fs.search({ query: '', limit: 50, follow_gitignore: true });
+      const searched = await fs.search({ query: 'a', limit: 50, follow_gitignore: true });
+      return {
+        listed: listed.items.map((i) => i.name).toSorted(),
+        suggested: suggested.items.map((i) => i.name).toSorted(),
+        searched: searched.items.map((i) => i.name).toSorted(),
+      };
+    };
+    const all = { listed: ['dist', 'src'], suggested: ['dist', 'src'], searched: ['a.js', 'a.ts'] };
+    const withoutDist = { listed: ['src'], suggested: ['src'], searched: ['a.ts'] };
+
+    expect(await names()).toEqual(all);
+    await hostFs.writeText('/repo/.gitignore', 'dist/\n');
+    expect(await names()).toEqual(withoutDist);
+    await hostFs.writeText('/repo/.gitignore', '');
+    expect(await names()).toEqual(all);
+  });
+
+  it.each([
+    { rules: 'no rules', gitignore: '' },
+    { rules: 'every directory re-included', gitignore: '*\n!*/\n!*.md\n' },
+    { rules: 'every entry re-included', gitignore: '/*\n!/**\n' },
+  ])('never lists git metadata with $rules', async ({ gitignore }) => {
+    const fs = makeSession(
+      {
+        '.gitignore': gitignore,
+        '.git/config': '',
+        'docs/a.md': '',
+        'docs/.git': 'gitdir: ../.git/modules/docs\n',
+      },
+      emptyHandler,
+    );
+    const listed = await fs.list({
+      path: '.',
+      depth: 2,
+      limit: 200,
+      show_hidden: true,
+      follow_gitignore: true,
+      sort: 'name_asc',
+      include_git_status: false,
+    });
+    expect(listed.items.map((i) => i.name)).toContain('docs');
+    expect(listed.items.map((i) => i.name)).not.toContain('.git');
+    expect(listed.children_by_path?.['docs']?.map((i) => i.name)).toEqual(['a.md']);
   });
 
   it('returns children_by_path for depth > 1', async () => {

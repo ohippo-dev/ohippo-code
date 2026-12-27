@@ -422,14 +422,14 @@ export const BUILTIN_SLASH_COMMANDS = [
     aliases: ['disconnect'],
     description: 'Log out of a configured provider',
     priority: 40,
-    visible: () => false, // Ohippo: hidden until we have our own account system
+    visible: () => false,
   },
   {
     name: 'login',
     aliases: [],
     description: 'Select a platform and authenticate',
     priority: 40,
-    visible: () => false, // Ohippo: hidden until we have our own account system
+    visible: () => false,
   },
   {
     name: 'export-md',

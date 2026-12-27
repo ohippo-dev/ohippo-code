@@ -2,6 +2,7 @@ import { textToolContent } from '@ohippo/core/tool/tool-executor';
 import type { ContentPart } from '@ohippo/core/llm/message';
 import type {
   AfterExecuteHookContext,
+  ToolAbort,
   ToolExecutionSnapshot,
   ToolPreparation,
   ToolResult,
@@ -11,8 +12,10 @@ import type {
 } from '@ohippo/core/tool/types';
 import type { ToolAccesses, ToolResultSpill } from '#/tool/toolContract';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
+import type { AgentToolResultData } from './toolResult';
 
 export interface AgentToolPrepared {
+  interruptionResult?: (abort: ToolAbort) => AgentToolResultData | undefined;
   readonly accesses?: ToolAccesses | undefined;
   readonly concurrencySafe?: boolean | undefined;
   readonly display?: ToolInputDisplay | undefined;

@@ -16,6 +16,8 @@ const ROUTES = {
   dispose: 'custom',
   getHealth: 'local',
   getMeta: 'local',
+  getResourceConfigItem: 'local',
+  markResourceConfigItemShown: 'local',
   getRemoteControlStatus: 'local',
   setRemoteControlEnabled: 'local',
   listRemoteControlDevices: 'local',
@@ -521,6 +523,7 @@ export class HostRouter implements HostRoutingControls {
     return {
       ...handlers,
       onEvent: (event, meta) => {
+        if (event.type === 'hostsChanged') return;
         handlers.onEvent(this.rewriteEvent(hostId, event), { ...meta, hostId });
       },
       onError: () => {},

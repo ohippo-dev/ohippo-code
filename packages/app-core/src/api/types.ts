@@ -15,6 +15,11 @@ export type {
   FetchProviderModelsInput,
   FetchProviderModelsResult,
 } from '@ohippo/kimi-code-product/provider-models';
+export type {
+  DesktopAnnouncement,
+  DesktopAnnouncementButton,
+  DesktopAnnouncementText,
+} from '@ohippo/kimi-code-product/resource-configs';
 
 export interface AppUiPreferences {
   readonly revision: number;
@@ -609,9 +614,10 @@ export interface PromptSubmitResult {
   promptId: string;
   userMessageId: string;
   origin?: unknown;
-  status?: 'running' | 'queued' | 'failed';
-  acceptedAs: PromptAcceptance;
-  turnId?: string;
+  status?: 'queued';
+  submitted?: boolean;
+  aborted?: true;
+  acceptedAs?: PromptAcceptance;
 }
 
 export interface AppQueuedInput {
@@ -1500,6 +1506,8 @@ export type PromptPredictionCancelReason =
 
 export interface KimiWebApi {
   dispose(): void;
+  getResourceConfigItem?(name: string, clientVersion: string): Promise<{ id: string; content: unknown } | null>;
+  markResourceConfigItemShown?(name: string, id: string): Promise<unknown>;
   getHealth(): Promise<{ status: 'ok'; uptimeSec: number }>;
   getMeta(): Promise<ServerMeta>;
   getRemoteControlStatus(): Promise<RemoteControlStatus>;

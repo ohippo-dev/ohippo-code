@@ -31,9 +31,19 @@
 
 ## 怎样读 PR 的执行摘要
 
+PR 合入或关闭后，还没跑完的 E2E 会被取消，把机器让给其他运行。合入的提交由主线再跑一次 Linux 各端，Windows 由夜跑覆盖。需要保留某次 PR 的完整结果时，等它跑完再合入。
+
 `Decide whether E2E runs` 只做选测。正式 PR 无相关改动或标签时，摘要写明执行 0 项。选中后才在原有分片收尾时上传 `e2e-results-*`，由可选的 `Check PR E2E execution` 作业下载同次目录与分片 JSON，复用夜跑的 [逐项校验](integrity.mjs)。汇总无需构建产品或安装工作区依赖。选测未命中、草稿和主线推送不启动这项汇总。
 
 适用数排除目录声明不支持的组合。已核实结束包括成功、失败和用例超时。适用用例被跳过、没有终态、分片重复、下载失败或引用旧尝试都会提示证据不足。只重跑失败作业时，其他分片的旧记录不能用来证明本次尝试完整。缺少可信目录时连分母也未知。用例全部通过但依赖作业失败或取消时，汇总单列作业异常。作业中断且汇总未运行时，选中提示本身无法证明执行。新增汇总只提供诊断，原有作业结论仍然有效。
+
+### Targeted E2E preview
+
+For formal PRs, preview Linux candidates after the original selection step. The original step still decides whether to run the full suite by labels and paged file list. The preview reads only the diff between the merge commit and its first parent, verifies the checkout SHA and second parent, and includes deleted or renamed paths. On checkout failure, mismatch, or missing selection decision it reports insufficient evidence. The preview does not allocate a new runner and does not trigger build, scenario, or test-infra checks.
+
+[Candidate rules](../e2e-targets.mjs) only pair projects and scenarios. Target command maps to TUI regular target resume; editor completion maps to TUI DOM file mention. Subagent model settings use different controls in terminal and GUI: config-command changes look at TUI regular, settings-component changes look at Web, and changes to both list separately. When adding or adjusting rules, verify each combination with `node --test scripts/checks/e2e-targets.test.mjs` and the catalog check.
+
+Search `E2E_TARGETS_V1` in the selection job log and distinguish records by run number, attempt, PR head, and actual checkout. `candidate` means matched only (0 executed). `suite` means the original suite was selected; execution still needs verification via same-run catalog and shard reports. `none` means no product path matched. `unknown`, cancellation, or missing records cannot be counted as not-hit or pass. Do not combine reports from different attempts.
 
 ## 怎样读夜跑结果
 
@@ -89,6 +99,12 @@ node scripts/test-infra/ci-failures.mjs "$run" "$evidence" > failures.json
 诊断随 Vitest 主进程启动，每 5 秒及结束时采样。原始计数器包括 Linux 主机 CPU、I/O、内存 PSI 的 some 累计微秒，cgroup OOM kill 计数、可用内存 KiB 和工作区可用空间 MiB。一次采样周期内等待占比至少一半、OOM 计数增加或采样晚到至少 2 秒均标记为调查线索。采样延迟也可能来自报告进程本身。缺失指标为 null，保留部分采样但没有最终结果的产物不能作通过证据。平台取消或硬超时可能来不及上传。
 
 产物只含运行标识、提交、聚合资源计数、用例标识散列及失败时段。排除重名、跳过和未执行的用例。重名时也丢弃无法归属的失败时段，作业日志按文件列出重名组数。参数化用例请在标题中使用简短、稳定的变体名，避免参数截断后重名。测试标题、错误和控制台原文不写入产物。诊断写入失败只告警。核查实现可运行 `node --test scripts/test-infra/ci-failures.test.mjs`，需要先安装工作区依赖。
+
+### 失败分片的定位
+
+普通 CI 的 Vitest 报告器在失败时列出失败用例数、未处理异常和进程退出码。需要在本地单独查看这行信息时，从仓库根运行 `pnpm test --reporter=default --reporter=./scripts/vitest-ci-evidence.mjs`，可在命令后追加测试文件。未配置证据文件时不会启动资源采样。显式指定其他报告器时，Vitest 沿用调用方的选择。
+
+`ci-failures.mjs` 还会在每个失败作业的 `evidence` 中列出未匹配注解的失败 ID 数。重复的注解只匹配一次，用例重名时沿用原规则排除歧义。旧版没有退出字段时不推测退出码。用例全部通过而作业失败时，应另查未处理异常、套件错误和作业日志。原有分类和同提交复跑对照保持独立。
 
 ### PR 的重名诊断
 

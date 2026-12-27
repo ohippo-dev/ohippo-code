@@ -100,7 +100,7 @@ await test('announces a surface that is red again after the rerun, and says so',
   await visit([green, repeated(red, { [ACP]: 'failure' })]);
   assert.deepEqual(reruns, [2]);
   assert.equal(posted.length, 1);
-  assert.match(textOf(posted[0]), /ACP: still failing after automatic rerun (failed)/);
+  assert.match(textOf(posted[0]), /ACP: still failing after automatic rerun \(failed\)/);
   assert.deepEqual(compared, [[green.sha, red.sha]]);
 });
 
@@ -166,13 +166,13 @@ await test('announces a red spell once, tells what failed and which commits came
   assert.deepEqual(sent, [0, 0, 1, 1, 1, 1, 1, 2, 2]);
   const [red, green] = posted;
   assert.equal(red.header.template, 'red');
-  assert.match(textOf(red), /ACP: failed on 2 merges in a row (failed)/);
-  assert.match(textOf(red), /answers the first prompt (acp): expected a reply/);
-  assert.match(textOf(red), /#77 feat: change the prompt (octocat)/);
+  assert.match(textOf(red), /ACP: failed on 2 merges in a row \(failed\)/);
+  assert.match(textOf(red), /answers the first prompt \(acp\): expected a reply/);
+  assert.match(textOf(red), /#77 feat: change the prompt \(octocat\)/);
   assert.match(textOf(red), /@triage-bot /);
   assert.deepEqual(compared, [[runs[0].sha, runs[1].sha]]);
   assert.equal(green.header.template, 'green');
-  assert.match(textOf(green), /ACP: 从 12\/1 08:02 的提交开始没通过，现在连续 2 次通过/);
+  assert.match(textOf(green), /ACP: failing since the commit at 12\/1 08:02, now passing 2 times in a row/);
 });
 
 await test('announces CI under its own name and as recovered after one green run', async () => {

@@ -129,7 +129,6 @@ function openWorktreeSettingsTab(): void {
 registerWorktreeSettingsOpener(openWorktreeSettingsTab);
 
 export function openLoginDialog(_options?: { onSuccess?: () => void }): void {
-  // Ohippo: no Moonshot login. Open Settings -> Providers instead.
   settingsHighlightKey.value = undefined;
   showMobileSettings.value = false;
   settingsInitialTab.value = 'providers';
@@ -204,7 +203,6 @@ export function useAppDialogs(dialogDeps?: AppDialogsDeps) {
   registerModelPickerOpener(openModelPicker);
 
   function openLogin(): void {
-    // Ohippo: no Moonshot login. Open Settings -> Providers instead.
     openProviderSettings();
   }
 
@@ -263,7 +261,7 @@ export function useAppDialogs(dialogDeps?: AppDialogsDeps) {
       }
       deps?.beforePendingPromptSend?.(pending);
       const started = await client.startSessionAndSendPrompt(wsId, pending.prompt);
-      if (started.promptRejected || (started.sessionId === null && started.concurrent !== true)) {
+      if (started.promptRejected || started.promptStopped === true || (started.sessionId === null && started.concurrent !== true)) {
         deps?.restorePendingComposer(pending, started.sessionId ?? undefined);
       }
     }

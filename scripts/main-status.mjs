@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs, stripVTControlCharacters } from 'node:util';
 
 import { ranSelfTests } from './main-history.mjs';
-import { CASE_STATUSES, button, candidateSection, githubClient, heading, plain, readResults, send, shortened, triageRequest, triageUser } from './e2e-nightly-notify.mjs';
+import { button, candidateSection, githubClient, heading, plain, readResults, send, shortened, triageRequest, triageUser } from './e2e-nightly-notify.mjs';
 
 export const WATCHED = {
   E2E: { label: 'Main E2E', workflow: 'e2e.yml', state: 'main-status-e2e', greensToRecover: 2, builtBy: 'Build' },
@@ -19,6 +19,7 @@ const MOST_ERRORS_PER_JOB = 3;
 const DOWNLOAD_TIMEOUT = 60_000;
 const OUTCOMES = { success: 'green', failure: 'red', timed_out: 'red', cancelled: 'red' };
 const REASONS = { failure: 'failed', timed_out: 'timed out', cancelled: 'timed out or cancelled' };
+const STATUS_SUFFIXES = { timedOut: ' (timed out)', interrupted: ' (interrupted)' };
 const MATRIX_SUFFIX = / \((?:optional(?:, \d+\/\d+)?|\d+)\)$/;
 const LOG_PREFIX = /^\uFEFF?\S+Z /;
 const FAILED_TEST = /^FAIL\s+(.+)$/;
@@ -133,7 +134,7 @@ function caseLines(results) {
     cases.set(title, seen);
   }
   const errors = [...new Set(results.flatMap(result => [...(result.errors ?? []), ...(result.unreadable === undefined ? [] : [result.unreadable])]))].slice(0, MOST_CASES).map(error => `· Error outside test cases: ${shortened(error)}`);
-  const lines = [...cases].slice(0, MOST_CASES).map(([title, { projects, status, note }]) => `· ${title} (${[...projects].join(', ')})${CASE_STATUSES[status] ?? ''}${note ? `: ${shortened(note)}` : ''}`);
+  const lines = [...cases].slice(0, MOST_CASES).map(([title, { projects, status, note }]) => `· ${title} (${[...projects].join(', ')})${STATUS_SUFFIXES[status] ?? ''}${note ? `: ${shortened(note)}` : ''}`);
   return [...lines, ...(cases.size > MOST_CASES ? [`...${cases.size - MOST_CASES} more; see the run summary`] : []), ...errors];
 }
 
@@ -147,8 +148,10 @@ export function redCard({ watched, broken, stillRed, latest, details, candidates
   if (stillRed.length > 0) elements.push(plain([`Reported earlier and still failing: ${stillRed.join(', ')}`]));
   elements.push(heading(`Latest failure (${latest.run.sha.slice(0, 9)})`), plain(details.length > 0 ? details : ['No specific failure found; check the job logs on the run page']));
   for (const [index, group] of candidates.entries()) {
-    if (group.base === undefined && group.error === undefined) elements.push(...(index === 0 ? [heading('Commits since the last pass')] : []), plain([`${group.jobs.join(', ')}: no passing run in the last ${RUNS_READ} post-merge runs, so candidate commits cannot be listed`]));
-    else elements.push(...candidateSection({ head_sha: group.head, repository: { html_url: repository } }, group.error === undefined ? { groups: [group] } : group, () => true).slice(index === 0 ? 0 : 1));
+    if (index === 0) elements.push(heading('Commits since the last pass'));
+    if (group.base === undefined && group.error === undefined) elements.push(plain([`${group.jobs.join(', ')}: no passing run in the last ${RUNS_READ} post-merge runs, so candidate commits cannot be listed`]));
+    else if (group.error !== undefined) elements.push(plain([`Could not list candidate commits: ${shortened(group.error)}`]));
+    else elements.push(...candidateSection({ head_sha: group.head, repository: { html_url: repository } }, { groups: [group] }, () => true).slice(1));
   }
   elements.push({ tag: 'hr' }, { tag: 'action', actions: [button('View latest run', latest.run.url, 'primary')] });
   if (triage !== undefined) elements.push(triageRequest(triage, latest.run.url));

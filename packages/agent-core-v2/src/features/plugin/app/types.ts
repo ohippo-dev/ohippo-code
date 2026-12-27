@@ -105,6 +105,7 @@ export interface PluginMcpServerEntry {
   readonly config: McpServerConfig;
   readonly pluginId: string;
   readonly serverName: string;
+  readonly description?: string;
   readonly managed?: boolean;
 }
 
@@ -180,6 +181,7 @@ export interface PluginSummary {
   readonly hookCount: number;
   readonly commandCount: number;
   readonly hasErrors: boolean;
+  readonly diagnostics?: readonly PluginDiagnostic[];
   readonly source: PluginSource;
   readonly origin: PluginOrigin;
   readonly catalogId?: string;
@@ -217,7 +219,7 @@ export interface ReloadSummary {
 export type PluginReloadEvent = ReloadSummary & IWaitUntil;
 
 export interface PluginMutation {
-  readonly kind: 'install' | 'enable' | 'disable' | 'remove' | 'mcp-server';
+  readonly kind: 'install' | 'update' | 'enable' | 'disable' | 'remove' | 'mcp-server';
   readonly id: string;
 }
 

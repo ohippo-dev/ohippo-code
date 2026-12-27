@@ -23,6 +23,10 @@ const MENU_OVERLAY = 'app://renderer/browser-overlay.html';
 const AUXILIARY_PAGES = /^app:\/\/renderer\/(?:browser-overlay|browser-control|screenshot|pin|capture-host)\b/;
 const OUTPUT_TAIL = 64 * 1024;
 
+export function findMenuOverlayWindow<T extends { isClosed(): boolean; url(): string }>(windows: readonly T[]): T | undefined {
+  return windows.find((candidate) => !candidate.isClosed() && candidate.url() === MENU_OVERLAY);
+}
+
 interface DesktopLaunch {
   readonly launch: number;
   readonly lastPrompt: string | undefined;
@@ -33,6 +37,7 @@ interface DesktopLaunch {
 }
 
 class DesktopDriver extends PageDriver {
+  readonly processExit: Promise<number>;
   private readonly app: ElectronApplication;
   private readonly child: ReturnType<ElectronApplication['process']>;
   private readonly workspace: string;
@@ -69,9 +74,12 @@ class DesktopDriver extends PageDriver {
     };
     this.child.stdout?.on('data', collect);
     this.child.stderr?.on('data', collect);
-    this.child.once('exit', (code, signal) => {
-      this.exit = { code, signal };
-      this.shutdown?.exited(code, signal);
+    this.processExit = new Promise((resolve) => {
+      this.child.once('exit', (code, signal) => {
+        this.exit = { code, signal };
+        this.shutdown?.exited(code, signal);
+        resolve(performance.now());
+      });
     });
     this.child.once('close', () => this.shutdown?.processClosed());
   }
@@ -167,7 +175,7 @@ class DesktopDriver extends PageDriver {
       const expected = `bundled=${expectedBash === 'fallback'} source=${expectedBash} `;
       if (!selection.includes(expected)) throw new Error(`Expected Windows Bash ${expected.trim()}, got ${selection}`);
     }
-    this.show(page, this.workspace, () => this.wait('the window that shows menus', () => this.app.windows().find((candidate) => candidate.url().startsWith(MENU_OVERLAY))));
+    this.show(page, this.workspace, () => this.wait('the window that shows menus', () => findMenuOverlayWindow(this.app.windows())));
     await page.waitForLoadState('domcontentloaded', { timeout: TIMEOUTS.server });
     if (!this.reopening) {
       if (this.external) await this.enterServerToken(page, this.external.credential, this.external.corrected);
@@ -266,6 +274,10 @@ class DesktopDriver extends PageDriver {
 
   setSitePermission(permission: string, setting: SitePermissionSetting): Promise<void> {
     return this.window().setSitePermission(() => this.app.windows(), permission, setting);
+  }
+
+  copyFromLinkedPage(link: string, button: string, copied: string): Promise<void> {
+    return this.window().copyFromLinkedPage(() => this.app.windows(), link, button, copied);
   }
 
   deleteSiteData(): Promise<void> {
@@ -424,7 +436,7 @@ class DesktopDriver extends PageDriver {
   }
 }
 
-export async function startDesktop({ home, reopen, workspaceTrust, kimiAccount, serverFolderTaken }: SurfaceLaunch, external?: DesktopServer): Promise<SurfaceDriver<'desktop'>> {
+export async function startDesktop({ home, reopen, workspaceTrust, kimiAccount, serverFolderTaken, localPages }: SurfaceLaunch, external?: DesktopServer): Promise<SurfaceDriver<'desktop'>> {
   const desktop = repoPath('apps', 'desktop');
   for (const built of [join(desktop, 'out', 'main.cjs'), join(desktop, 'desktop-dist', 'index.html')]) {
     if (!existsSync(built)) throw new Error(`${built} does not exist; build the Desktop app first with "pnpm --filter kimi-code-app run build".`);
@@ -446,6 +458,7 @@ export async function startDesktop({ home, reopen, workspaceTrust, kimiAccount, 
         LANG: 'en_US.UTF-8',
         KIMI_DESKTOP_E2E: process.env['E2E_HEADED'] === '1' ? '1' : 'quiet',
         KIMI_DESKTOP_NO_SHELL_ENV: '1',
+        KIMI_DESKTOP_UNSAFE_LOCAL_PAGES: localPages ? '1' : undefined,
         ...(workspaceTrust === undefined ? {} : { KIMI_CODE_TRUST_WORKSPACE: undefined }),
       }),
       ...networkGuardEnv(networkLog, offlineStubs()),

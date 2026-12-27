@@ -1,3 +1,5 @@
+import { realpath } from 'node:fs/promises';
+
 import {
   agent,
   type AgentApp,
@@ -41,7 +43,6 @@ import type {
   AgentHandle,
   Klient,
   SessionHandle,
-  SessionRestoreOptions,
   SessionSummary,
 } from '@ohippo/klient';
 import { ErrorCodes, isError2, type IEventBus, type ISessionMediaStore, type VisibilityClientKind } from '@ohippo/agent-core-v2';
@@ -50,7 +51,6 @@ import { RPCError } from '@ohippo/klient';
 
 import type { AcpClient } from './acp-client';
 import type { IAcpConnection } from './acp-fs';
-import { buildTerminalAuthMethod, TERMINAL_AUTH_METHOD } from './auth-methods';
 import { acpMcpServersToConfigRecord } from './convert';
 import { log } from './log';
 import { isAcpModeId, type AcpModeId } from './modes';
@@ -85,26 +85,24 @@ export type SlashCommandsResolver =
 export interface AcpServerOptions {
   readonly agentInfo?: Implementation;
   readonly disableAuth?: boolean;
-  readonly terminalAuthEnv?: Readonly<Record<string, string>>;
-  readonly terminalAuthLegacyCommand?: string;
   readonly resolveMediaStore?: (sessionId: string) => ISessionMediaStore | undefined;
   readonly resolveSessionMode?: (sessionId: string) => AcpModeId | undefined;
   readonly resolveMainAgentBus: (sessionId: string) => IEventBus | undefined;
   readonly slashCommands?: SlashCommandsResolver;
+  readonly agentProfile?: string;
 }
 
 export class AcpServer {
   private clientCapabilities: ClientCapabilities | undefined;
   private readonly agentInfo: Implementation | undefined;
   private readonly disableAuth: boolean;
-  private readonly terminalAuthEnv: Readonly<Record<string, string>> | undefined;
-  private readonly terminalAuthLegacyCommand: string | undefined;
   private readonly resolveMediaStore: ((sessionId: string) => ISessionMediaStore | undefined) | undefined;
   private readonly resolveSessionMode: AcpServerOptions['resolveSessionMode'];
   private readonly resolveMainAgentBus: AcpServerOptions['resolveMainAgentBus'];
   private readonly resolveSlashCommands: (
     session: SessionHandle,
   ) => Promise<ReadonlyArray<AvailableCommand> | SlashCommandsSnapshot>;
+  private readonly agentProfile: string | undefined;
   private readonly sessions = new Map<string, AcpSession>();
 
   constructor(
@@ -115,11 +113,10 @@ export class AcpServer {
   ) {
     this.agentInfo = opts.agentInfo;
     this.disableAuth = opts.disableAuth ?? false;
-    this.terminalAuthEnv = opts.terminalAuthEnv;
-    this.terminalAuthLegacyCommand = opts.terminalAuthLegacyCommand;
     this.resolveMediaStore = opts.resolveMediaStore;
     this.resolveSessionMode = opts.resolveSessionMode;
     this.resolveMainAgentBus = opts.resolveMainAgentBus;
+    this.agentProfile = opts.agentProfile;
     const slashCommands = opts.slashCommands;
     this.resolveSlashCommands =
       typeof slashCommands === 'function'
@@ -163,14 +160,7 @@ export class AcpServer {
     return {
       protocolVersion: negotiated.protocolVersion,
       agentCapabilities,
-      authMethods: [
-        this.terminalAuthEnv !== undefined || this.terminalAuthLegacyCommand !== undefined
-          ? buildTerminalAuthMethod({
-              env: this.terminalAuthEnv,
-              legacyCommand: this.terminalAuthLegacyCommand,
-            })
-          : TERMINAL_AUTH_METHOD,
-      ],
+      authMethods: [],
       ...(this.agentInfo ? { agentInfo: this.agentInfo } : {}),
       _meta: { steering: { supported: true } },
     };
@@ -183,6 +173,11 @@ export class AcpServer {
       additionalDirs: params.additionalDirectories,
       mcpServers: acpMcpServersToConfigRecord(params.mcpServers),
       environmentId: 'local',
+      agentProfile: this.agentProfile,
+    }).catch((error: unknown) => {
+      if (this.agentProfile === undefined) throw error;
+      const details = error instanceof Error ? error.message : String(error);
+      throw RequestError.internalError({ details }, `Cannot start a session with agent "${this.agentProfile}": ${details}`);
     });
     return { sessionId: meta.id, ...(await this.activateSession(meta.id)) };
   }
@@ -219,11 +214,7 @@ export class AcpServer {
 
   async loadSession(params: LoadSessionRequest): Promise<LoadSessionResponse> {
     await this.ensureAuthed();
-    const acpSession = await this.resumeAcpSession(
-      params.sessionId,
-      acpMcpServersToConfigRecord(params.mcpServers),
-      params.additionalDirectories,
-    );
+    const acpSession = await this.resumeAcpSession(params);
     const summary = await this.klient.global.sessions.get(params.sessionId);
     await acpSession.replayHistory(summary?.cwd ?? params.cwd);
     this.scheduleAvailableCommandsUpdate(acpSession);
@@ -232,11 +223,7 @@ export class AcpServer {
 
   async resumeSession(params: ResumeSessionRequest): Promise<ResumeSessionResponse> {
     await this.ensureAuthed();
-    const acpSession = await this.resumeAcpSession(
-      params.sessionId,
-      acpMcpServersToConfigRecord(params.mcpServers),
-      params.additionalDirectories,
-    );
+    const acpSession = await this.resumeAcpSession(params);
     this.scheduleAvailableCommandsUpdate(acpSession);
     return { configOptions: await acpSession.configOptions(), modes: acpSession.modeState() };
   }
@@ -414,12 +401,13 @@ export class AcpServer {
     return {};
   }
 
-  private async resumeAcpSession(
-    sessionId: string,
-    mcpServers?: SessionRestoreOptions['mcpServers'],
-    additionalDirs?: SessionRestoreOptions['additionalDirs'],
-  ): Promise<AcpSession> {
-    const restored = await this.klient.session(sessionId).restore({ mcpServers, additionalDirs });
+  private async resumeAcpSession(params: LoadSessionRequest | ResumeSessionRequest): Promise<AcpSession> {
+    const { sessionId } = params;
+    await this.assertSessionDirectory(sessionId, params.cwd);
+    const restored = await this.klient.session(sessionId).restore({
+      mcpServers: acpMcpServersToConfigRecord(params.mcpServers),
+      additionalDirs: params.additionalDirectories,
+    });
     if (!restored) {
       throw RequestError.invalidParams({ sessionId }, `Unknown sessionId: ${sessionId}`);
     }
@@ -427,6 +415,19 @@ export class AcpServer {
     this.sessions.get(sessionId)?.dispose();
     this.sessions.set(sessionId, acpSession);
     return acpSession;
+  }
+
+  private async assertSessionDirectory(sessionId: string, cwd: string): Promise<void> {
+    const sessionCwd = (await this.klient.global.sessions.get(sessionId))?.cwd;
+    if (sessionCwd === undefined || sameDir(sessionCwd, cwd)) return;
+    const [sessionTarget, target] = await Promise.all([realpathOrUndefined(sessionCwd), realpathOrUndefined(cwd)]);
+    if (sessionTarget !== undefined && target !== undefined && sameDir(sessionTarget, target)) return;
+    throw RequestError.invalidParams(
+      { sessionId, cwd, sessionCwd },
+      sessionTarget === undefined
+        ? `Session ${sessionId} belongs to ${sessionCwd}, which no longer exists. If that folder was moved or renamed, create a link at ${sessionCwd} that points to its new location and load the session again.`
+        : `Session ${sessionId} belongs to ${sessionCwd}, not ${cwd}. Load it with cwd set to ${sessionCwd}.`,
+    );
   }
 
   private async wireSession(sessionId: string): Promise<AcpSession> {
@@ -570,6 +571,14 @@ export function createAcpAgentApp(getServer: () => AcpServer | Promise<AcpServer
     .onRequest(SESSION_STEERING_METHOD, parseSessionSteeringParams, async (ctx) =>
       (await getServer()).steer(ctx.params),
     );
+}
+
+async function realpathOrUndefined(path: string): Promise<string | undefined> {
+  try {
+    return await realpath(path);
+  } catch {
+    return undefined;
+  }
 }
 
 export function filterSessionSummariesByCwd(

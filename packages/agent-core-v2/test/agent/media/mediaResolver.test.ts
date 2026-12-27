@@ -2050,9 +2050,7 @@ describe('AgentMediaResolverService request media budget', () => {
 
     expect(partTypes(out)).toEqual(['text', 'text', 'image_url']);
     expect(out[2]!.content[0]).toBe(messages[2]!.content[0]);
-    expect(warnings(events)).toEqual([
-      expect.objectContaining({ type: 'warning', code: 'media-budget-exceeded' }),
-    ]);
+    expect(warnings(events)).toEqual([]);
   });
 
   it('omits the oldest images in one batch when inline media exceed the budget', async () => {
@@ -2074,9 +2072,7 @@ describe('AgentMediaResolverService request media budget', () => {
       type: 'image_url',
       imageUrl: { url: `data:image/png;base64,${files.get('f3')!.bytes.toString('base64')}` },
     });
-    expect(warnings(events)).toEqual([
-      expect.objectContaining({ type: 'warning', code: 'media-budget-exceeded' }),
-    ]);
+    expect(warnings(events)).toEqual([]);
   });
 
   it('omits every occurrence when the same image appears multiple times', async () => {
@@ -2116,7 +2112,7 @@ describe('AgentMediaResolverService request media budget', () => {
       type: 'image_url',
       imageUrl: { url: `data:image/png;base64,${files.get('f4')!.bytes.toString('base64')}` },
     });
-    expect(warnings(events)).toHaveLength(1);
+    expect(warnings(events)).toEqual([]);
   });
 
   it('evicts the next batch only after the budget is exceeded again', async () => {
@@ -2136,11 +2132,11 @@ describe('AgentMediaResolverService request media budget', () => {
     const out = await resolveMedia(res, messages, requester({}));
 
     expect(partTypes(out)).toEqual(['text', 'text', 'text', 'text', 'text', 'image_url']);
-    expect(warnings(events)).toHaveLength(2);
+    expect(warnings(events)).toEqual([]);
 
     const again = await resolveMedia(res, messages, requester({}));
     expect(again).toEqual(out);
-    expect(warnings(events)).toHaveLength(2);
+    expect(warnings(events)).toEqual([]);
   });
 
   it('does not count uploaded references toward the budget', async () => {
@@ -2318,6 +2314,28 @@ describe('AgentMediaResolverService video duration budget', () => {
     );
     expect(unsniffed[0]!.content.map((part) => part.type)).toEqual(['text', 'video_url', 'text']);
     expect(videoWarnings(events)).toEqual([]);
+  });
+
+  it('suppresses video duration warnings on compaction requests without consuming future turn warnings', async () => {
+    const upload = vi.fn(async (): Promise<VideoURLPart> => msPart(`prov-${String(upload.mock.calls.length)}`));
+    const files = await videoFiles([['long', 561]]);
+    const events: Event2[] = [];
+    const res = resolver(files, sessionDir, undefined, events);
+    const req = requester({ uploadVideo: upload });
+    const messages = [videoMessage(buildDaemonFileUrl('long'))];
+
+    const compacted = await res.resolve(
+      messages,
+      req.requester.request({ content: { messages: [] }, attributes: { kind: 'compaction' } }),
+    );
+    expect(compacted[0]!.content[0]).toMatchObject({
+      type: 'text',
+      text: expect.stringContaining('exceeds the 500s limit'),
+    });
+    expect(videoWarnings(events)).toEqual([]);
+
+    await resolveMedia(res, messages, req);
+    expect(videoWarnings(events)).toHaveLength(1);
   });
 });
 

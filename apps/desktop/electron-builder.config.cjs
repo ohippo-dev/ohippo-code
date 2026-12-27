@@ -82,9 +82,11 @@ function injectLinuxMetainfo(context) {
   if (context.electronPlatformName !== 'linux') return;
   const template = fs.readFileSync(path.join(__dirname, 'build', 'linux', LINUX_METAINFO_TEMPLATE), 'utf8');
   const xml = (canary
-    ? template.replaceAll('dev.ohippo.desktop', 'dev.ohippo.desktop.canary')
+    ? template
+      .replaceAll('dev.ohippo.desktop', '\0APP_ID\0')
       .replaceAll('Ohippo', 'Ohippo Canary')
       .replaceAll('ohippo', 'ohippo-canary')
+      .replaceAll('\0APP_ID\0', 'dev.ohippo.desktop.canary')
     : template)
     .replaceAll('@APP_VERSION@', context.packager.appInfo.version)
     .replaceAll('@RELEASE_DATE@', new Date().toISOString().slice(0, 10));
@@ -130,7 +132,15 @@ module.exports = {
   files: ['out/**', 'package.json'],
 
   electronLanguages: ['en', 'en-US'],
-  publish: { provider: 'generic', url: 'https://updates.loophole-ai.com/desktop/' },
+  publish: preview
+    ? null
+    : [
+        {
+          provider: 'generic',
+          url: 'https://updates.loophole-ai.com/desktop/',
+          channel: canary ? 'canary' : 'latest',
+        },
+      ],
 
   extraResources: [
     { from: 'desktop-dist', to: 'desktop-dist' },

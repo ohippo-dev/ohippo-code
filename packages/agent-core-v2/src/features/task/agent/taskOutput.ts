@@ -100,22 +100,7 @@ export class AgentTaskOutputService implements IAgentTaskOutputService {
     startOffset: number | (() => number | undefined),
     listener: (chunk: string, offset: number) => void,
   ): () => void {
-    const output = this.persistence.open(taskId);
-    if (output.follow !== undefined) return output.follow(startOffset, listener);
-    if (output.onAppend === undefined) return () => {};
-    if (typeof startOffset === 'function') {
-      return output.onAppend((chunk, offset) => listener(chunk, offset));
-    }
-    const start = Math.max(0, Math.trunc(startOffset));
-    return output.onAppend((chunk, offset) => {
-      const bytes = Buffer.from(chunk, 'utf8');
-      if (offset + bytes.byteLength <= start) return;
-      if (offset >= start) {
-        listener(chunk, offset);
-        return;
-      }
-      listener(bytes.subarray(start - offset).toString('utf8'), start);
-    });
+    return this.persistence.followTaskOutput(taskId, startOffset, listener);
   }
 
   async createCompletion(
@@ -231,6 +216,16 @@ function agentTaskNotificationChildren(
   if (output === undefined) return undefined;
   if (inlinesQuestionAnswer(info, output)) {
     return output.preview.length === 0 ? undefined : [renderAnswerBlock(output.preview)];
+  }
+  if (info.kind === 'process' && info.outputMayGrow) {
+    const blocks = ['Output captured at stop. The process may still be writing to the log.'];
+    if (output.preview.length > 0) {
+      blocks.push(`<output-preview bytes="${String(output.previewBytes)}">\n${escapeXml(output.preview)}\n</output-preview>`);
+    }
+    if (output.fullOutputAvailable && output.outputPath !== undefined) {
+      blocks.push(renderOutputFileBlock(output.outputPath, output.outputSizeBytes));
+    }
+    return blocks;
   }
   if (output.preview.length > 0 && !output.truncated && output.previewBytes <= INLINE_OUTPUT_BYTES) {
     return [renderInlineOutputBlock(output)];

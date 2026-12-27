@@ -42,6 +42,8 @@ export class SessionLockService extends SessionLockHolds {
   private readonly clientIdentity: string;
   private readonly clientDisplayName: string | undefined;
   private readonly disabled: boolean;
+  private readonly published = new Set<string>();
+  private readonly leftOnDisk = new Set<string>();
   private lockDirReady = false;
   private exitListener: (() => void) | undefined;
 
@@ -75,16 +77,30 @@ export class SessionLockService extends SessionLockHolds {
       return token;
     }
     if (!outcome.claimed) throw sessionOccupiedError(sessionId, outcome.holder);
+    this.published.add(token);
     this.watchExit();
     return token;
   }
 
+  protected override isCurrent(sessionId: string, token: string): boolean {
+    return !this.published.has(token) || this.isTokenOnDisk(sessionId, token);
+  }
+
+  protected isTokenOnDisk(sessionId: string, token: string): boolean {
+    try {
+      return this.readHolder(this.lockPath(sessionId))?.token === token;
+    } catch {
+      return true;
+    }
+  }
+
   protected unpublish(sessionId: string, token: string): void {
+    this.published.delete(token);
     try {
       const lockPath = this.lockPath(sessionId);
       if (this.readHolder(lockPath)?.token === token) this.unlinkSilent(lockPath);
     } catch {
-      return;
+      this.leftOnDisk.add(token);
     } finally {
       if (!this.holding) this.unwatchExit();
     }
@@ -202,7 +218,7 @@ export class SessionLockService extends SessionLockHolds {
   }
 
   private alive(holder: SessionLockHolder): boolean {
-    return processStampAlive(holder, this.hostname);
+    return !this.leftOnDisk.has(holder.token) && processStampAlive(holder, this.hostname);
   }
 
   private payload(token: string): string {

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.4 (2026-12-26)
+
+- The context usage popover now shows free space and the auto-compaction buffer.
+- Show running background tasks first, with the newest tasks on top.
+- Speed up SSH host and terminal connections.
+- Fix just-sent messages disappearing or appearing late.
+- Fix session renaming, composer auto-focus, and loading older sessions in the sidebar.
+- Fix side chats closing when an idle session is reclaimed.
+- Fix SSH hosts on this computer being replaced by a connected host's list.
+- Fix worktree recovery, stale Git status, and hanging worktree cancellation.
+- Improve update restart prompts when background sessions are running.
+- Warn when folders are dropped into a remote session.
+- Fix long pasted text not wrapping and mobile composer text alignment.
+- Allow local HTML pages to copy to the clipboard.
+- Keep Markdown responsive and large local images previewable.
+- Show clearer errors for oversized prompts, provider failures, and broken config files.
+- Improve compaction so conversation history is not lost to invalid summaries.
+- Fix MCP tools missing from long lists or being retried after failed replies.
+- Keep every edit when agents change the same file at once.
+- Improve file search and apply `.gitignore` changes without a restart.
+- Improve how shell and background processes stop, especially on Windows.
+
 ## 1.0.3 (2026-12-24)
 
 - The app is now named Ohippo Desktop in the title bar.

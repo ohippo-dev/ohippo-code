@@ -39,6 +39,7 @@ import {
 } from '../../harness';
 import { createMemoryMcpOAuthStore, startEchoHttpMcpServer } from '../../mcpCore/stubs';
 import type { Message } from '@ohippo/core/llm/message';
+import { waitForPrompt } from '../../agent/loop/stubs';
 
 function toolsOf(message: Message | undefined) {
   return message?.role === 'system' ? message.tools : undefined;
@@ -317,7 +318,7 @@ describe('progressive tool disclosure end-to-end', () => {
       loop.cancel({ promptId: id });
       ready.resolve();
       await agent.restorePersisted();
-      await loop.waitPrompt(id, 'settled');
+      await waitForPrompt(loop, id, 'settled');
 
       expect(loop.promptSnapshot(id)?.state).toBe('cancelled');
       expect(model.requests('main')).toHaveLength(0);
@@ -422,7 +423,8 @@ describe('progressive tool disclosure end-to-end', () => {
           const secondWire = model.requests('main')[1]!;
           expect(secondWire.view.tools).toEqual(firstTools);
           expect(toolNames(secondWire.view.tools)).not.toContain('select_tools');
-          expect(viewText(secondWire)).toContain(`<tools_added>\n${MCP_ALPHA}\n</tools_added>`);
+          expect(viewText(secondWire)).toContain(`<tools_unavailable>\n${MCP_ALPHA}\n</tools_unavailable>`);
+          expect(viewText(secondWire)).not.toContain('<tools_added>');
           expect(viewText(secondWire)).toContain('The available tools changed during this session.');
           expect(viewText(secondWire)).not.toContain('Use the select_tools tool');
         } finally {
@@ -560,9 +562,8 @@ describe('progressive tool disclosure end-to-end', () => {
       expect(historical).toHaveLength(1);
       expect(historical[0]?.description).toBe(`${inlineName} desc`);
     }
-    expect(viewText(beforeInlineCall)).toContain('has an updated description');
-    expect(viewText(beforeInlineCall)).toContain(`${inlineName} updated desc`);
-    expect(viewText(beforeInlineCall)).not.toContain('not applied in this session');
+    expect(viewText(beforeInlineCall)).not.toContain('has an updated description');
+    expect(viewText(beforeInlineCall)).not.toContain(`${inlineName} updated desc`);
     expect(previousRegistry.resolve(inlineName)).toBe(updatedInlineTool);
     const currentInlineSchema = previousToolSelect.shapeTools(previousRegistry.list())
       .find((tool) => tool.name === inlineName);
@@ -570,7 +571,7 @@ describe('progressive tool disclosure end-to-end', () => {
     expect(currentInlineSchema).not.toHaveProperty('deferred');
     expect(previousLoop.history().filter(
       (message) => message.origin?.kind === 'injection' && message.origin.variant === 'tool_update_pending',
-    )).toHaveLength(1);
+    )).toHaveLength(0);
 
     const addedWire = priorCalls[5]!;
     const removedWire = priorCalls[6]!;
@@ -1217,7 +1218,8 @@ describe('runtime MCP server lifecycle', () => {
         const staticRequest = model.requests('main')[1]!;
         expect(staticRequest.view.tools).toEqual(frozenTools);
         expect(toolNames(staticRequest.view.tools)).not.toContain('mcp__late__echo');
-        expect(viewText(staticRequest)).toContain('<tools_added>\nmcp__late__echo\n</tools_added>');
+        expect(viewText(staticRequest)).toContain('<tools_unavailable>\nmcp__late__echo\n</tools_unavailable>');
+        expect(viewText(staticRequest)).not.toContain('<tools_added>');
         expect(viewText(staticRequest)).toContain('Do not call select_tools.');
 
         await manager.markRemoved('boot');

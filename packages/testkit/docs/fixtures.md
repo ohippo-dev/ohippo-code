@@ -32,6 +32,8 @@ test('writes manual permissions to the test config', async ({ testHome }) => {
 
 `testHome.dataDir` 放 `config.toml` 和产品数据，`testHome.workspace` 放待处理的项目文件，`testHome.home` 可以作为被测程序的 `HOME`。夹具在用例结束时清理这三处目录。手动创建时，用 `createTestHome()` 取得同样的对象，在 `finally` 里执行 `await home.remove()`。删除测试自己建的其他临时目录，用 `await removeDirectory(path)`，不要用带 `maxRetries` 的 `rm`：`removeDirectory` 遇到被占用或受保护的文件（`EBUSY`、`EPERM` 等）时整体重试约 5 秒，仍删不掉就报错并写出那个文件的路径；`rm` 的 `maxRetries` 在每层目录各重试一遍，深处一个删不掉的文件会让清理挂上几分钟甚至更久。目录名里带 `UNUSUAL_PATH_PART`（一个空格加一个中文字符），用例拼 shell 命令、写正则或比对显示出来的路径时，要按带空格、非 ASCII 字符的路径来写：命令里的路径加引号，正则不用 `\S+` 截路径。[临时目录和配置用例](../test/fixtures.test.ts)
 
+Windows Desktop 需要在清理时取证，可以把同步回调传给 `home.remove(onFirstFailure)` 或 `removeDirectory(path, onFirstFailure)`。回调只在第一次删除失败时触发，原有重试和错误照常生效。用 `windowsFileOwners(path)` 只读查询 Restart Manager，异步取证与删除重试并行。空结果不证明之前没有占用。只关联当前隔离目录内的进程，PID 要和创建时间一起比较，不能据文件名、锁持有者名单或启动过的 PID 终止进程。
+
 用例失败、要附上产品留下的记录时，用 `await productRecords(home)`：它列出 `dataDir/logs/` 下的所有文件（名字是 `product-log-<相对路径>`），以及每个会话目录里的文件，例如 `wire.jsonl`、会话日志和 `state.json`（名字是 `product-session-<会话 ID 前 8 位>/<会话目录里的相对路径>`）。工作区文件的历史副本（`file-history`）、在线标记（`presence`）和会话索引不在其中。记录的 `path` 指向列出时复制出来的快照（在 `home.root/product-records/` 下），不是产品目录里的原文件：产品收尾时可能还在原子写入（先写 `state.json.tmp.*` 再改名），之后再去复制原文件会碰上它已经不在；列出时就已消失的文件直接跳过。超过 `PRODUCT_RECORD_MAX_BYTES`（16 MiB）的文件不附原文，换成一条写明路径和大小的说明。[实现](../src/fixtures/home.ts)
 
 要确认被测程序只改了该改的文件时，在动手前后各调用一次 `await snapshotDirectory(testHome.workspace)`，再用 `directoryChanges(before, after)` 取得新增、删除和内容变化的文件列表，空数组表示什么都没变。快照把每个文件的相对路径（统一用 `/` 分隔）映射到内容的 SHA-256，符号链接记录它指向的目标而不跟随，空目录不计入。预期某个文件变成指定内容时，把 `contentDigest(content)` 填进期望的快照再比较。[快照实现](../src/fixtures/snapshot.ts) · [用例](../test/fixtures.test.ts)
@@ -59,7 +61,7 @@ test('writes manual permissions to the test config', async ({ testHome }) => {
 | `reply: { text: { cwd: true } }`、`{ text: { clientName: true } }` | 服务进程的工作目录、客户端在 initialize 时报的名字 |
 | `reply: { text, structuredContent, meta, isError: true }` | 按字段组成结果；不写 `text` 就没有 `content` 文字块 |
 
-工具上的 `delayMs` 让这次调用晚一点回复，目录上的 `hangListTools: true` 让 `tools/list` 永远不回，用来测客户端的超时。
+工具上的 `delayMs` 让这次调用晚一点回复，目录上的 `hangListTools: true` 让 `tools/list` 永远不回，用来测客户端的超时；`toolsPerPage: 2` 让它每页只给 2 个工具，还有剩的就带 `nextCursor`，收到不是自己给出的 `cursor` 会报参数错误。
 
 **stdio 服务**：`fakeMcpServer(name, options)` 返回 `mcp.json` 里的一项服务配置，产品按它启动一个真实的 stdio 进程。进程的生命周期也由选项决定：`startDelayMs` 晚一点再握手，`ignoreSigterm` 不理会 SIGTERM，`exitBeforeConnect: { code, stderr }` 写完 stderr 就退出，`exitAfterConnect: { whenFile, code, stderr }` 握手后等测试创建 `whenFile` 这个文件再退出（用信号而不是固定延时，握手再慢也不会提前退出），工具上的 `exitAfterReply` 回复之后退出。各种退出都可以加 `leaveChildLog`：退出前先在同一进程组里起一个子进程（最多活 60 秒），把它的 pid 写进这个文件，用 `readMcpLeftChildren(leaveChildLog)` 读回，用来断言客户端会不会把服务留下的后代进程一起结束。`closeStdoutAfterConnect: { whenFile }` 等 `whenFile` 出现后关掉自己的 stdout，进程继续活着、也不理会 stdin 关闭，模拟断了输出却不退出的服务。给了 `startLog`，进程启动时写一行 `{ server, cwd, pid }`，用 `readMcpStarts(startLog)` 读回，可以断言哪些服务在哪个目录启动过、进程还在不在。要从 spawn 的参数认出是哪台服务，用 `fakeMcpServerName(args)`。服务配置里的 `deferred: true` 让产品把这台服务的工具放到渐进加载后面。[MCP 夹具](../src/fixtures/mcp.ts)
 
