@@ -98,7 +98,7 @@ max_context_size = "large"
     const { config, fileWarnings } = loadRuntimeConfigSafe(file, {});
     expect(config.permission).toBeUndefined();
     expect(fileWarnings).toEqual([
-      `Ignored invalid config in ${file}: permission. Run \`kimi doctor\` for details.`,
+      `Ignored invalid config in ${file}: permission. Run \`ohippo doctor\` for details.`,
     ]);
   });
 
@@ -142,7 +142,7 @@ max_context_size = "large"
     const { config, fileWarnings } = loadRuntimeConfigSafe(file, {});
     expect(config.loopControl).toBeUndefined();
     expect(fileWarnings).toEqual([
-      `Ignored invalid config in ${file}: loop_control. Run \`kimi doctor\` for details.`,
+      `Ignored invalid config in ${file}: loop_control. Run \`ohippo doctor\` for details.`,
     ]);
   });
 
@@ -210,7 +210,7 @@ default = "dev_box"
 type = "ssh"
 host = "dev-box"
 default_cwd = "/remote/dev"
-remote_bin = "~/.ohippo/bin/kimi"
+remote_bin = "~/.ohippo/bin/ohippo"
 `;
     const config = parseConfigString(text);
     expect(config.environments?.default).toBe('dev_box');
@@ -218,7 +218,7 @@ remote_bin = "~/.ohippo/bin/kimi"
       type: 'ssh',
       host: 'dev-box',
       defaultCwd: '/remote/dev',
-      remoteBin: '~/.ohippo/bin/kimi',
+      remoteBin: '~/.ohippo/bin/ohippo',
     });
   });
 

@@ -19,7 +19,7 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 
 function startPrint(testHome: TestHome, args: readonly string[]): TestProcess {
   const cli = TestProcess.start({
-    label: 'kimi -p journal persistence',
+    label: 'ohippo -p journal persistence',
     command: kimiCliCommand(),
     args: [...args, '--output-format', 'stream-json'],
     cwd: testHome.workspace,
@@ -75,7 +75,7 @@ function diskToolOutputs(wirePath: string): string[] {
   return outputs;
 }
 
-test('kimi -p saves every record and restores full context when only journal metadata changes', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
+test('ohippo -p saves every record and restores full context when only journal metadata changes', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
   const markers = ['alpha', 'beta', 'gamma', 'delta'].map((name) => `fixture_${name}_output`);
   model.script(
     bash('echo fixture_alpha_output'),
@@ -130,7 +130,7 @@ test('kimi -p saves every record and restores full context when only journal met
   }
 });
 
-test('kimi -p exits non-zero and reports unsaved records when the write guard declines them until close', { timeout: TIMEOUTS.server * 3 }, async ({ model, testHome }) => {
+test('ohippo -p exits non-zero and reports unsaved records when the write guard declines them until close', { timeout: TIMEOUTS.server * 3 }, async ({ model, testHome }) => {
   model.script(
     bash('echo fixture_alpha_output'),
     held('second-step', bash('echo fixture_beta_output')),

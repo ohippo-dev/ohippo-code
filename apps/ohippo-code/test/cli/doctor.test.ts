@@ -88,7 +88,7 @@ auto_install = true
   );
 }
 
-describe('kimi doctor', () => {
+describe('ohippo doctor', () => {
   it('skips missing default config files without failing', async () => {
     const { deps, stdout, stderr } = makeDeps();
 
@@ -184,7 +184,7 @@ max_context_size = "large"
     expect(code).toBe(1);
     expect(stdout.join('')).toBe('');
     const err = stderr.join('');
-    expect(err).toContain('Kimi doctor found 1 issue.');
+    expect(err).toContain('Ohippo doctor found 1 issue.');
     expect(err).toContain(`ERROR config.toml  ${resolve(dir, 'missing.toml')}`);
     expect(err).toContain('File does not exist.');
     expect(err).not.toContain('tui.toml');
@@ -266,7 +266,7 @@ max_context_size = 0
     expect(code).toBe(1);
     expect(stdout.join('')).toBe('');
     const err = stderr.join('');
-    expect(err).toContain('Kimi doctor found 2 issues.');
+    expect(err).toContain('Ohippo doctor found 2 issues.');
     expect(err).toContain(`ERROR config.toml  ${join(dir, 'config.toml')}`);
     expect(err).toContain('max_context_size');
     expect(err).toContain(`ERROR tui.toml     ${join(dir, 'tui.toml')}`);
@@ -320,7 +320,7 @@ max_context_size = "large"
   });
 });
 
-describe('kimi doctor (default v2 config validation)', () => {
+describe('ohippo doctor (default v2 config validation)', () => {
   it('accepts a config valid for the v2 engine, including schema-less keys', async () => {
     await writeFile(
       join(dir, 'config.toml'),

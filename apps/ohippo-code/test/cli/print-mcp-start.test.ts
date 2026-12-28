@@ -7,7 +7,7 @@ import { PROJECT_SERVERS, preparePrint, SESSIONS } from '../helpers/print-mcp';
 
 const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...modelFixtures() });
 
-test.for(SESSIONS)('kimi -p starts the MCP servers of a session $session once and no others', { timeout: 90_000 }, async (session, { model, testHome }) => {
+test.for(SESSIONS)('ohippo -p starts the MCP servers of a session $session once and no others', { timeout: 90_000 }, async (session, { model, testHome }) => {
   model.script(held('answer', say('done')));
   const { dirs, started, start } = await preparePrint(model, testHome);
   const servers = [...PROJECT_SERVERS[session.servers], 'user'];

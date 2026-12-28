@@ -12,7 +12,7 @@ const ROUNDS = 10;
 const AT_ONCE = 2;
 const STEPS = [read('version.txt'), edit({ path: 'version.txt', old_string: '1.0.0', new_string: '1.1.0' }), bash('echo checked > result.txt'), say('Bumped.')];
 
-test('kimi -p exits with 0 every time it edits a file, runs a command and saves the session', { timeout: TIMEOUTS.server * ROUNDS }, async ({ model, testHome }) => {
+test('ohippo -p exits with 0 every time it edits a file, runs a command and saves the session', { timeout: TIMEOUTS.server * ROUNDS }, async ({ model, testHome }) => {
   model.script(...Array.from({ length: ROUNDS * AT_ONCE * STEPS.length }, () => (request: RequestFacts) => STEPS[request.texts('tool').length]!));
   await model.listen();
 
@@ -23,7 +23,7 @@ test('kimi -p exits with 0 every time it edits a file, runs a command and saves 
     await writeFile(join(home.workspace, 'version.txt'), '1.0.0\n');
     await writeKimiConfig(home.dataDir, fakeModelConfig(model));
     const cli = TestProcess.start({
-      label: `kimi -p ${name}`,
+      label: `ohippo -p ${name}`,
       command: kimiCliCommand(),
       args: ['-p', 'Bump the version.'],
       cwd: home.workspace,

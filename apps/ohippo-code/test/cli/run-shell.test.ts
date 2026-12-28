@@ -623,7 +623,7 @@ describe('runShell', () => {
           ' 2 commits exist only in this worktree. To keep them on a branch:\n' +
           `   git -C ${quoteShellArg('/home/user/.ohippo/worktrees/wd_repo_abc/fix-login')} switch -c <branch-name>\n`,
         'stdout: Bye!\n',
-        'stderr:\n To resume this session: kimi -r ses-1\n',
+        'stderr:\n To resume this session: ohippo -r ses-1\n',
       ]);
     } finally {
       for (const spy of spies) spy.mockRestore();
@@ -1317,7 +1317,7 @@ describe('runShell', () => {
       expect(mocks.harnessTrack).not.toHaveBeenCalledWith('exit', expect.anything());
       expect(mocks.shutdownTelemetry).toHaveBeenCalledOnce();
       expect(stdout.text()).toBe(' Bye!\n');
-      expect(stderr.text()).toContain(' To resume this session: kimi -r ses-1');
+      expect(stderr.text()).toContain(' To resume this session: ohippo -r ses-1');
     } finally {
       exitSpy.mockRestore();
       stdout.restore();
@@ -1363,7 +1363,7 @@ describe('runShell', () => {
 
       await expectSuccessfulExit((tui as { onExit: () => Promise<void> }).onExit, exitSpy);
 
-      expect(stderr.text()).toContain(' To resume this session: kimi -r ses-1');
+      expect(stderr.text()).toContain(' To resume this session: ohippo -r ses-1');
       expect(stderr.text()).toContain('open ');
       expect(stderr.text()).toContain(openedUrl);
     } finally {
@@ -1373,7 +1373,8 @@ describe('runShell', () => {
     }
   });
 
-  it('surfaces an invalid target config as an error for kimi migrate, not silently', async () => {
+  it('surfaces an invalid target config as an error for ohippo migrate, not silently', async () => {
+    vi.stubEnv('OHIPPO_LEGACY_MIGRATION', '1');
     mocks.loadTuiConfig.mockResolvedValue({
       theme: 'dark',
       editorCommand: null,

@@ -352,7 +352,7 @@ describe('resolveProviderEndpoint', () => {
   });
 });
 
-describe('kimi provider definitions', () => {
+describe('ohippo provider definitions', () => {
   it('registers one definition per transport, with shared vendor-level facts', () => {
     const native = getProviderDefinition('kimi', 'openai');
     const anthropic = getProviderDefinition('kimi', 'anthropic');

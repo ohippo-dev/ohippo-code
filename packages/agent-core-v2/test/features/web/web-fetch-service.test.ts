@@ -121,7 +121,7 @@ describe('WebFetchService', () => {
     },
   );
 
-  it('yields the local fetcher when the managed provider is not an OAuth kimi provider', () => {
+  it('yields the local fetcher when the managed provider is not an OAuth ohippo provider', () => {
     providers = { [OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
     expect(fetcher()).toBeInstanceOf(LocalFetchURLProvider);
     expect(resolveTokenProvider).not.toHaveBeenCalled();

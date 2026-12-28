@@ -189,7 +189,7 @@ describe('host configuration', () => {
 
 describe('ssh bootstrap', () => {
   it('quotes the remote binary while keeping home expansion', () => {
-    expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.ohippo/bin/kimi'`);
+    expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.ohippo/bin/ohippo'`);
     expect(remoteBinCommand('kimi')).toBe('kimi');
     expect(remoteBinCommand('/opt/my kimi')).toBe(`'/opt/my kimi'`);
     expect(remoteKimiCommand('kimi', 'server ensure-daemon')).toBe('kimi server ensure-daemon');
@@ -207,7 +207,7 @@ describe('ssh bootstrap', () => {
     );
     expect(error.failure).toBe('executor_outdated');
     expect(error.remoteVersion).toBe('0.40.0');
-    expect(error.message).toContain('kimi upgrade');
+    expect(error.message).toContain('ohippo upgrade');
     expect(thrown(() => checkBootstrapOutput('0.40.0\n__KIMI_ENSURE_DAEMON__{"protocol":0}\n')).remoteVersion).toBe('0.40.0');
   });
 
@@ -218,7 +218,7 @@ describe('ssh bootstrap', () => {
       const error = thrown(() => checkBootstrapOutput(marker(apiLevel)));
       expect(error.failure).toBe('executor_outdated');
       expect(error.remoteVersion).toBe('2.5.2');
-      expect(error.message).toContain('kimi upgrade');
+      expect(error.message).toContain('ohippo upgrade');
     }
     expect(checkBootstrapOutput(marker(HOST_API_LEVEL + 1))).toBe(true);
   });
@@ -329,7 +329,7 @@ if (!process.argv.some((arg) => arg.includes('--probe'))) process.stdin.resume()
     ['bash: kimi: command not found', 127, 'executor_not_found'],
     ["error: unknown command 'ensure-daemon'", 1, 'executor_outdated'],
     ['`kimi server` has been deprecated and no longer works.', 1, 'executor_outdated'],
-    ["error: unknown command 'web'. See 'kimi --help'.", 1, 'executor_outdated'],
+    ["error: unknown command 'web'. See 'ohippo --help'.", 1, 'executor_outdated'],
     ["error: too many arguments for 'web'. Expected 0 arguments but got 1.", 1, 'executor_outdated'],
     ["error: unknown option '--probe'", 1, 'executor_outdated'],
     ['something else', 1, 'unknown'],
@@ -339,18 +339,18 @@ if (!process.argv.some((arg) => arg.includes('--probe'))) process.stdin.resume()
 
   it('shows stdout when the SSH server merges stderr into stdout and exits 0 without a marker', () =>
     withFakeSsh(`
-console.log('bash: /home/user/.ohippo/bin/kimi: No such file or directory');
+console.log('bash: /home/user/.ohippo/bin/ohippo: No such file or directory');
 `, async (ssh) => {
       const probeBridge = new SshKapBridge({ host: 'dev' }, { sshProgram: ssh });
       const probeError = await probeBridge.probe().catch((error: unknown) => error);
       expect(probeError).toBeInstanceOf(HostConnectError);
-      expect((probeError as HostConnectError).message).toBe('bash: /home/user/.ohippo/bin/kimi: No such file or directory');
+      expect((probeError as HostConnectError).message).toBe('bash: /home/user/.ohippo/bin/ohippo: No such file or directory');
 
       const connectBridge = new SshKapBridge({ host: 'dev' }, { sshProgram: ssh });
       try {
         const connectError = await connectBridge.connect().catch((error: unknown) => error);
         expect(connectError).toBeInstanceOf(HostConnectError);
-        expect((connectError as HostConnectError).message).toBe('bash: /home/user/.ohippo/bin/kimi: No such file or directory');
+        expect((connectError as HostConnectError).message).toBe('bash: /home/user/.ohippo/bin/ohippo: No such file or directory');
       } finally {
         connectBridge.dispose();
       }

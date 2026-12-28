@@ -590,7 +590,7 @@ describe('runUpdatePreflight', () => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
     try {
       expect(installCommandFor('native', '0.5.0', 'win32')).toBe(
-        'irm https://code.kimi.ai/kimi-code/install.ps1 | iex',
+        'irm https://updates.loophole-ai.com/install.ps1 | iex',
       );
 
       mocks.detectInstallSource.mockResolvedValue('homebrew');
@@ -1020,7 +1020,7 @@ describe('runUpdatePreflight', () => {
     await expect(runUpdatePreflight('0.5.0', { ...options, track, logger })).resolves.toBe('continue');
 
     const rendered = stdout.join('');
-    expect(rendered).toContain('Kimi Code updated to v0.5.0');
+    expect(rendered).toContain('Ohippo updated to v0.5.0');
     expect(rendered).toContain(
       'https://updates.loophole-ai.com/changelog',
     );
@@ -1055,7 +1055,7 @@ describe('runUpdatePreflight', () => {
 
     await expect(runUpdatePreflight('0.5.0', options)).resolves.toBe('continue');
 
-    expect(stdout.join('')).toContain('Kimi Code updated to v0.5.0');
+    expect(stdout.join('')).toContain('Ohippo updated to v0.5.0');
     expect(writeUpdateInstallState).toHaveBeenCalledWith(expect.objectContaining({
       active: null,
       lastFailure: null,
@@ -1468,10 +1468,10 @@ describe('runUpdatePreflight', () => {
       mockSpawnExit(0);
       const plan = switchPlan('latest', 'canary', CANARY);
       expect(installCommandFor('native', CANARY, 'darwin', 'canary')).toBe(
-        'KIMI_CODE_UPDATE_CHANNEL=canary kimi update --yes',
+        'KIMI_CODE_UPDATE_CHANNEL=canary ohippo update --yes',
       );
       expect(installCommandFor('native', CANARY, 'win32', 'canary')).toBe(
-        "$env:KIMI_CODE_UPDATE_CHANNEL='canary'; kimi update --yes",
+        "$env:KIMI_CODE_UPDATE_CHANNEL='canary'; ohippo update --yes",
       );
 
       await installUpdate('native', plan, 'darwin');

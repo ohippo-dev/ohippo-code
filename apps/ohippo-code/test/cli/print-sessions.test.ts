@@ -16,7 +16,7 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 
 function startPrint(testHome: TestHome, args: readonly string[]): TestProcess {
   const cli = TestProcess.start({
-    label: 'kimi -p sessions',
+    label: 'ohippo -p sessions',
     command: kimiCliCommand(),
     args: [...args, '--output-format', 'stream-json'],
     cwd: testHome.workspace,
@@ -43,7 +43,7 @@ function records(cli: TestProcess): Record<string, unknown>[] {
   return stdout.slice(0, -1).split('\n').map((line) => JSON.parse(line) as Record<string, unknown>);
 }
 
-test('kimi -p chains saved exchanges with -S and -c and rejects a concurrent writer without calling the model', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
+test('ohippo -p chains saved exchanges with -S and -c and rejects a concurrent writer without calling the model', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
   model.script(say('First answer'), held('answer', say('Second answer')), say('Third answer'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -55,7 +55,7 @@ test('kimi -p chains saved exchanges with -S and -c and rejects a concurrent wri
   expect(firstOutput).toMatchObject([
     { role: 'meta', type: 'system.version', version: expect.any(String) },
     { role: 'assistant', content: 'First answer' },
-    { role: 'meta', type: 'session.resume_hint', session_id: sessionId, command: `kimi -r ${sessionId}` },
+    { role: 'meta', type: 'session.resume_hint', session_id: sessionId, command: `ohippo -r ${sessionId}` },
   ]);
 
   const owner = startPrint(testHome, ['-S', sessionId, '-p', 'Remember the second exchange.']);
@@ -81,7 +81,7 @@ test('kimi -p chains saved exchanges with -S and -c and rejects a concurrent wri
   expect(records(owner)).toMatchObject([
     { role: 'meta', type: 'system.version', version: expect.any(String) },
     { role: 'assistant', content: 'Second answer' },
-    { role: 'meta', type: 'session.resume_hint', session_id: sessionId, command: `kimi -r ${sessionId}` },
+    { role: 'meta', type: 'session.resume_hint', session_id: sessionId, command: `ohippo -r ${sessionId}` },
   ]);
 
   const continued = startPrint(testHome, ['-c', '-p', 'Recall both exchanges.']);
@@ -89,7 +89,7 @@ test('kimi -p chains saved exchanges with -S and -c and rejects a concurrent wri
   expect(records(continued)).toMatchObject([
     { role: 'meta', type: 'system.version', version: expect.any(String) },
     { role: 'assistant', content: 'Third answer' },
-    { role: 'meta', type: 'session.resume_hint', session_id: sessionId, command: `kimi -r ${sessionId}` },
+    { role: 'meta', type: 'session.resume_hint', session_id: sessionId, command: `ohippo -r ${sessionId}` },
   ]);
   expect(model.requests('main')).toHaveLength(3);
   const request = model.requests('main')[2]!;
@@ -102,7 +102,7 @@ test('kimi -p chains saved exchanges with -S and -c and rejects a concurrent wri
 test.for([
   { status: 'complete', code: 0 },
   { status: 'blocked', code: 3 },
-] as const)('kimi -p reports a $status goal before its resume hint and exits with $code', { timeout: 90_000 }, async ({ status, code }, { model, testHome }) => {
+] as const)('ohippo -p reports a $status goal before its resume hint and exits with $code', { timeout: 90_000 }, async ({ status, code }, { model, testHome }) => {
   const objective = 'Evaluate the requested objective.';
   model.script(batch(say('Evaluating objective'), updateGoal(status, { id: 'goal-outcome' })), say('Goal outcome explanation'));
   await model.listen();
@@ -124,7 +124,7 @@ test.for([
     { type: 'goal.summary', status, goalId: expect.any(String), reason: null, turnsUsed: expect.any(Number), tokensUsed: expect.any(Number), wallClockMs: expect.any(Number) },
     { role: 'meta', type: 'session.resume_hint', session_id: expect.any(String) },
   ]);
-  expect(output.at(-1)).toMatchObject({ command: `kimi -r ${String(output.at(-1)!['session_id'])}` });
+  expect(output.at(-1)).toMatchObject({ command: `ohippo -r ${String(output.at(-1)!['session_id'])}` });
   expect(model.requests('main')).toHaveLength(2);
   expect(model.requests('main')[0]!.userTextsSinceReply).toEqual([objective]);
 });

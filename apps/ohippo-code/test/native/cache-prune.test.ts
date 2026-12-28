@@ -203,7 +203,7 @@ describe('cache of other CLI versions', () => {
     expect(existsSync(unit('native', '1.0.0'))).toBe(true);
   });
 
-  it('keeps the web UI of an older version while a kimi web process still serves it', async () => {
+  it('keeps the web UI of an older version while a ohippo web process still serves it', async () => {
     const served = runVersion('1.0.0');
     expect(served).not.toBeNull();
     lastUsed(unit('web', '1.0.0'), 60);
@@ -389,7 +389,7 @@ describe('cache of other CLI versions', () => {
     expect(readFileSync(join(taken, HASH_A, 'payload', 'file.bin'), 'utf-8')).toBe('1.0.0');
   });
 
-  it('unpacks the web UI again when its folder was moved aside while kimi web was starting', () => {
+  it('unpacks the web UI again when its folder was moved aside while ohippo web was starting', () => {
     const pages = { 'index.html': '<html>1</html>', 'assets/a.js': 'a', 'assets/b.js': 'b' };
     const webManifest: WebAssetManifest = {
       version: WEB_ASSET_MANIFEST_VERSION,
@@ -445,7 +445,7 @@ describe('cache of other CLI versions', () => {
     return { reads, options: { source, manifest: webManifest, cacheBase: root, version: '1.0.0' } };
   }
 
-  it('starts kimi web after three unpacking passes when the lease can never be written', () => {
+  it('starts ohippo web after three unpacking passes when the lease can never be written', () => {
     const pages = { 'index.html': '<html>1</html>', 'assets/a.js': 'a' };
     const { reads, options } = countedWeb(pages);
     const hashDir = dirname(getNativeWebAssetsDir(options)!);

@@ -347,7 +347,7 @@ export class SkillManager implements ISkillManager {
       if (!target.toggleable || target.path === undefined) {
         throw new Error2(
           ErrorCodes.REQUEST_INVALID,
-          `Skill "${target.name}" is provided by ${target.source === 'plugin' ? 'a plugin' : 'Kimi Code'} and cannot be enabled or disabled on its own`,
+          `Skill "${target.name}" is provided by ${target.source === 'plugin' ? 'a plugin' : 'Ohippo'} and cannot be enabled or disabled on its own`,
         );
       }
       await this.writeRule({ name: target.name, path: target.path }, enabled);

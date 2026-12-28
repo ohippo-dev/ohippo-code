@@ -57,7 +57,7 @@ class ExitCalled extends Error {
   }
 }
 
-describe('kimi login', () => {
+describe('ohippo login', () => {
   let exitSpy: ReturnType<typeof vi.spyOn>;
   let stderrSpy: ReturnType<typeof vi.spyOn>;
 

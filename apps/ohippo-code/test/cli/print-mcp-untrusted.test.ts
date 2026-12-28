@@ -6,7 +6,7 @@ import { cwdServer, PROJECT_SERVERS, preparePrint, SESSIONS } from '../helpers/p
 
 const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...modelFixtures() });
 
-test.for(SESSIONS)('kimi -p names the project MCP servers it skips for a session $session of an untrusted project', { timeout: 90_000 }, async (session, { model, testHome }) => {
+test.for(SESSIONS)('ohippo -p names the project MCP servers it skips for a session $session of an untrusted project', { timeout: 90_000 }, async (session, { model, testHome }) => {
   model.script(say('done'));
   const { started, start, startLog } = await preparePrint(model, testHome);
   const skipped = PROJECT_SERVERS[session.servers].map((name) => {

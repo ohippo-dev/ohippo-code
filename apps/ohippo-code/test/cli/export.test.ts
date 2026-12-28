@@ -224,7 +224,7 @@ async function runExport(
   }
 }
 
-describe('kimi export', () => {
+describe('ohippo export', () => {
   it('delegates a named session export and prints the resulting zip path', async () => {
     const output = join(tmp, 'out.zip');
     const { deps, stdout, stderr, exitCodes, exportInputs, listedWorkDirs } = makeDeps();

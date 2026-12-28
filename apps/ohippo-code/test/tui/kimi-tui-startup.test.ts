@@ -4403,7 +4403,7 @@ describe('KimiTUI startup', () => {
     expect(driver.state.appState.sessionId).toBe('');
   });
 
-  it('disposes terminal focus/theme tracking on the kimi migrate exit', async () => {
+  it('disposes terminal focus/theme tracking on the ohippo migrate exit', async () => {
     const harness = makeHarness();
     const driver = makeDriver(harness, {
       ...makeStartupInput(),

@@ -79,7 +79,7 @@ function makeIo(): {
   };
 }
 
-describe('kimi web', () => {
+describe('ohippo web', () => {
   it('registers the `web` command with only the rotate-token subcommand', () => {
     const program = makeProgram();
     const web = program.commands.find((c) => c.name() === 'web');
@@ -125,7 +125,7 @@ describe('kimi web', () => {
     expect(longs).not.toContain('--allow-remote-terminals');
   });
 
-  it('runs a hidden `kimi server` with the same options as `kimi web` but `open: false` by default', async () => {
+  it('runs a hidden `kimi server` with the same options as `ohippo web` but `open: false` by default', async () => {
     const program = makeProgram();
     expect(program.helpInformation()).not.toMatch(/^\s+server\s/m);
     const server = program.commands.find((c) => c.name() === 'server');
@@ -147,7 +147,7 @@ describe('kimi web', () => {
   });
 });
 
-describe('`kimi web` ready banner', () => {
+describe('`ohippo web` ready banner', () => {
   it('prints the TUI-style ready panel once listening', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
     const { runner } = makeRunner('http://127.0.0.1:58628');
@@ -165,7 +165,7 @@ describe('`kimi web` ready banner', () => {
     );
 
     const plain = stripAnsi(readStdout());
-    expect(plain).toContain('Kimi server ready');
+    expect(plain).toContain('Ohippo server ready');
     expect(plain).toContain('Local:');
     expect(plain).toContain('http://127.0.0.1:58628/#token=tok');
     expect(plain).toContain('Token:');
@@ -177,11 +177,10 @@ describe('`kimi web` ready banner', () => {
     expect(plain).toContain('Ctrl+C');
     expect(plain).not.toContain('╭');
     expect(plain).not.toContain('╰');
-    expect(plain).toContain('▐█▛█▛█▌');
-    expect(plain).toContain('▐█████▌');
-    expect(plain).not.toContain('Kimi server:');
+    expect(plain).toContain('▀█▄▄█▀ ██  ██');
+    expect(plain).not.toContain('Ohippo server:');
 
-    expect(plain.indexOf('Kimi server ready')).toBeLessThan(plain.indexOf('Local:'));
+    expect(plain.indexOf('Ohippo server ready')).toBeLessThan(plain.indexOf('Local:'));
     expect(plain.indexOf('Logs:')).toBeLessThan(plain.indexOf('Stop:'));
   });
 
@@ -203,8 +202,8 @@ describe('`kimi web` ready banner', () => {
 
     const out = readStdout();
     const color = new Chalk({ level: 3 });
-    expect(out).toContain(color.hex(darkColors.primary)('▐█▛█▛█▌'));
-    expect(out).toContain(color.bold.hex(darkColors.primary)('Kimi server ready'));
+    expect(out).toContain(color.hex(darkColors.primary)('▀█▄▄█▀ ██  ██ ██ ██     ██     ██▄▄█▀'));
+    expect(out).toContain(color.bold.hex(darkColors.primary)('Ohippo server ready'));
     expect(out).toContain(color.hex(darkColors.accent)('http://127.0.0.1:58627/'));
     expect(out).toContain(color.bold.hex(darkColors.textDim)('Local:    '));
     expect(out).toContain(color.hex(darkColors.textMuted)('off'));
@@ -283,7 +282,7 @@ describe('ready banner reflects the bind class', () => {
     );
 
     const raw = stripAnsi(readStdout());
-    expect(raw).toContain('Kimi server ready');
+    expect(raw).toContain('Ohippo server ready');
     expect(raw).toContain('Local:');
     expect(raw).toContain('Network:');
     expect(raw).toContain('http://localhost:58627/#token=tok-xyz');
@@ -312,7 +311,7 @@ describe('ready banner reflects the bind class', () => {
     );
 
     const raw = stripAnsi(readStdout());
-    expect(raw).toContain('Kimi server ready');
+    expect(raw).toContain('Ohippo server ready');
     expect(raw).toContain('Local:');
     expect(raw).toContain('http://127.0.0.1:58627/#token=tok-loop');
     expect(raw).toContain('Token:');
@@ -324,7 +323,7 @@ describe('ready banner reflects the bind class', () => {
   });
 });
 
-describe('`kimi web` opens the browser', () => {
+describe('`ohippo web` opens the browser', () => {
   afterEach(() => {
     resetCapabilitiesCache();
   });
@@ -580,8 +579,8 @@ describe('kimi rc', () => {
     expect(longs).not.toContain('--remote-control');
   });
 
-  it('shows `rc` in help', () => {
-    expect(makeProgram().helpInformation()).toContain('rc|remote');
+  it('keeps `rc` out of help', () => {
+    expect(makeProgram().helpInformation()).not.toContain('rc|remote');
   });
 
   it('forces Remote Control for both `rc` and `remote`', async () => {
@@ -606,7 +605,7 @@ describe('kimi rc', () => {
   });
 });
 
-describe('`kimi web` option threading', () => {
+describe('`ohippo web` option threading', () => {
   it('threads the CLI flags into the foreground runner options', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
     const { runner, calls } = makeRunner();
@@ -736,8 +735,8 @@ describe('`kimi web` option threading', () => {
     );
 
     const plain = stripAnsi(readStdout());
-    expect(plain).toContain('Kimi server: http://127.0.0.1:58627/#token=tok');
-    expect(plain).not.toContain('Kimi server ready');
+    expect(plain).toContain('Ohippo server: http://127.0.0.1:58627/#token=tok');
+    expect(plain).not.toContain('Ohippo server ready');
     expect(plain).not.toContain('Local:');
   });
 
@@ -881,13 +880,13 @@ describe('`kimi server kill` (deprecated, legacy servers only)', () => {
     expect(notice).toContain('Ctrl+C');
   });
 
-  it('prints "No running legacy Kimi server." and sends no signal when no lock exists', async () => {
+  it('prints "No running legacy Ohippo server." and sends no signal when no lock exists', async () => {
     const { handleLegacyKillCommand } = await import('#/cli/sub/web/legacy-kill');
     const { deps, writes, signals } = makeLegacyKillDeps({ readLock: async () => undefined });
 
     await handleLegacyKillCommand(deps);
 
-    expect(writes.join('')).toContain('No running legacy Kimi server.');
+    expect(writes.join('')).toContain('No running legacy Ohippo server.');
     expect(signals).toEqual([]);
   });
 
@@ -900,7 +899,7 @@ describe('`kimi server kill` (deprecated, legacy servers only)', () => {
 
     await handleLegacyKillCommand(deps);
 
-    expect(writes.join('')).toContain('No running legacy Kimi server.');
+    expect(writes.join('')).toContain('No running legacy Ohippo server.');
     expect(signals).toEqual([]);
     expect(state.shutdownCalls).toBe(0);
     expect(state.removeCalls).toBe(1);
@@ -1295,7 +1294,7 @@ describe('`kimi server ensure-daemon`', () => {
   });
 });
 
-describe('`kimi web rotate-token`', () => {
+describe('`ohippo web rotate-token`', () => {
   let dir: string;
 
   beforeEach(() => {
@@ -1393,7 +1392,7 @@ describe('filterDisplayAddresses', () => {
   });
 });
 
-describe('kimi web --json', () => {
+describe('ohippo web --json', () => {
   it('mints an ephemeral in-memory bearer token, skips openUrl and server.token, and prints a single-line JSON ready payload', async () => {
     const { handleWebCommand, formatJsonBootLine } = await import('#/cli/sub/web/run');
     const { runner, calls } = makeRunner('http://127.0.0.1:49123/');

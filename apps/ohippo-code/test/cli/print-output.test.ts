@@ -19,7 +19,7 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 
 function startPrint(testHome: TestHome, args: readonly string[], stdin = false): TestProcess {
   const cli = TestProcess.start({
-    label: 'kimi -p output',
+    label: 'ohippo -p output',
     command: kimiCliCommand(),
     args,
     cwd: testHome.workspace,
@@ -47,7 +47,7 @@ function records(cli: TestProcess): Record<string, unknown>[] {
   return stdout.slice(0, -1).split('\n').map((line) => JSON.parse(line) as Record<string, unknown>);
 }
 
-test('kimi -p frames text replies and keeps thinking, tools and the resume hint off stdout', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p frames text replies and keeps thinking, tools and the resume hint off stdout', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(
     think('private reasoning', batch(say(['First line\n', 'second line']), bash('echo tool-output', { id: 'text-tool' }))),
     say('Final answer'),
@@ -60,14 +60,14 @@ test('kimi -p frames text replies and keeps thinking, tools and the resume hint 
 
   expect(exit.code, cli.stderrTail()).toBe(0);
   expect(cli.stdoutTail()).toBe('• First line\n  second line\n\n• Final answer\n\n');
-  expect(cli.stderrTail()).toMatch(/^kimi version \S+\n/);
+  expect(cli.stderrTail()).toMatch(/^ohippo version \S+\n/);
   expect(cli.stderrTail()).toContain('private reasoning');
-  expect(cli.stderrTail()).toMatch(/To resume this session: kimi -r \S+/);
+  expect(cli.stderrTail()).toMatch(/To resume this session: ohippo -r \S+/);
   expect(model.requests('main')).toHaveLength(2);
   expect(model.requests('main')[1]!.texts('tool').join('\n')).toContain('tool-output');
 });
 
-test('kimi -p writes the auto review outage warning to stderr without polluting stdout', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p writes the auto review outage warning to stderr without polluting stdout', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(
     bash('mkdir -p .tmp/print-review', { id: 'review-tool' }),
     say('Done'),
@@ -88,7 +88,7 @@ test('kimi -p writes the auto review outage warning to stderr without polluting 
   expect(cli.stderrTail()).toContain('Warning: Tool approval review is unavailable');
 });
 
-test('kimi -p emits ordered JSON records for retries, assistant tool calls, results and the resume hint', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p emits ordered JSON records for retries, assistant tool calls, results and the resume hint', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(
     httpError(503, { message: 'temporarily unavailable' }),
     think('private reasoning', batch(say('Running command'), bash('echo tool-output', { id: 'json-tool', argumentChunks: 3 }))),
@@ -117,7 +117,7 @@ test('kimi -p emits ordered JSON records for retries, assistant tool calls, resu
     { role: 'assistant', content: 'Recovered answer' },
     { role: 'meta', type: 'session.resume_hint', session_id: expect.any(String) },
   ]);
-  expect(output.at(-1)).toMatchObject({ command: `kimi -r ${String(output.at(-1)!['session_id'])}` });
+  expect(output.at(-1)).toMatchObject({ command: `ohippo -r ${String(output.at(-1)!['session_id'])}` });
   expect(cli.stdoutTail()).not.toContain('private reasoning');
   expect(cli.stderrTail()).not.toContain('To resume this session:');
   expect(model.requests('main')).toHaveLength(3);
@@ -125,7 +125,7 @@ test('kimi -p emits ordered JSON records for retries, assistant tool calls, resu
   expect(model.requests('main')[2]!.texts('tool').join('\n')).toContain('tool-output');
 });
 
-test('kimi -p exits with an error and no resume hint when the provider rejects authentication', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p exits with an error and no resume hint when the provider rejects authentication', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(httpError(401, { message: 'invalid test credentials' }));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -140,7 +140,7 @@ test('kimi -p exits with an error and no resume hint when the provider rejects a
   expect(model.requests('main')).toHaveLength(1);
 });
 
-test('kimi -p --stdin passes piped input verbatim to the model', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p --stdin passes piped input verbatim to the model', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(say('Read from stdin'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -156,7 +156,7 @@ test('kimi -p --stdin passes piped input verbatim to the model', { timeout: 90_0
   expect(model.requests('main')[0]!.texts('user')).toContain(prompt);
 });
 
-test('kimi -p --file passes file content verbatim to the model in stream-json mode', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p --file passes file content verbatim to the model in stream-json mode', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(say('Read from file'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -177,7 +177,7 @@ test('kimi -p --file passes file content verbatim to the model in stream-json mo
   expect(model.requests('main')[0]!.texts('user')).toContain(prompt);
 });
 
-test('kimi -p --stdin rejects whitespace-only stdin before requesting the model', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p --stdin rejects whitespace-only stdin before requesting the model', { timeout: 90_000 }, async ({ model, testHome }) => {
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
 
@@ -191,7 +191,7 @@ test('kimi -p --stdin rejects whitespace-only stdin before requesting the model'
   expect(model.requests()).toHaveLength(0);
 });
 
-test('kimi -p --file rejects an empty file before requesting the model', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('ohippo -p --file rejects an empty file before requesting the model', { timeout: 90_000 }, async ({ model, testHome }) => {
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
   await writeFile(join(testHome.workspace, 'empty.txt'), '', 'utf8');
@@ -216,7 +216,7 @@ test.for([
   { input: 'an inline prompt with --file', args: ['-p', 'hello', '--file', 'prompt.txt'], error: 'Cannot combine an inline prompt with --stdin or --file.' },
   { input: '--stdin combined with --file', args: ['-p', '--stdin', '--file', 'prompt.txt'], error: 'Cannot combine --stdin with --file.' },
   { input: 'a missing prompt file', args: ['-p', '--file', 'missing-prompt.txt'], error: 'Failed to read prompt file "missing-prompt.txt"' },
-])('kimi -p rejects $input before requesting the model', { timeout: 90_000 }, async ({ args, error }, { model, testHome }) => {
+])('ohippo -p rejects $input before requesting the model', { timeout: 90_000 }, async ({ args, error }, { model, testHome }) => {
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
 

@@ -505,7 +505,12 @@ async function showPendingBackgroundInstallNotice(
 export function isAutoUpdateDisabledByEnv(env: NodeJS.ProcessEnv = process.env): boolean {
   const truthy = (value?: string): boolean =>
     ['1', 'true', 'yes', 'on'].includes((value ?? '').trim().toLowerCase());
-  return truthy(env['OHIPPO_NO_UPDATE']) || truthy(env['OHIPPO_NO_AUTO_UPDATE']);
+  return [
+    'OHIPPO_NO_UPDATE',
+    'OHIPPO_NO_AUTO_UPDATE',
+    'KIMI_CODE_NO_AUTO_UPDATE',
+    'KIMI_CLI_NO_AUTO_UPDATE',
+  ].some((name) => truthy(env[name]));
 }
 
 export async function shouldAutoInstallUpdates(): Promise<boolean> {

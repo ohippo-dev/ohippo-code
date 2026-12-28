@@ -834,7 +834,7 @@ describe('unsupportedImageMimeFromUrl', () => {
     expect(unsupportedImageMimeFromUrl('https://example.com/readme.json')).toBeNull();
   });
 
-  it('treats HEIC, HEIF, and BMP extensions as accepted for the kimi provider only', () => {
+  it('treats HEIC, HEIF, and BMP extensions as accepted for the ohippo provider only', () => {
     expect(unsupportedImageMimeFromUrl('https://example.com/photo.heic', 'kimi')).toBeNull();
     expect(unsupportedImageMimeFromUrl('https://example.com/photo.heif', 'kimi')).toBeNull();
     expect(unsupportedImageMimeFromUrl('https://example.com/scan.bmp', 'kimi')).toBeNull();
@@ -867,7 +867,7 @@ describe('provider-aware image format policy', () => {
     }
   });
 
-  it('lets the format gate pass a HEIC data URL through for the kimi provider', () => {
+  it('lets the format gate pass a HEIC data URL through for the ohippo provider', () => {
     const base64 = Buffer.from([
       0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63,
     ]).toString('base64');

@@ -28,7 +28,7 @@ function sendSignal(server: TestProcess, signal: NodeJS.Signals): void {
   else process.kill(server.pid, signal);
 }
 
-describe('kimi web foreground shutdown', () => {
+describe('ohippo web foreground shutdown', () => {
   it.each([
     { failure: 'none', signal: 'SIGTERM', code: 0, stderr: /^$/ },
     { failure: 'none', signal: 'SIGHUP', code: 0, stderr: /^$/ },
@@ -43,7 +43,7 @@ describe('kimi web foreground shutdown', () => {
         const failingHook = failure === 'hook';
         const command = failingHook ? kimiCliCommand('source') : kimiCliCommand();
         server = TestProcess.start({
-          label: 'kimi web',
+          label: 'ohippo web',
           command: {
             ...command,
             entry: failingHook ? failingHookEntry : command.entry,
@@ -70,7 +70,7 @@ describe('kimi web foreground shutdown', () => {
         }
 
         sendSignal(server, signal);
-        const exit = await until('kimi web to exit', () => server?.exit());
+        const exit = await until('ohippo web to exit', () => server?.exit());
         expect(exit, server.describe()).toEqual({ code, signal: null });
         expect(server.stderrTail()).toMatch(stderr);
         expect(server.stdoutTail()).not.toContain('Kimi web:');
@@ -99,7 +99,7 @@ describe('kimi web foreground shutdown', () => {
       try {
         const command = kimiCliCommand('source');
         server = TestProcess.start({
-          label: 'kimi web',
+          label: 'ohippo web',
           command: {
             ...command,
             entry: hangingHookEntry,
@@ -119,7 +119,7 @@ describe('kimi web foreground shutdown', () => {
         expect(server.exit()).toBeUndefined();
 
         sendSignal(server, signal);
-        const exit = await until('kimi web to exit', () => server?.exit());
+        const exit = await until('ohippo web to exit', () => server?.exit());
         expect(exit, server.describe()).toEqual({ code, signal: null });
       } finally {
         try {

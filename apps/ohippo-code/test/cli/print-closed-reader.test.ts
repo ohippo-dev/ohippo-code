@@ -53,7 +53,7 @@ function runPrint(testHome: TestHome, args: readonly string[], readers: { readon
 }
 
 for (const format of ['text', 'stream-json'] as const) {
-  test(`kimi -p keeps the whole ${format} reply in the session when the reader stops early`, { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+  test(`ohippo -p keeps the whole ${format} reply in the session when the reader stops early`, { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
     model.script(say(REPLY), say('There are 6000 rows.'));
     await model.listen();
     await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -69,7 +69,7 @@ for (const format of ['text', 'stream-json'] as const) {
   });
 }
 
-test('kimi -p prints its reply and saves it when nobody reads stderr', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+test('ohippo -p prints its reply and saves it when nobody reads stderr', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
   model.script(say('Still here.'), say('Yes.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -81,7 +81,7 @@ test('kimi -p prints its reply and saves it when nobody reads stderr', { timeout
   expect(model.requests('main')[1]!.texts('assistant')).toEqual(['Still here.']);
 });
 
-test('kimi -p ends after the turn when the reader has gone, however long a background command goes on', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+test('ohippo -p ends after the turn when the reader has gone, however long a background command goes on', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
   model.script(bash({ command: 'sleep 600', description: 'Long job', run_in_background: true }), say('It is running.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -97,7 +97,7 @@ test('kimi -p ends after the turn when the reader has gone, however long a backg
 });
 
 for (const format of ['text', 'stream-json'] as const) {
-  test(`kimi -p ends after the later turn whose ${format} output nobody read`, { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+  test(`ohippo -p ends after the later turn whose ${format} output nobody read`, { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
     let leave!: () => void;
     const leaves = new Promise<void>((resolve) => {
       leave = resolve;
@@ -120,7 +120,7 @@ for (const format of ['text', 'stream-json'] as const) {
   });
 }
 
-test('kimi -p does not start the next turn of a goal when the reader has gone', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+test('ohippo -p does not start the next turn of a goal when the reader has gone', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
   model.script(say('First part.'));
   model.lane('main').unscripted({ reply: say('More work.') });
   await model.listen();
@@ -132,7 +132,7 @@ test('kimi -p does not start the next turn of a goal when the reader has gone', 
   expect(model.requests('main').length).toBeLessThanOrEqual(2);
 });
 
-test('kimi -p still waits for a background command when only stderr has lost its reader', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+test('ohippo -p still waits for a background command when only stderr has lost its reader', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
   model.script(bash({ command: 'sleep 2; echo finished', description: 'Job', run_in_background: true }), say('It is running.'), say('It finished.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -142,7 +142,7 @@ test('kimi -p still waits for a background command when only stderr has lost its
   expect(run.stdout).toBe('• It is running.\n\n• It finished.\n\n');
 });
 
-test('kimi -p still exits with 1 when the turn fails after the reader has gone', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+test('ohippo -p still exits with 1 when the turn fails after the reader has gone', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
   model.script(httpError(401, { message: 'The API key was revoked.' }));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
@@ -152,7 +152,7 @@ test('kimi -p still exits with 1 when the turn fails after the reader has gone',
   expect(run.stderr).toContain('The API key was revoked.');
 });
 
-test.runIf(process.platform === 'linux')('kimi -p fails when the disk its output goes to is full', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
+test.runIf(process.platform === 'linux')('ohippo -p fails when the disk its output goes to is full', { timeout: TIMEOUTS.server * 2 }, async ({ model, testHome }) => {
   model.script(say('Nowhere to go.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));

@@ -5,7 +5,7 @@ import type { AppHostConnectFailure } from '@ohippo/app-core/api';
 import { copyTextToClipboard } from '@ohippo/app-core/lib';
 import { Icon, Spinner, Tooltip } from '@ohippo/app-ui';
 
-const UPDATE_COMMAND = 'kimi upgrade';
+const UPDATE_COMMAND = 'ohippo upgrade';
 const INSTALL_COMMAND = 'curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash';
 
 const props = defineProps<{

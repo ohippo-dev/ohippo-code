@@ -265,7 +265,7 @@ const CATALOG_BODY = {
   },
 };
 
-describe('kimi provider add', () => {
+describe('ohippo provider add', () => {
   it('imports providers and models from a custom registry, storing the key on the provider registry with a copy on each provider', async () => {
     serveCatalog();
     const { harness, current } = await makeRegistryHarness({ providers: {} } as KimiConfig);
@@ -416,7 +416,7 @@ describe('kimi provider add', () => {
   });
 });
 
-describe('kimi provider remove', () => {
+describe('ohippo provider remove', () => {
   it('removes a provider and reports success', async () => {
     const initial: KimiConfig = {
       providers: {
@@ -453,7 +453,7 @@ describe('kimi provider remove', () => {
   });
 });
 
-describe('kimi provider list', () => {
+describe('ohippo provider list', () => {
   const config: KimiConfig = {
     providerRegistries: { reg: { url: REGISTRY_URL, apiKey: 'k' } },
     providers: {
@@ -565,7 +565,7 @@ describe('registerProviderCommand', () => {
     } as unknown as KimiConfig);
     harness.removeProvider = async () => {
       throw new Error(
-        'Cannot change settings while config.toml is invalid — fix it first (run `kimi doctor` for details).',
+        'Cannot change settings while config.toml is invalid — fix it first (run `ohippo doctor` for details).',
       );
     };
     const { deps, stderr, exitCodes } = makeDeps(harness);
@@ -583,7 +583,7 @@ describe('registerProviderCommand', () => {
   });
 });
 
-describe('kimi provider catalog list', () => {
+describe('ohippo provider catalog list', () => {
   it('lists catalog providers with wire/model counts, sorted by id', async () => {
     serveCatalog(CATALOG_BODY);
     const { harness } = makeHarness({ providers: {} } as KimiConfig);
@@ -663,7 +663,7 @@ describe('kimi provider catalog list', () => {
   });
 });
 
-describe('kimi provider catalog add', () => {
+describe('ohippo provider catalog add', () => {
   it('imports a provider from the catalog without changing the default model', async () => {
     serveCatalog(CATALOG_BODY);
     const initial: KimiConfig = {
@@ -741,7 +741,7 @@ describe('kimi provider catalog add', () => {
     expect(exitCodes).toEqual([1]);
     const err = stderr.join('');
     expect(err).toContain('"does-not-exist" is not in provider "anthropic"');
-    expect(err).toContain('kimi provider catalog list anthropic');
+    expect(err).toContain('ohippo provider catalog list anthropic');
   });
 
   it('preserves an existing default_model when re-importing the same provider without --default-model', async () => {
@@ -1071,7 +1071,7 @@ describe('kimi provider catalog add', () => {
   });
 });
 
-describe('kimi provider engine routing', () => {
+describe('ohippo provider engine routing', () => {
   beforeEach(() => {
     harnessRouting.kimiHarnessConstructor.mockClear();
     harnessRouting.harness = makeHarness({ providers: {} } as KimiConfig).harness;

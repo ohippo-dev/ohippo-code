@@ -1,20 +1,20 @@
 ---
 name: import-from-cc-codex
-description: Import Claude Code and Codex instructions, skills, and MCP settings into Kimi Code.
+description: Import Claude Code and Codex instructions, skills, and MCP settings into Ohippo.
 disable-model-invocation: true
 ---
 
 # Import from Claude Code and Codex
 
 The user invoked `/import-from-cc-codex` (or `/skill:import-from-cc-codex`).
-Help them migrate selected local Claude Code and Codex assets into Kimi Code.
+Help them migrate selected local Claude Code and Codex assets into Ohippo.
 This skill is intentionally conservative: it imports only instructions, skills,
 and MCP server declarations, with a user preview before any write.
 
 ## Non-negotiable rules
 
 - Do **not** migrate `.agents` content (`~/.agents/**`, `<project>/.agents/**`).
-  Kimi Code already reads `~/.agents/skills`, `~/.agents/AGENTS.md`, and
+  Ohippo already reads `~/.agents/skills`, `~/.agents/AGENTS.md`, and
   `<project root>/.agents/skills`; Codex now stores its own skills and plugins
   there too.
 - Do **not** migrate Claude custom commands (`.claude/commands/**`), custom
@@ -26,7 +26,7 @@ and MCP server declarations, with a user preview before any write.
 - Do **not** run or install anything from the source directories.
 - Do **not** write anything until the user has chosen what to migrate, reviewed
   the final preview, and explicitly confirmed applying it.
-- Only write under Kimi Code targets:
+- Only write under Ohippo targets:
   - User-global: `$KIMI_CODE_HOME` if set, otherwise `~/.ohippo`.
   - Project instructions: `<dir>/.ohippo/AGENTS.md`, where `<dir>` is the
     project root or one of the directories between the project root and the
@@ -34,10 +34,10 @@ and MCP server declarations, with a user preview before any write.
     directory containing `.git`; if no `.git` exists, use the current working
     directory.
   - Project skills: `<project root>/.ohippo/skills/`.
-  - Project-local MCP: `<project root>/.ohippo/mcp.json`, because Kimi
-    reads the Kimi-specific MCP file at the project root, not
+  - Project-local MCP: `<project root>/.ohippo/mcp.json`, because Ohippo
+    reads the Ohippo-specific MCP file at the project root, not
     `.ohippo/mcp.json` files in its subdirectories.
-- Preserve existing Kimi files. Never overwrite existing skills or replace an
+- Preserve existing Ohippo files. Never overwrite existing skills or replace an
   existing AGENTS.md / mcp.json wholesale.
 
 ## Source locations
@@ -50,7 +50,7 @@ Resolve paths explicitly; `~` is the real OS home.
   `~/.claude.json`.
 - Codex home: `$CODEX_HOME` if set, otherwise `~/.codex`. Call it
   `<codex home>` below.
-- Kimi home: `$KIMI_CODE_HOME` if set, otherwise `~/.ohippo`.
+- Ohippo home: `$KIMI_CODE_HOME` if set, otherwise `~/.ohippo`.
 
 Check the environment variables with Bash before scanning; do not assume the
 defaults.
@@ -110,7 +110,7 @@ instructions from each level.
 - Codex instructions, per directory `<dir>`. Codex takes the first file that
   exists in this order and ignores the rest for that directory:
   - `<dir>/AGENTS.override.md`
-  - `<dir>/AGENTS.md` (Kimi-readable; never imported, but its presence means
+  - `<dir>/AGENTS.md` (Ohippo-readable; never imported, but its presence means
     the fallback names below are inactive in `<dir>`)
   - any filename listed under `project_doc_fallback_filenames` in a Codex
     `config.toml`, only when neither file above exists in `<dir>` and the
@@ -120,7 +120,7 @@ instructions from each level.
     project is trusted; import them regardless, the user chose them)
 
 Do not scan `AGENTS.md` / `agents.md`, `.agents/**`, or project-root
-`.mcp.json` in this skill: Kimi already reads plain `AGENTS.md` files,
+`.mcp.json` in this skill: Ohippo already reads plain `AGENTS.md` files,
 `<project root>/.agents/skills`, `~/.agents/skills`, `~/.agents/AGENTS.md`,
 and the project-root `.mcp.json`. `.claude/AGENTS.md`, `.codex/AGENTS.md`,
 and `.codex/CLAUDE.md` are not standalone instruction entrypoints; do not
@@ -149,7 +149,7 @@ Map project-level instruction sources found in `<dir>` to:
 
 - `<dir>/.ohippo/AGENTS.md`
 
-Kimi reads `.ohippo/AGENTS.md` at each level from the project root to the
+Ohippo reads `.ohippo/AGENTS.md` at each level from the project root to the
 current working directory, so the imported file keeps the directory scope it
 had in Claude Code or Codex.
 
@@ -158,11 +158,11 @@ imports. Check content duplication after applying the import, as described
 below; a matching filename or source content alone is not proof of coverage.
 
 When importing an `AGENTS.override.md`, warn that Codex used it *instead of*
-the `AGENTS.md` in the same directory, while Kimi will read both; ask the user
+the `AGENTS.md` in the same directory, while Ohippo will read both; ask the user
 to check the two for conflicting instructions.
 
 Claude rules (`rules/*.md`) may carry a `paths:` frontmatter list of globs that
-scopes the rule to matching files. Kimi has no path-scoped rules:
+scopes the rule to matching files. Ohippo has no path-scoped rules:
 
 - If the rule has no `paths`, import its body (without the frontmatter) into
   the target for the directory that owns the `rules/` folder.
@@ -174,11 +174,11 @@ scopes the rule to matching files. Kimi has no path-scoped rules:
 
 Claude Code expands `@path` import lines (`@./docs/style.md`, `@~/notes.md`)
 inside `CLAUDE.md` files, ignoring `@` inside fenced code blocks, inline code
-spans, and HTML comments. Kimi does not expand imports at all. For each
+spans, and HTML comments. Ohippo does not expand imports at all. For each
 imported block that contains such lines, inline the referenced file's content
 in place of the line when the file exists, is a text file, and lives inside
 the project root or the user's home; otherwise leave the line unchanged and
-warn that Kimi will not expand it. Follow imports at most 5 levels deep, and
+warn that Ohippo will not expand it. Follow imports at most 5 levels deep, and
 never follow a path outside those boundaries.
 Resolve relative imports from the file containing the import, including
 `@AGENTS.md` and `@./AGENTS.md`.
@@ -236,9 +236,9 @@ disabled in Claude Code.
 Before planning a copy:
 
 - Read a bundle's `SKILL.md` enough to verify that it has frontmatter with
-  non-empty `name` and `description`, because Kimi requires those fields for
+  non-empty `name` and `description`, because Ohippo requires those fields for
   directory skills. Claude Code falls back to the directory name when `name` is
-  missing; Kimi does not.
+  missing; Ohippo does not.
 - If the target top-level entry already exists, skip it; do not overwrite.
 - If two source entries would write the same target path, keep the first one in
   this order and report the later one as skipped:
@@ -246,25 +246,25 @@ Before planning a copy:
   2. project Codex (closest directory to the current working directory first)
   3. user Claude
   4. user Codex
-- Warn when a `SKILL.md` uses fields or syntax that Kimi does not interpret
+- Warn when a `SKILL.md` uses fields or syntax that Ohippo does not interpret
   the same way. Preserve the file; do not rewrite it unless the user
   explicitly asks.
-  - Kimi honors `name`, `description`, `when_to_use` (or `when-to-use`),
+  - Ohippo honors `name`, `description`, `when_to_use` (or `when-to-use`),
     `disable-model-invocation`, and `arguments` (a list or a space-separated
     string of argument names). Argument placeholders use the same syntax as
     in Claude Code (the dollar-prefixed `ARGUMENTS` placeholder, its `[N]`
     indexed form, positional `$N`, and declared argument names), so they need
-    no warning. Kimi's skill-directory and session-ID placeholders are named
+    no warning. Ohippo's skill-directory and session-ID placeholders are named
     `KIMI_SKILL_DIR` and `KIMI_SESSION_ID`, written in the same dollar-brace
     form as Claude's `${CLAUDE_SKILL_DIR}`.
   - Claude-only: `allowed-tools`, `disallowed-tools`, `context: fork`, `agent`,
     `background`, `model`, `effort`, `hooks`, `paths`, `user-invocable`,
-    `argument-hint`, `${CLAUDE_SKILL_DIR}` (suggest Kimi's `KIMI_SKILL_DIR`
-    placeholder), `${CLAUDE_SESSION_ID}` (suggest Kimi's `KIMI_SESSION_ID`
+    `argument-hint`, `${CLAUDE_SKILL_DIR}` (suggest Ohippo's `KIMI_SKILL_DIR`
+    placeholder), `${CLAUDE_SESSION_ID}` (suggest Ohippo's `KIMI_SESSION_ID`
     placeholder), `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_EFFORT}`, and dynamic
     shell injection with ``!`command` ``.
   - Codex-only: `agents/openai.yaml` metadata inside the bundle.
-- If the user would rather not copy, mention once that Kimi can also read the
+- If the user would rather not copy, mention once that Ohippo can also read the
   source directory in place through `extra_skill_dirs` in `config.toml`; do
   not configure it from this skill.
 
@@ -276,8 +276,8 @@ Do not edit `mcp.json` directly in this import skill. Prepare MCP entries for
 manual follow-up with `/mcp-config`; that built-in skill is user-invocable only,
 so you must not try to call it through the `Skill` tool.
 
-For the preview, collect MCP candidates and normalize them into Kimi's MCP shape
-when possible. Kimi infers the transport from `command` (stdio) vs `url`
+For the preview, collect MCP candidates and normalize them into Ohippo's MCP shape
+when possible. Ohippo infers the transport from `command` (stdio) vs `url`
 (http); write `"transport": "sse"` only for SSE servers:
 
 ```json
@@ -305,12 +305,12 @@ when possible. Kimi infers the transport from `command` (stdio) vs `url`
 }
 ```
 
-Kimi's stdio servers inherit the parent process environment and then apply
+Ohippo's stdio servers inherit the parent process environment and then apply
 `env` on top, so pass-through declarations (Codex `env_vars`, Claude
-`"KEY": "${KEY}"`) need no Kimi equivalent; drop them and note that the
+`"KEY": "${KEY}"`) need no Ohippo equivalent; drop them and note that the
 variable is inherited.
 
-Kimi does not expand `${VAR}` or `${VAR:-default}` placeholders in `mcp.json`.
+Ohippo does not expand `${VAR}` or `${VAR:-default}` placeholders in `mcp.json`.
 Apply these rules to placeholders found in Claude entries:
 
 - An `Authorization: Bearer ${VAR}` header becomes `bearerTokenEnvVar: "VAR"`.
@@ -337,7 +337,7 @@ Claude Code MCP (user file `.claude.json`):
   `streamable-http`), `command`, `args`, `env`, `url`, `headers`, `timeout`
   (milliseconds per tool call), `alwaysLoad`, `tools`, `role`,
   `request_timeout_ms`, `headersHelper`.
-- Map Claude fields to Kimi fields:
+- Map Claude fields to Ohippo fields:
   - `type: stdio` or absent with `command` -> stdio entry
   - `type: http` / `streamable-http` -> http entry
   - `type: sse` -> `transport: "sse"`
@@ -345,13 +345,13 @@ Claude Code MCP (user file `.claude.json`):
   - `timeout` -> `toolTimeoutMs`
   - `alwaysLoad: true` -> `deferred: false`
 - Drop entries with `type` `ws`, `sdk`, `claudeai-proxy`, `sse-ide`, or
-  `ws-ide` and report them; Kimi has no such transports.
+  `ws-ide` and report them; Ohippo has no such transports.
 - Drop `tools` (per-tool permission policy), `role`, `request_timeout_ms`, and
   `headersHelper`, and report them.
-- Do not import project-root `.mcp.json`; Kimi already reads it. Warn,
+- Do not import project-root `.mcp.json`; Ohippo already reads it. Warn,
   however, when `.claude/settings.json` or `.claude/settings.local.json`
   lists one of its servers under `disabledMcpjsonServers`: Claude rejected
-  that server, while Kimi will start every `.mcp.json` server. Suggest a
+  that server, while Ohippo will start every `.mcp.json` server. Suggest a
   complete server entry with `"enabled": false` in
   `<project root>/.ohippo/mcp.json`; an entry containing only `enabled`
   is invalid.
@@ -360,7 +360,7 @@ Codex MCP (`config.toml`):
 
 - Read selected `config.toml` files only if MCP was selected.
 - Look for `[mcp_servers.<name>]` tables.
-- Map Codex fields to Kimi fields:
+- Map Codex fields to Ohippo fields:
   - `command` -> `command`
   - `args` -> `args`
   - `env` -> `env`
@@ -395,8 +395,8 @@ For each MCP candidate, choose the target scope in the preview:
 - User-level source -> user-global MCP target (`$KIMI_CODE_HOME/mcp.json` or
   `~/.ohippo/mcp.json`).
 - Project-level source (Claude local scope, `<dir>/.codex/config.toml`) ->
-  project-local Kimi MCP target (`<project root>/.ohippo/mcp.json`). If
-  `<cwd>` is not the project root, say in the preview that Kimi loads it for
+  project-local Ohippo MCP target (`<project root>/.ohippo/mcp.json`). If
+  `<cwd>` is not the project root, say in the preview that Ohippo loads it for
   sessions anywhere in this git checkout, while a project opened directly at
   `<cwd>` (for example one created for this folder in the desktop app) reads
   `<cwd>/.ohippo/mcp.json` instead.
@@ -413,7 +413,7 @@ and show a copy-pasteable manual follow-up for the user, including:
 - the `/mcp-config` command they should run,
 - target scope and target path,
 - the normalized JSON entry or entries to add,
-- collision policy: keep existing Kimi entries on name conflict,
+- collision policy: keep existing Ohippo entries on name conflict,
 - the reminder that unrelated entries must be preserved.
 
 Make it clear that MCP import is pending until the user manually runs
@@ -452,13 +452,13 @@ When the user confirms:
 ### 6. Check instruction duplication after import
 
 Before the final report, read back the instruction targets and check each
-newly appended block against content Kimi actually loads in the same or a
+newly appended block against content Ohippo actually loads in the same or a
 broader scope:
 
 - User-global instructions: `<kimi home>/AGENTS.md` and the first readable,
   non-empty `~/.agents/AGENTS.md` or `~/.agents/agents.md`.
 - Project instructions: those global files, plus each directory from the
-  project root to the target's owning directory. At each level Kimi reads
+  project root to the target's owning directory. At each level Ohippo reads
   `.ohippo/AGENTS.md` and the first readable, non-empty `AGENTS.md` or
   `agents.md`.
 
@@ -477,7 +477,7 @@ removed block with the path of the retained copy.
 
 Report exactly what changed, what was skipped and why, and the duplication
 check results. Tell the user to start a new session (for example `/new`) or
-restart Kimi Code for newly imported skills and instructions to be picked up;
+restart Ohippo for newly imported skills and instructions to be picked up;
 MCP import remains pending the manual `/mcp-config` follow-up.
 
 ## Output style

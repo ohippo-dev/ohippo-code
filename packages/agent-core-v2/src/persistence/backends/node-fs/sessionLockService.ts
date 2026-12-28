@@ -57,7 +57,7 @@ export class SessionLockService extends SessionLockHolds {
     this.clientIdentity = bootstrap.clientIdentity.platform || bootstrap.clientIdentity.productName;
     this.clientDisplayName =
       this.clientIdentity === 'kimi_code_cli' && bootstrap.clientIdentity.userAgentSuffix === 'web'
-        ? 'Kimi Code Web'
+        ? 'Ohippo Web'
         : CLIENT_DISPLAY_NAMES[this.clientIdentity];
     this.disabled = parseBooleanEnv(bootstrap.getEnv(SESSION_LOCK_ENV)) === false;
   }

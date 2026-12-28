@@ -40,7 +40,7 @@ async function startAcpWithStubbornMcpServer(home: TestHome, spawned: Spawned) {
   const sigtermLog = join(home.root, 'mcp-sigterm.log');
   const mcp = fakeMcpServer('stubborn', { tools: [], ignoreSigterm: true, outliveStdin: true, startLog, sigtermLog });
   const acp = TestProcess.start({
-    label: 'kimi acp',
+    label: 'ohippo acp',
     command: kimiCliCommand(),
     args: ['acp'],
     cwd: home.workspace,
@@ -97,7 +97,7 @@ async function withHome(prefix: string, run: (home: TestHome, spawned: Spawned) 
   }
 }
 
-describe.skipIf(process.platform === 'win32')('kimi acp termination signals', () => {
+describe.skipIf(process.platform === 'win32')('ohippo acp termination signals', () => {
   it(
     'closes the session on SIGTERM, stopping a stdio MCP server that ignores SIGTERM, and exits 143',
     () =>
@@ -105,7 +105,7 @@ describe.skipIf(process.platform === 'win32')('kimi acp termination signals', ()
         const { acp, mcpPid } = await startAcpWithStubbornMcpServer(home, spawned);
 
         process.kill(acp.pid, 'SIGTERM');
-        const exit = await until('kimi acp to exit', () => acp.exit(), { timeoutMs: TIMEOUTS.server });
+        const exit = await until('ohippo acp to exit', () => acp.exit(), { timeoutMs: TIMEOUTS.server });
 
         expect(exit, acp.describe()).toEqual({ code: 143, signal: null });
         await until('the MCP server to be gone', () => !isAlive(mcpPid));
@@ -124,7 +124,7 @@ describe.skipIf(process.platform === 'win32')('kimi acp termination signals', ()
         await mcpGotSigterm();
         expect(acp.exit()).toBeUndefined();
         process.kill(acp.pid, 'SIGINT');
-        const exit = await until('kimi acp to exit', () => acp.exit());
+        const exit = await until('ohippo acp to exit', () => acp.exit());
 
         expect(exit, acp.describe()).toEqual({ code: 130, signal: null });
         await until('the MCP server to be gone', () => !isAlive(mcpPid));

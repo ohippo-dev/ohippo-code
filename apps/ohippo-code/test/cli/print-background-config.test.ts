@@ -19,7 +19,7 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 
 function print(home: TestHome, prompt: string, session?: string): TestProcess {
   const cli = TestProcess.start({
-    label: 'kimi -p background tasks',
+    label: 'ohippo -p background tasks',
     command: kimiCliCommand(),
     args: [...(session === undefined ? [] : ['-S', session]), '-p', prompt, '--output-format', 'stream-json'],
     cwd: home.workspace,
@@ -49,7 +49,7 @@ const cases = [
   { name: 'exits without waiting or reporting a stopped task', mode: 'exit', extra: { task: { print_background_mode: 'exit' } } },
 ] as const;
 
-test.for(cases)('kimi -p $name', { timeout: TIMEOUTS.server * 2 }, async ({ mode, extra }, { model, testHome }) => {
+test.for(cases)('ohippo -p $name', { timeout: TIMEOUTS.server * 2 }, async ({ mode, extra }, { model, testHome }) => {
   const started = 'The export has started.';
   const completed = 'The export is complete.';
   const result = join(testHome.workspace, 'report.txt');

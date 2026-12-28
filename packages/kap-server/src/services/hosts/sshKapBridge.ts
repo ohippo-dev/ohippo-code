@@ -44,7 +44,7 @@ export class HostConnectError extends Error {
 }
 
 const BOOTSTRAP_MARKER = '__KIMI_ENSURE_DAEMON__';
-const DEFAULT_REMOTE_BIN = '~/.ohippo/bin/kimi';
+const DEFAULT_REMOTE_BIN = '~/.ohippo/bin/ohippo';
 const BARE_BIN = /^[A-Za-z0-9._+-]+$/;
 const VERSION_LINE = /^v?\d+\.\d+\.\d+\S*$/;
 const SSH_OPTIONS = [
@@ -130,7 +130,7 @@ function readMarker(stdout: string): BootstrapMarker | undefined {
 function outdatedError(version: string | undefined): HostConnectError {
   return new HostConnectError(
     'executor_outdated',
-    `kimi ${version ?? '(unknown version)'} on this host is too old for this app; run \`kimi upgrade\` on the host`,
+    `ohippo ${version ?? '(unknown version)'} on this host is too old for this app; run \`ohippo upgrade\` on the host`,
     version,
   );
 }

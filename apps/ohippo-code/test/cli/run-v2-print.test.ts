@@ -622,7 +622,7 @@ describe('formatTrustGatedMcpWarning', () => {
     const text = formatTrustGatedMcpWarning([{ name: 'fs', target: 'stdio: node server.js' }]);
     expect(text).toContain('skipped 1 project-level MCP server: fs (stdio: node server.js).');
     expect(text).toContain('Warning: this project is not trusted;');
-    expect(text).toContain('Run `kimi` here and choose "Trust and continue"');
+    expect(text).toContain('Run `ohippo` here and choose "Trust and continue"');
     expect(text).toContain('KIMI_CODE_TRUST_WORKSPACE=1');
   });
 

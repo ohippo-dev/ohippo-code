@@ -15,7 +15,7 @@ const hostPackage = JSON.parse(readFileSync(resolve(appRoot, 'package.json'), 'u
 
 describe('isExecServerArgv', () => {
   it('matches the SEA argv shape without a script slot', () => {
-    expect(isExecServerArgv(['/home/me/.ohippo/bin/kimi', 'exec-server', '--listen', 'stdio'])).toBe(
+    expect(isExecServerArgv(['/home/me/.ohippo/bin/ohippo', 'exec-server', '--listen', 'stdio'])).toBe(
       true,
     );
   });

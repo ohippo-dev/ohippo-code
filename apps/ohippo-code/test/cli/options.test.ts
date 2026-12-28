@@ -745,13 +745,9 @@ describe('CLI options parsing', () => {
         'session',
         'acp',
         'web',
-        'rc',
-        'login',
         'doctor',
         'vis',
-        'install-desktop',
         'app',
-        'migrate',
         'import-sessions',
         'upgrade',
       ]);

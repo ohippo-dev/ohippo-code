@@ -12,7 +12,7 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 
 function startPrint(testHome: TestHome, args: readonly string[]): TestProcess {
   const cli = TestProcess.start({
-    label: 'kimi -p permission',
+    label: 'ohippo -p permission',
     command: kimiCliCommand(),
     args,
     cwd: testHome.workspace,
@@ -61,7 +61,7 @@ async function expectAsksBeforeRunning(testHome: TestHome, id: string): Promise<
   });
 }
 
-test('a session still asks before running commands after a kimi -p turn in it failed', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
+test('a session still asks before running commands after a ohippo -p turn in it failed', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
   model.script(say('Ready.'), httpError(400), bash("printf 'reopened\\n' > reopened.txt"), say('Reopened.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, { ...fakeModelConfig(model), defaultPermissionMode: 'yolo' });
@@ -72,7 +72,7 @@ test('a session still asks before running commands after a kimi -p turn in it fa
   await expectAsksBeforeRunning(testHome, id);
 });
 
-test.skipIf(process.platform === 'win32')('a session still asks before running commands after Ctrl+C stopped a kimi -p turn in it', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
+test.skipIf(process.platform === 'win32')('a session still asks before running commands after Ctrl+C stopped a ohippo -p turn in it', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
   model.script(say('Ready.'), held('printing', say('Printed.')), bash("printf 'reopened\\n' > reopened.txt"), say('Reopened.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, { ...fakeModelConfig(model), defaultPermissionMode: 'yolo' });
@@ -86,7 +86,7 @@ test.skipIf(process.platform === 'win32')('a session still asks before running c
   await expectAsksBeforeRunning(testHome, id);
 });
 
-test('a session that never asks still runs commands without asking after a kimi -p turn in it', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
+test('a session that never asks still runs commands without asking after a ohippo -p turn in it', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
   model.script(say('Ready.'), say('Printed.'), bash("printf 'reopened\\n' > reopened.txt"), say('Reopened.'));
   await model.listen();
   await writeKimiConfig(testHome.dataDir, { ...fakeModelConfig(model), defaultPermissionMode: 'manual' });

@@ -18,7 +18,7 @@ describe('kimi app', () => {
     registerAppCommand(program);
     await program.parseAsync(['node', 'kimi', 'app', ...(path === undefined ? [] : [path])]);
     const url = new URL(vi.mocked(openUrl).mock.calls[0]![0]);
-    expect(url.protocol).toBe('kimi-code:');
+    expect(url.protocol).toBe('ohippo:');
     expect(url.host).toBe('open');
     expect(url.searchParams.get('root')).toBe(resolve(path ?? process.cwd()));
     expect(url.searchParams.get('new')).toBe('1');
@@ -33,7 +33,7 @@ describe('kimi app', () => {
       const program = new Command('kimi');
       registerAppCommand(program);
       await program.parseAsync(['node', 'kimi', 'app']);
-      expect(write).toHaveBeenCalledWith(expect.stringContaining('kimi install-desktop'));
+      expect(write).toHaveBeenCalledWith(expect.stringContaining('ohippo install-desktop'));
       expect(process.exitCode).toBe(1);
     } finally {
       process.exitCode = exitCode;

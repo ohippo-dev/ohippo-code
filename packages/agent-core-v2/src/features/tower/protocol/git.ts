@@ -127,7 +127,7 @@ async function gitCommit(cwd: string, args: readonly string[]): Promise<void> {
     }
     await git(cwd, [
       '-c',
-      'user.name=Kimi Tower',
+      'user.name=Ohippo Tower',
       '-c',
       'user.email=kimi-tower@localhost',
       ...args,

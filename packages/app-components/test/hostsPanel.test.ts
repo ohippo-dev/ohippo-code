@@ -162,7 +162,7 @@ async function openRowEditor(index = 0): Promise<void> {
 describe('HostTestResult', () => {
   it.each([
     ['executor_not_found', '.etr-install-command', 'curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash'],
-    ['executor_outdated', '.etr-update-command', 'kimi upgrade'],
+    ['executor_outdated', '.etr-update-command', 'ohippo upgrade'],
   ] as const)('copies the recovery command for %s', async (failure, selector, command) => {
     const writeText = vi.fn(async () => undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });

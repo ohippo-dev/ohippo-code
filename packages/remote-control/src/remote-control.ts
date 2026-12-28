@@ -377,7 +377,7 @@ export async function startRemoteControl(
   const loadRefreshToken = async (): Promise<string> => {
     const current = await storage.load(storageName);
     if (current?.refreshToken === undefined || current.refreshToken.length === 0) {
-      throw new MissingCredentialsError('Remote Control requires a Kimi login. Run `kimi login` first.');
+      throw new MissingCredentialsError('Remote Control requires a Kimi login.');
     }
     return current.refreshToken;
   };
@@ -395,7 +395,7 @@ export async function startRemoteControl(
   const tokenAfterLock = await storage.load(storageName);
   if (tokenAfterLock?.refreshToken !== initialRefreshToken) {
     await lock.release();
-    throw new Error('Remote Control requires a Kimi login. Run `kimi login` first.');
+    throw new Error('Remote Control requires a Kimi login.');
   }
   const client = new RemoteControlClient({
     ...options,

@@ -389,10 +389,10 @@ export const KIMI_ERROR_INFO = {
     action: 'Check disk space and permissions on the session directory.',
   },
   'wire.version_too_low': {
-    title: 'Kimi Code upgrade required',
+    title: 'Ohippo upgrade required',
     retryable: false,
     public: true,
-    action: 'Upgrade Kimi Code to the latest version to read this session.',
+    action: 'Upgrade Ohippo to the latest version to read this session.',
   },
   'compaction.failed': {
     title: 'Compaction failed',
@@ -547,7 +547,7 @@ export const KIMI_ERROR_INFO = {
     title: 'Worktree not found',
     retryable: false,
     public: true,
-    action: 'List the Kimi worktrees of this repository and check the path.',
+    action: 'List the Ohippo worktrees of this repository and check the path.',
   },
   'worktree.has_uncommitted': {
     title: 'Worktree has uncommitted changes',
@@ -565,7 +565,7 @@ export const KIMI_ERROR_INFO = {
     title: 'Worktree is open in another session',
     retryable: false,
     public: true,
-    action: 'Close the other Kimi Code sessions working in this worktree, then try again.',
+    action: 'Close the other Ohippo sessions working in this worktree, then try again.',
   },
 
   not_implemented: {

@@ -41,7 +41,7 @@ export function registerConfigRoutes(app: ConfigRouteHost, core: Scope): void {
       method: 'GET',
       path: '/config',
       success: { data: configResponseSchema },
-      description: 'Get the global Kimi configuration (secrets redacted)',
+      description: 'Get the global Ohippo configuration (secrets redacted)',
       tags: ['config'],
     },
     async (req, reply) => {
@@ -61,7 +61,7 @@ export function registerConfigRoutes(app: ConfigRouteHost, core: Scope): void {
       errors: {
         [ErrorCode.VALIDATION_FAILED]: {},
       },
-      description: 'Update the global Kimi configuration (merge semantics; null deletes a secondary_model key or pool entry)',
+      description: 'Update the global Ohippo configuration (merge semantics; null deletes a secondary_model key or pool entry)',
       tags: ['config'],
     },
     async (req, reply) => {

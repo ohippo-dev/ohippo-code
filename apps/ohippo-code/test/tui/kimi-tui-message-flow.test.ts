@@ -13134,7 +13134,7 @@ max_context_size = 262144
     expect(transcript).toContain('Error: [compaction.failed]');
     expect(transcript).toContain('If this persists, run `/export-debug-zip`');
     expect(transcript).toContain("Please don't share it publicly");
-    expect(transcript).not.toContain('kimi export');
+    expect(transcript).not.toContain('ohippo export');
   });
 
   it('keeps consecutive approvals pending until each is answered', async () => {

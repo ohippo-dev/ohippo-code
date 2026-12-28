@@ -73,7 +73,7 @@ async function assertVersionLoadsOnlyTheBundle() {
   if (outside.length === 0) return;
   fail(
     [
-      `"kimi --version" loaded ${outside.length} file(s) from outside the bundle:`,
+      `"ohippo --version" loaded ${outside.length} file(s) from outside the bundle:`,
       ...outside.map((file) => `- ${file}`),
       'Every start of the CLI pays for these, and an installed CLI has no node_modules to find them in.',
       'Bundle the module, or load it only in the command that needs it.',
@@ -95,12 +95,12 @@ assertIncludes(versionOutput, expectedVersion, '--version');
 await assertVersionLoadsOnlyTheBundle();
 
 const helpOutput = await runBundle(['--help']);
-assertIncludes(helpOutput, 'Usage: kimi', '--help');
+assertIncludes(helpOutput, 'Usage: ohippo', '--help');
 
 const exportHelpOutput = await runBundle(['export', '--help']);
-assertIncludes(exportHelpOutput, 'Usage: kimi export', 'export --help');
+assertIncludes(exportHelpOutput, 'Usage: ohippo export', 'export --help');
 
 const webHelpOutput = await runBundle(['web', '--help']);
-assertIncludes(webHelpOutput, 'Usage: kimi web', 'web --help');
+assertIncludes(webHelpOutput, 'Usage: ohippo web', 'web --help');
 
 console.log(`Bundle smoke passed: ${bundlePath}`);

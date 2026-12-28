@@ -1290,7 +1290,7 @@ describe('PluginService (plugin boundary)', () => {
     }
   });
 
-  it('does not inject managed env when neither env nor the kimi provider supplies it', async () => {
+  it('does not inject managed env when neither env nor the ohippo provider supplies it', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(home);

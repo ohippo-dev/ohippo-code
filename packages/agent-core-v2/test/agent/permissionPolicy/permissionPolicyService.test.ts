@@ -457,7 +457,7 @@ describe('AgentPermissionPolicyService chain', () => {
     'pwd',
     'whoami',
     'alias',
-    'kimi --version',
+    'ohippo --version',
     'node --version',
     'python3 --version',
     'ip addr',
