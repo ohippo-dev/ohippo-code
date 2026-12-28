@@ -25,6 +25,8 @@ vi.mock('electron', () => ({
   app: {
     getVersion: () => mocks.version,
     setName: mocks.setName,
+    getName: () => 'Ohippo',
+    setAboutPanelOptions: () => {},
     getPath: () => '/preview-user-data',
     isPackaged: true,
     commandLine: { appendSwitch: mocks.appendSwitch },

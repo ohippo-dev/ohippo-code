@@ -371,7 +371,7 @@ export default {
   telemetry: '帮助改进 Ohippo',
   telemetryHint: '开启后，我们会收集使用数据（如功能点击、使用情况统计），用于分析和改进产品体验。数据不包含你的代码和对话内容。你可以随时关闭。更改将在重启后生效。',
   sessionRatingPrompts: '会话评分提示',
-  sessionRatingPromptsHint: '偶尔在 Kimi 回复后请你评价这次会话',
+  sessionRatingPromptsHint: '偶尔在 Ohippo 回复后请你评价这次会话',
   versionAndUpdates: '版本与更新',
   appVersion: '应用版本',
   appVersionHint: '当前应用的版本号',

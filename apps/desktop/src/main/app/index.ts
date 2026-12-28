@@ -38,6 +38,14 @@ if (isCanaryVersion(app.getVersion())) {
   app.setName('Ohippo');
 }
 
+// Unpackaged macOS runs would otherwise show Electron's own bundle version.
+app.setAboutPanelOptions({
+  applicationName: app.getName(),
+  applicationVersion: app.getVersion(),
+  version: app.getVersion(),
+  copyright: 'Copyright © Ohippo',
+});
+
 if (e2eWindowMode() === 'quiet' && process.platform === 'darwin') app.setActivationPolicy('prohibited');
 
 if (process.platform === 'win32' && process.argv.includes('--restore-lid-sleep-on-uninstall')) {

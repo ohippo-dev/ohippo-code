@@ -465,8 +465,8 @@ watch(
   },
 );
 
-const USER_AGREEMENT_URL = 'https://www.kimi.com/user/agreement/modelUse?version=v2';
-const PRIVACY_POLICY_URL = 'https://www.kimi.com/user/agreement/userPrivacy?version=v2';
+const USER_AGREEMENT_URL = 'https://ohippo.dev/terms';
+const PRIVACY_POLICY_URL = 'https://ohippo.dev/privacy';
 
 function openAgreement(url: string): void {
   window.open(url, '_blank', 'noopener');

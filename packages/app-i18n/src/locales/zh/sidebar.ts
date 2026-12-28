@@ -80,7 +80,7 @@ export default {
   signOut: '退出登录',
   notSignedIn: '未登录',
   signIn: '登录',
-  defaultUserName: 'Kimi 用户',
+  defaultUserName: 'Ohippo 用户',
   upgradeMembership: '会员升级',
   logoutConfirmTitle: '退出登录',
   logoutConfirmMessage: '确定要退出当前账号吗？',
