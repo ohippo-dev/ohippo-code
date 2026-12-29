@@ -315,12 +315,7 @@ describe('ChatPane retry indicator', () => {
     mount({ nextAttempt: 2, maxAttempts: 10, delayMs: 4000, statusCode: 429, errorName: 'rate_limit' }, 'zh', false);
     await nextTick();
     expect(host.querySelector('.sending-retry-reason')).toBeNull();
-    const target = host.querySelector<HTMLElement>('.sending-placeholder .working-indicator')!;
-    document.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 10, clientY: 10 }));
-    target.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 24, clientY: 18 }));
-    await vi.advanceTimersByTimeAsync(200);
-    await nextTick();
-    expect(document.querySelector('.ui-tip__bubble')).toBeNull();
+    expect(host.querySelector('.sending-placeholder')).toBeNull();
   });
 });
 

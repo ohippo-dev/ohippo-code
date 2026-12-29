@@ -4,21 +4,25 @@ import { MANAGED_KIMI_CODE_PROVIDER_ID } from '@ohippo/app-core/api';
 import { matchProviderPreset, matchProviderPresetByBaseUrl } from '@ohippo/app-core/lib';
 import { useKimiWebClient } from '@ohippo/app-client/client';
 import kimiSvg from '@lobehub/icons-static-svg/icons/kimi.svg?raw';
-import zaiSvg from '@lobehub/icons-static-svg/icons/zai.svg?raw';
-import zhipuSvg from '@lobehub/icons-static-svg/icons/zhipu.svg?raw';
-import deepseekSvg from '@lobehub/icons-static-svg/icons/deepseek.svg?raw';
-import minimaxSvg from '@lobehub/icons-static-svg/icons/minimax.svg?raw';
-import qwenSvg from '@lobehub/icons-static-svg/icons/qwen.svg?raw';
+import anthropicSvg from '@lobehub/icons-static-svg/icons/anthropic.svg?raw';
+import openaiSvg from '@lobehub/icons-static-svg/icons/openai.svg?raw';
+import openrouterSvg from '@lobehub/icons-static-svg/icons/openrouter.svg?raw';
+import googleSvg from '@lobehub/icons-static-svg/icons/google.svg?raw';
+import xaiSvg from '@lobehub/icons-static-svg/icons/xai.svg?raw';
+import mistralSvg from '@lobehub/icons-static-svg/icons/mistral.svg?raw';
+import groqSvg from '@lobehub/icons-static-svg/icons/groq.svg?raw';
 
-type Brand = 'kimi' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
+type Brand = 'kimi' | 'anthropic' | 'openai' | 'openrouter' | 'google' | 'xai' | 'mistral' | 'groq';
 
 const BRAND_SVGS: Record<Brand, string> = {
   kimi: kimiSvg,
-  zai: zaiSvg,
-  zhipu: zhipuSvg,
-  deepseek: deepseekSvg,
-  minimax: minimaxSvg,
-  qwen: qwenSvg,
+  anthropic: anthropicSvg,
+  openai: openaiSvg,
+  openrouter: openrouterSvg,
+  google: googleSvg,
+  xai: xaiSvg,
+  mistral: mistralSvg,
+  groq: groqSvg,
 };
 
 const props = withDefaults(
@@ -76,11 +80,13 @@ const letter = computed(() => props.id.trim().charAt(0).toUpperCase() || '?');
 .pbi-lg { width: 44px; height: 44px; border-radius: 12px; font-size: 26px; }
 
 .pbi-kimi { background: #0b0b0e; }
-.pbi-zai { background: #111111; }
-.pbi-zhipu { background: #3859ff; }
-.pbi-deepseek { background: #4d6bfe; }
-.pbi-minimax { background: linear-gradient(135deg, #e2167e, #fe603c); }
-.pbi-qwen { background: linear-gradient(135deg, #6336e7, #6f69f7); }
+.pbi-anthropic { background: #cc785c; }
+.pbi-openai { background: #0b0b0e; }
+.pbi-openrouter { background: #6566f1; }
+.pbi-google { background: #1a73e8; }
+.pbi-xai { background: #000000; }
+.pbi-mistral { background: #fa520f; }
+.pbi-groq { background: #f55036; }
 .pbi-fallback { background: var(--color-fill-2); }
 .pbi-letter {
   font-family: var(--font-ui);

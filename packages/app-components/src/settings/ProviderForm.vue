@@ -168,8 +168,8 @@ function fill(): void {
     const entry = catalogEntry.value;
     form.id = presetProviderId(p, entry);
     form.displayName = presetName.value;
-    form.type = override?.type ?? entry?.wireType ?? 'openai';
-    form.baseUrl = override?.baseUrl ?? entry?.baseUrl ?? '';
+    form.type = override?.type ?? entry?.wireType ?? p.wireType;
+    form.baseUrl = override?.baseUrl ?? entry?.baseUrl ?? p.baseUrl;
     form.apiKey = '';
     form.models = entry !== undefined && entry.models.length > 0
       ? entry.models.map(catalogModelToRow)
@@ -210,8 +210,8 @@ watch(catalogEntry, (entry, prev) => {
   const override = kimiCodingProviderFor(p.catalogId);
   if (form.id === p.catalogId && !idEdited.value) form.id = presetProviderId(p, entry);
   if (!nameEdited.value) form.displayName = presetName.value;
-  form.type = override?.type ?? entry.wireType ?? 'openai';
-  form.baseUrl = override?.baseUrl ?? entry.baseUrl ?? '';
+  form.type = override?.type ?? entry.wireType ?? p.wireType;
+  form.baseUrl = override?.baseUrl ?? entry.baseUrl ?? p.baseUrl;
   form.models = entry.models.length > 0 ? entry.models.map(catalogModelToRow) : [emptyModelRow()];
 });
 
@@ -406,6 +406,7 @@ async function submit(): Promise<void> {
         const message = await client.importCatalogProvider({
           catalogId: presetCatalogId(p, catalogItems.value),
           apiKey: form.apiKey.trim(),
+          ...(catalogEntry.value?.baseUrl ? {} : { baseUrl: form.baseUrl.trim() }),
           ...(id === p.catalogId ? {} : { id }),
           ...(displayName === undefined ? {} : { displayName }),
         });

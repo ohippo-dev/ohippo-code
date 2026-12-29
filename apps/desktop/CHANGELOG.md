@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 (2026-12-29)
+
+- The add provider page now offers Anthropic, OpenAI, OpenRouter, Google, xAI, Mistral and Groq as one-click presets.
+- Remove the blinking mascot from chat replies.
+
 ## 1.0.4 (2026-12-26)
 
 - The context usage popover now shows free space and the auto-compaction buffer.

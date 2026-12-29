@@ -424,7 +424,6 @@ onUnmounted(() => {
   if (sessionLoadingTimer) clearTimeout(sessionLoadingTimer);
 });
 const isCompacting = computed(() => props.compaction?.status === 'running');
-const showMascot = computed(() => showWorking.value || isCompacting.value || props.turns.length > 0);
 
 const localSettledSteerTurnIds = reactive(new Set<string>());
 
@@ -1890,16 +1889,15 @@ function streamingTailIndex(turn: ChatTurn): number | null {
          alongside questions, so both blocking prompts share one position. -->
 
     <div
-      v-if="showMascot && !isCompacting"
+      v-if="showWorking && !isCompacting"
       :ref="transcriptAux('working')"
       class="sending-placeholder"
       :class="{ 'sending-placeholder--retry': showWorking && isRetrying }"
     >
       <Tooltip :text="retryTooltip" :max-lines="8">
         <WorkingIndicator
-          :label="showWorking ? workingLabel : ''"
-          :label-detail="showWorking ? workingLabelDetail : null"
-          :idle="!showWorking"
+          :label="workingLabel"
+          :label-detail="workingLabelDetail"
         >
           <span v-if="showWorking && isRetrying" class="sending-retry-reason">{{ retryReason }}</span>
         </WorkingIndicator>

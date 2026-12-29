@@ -8,88 +8,82 @@ export interface ProviderPreset {
   preferPresetName?: boolean;
   nameKey: string;
   descKey: string;
-  icon: 'kimi' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
+  icon: 'anthropic' | 'openai' | 'openrouter' | 'google' | 'xai' | 'mistral' | 'groq';
+  baseUrl: string;
+  wireType: 'anthropic' | 'openai' | 'google-genai';
   tagKey: string;
 }
 
 export const PROVIDER_PRESETS: ProviderPreset[] = [
   {
-    key: 'kimi-for-coding',
-    catalogId: 'kimi-for-coding',
-    catalogIds: ['kimi-code-plan-cn', 'kimi-for-coding'],
-    nameKey: 'providers.presets.kimiForCoding.name',
-    descKey: 'providers.presets.kimiForCoding.desc',
-    icon: 'kimi',
-    tagKey: 'providers.tags.codingPlan',
-  },
-  {
-    key: 'kimi-global',
-    catalogId: 'kimi-code-plan-global',
-    catalogIds: ['kimi-code-plan-global', 'kimi-for-coding-global'],
-    nameKey: 'providers.presets.kimiForCodingGlobal.name',
-    descKey: 'providers.presets.kimiForCodingGlobal.desc',
-    icon: 'kimi',
-    tagKey: 'providers.tags.codingPlan',
-  },
-  {
-    key: 'zai-intl',
-    catalogId: 'zai-coding-plan',
-    nameKey: 'providers.presets.zaiIntl.name',
-    descKey: 'providers.presets.zaiIntl.desc',
-    icon: 'zai',
-    tagKey: 'providers.tags.codingPlan',
-  },
-  {
-    key: 'zai-cn',
-    catalogId: 'zhipuai-coding-plan',
-    nameKey: 'providers.presets.zaiCn.name',
-    descKey: 'providers.presets.zaiCn.desc',
-    icon: 'zhipu',
-    tagKey: 'providers.tags.codingPlan',
-  },
-  {
-    key: 'deepseek',
-    catalogId: 'deepseek',
-    nameKey: 'providers.presets.deepseek.name',
-    descKey: 'providers.presets.deepseek.desc',
-    icon: 'deepseek',
+    key: 'anthropic',
+    catalogId: 'anthropic',
+    baseUrl: 'https://api.anthropic.com',
+    wireType: 'anthropic',
+    nameKey: 'providers.presets.anthropic.name',
+    descKey: 'providers.presets.anthropic.desc',
+    icon: 'anthropic',
     tagKey: 'providers.tags.paygo',
   },
   {
-    key: 'minimax-intl',
-    catalogId: 'minimax-coding-plan',
-    nameKey: 'providers.presets.minimaxIntl.name',
-    descKey: 'providers.presets.minimaxIntl.desc',
-    icon: 'minimax',
-    tagKey: 'providers.tags.tokenPlan',
+    key: 'openai',
+    catalogId: 'openai',
+    baseUrl: 'https://api.openai.com/v1',
+    wireType: 'openai',
+    nameKey: 'providers.presets.openai.name',
+    descKey: 'providers.presets.openai.desc',
+    icon: 'openai',
+    tagKey: 'providers.tags.paygo',
   },
   {
-    key: 'minimax-cn',
-    catalogId: 'minimax-cn-coding-plan',
-    nameKey: 'providers.presets.minimaxCn.name',
-    descKey: 'providers.presets.minimaxCn.desc',
-    icon: 'minimax',
-    tagKey: 'providers.tags.tokenPlan',
+    key: 'openrouter',
+    catalogId: 'openrouter',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    wireType: 'openai',
+    nameKey: 'providers.presets.openrouter.name',
+    descKey: 'providers.presets.openrouter.desc',
+    icon: 'openrouter',
+    tagKey: 'providers.tags.paygo',
   },
   {
-    key: 'alibaba-intl',
-    catalogId: 'alibaba-coding-plan',
-    providerId: 'alibaba-coding-plan',
-    preferPresetName: true,
-    nameKey: 'providers.presets.alibabaIntl.name',
-    descKey: 'providers.presets.alibabaIntl.desc',
-    icon: 'qwen',
-    tagKey: 'providers.tags.codingPlan',
+    key: 'google',
+    catalogId: 'google',
+    baseUrl: 'https://generativelanguage.googleapis.com',
+    wireType: 'google-genai',
+    nameKey: 'providers.presets.google.name',
+    descKey: 'providers.presets.google.desc',
+    icon: 'google',
+    tagKey: 'providers.tags.paygo',
   },
   {
-    key: 'alibaba-cn',
-    catalogId: 'alibaba-coding-plan-cn',
-    providerId: 'alibaba-coding-plan-cn',
-    preferPresetName: true,
-    nameKey: 'providers.presets.alibabaCn.name',
-    descKey: 'providers.presets.alibabaCn.desc',
-    icon: 'qwen',
-    tagKey: 'providers.tags.codingPlan',
+    key: 'xai',
+    catalogId: 'xai',
+    baseUrl: 'https://api.x.ai/v1',
+    wireType: 'openai',
+    nameKey: 'providers.presets.xai.name',
+    descKey: 'providers.presets.xai.desc',
+    icon: 'xai',
+    tagKey: 'providers.tags.paygo',
+  },
+  {
+    key: 'mistral',
+    catalogId: 'mistral',
+    baseUrl: 'https://api.mistral.ai/v1',
+    wireType: 'openai',
+    nameKey: 'providers.presets.mistral.name',
+    descKey: 'providers.presets.mistral.desc',
+    icon: 'mistral',
+    tagKey: 'providers.tags.paygo',
+  },
+  {
+    key: 'groq',
+    catalogId: 'groq',
+    baseUrl: 'https://api.groq.com/openai/v1',
+    wireType: 'openai',
+    nameKey: 'providers.presets.groq.name',
+    descKey: 'providers.presets.groq.desc',
+    icon: 'groq',
+    tagKey: 'providers.tags.paygo',
   },
 ];
 
@@ -196,7 +190,7 @@ export function matchProviderPresetByBaseUrl(
         return true;
       }
     }
-    return false;
+    return hostOf(p.baseUrl) === host;
   });
   return preset === undefined ? null : { preset };
 }
