@@ -12,18 +12,13 @@ import {
   type RemoteControlDeviceClient,
   type RemoteControlManager,
 } from '@ohippo/remote-control';
-import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';
 import { requestLog } from '../lib/requestLog';
 import { defineRoute } from '../middleware/defineRoute';
 import { ErrorCode } from '../protocol/error-codes';
 import {
-  oauthFlowSnapshotSchema,
-  oauthFlowStartSchema,
-  oauthLoginCancelResponseSchema,
   oauthLoginQuerySchema,
-  oauthLoginStartRequestSchema,
   oauthLogoutRequestSchema,
   oauthLogoutResponseSchema,
   oauthManagedWorkspacesResultSchema,
@@ -64,11 +59,6 @@ interface RouteHost {
   ): unknown;
 }
 
-const oauthFlowSnapshotOrNullSchema = z.union([
-  oauthFlowSnapshotSchema,
-  z.null(),
-]);
-
 const LOGOUT_TUNNEL_TEARDOWN_DELAY_MS = 250;
 
 export function registerOAuthRoutes(
@@ -78,73 +68,6 @@ export function registerOAuthRoutes(
   remoteControlDevices: Pick<RemoteControlDeviceClient, 'clear' | 'deactivateDevice'>,
   homeDir: string,
 ): void {
-  const loginStartRoute = defineRoute(
-    {
-      method: 'POST',
-      path: '/oauth/login',
-      body: oauthLoginStartRequestSchema,
-      success: { data: oauthFlowStartSchema },
-      description: 'Start an OAuth device-code flow',
-      tags: ['auth'],
-    },
-    async (req, reply) => {
-      const result = await core.accessor
-        .get(IOAuthService)
-        .startLogin(req.body.provider, { region: req.body.region });
-      requestLog(req)?.info({ provider: req.body.provider, action: 'login' }, 'oauth login started');
-      reply.send(okEnvelope(result, req.id));
-    },
-  );
-  app.post(
-    loginStartRoute.path,
-    loginStartRoute.options,
-    loginStartRoute.handler as Parameters<RouteHost['post']>[2],
-  );
-
-  const loginPollRoute = defineRoute(
-    {
-      method: 'GET',
-      path: '/oauth/login',
-      querystring: oauthLoginQuerySchema,
-      success: { data: oauthFlowSnapshotOrNullSchema },
-      description: 'Poll the current OAuth device-code flow',
-      tags: ['auth'],
-    },
-    async (req, reply) => {
-      const snapshot = core.accessor.get(IOAuthService).getFlow(req.query.provider);
-      reply.send(okEnvelope(snapshot ?? null, req.id));
-    },
-  );
-  app.get(
-    loginPollRoute.path,
-    loginPollRoute.options,
-    loginPollRoute.handler as Parameters<RouteHost['get']>[2],
-  );
-
-  const loginCancelRoute = defineRoute(
-    {
-      method: 'DELETE',
-      path: '/oauth/login',
-      querystring: oauthLoginQuerySchema,
-      success: { data: oauthLoginCancelResponseSchema },
-      description: 'Cancel the current OAuth device-code flow',
-      tags: ['auth'],
-    },
-    async (req, reply) => {
-      const result = await core.accessor.get(IOAuthService).cancelLogin(req.query.provider);
-      requestLog(req)?.info(
-        { provider: req.query.provider, action: 'cancel_login' },
-        'oauth login cancelled',
-      );
-      reply.send(okEnvelope(result, req.id));
-    },
-  );
-  app.delete(
-    loginCancelRoute.path,
-    loginCancelRoute.options,
-    loginCancelRoute.handler as Parameters<RouteHost['delete']>[2],
-  );
-
   let kimiLogoutQueue: Promise<void> = Promise.resolve();
   const enqueueKimiAuthMutation = <T>(work: () => Promise<T>): Promise<T> => {
     const run = kimiLogoutQueue.then(work, work);
