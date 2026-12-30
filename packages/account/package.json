@@ -33,6 +33,10 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./ohippo-account": {
+      "types": "./src/ohippo-account.ts",
+      "default": "./src/ohippo-account.ts"
+    },
     "./device": {
       "types": "./src/device.ts",
       "default": "./src/device.ts"
