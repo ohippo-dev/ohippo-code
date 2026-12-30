@@ -38,7 +38,6 @@ if (isCanaryVersion(app.getVersion())) {
   app.setName('Ohippo');
 }
 
-// Unpackaged macOS runs would otherwise show Electron's own bundle version.
 app.setAboutPanelOptions({
   applicationName: app.getName(),
   applicationVersion: app.getVersion(),
