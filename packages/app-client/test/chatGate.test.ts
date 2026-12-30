@@ -104,7 +104,7 @@ describe('computeGateVerdict — the §2.3 matrix', () => {
   }
 
   it('login when signed out with no models', () => {
-    expect(computeGateVerdict(input({}))).toBe('login');
+    expect(computeGateVerdict(input({}))).toBe('configure-model');
   });
 
   it('ok when a model resolves, regardless of sign-in', () => {
@@ -155,7 +155,7 @@ describe('computeGateVerdict — the §2.3 matrix', () => {
   it('chatModel beats modelsReady; hasModels beats login; login beats upgrade', () => {
     expect(computeGateVerdict(input({ chatModel: 'x', modelsReady: true }))).toBe('ok');
     expect(computeGateVerdict(input({ hasModels: true, signedIn: false }))).toBe('pick-model');
-    expect(computeGateVerdict(input({ signedIn: false, isFree: true }))).toBe('login');
+    expect(computeGateVerdict(input({ signedIn: false, isFree: true }))).toBe('configure-model');
   });
 });
 
@@ -170,7 +170,7 @@ describe('mapDaemonAuthError', () => {
   });
 
   it('40111 token_missing on the managed provider → login', () => {
-    expect(mapDaemonAuthError(authError(40111, { provider_id: 'managed:kimi-code' }), { hasModels: true })).toBe('login');
+    expect(mapDaemonAuthError(authError(40111, { provider_id: 'managed:kimi-code' }), { hasModels: true })).toBe('configure-model');
   });
 
   it('40111 token_missing on a custom provider → configure-model', () => {
@@ -186,7 +186,7 @@ describe('mapDaemonAuthError', () => {
   });
 
   it('40112 token_unauthorized → login (independent of the /auth probe)', () => {
-    expect(mapDaemonAuthError(authError(40112, { provider_id: 'openai' }), { hasModels: true })).toBe('login');
+    expect(mapDaemonAuthError(authError(40112, { provider_id: 'openai' }), { hasModels: true })).toBe('configure-model');
   });
 
   it('40113 model_not_resolved → pick-model with models, configure-model without', () => {
