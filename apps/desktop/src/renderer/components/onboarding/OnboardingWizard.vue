@@ -3,30 +3,14 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppearance, type ColorScheme } from '@ohippo/app-core/composables';
 import { Button, Link } from '@ohippo/app-ui';
-import { type OAuthLoginFlowCallbacks, type OAuthRegion } from '@ohippo/app-client/composables';
 import { track } from '../../lib/track';
 import BrandLogo from './BrandLogo.vue';
-import OnboardingLoginStep from './OnboardingLoginStep.vue';
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 
-const props = defineProps<{
-  signedIn: boolean;
-  onStartOAuthLogin: OAuthLoginFlowCallbacks['onStartOAuthLogin'];
-  onPollOAuthLogin: () => Promise<{
-    flowId: string;
-    status: 'pending' | 'authenticated' | 'denied' | 'expired' | 'cancelled';
-    resolvedAt?: string;
-    errorMessage?: string;
-  } | null>;
-  onCancelOAuthLogin: () => Promise<void>;
-  onGetOAuthRegion?: () => Promise<OAuthRegion | null>;
-}>();
+const emit = defineEmits<{ complete: []; addProvider: [] }>();
 
-const emit = defineEmits<{ complete: []; loginSuccess: []; addProvider: [] }>();
-
-// Ohippo: the Moonshot login step is removed; the wizard has a single step.
-type WizardStep = 'preferences' | 'login';
+type WizardStep = 'preferences';
 const STEPS: readonly WizardStep[] = ['preferences'];
 const stepIndex = ref(0);
 const step = computed<WizardStep>(() => STEPS[stepIndex.value] ?? 'preferences');
@@ -104,12 +88,6 @@ const themeOptions: ReadonlyArray<{ value: ColorScheme; labelKey: string }> = [
   { value: 'light', labelKey: 'theme.light' },
   { value: 'dark', labelKey: 'theme.dark' },
 ];
-
-function onLoginSuccess(): void {
-  reportStepExit();
-  reportOutcome('completed');
-  emit('loginSuccess');
-}
 </script>
 
 <template>
@@ -150,30 +128,10 @@ function onLoginSuccess(): void {
         </div>
       </section>
 
-      <!-- Step 2 — model service (Kimi login) -->
-      <section v-else class="wiz-step">
-        <BrandLogo :size="72" />
-        <h1 class="wiz-title">{{ t('onboarding.login.title') }}</h1>
-        <p class="wiz-sub">{{ t('onboarding.login.subtitle') }}</p>
-        <!-- The login body floats to the vertical middle of the space between
-             the (top-anchored) subtitle and the bottom footer. -->
-        <div class="wiz-step-fill">
-          <OnboardingLoginStep
-            :signed-in="props.signedIn"
-            :on-start-o-auth-login="props.onStartOAuthLogin"
-            :on-poll-o-auth-login="props.onPollOAuthLogin"
-            :on-cancel-o-auth-login="props.onCancelOAuthLogin"
-            :on-get-o-auth-region="props.onGetOAuthRegion"
-            @success="onLoginSuccess"
-            @add-provider="onAddProvider"
-          />
-        </div>
-      </section>
 
       <!-- Footer navigation: primary CTA first, ghost actions below it. -->
       <div class="wiz-foot">
         <Button
-          v-if="step === 'preferences'"
           variant="primary"
           size="lg"
           class="wiz-primary"
@@ -181,26 +139,16 @@ function onLoginSuccess(): void {
         >
           {{ t('onboarding.continue') }}
         </Button>
-        <Button
-          v-else-if="step === 'login' && props.signedIn"
-          variant="primary"
-          size="lg"
-          class="wiz-primary"
-          @click="finish"
-        >
-          {{ t('onboarding.login.finish') }}
-        </Button>
         <div class="wiz-foot-actions">
           <Button v-if="stepIndex > 0" variant="secondary" size="lg" @click="back">
             {{ t('onboarding.back') }}
           </Button>
           <Link
-            v-if="!(step === 'login' && props.signedIn)"
             variant="muted"
             class="wiz-skip"
             @click="skip"
           >
-            {{ step === 'login' ? t('onboarding.login.skip') : t('onboarding.skip') }}
+            {{ t('onboarding.skip') }}
           </Link>
         </div>
       </div>
@@ -237,14 +185,6 @@ function onLoginSuccess(): void {
   width: 100%;
   flex: 1;
   min-height: 0;
-}
-.wiz-step-fill {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
 }
 .wiz-title {
   margin: var(--space-4) 0 0;
