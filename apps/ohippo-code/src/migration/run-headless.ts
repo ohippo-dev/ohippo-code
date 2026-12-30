@@ -188,7 +188,7 @@ function logReport(
     }
   }
   if (report.notices.oauthLoginsRequiringRelogin.length > 0) {
-    log(`notice: run /login for: ${report.notices.oauthLoginsRequiringRelogin.join(', ')}`);
+    log(`notice: add an API key with /provider for: ${report.notices.oauthLoginsRequiringRelogin.join(', ')}`);
   }
   if (report.notices.mcpOauthServersRequiringReauth.length > 0) {
     log(`notice: re-authenticate MCP servers: ${report.notices.mcpOauthServersRequiringReauth.join(', ')}`);
