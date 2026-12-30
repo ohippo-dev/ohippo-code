@@ -75,8 +75,8 @@ describe('useModelProvider and useChatGate', () => {
     expect(await mapSendAuthFailure(new Error('boom'), 's1')).toBeNull();
     expect(sendFailureVerdict.value).toBeNull();
 
-    expect(await mapSendAuthFailure(unauthorized(), 's1')).toBe('login');
-    expect(sendFailureVerdict.value).toEqual({ verdict: 'login', sessionId: 's1' });
+    expect(await mapSendAuthFailure(unauthorized(), 's1')).toBe('configure-model');
+    expect(sendFailureVerdict.value).toEqual({ verdict: 'configure-model', sessionId: 's1' });
 
     dismissSendFailureVerdict();
     expect(sendFailureVerdict.value).toBeNull();
@@ -93,7 +93,7 @@ describe('useModelProvider and useChatGate', () => {
 
     expect(await activateSkill('review', '', [], 's1')).toBe(false);
 
-    expect(sendFailureVerdict.value).toEqual({ verdict: 'login', sessionId: 's1' });
+    expect(sendFailureVerdict.value).toEqual({ verdict: 'configure-model', sessionId: 's1' });
     expect(logs.error).toHaveBeenCalledWith('[kimi-code] operation failed: activateSkill', expect.any(DaemonApiError));
   });
 });
