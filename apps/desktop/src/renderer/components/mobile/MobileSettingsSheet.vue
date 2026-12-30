@@ -255,11 +255,6 @@ function onColorScheme(v: string): void {
   emit('setColorScheme', v as ColorScheme);
 }
 
-function onLogin(): void {
-  emit('login');
-  emit('update:modelValue', false);
-}
-
 function onLogout(): void {
   emit('logout');
   emit('update:modelValue', false);
@@ -301,12 +296,6 @@ function onLogout(): void {
               <span v-if="managedUserInfo?.email" class="pref-row-sub">{{ managedUserInfo.email }}</span>
             </span>
           </div>
-          <button v-else type="button" class="pref-row pref-acct-row" @click="onLogin()">
-            <Avatar size="lg" shape="circle" aria-hidden="true" />
-            <span class="pref-row-main">
-              <span class="pref-row-title">{{ t('sidebar.signIn') }}</span>
-            </span>
-          </button>
 
           <div v-if="signedIn" class="pref-inset-sep" />
           <div v-if="signedIn" class="pref-line">
@@ -381,11 +370,6 @@ function onLogout(): void {
               </span>
             </button>
           </template>
-          <button v-else type="button" class="srow acct in" @click="onLogin">
-            <span class="srow-main">
-              <span class="srow-label">{{ t('sidebar.signIn') }}</span>
-            </span>
-          </button>
         </div>
 
         <template v-if="signedIn && client.hasBusinessWorkspace.value">
