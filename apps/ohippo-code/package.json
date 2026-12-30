@@ -8,11 +8,10 @@
   "version": "1.0.4",
   "description": "The Starting Point for Next-Gen Agents",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "Ohippo",
   "homepage": "https://ohippo.dev",
   "keywords": [
-    "kimi",
-    "kimi-code",
+    "ohippo",
     "cli",
     "agent",
     "coding-agent",
