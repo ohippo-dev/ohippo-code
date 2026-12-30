@@ -98,7 +98,7 @@ export function isBusinessMembershipRevokedError(error: unknown, message: string
 
 export function formatCliBusinessMembershipRevokedMessage(workspaceName?: string): string {
   const target = trimmedNonEmpty(workspaceName) ?? FALLBACK_BUSINESS_WORKSPACE_NAME;
-  return `You have been removed from ${target}. Run /login to sign in to another workspace, or contact your workspace administrator.`;
+  return `You have been removed from ${target}. Contact your workspace administrator.`;
 }
 
 export function revokeCliBusinessMembership(
