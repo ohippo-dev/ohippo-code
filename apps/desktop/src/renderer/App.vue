@@ -29,7 +29,6 @@ import { SelectionActionBubble } from '@ohippo/app-components';
 import { MediaLightbox } from '@ohippo/app-components';
 import { FileContextMenuHost } from '@ohippo/app-components';
 import { ModelSwitchConfirmDialog } from '@ohippo/app-components';
-import LoginDialog from './components/dialogs/LoginDialog.vue';
 import GlobalFeedbackDialog from './components/feedback/GlobalFeedbackDialog.vue';
 import { useDesktopAnnouncement } from './composables/useDesktopAnnouncement';
 import { useStartupPopup } from './composables/useStartupPopup';
@@ -1829,38 +1828,6 @@ async function handleUpdateConfig(patch: AppConfigPatch): Promise<void> {
   }
 }
 
-async function handleStartOAuthLogin(region?: OAuthRegion) {
-  return client.startOAuthLogin(region);
-}
-
-async function handlePollOAuthLogin() {
-  return client.pollOAuthLogin();
-}
-
-async function handleCancelOAuthLogin() {
-  return client.cancelOAuthLogin();
-}
-
-async function handleGetOAuthRegion() {
-  return client.getOAuthRegion();
-}
-
-const hostLoginId = computed(() => hostsStore().loginHostId);
-function finishHostLogin(hostId: string): void {
-  desktopFeedback.clearHostAccount(hostId);
-  hostsStore().finishLogin();
-}
-const hostLoginTitle = computed(() => {
-  const hostId = hostLoginId.value;
-  return hostId === null ? undefined : t('login.hostTitle', { name: hostsStore().hostLabel(hostId, t) });
-});
-
-async function handleWizardLoginSuccess(): Promise<void> {
-  completeOnboarding();
-  await client.checkAuth();
-  await client.load();
-  refreshUpgradeRegion();
-}
 
 async function handleEditMessage(payload: {
   text: string;
@@ -3087,39 +3054,20 @@ function openPr(url: string): void {
     <UpdateDialog v-if="updateTracker.dialogOpen.value" />
     <PrPreviewModal v-if="prPreview.available.value || prPreview.modalOpen.value" v-model:open="prPreview.modalOpen.value" />
     <!-- First-run onboarding wizard (language → appearance → notifications →
-         Kimi login). Held back until the first load settled so it can't cover
-         the connecting splash. Outside `.app` like LoginDialog — `.app` goes
+         Held back until the first load settled so it can't cover
+         the connecting splash. Outside `.app` — `.app` goes
          inert while the wizard is up, and the wizard must stay focusable. -->
     <OnboardingWizard
       v-if="initialized && showOnboarding"
-      :signed-in="signedIn"
-      :on-start-o-auth-login="handleStartOAuthLogin"
-      :on-poll-o-auth-login="handlePollOAuthLogin"
-      :on-cancel-o-auth-login="handleCancelOAuthLogin"
-      :on-get-o-auth-region="handleGetOAuthRegion"
       @complete="completeOnboarding"
-      @login-success="handleWizardLoginSuccess"
       @add-provider="handleWizardAddProvider"
     />
-    <!-- Login Dialog overlay. It is outside `.app` so `/login` can open it too. -->
     <ScreenshotGuidanceDialog />
     <GlobalFeedbackDialog
       :key="desktopFeedback.accountEpoch.value"
       :target="globalFeedbackTarget"
       :supports-session-upload="supportsSessionUpload"
       @close="globalFeedbackTarget = null"
-    />
-    <LoginDialog
-      v-if="showLogin || hostLoginId !== null"
-      :key="hostLoginId ?? 'local'"
-      :title="hostLoginTitle"
-      :remote-host="hostLoginId !== null"
-      :on-start-o-auth-login="hostLoginId !== null ? (region) => hostsStore().startLogin(region) : handleStartOAuthLogin"
-      :on-poll-o-auth-login="hostLoginId !== null ? () => hostsStore().pollLogin() : handlePollOAuthLogin"
-      :on-cancel-o-auth-login="hostLoginId !== null ? () => hostsStore().cancelLogin() : handleCancelOAuthLogin"
-      :on-get-o-auth-region="hostLoginId !== null ? () => hostsStore().loginRegion() : handleGetOAuthRegion"
-      @success="hostLoginId !== null ? finishHostLogin(hostLoginId) : handleLoginSuccess()"
-      @close="hostLoginId !== null ? hostsStore().closeLogin() : (showLogin = false)"
     />
     <!-- Floating preview for tool-card media (image/video). The component
          teleports its own overlays, so mounting inside `.app` is safe. -->
