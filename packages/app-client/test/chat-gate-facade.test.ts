@@ -218,7 +218,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     clientApiMock.listModels = vi.fn(async () => []);
     clientApiMock.getConfig = vi.fn(async () => ({ providers: {} }));
 
-    await expect(client.ensureChatReady()).resolves.toBe('login');
+    await expect(client.ensureChatReady()).resolves.toBe('configure-model');
   });
 
   it('upgrade when signed in and the awaited membership probe confirms free', async () => {
@@ -704,10 +704,10 @@ describe('chatGateVerdict — the sync facade computed', () => {
   it('recomputes on defaultModel / models / draftModel changes', async () => {
     const { client, models } = await freshFacade();
 
-    expect(client.chatGateVerdict.value).toBe('login');
+    expect(client.chatGateVerdict.value).toBe('configure-model');
 
     models.setDefaultModel('openai/gpt-4o');
-    expect(client.chatGateVerdict.value).toBe('login');
+    expect(client.chatGateVerdict.value).toBe('configure-model');
 
     models.setModels([MODEL]);
     expect(client.chatGateVerdict.value).toBe('ok');
@@ -737,7 +737,7 @@ describe('chatGateVerdict — the sync facade computed', () => {
   it('recomputes on modelsReady / sign-in / membership / active-session changes', async () => {
     const { client, auth, models, sessions } = await freshFacade();
 
-    expect(client.chatGateVerdict.value).toBe('login');
+    expect(client.chatGateVerdict.value).toBe('configure-model');
 
     models.setModelsReady(true);
     expect(client.chatGateVerdict.value).toBe('ok');
@@ -795,7 +795,7 @@ describe('send-failure → verdict channel (§2.2)', () => {
 
     await expect(f.client.sendPrompt(f.client.createPromptEnvelope({ text: 'hello' }))).resolves.toBe('rejected');
 
-    expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'login', sessionId: 's1' });
+    expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'configure-model', sessionId: 's1' });
     expect(f.warnings.warnings).toHaveLength(1);
     expect(f.warnings.warnings[0]).toMatchObject({
       severity: 'error',
@@ -1107,7 +1107,7 @@ describe('send-failure → verdict channel (§2.2)', () => {
 
     await expect(f.client.activateSkill('agent-browser', 'do it')).resolves.toBe(false);
 
-    expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'login', sessionId: 's1' });
+    expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'configure-model', sessionId: 's1' });
     expect(f.warnings.warnings).toHaveLength(1);
     expect(f.warnings.warnings[0]).toMatchObject({
       severity: 'error',
@@ -1267,10 +1267,10 @@ describe('the just-opened cold session model window', () => {
 
     await expect(f.client.sendPrompt(f.client.createPromptEnvelope({ text: 'first' }))).resolves.toBe('rejected');
     await expect(f.client.sendPrompt(f.client.createPromptEnvelope({ text: 'second' }))).resolves.toBe('rejected');
-    await vi.waitFor(() => expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'login', sessionId: 's1' }));
+    await vi.waitFor(() => expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'configure-model', sessionId: 's1' }));
     resolveModels([MODEL]);
     await new Promise((r) => setTimeout(r, 20));
-    expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'login', sessionId: 's1' });
+    expect(f.client.sendFailureVerdict.value).toEqual({ verdict: 'configure-model', sessionId: 's1' });
   });
 
   it('a non-auth failure does not preempt an in-flight 40113 mapping', async () => {
