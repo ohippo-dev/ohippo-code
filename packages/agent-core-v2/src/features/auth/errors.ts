@@ -13,13 +13,13 @@ export const AuthErrors = {
       title: 'Login required',
       retryable: false,
       public: true,
-      action: 'Run /login to authenticate with the OAuth provider.',
+      action: 'Run /provider to configure a model provider.',
     },
     'auth.provisioning_required': {
       title: 'Provider provisioning required',
       retryable: false,
       public: true,
-      action: 'Configure a provider via /login or the providers endpoint.',
+      action: 'Configure a provider via /provider or the providers endpoint.',
     },
     'auth.token_missing': {
       title: 'Provider credential missing',
