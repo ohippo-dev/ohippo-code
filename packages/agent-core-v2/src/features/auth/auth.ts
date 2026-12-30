@@ -137,7 +137,7 @@ export class AuthProvisioningRequiredError extends Error2 {
   constructor() {
     super(
       AuthErrors.codes.AUTH_PROVISIONING_REQUIRED,
-      'no provider configured; complete onboarding via /login or the providers endpoint',
+      'no provider configured; add one via /provider or the providers endpoint',
       { name: 'AuthProvisioningRequiredError' },
     );
   }
