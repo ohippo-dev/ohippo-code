@@ -28,7 +28,6 @@ import type {
 import { formatErrorMessage } from '../utils/event-payload';
 import type { ExtractionResult } from '../utils/image-placeholder';
 import { hasUnavailableSessionModel } from '../utils/model-switch';
-import { handleLoginCommand, handleLogoutCommand } from './auth';
 import { handleBtwCommand } from './btw';
 import { handleCopyCommand } from './copy';
 import { handleDesktopCommand } from './desktop';
@@ -75,10 +74,9 @@ import {
 import { handleSwarmCommand } from './swarm';
 import { handleTowerCommand } from './tower';
 import { handleUndoCommand } from './undo';
-import { handleRemoteControlCommand, handleWebCommand } from './web';
+import { handleWebCommand } from './web';
 import { handleWorkspaceCommand } from './workspace';
 
-export { handleLoginCommand, handleLogoutCommand } from './auth';
 export { handleBtwCommand } from './btw';
 export { handleCopyCommand } from './copy';
 export { handleDesktopCommand } from './desktop';
@@ -110,7 +108,7 @@ export {
   handleTitleCommand,
 } from './session';
 export { handleUndoCommand } from './undo';
-export { handleRemoteControlCommand, handleWebCommand } from './web';
+export { handleWebCommand } from './web';
 export { handleWorkspaceCommand } from './workspace';
 
 export interface SlashCommandHost {
@@ -487,12 +485,6 @@ async function handleBuiltInSlashCommand(
     case 'copy':
       await handleCopyCommand(host);
       return;
-    case 'login':
-      await handleLoginCommand(host);
-      return;
-    case 'logout':
-      await handleLogoutCommand(host);
-      return;
     case 'undo':
       await handleUndoCommand(host, args);
       return;
@@ -501,9 +493,6 @@ async function handleBuiltInSlashCommand(
       return;
     case 'desktop':
       await handleDesktopCommand(host);
-      return;
-    case 'remote-control':
-      await handleRemoteControlCommand(host);
       return;
     default:
       host.showError(`Unknown slash command: /${String(name)}`);
