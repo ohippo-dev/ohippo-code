@@ -1111,7 +1111,6 @@ defineExpose({ confirmDiscard });
                 <span class="account-sub">{{ accountSubtitle }}</span>
               </span>
               <Button v-if="signedIn && !rcMode" variant="secondary" danger @click="emit('logout')">{{ t('sidebar.signOut') }}</Button>
-              <Button v-else-if="!signedIn" variant="primary" @click="emit('login')">{{ t('sidebar.signIn') }}</Button>
             </div>
             </div>
           </section>
