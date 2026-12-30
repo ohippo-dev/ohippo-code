@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch, type ComponentPublicInstance } from 'vue';
 import { useI18n } from 'vue-i18n';
 import FeedbackIcon from '~icons/kimi/feedback';
+import OhippoAccountMenuItem from './OhippoAccountMenuItem.vue';
 import UserMenuWorkspaceItem from './UserMenuWorkspaceItem.vue';
 import type { ManagedQuotaResult, ManagedWorkspace } from '../api/types';
 import { showWorkspaceSwitchFailureToast } from '../lib/workspaceSwitchToast';
@@ -473,11 +474,6 @@ function onUpgrade(): void {
   track('upgrade_clicked', {});
 }
 
-function onLogin(): void {
-  closeMenu();
-  emit('login');
-}
-
 function onOpenSettings(): void {
   closeMenu();
   emit('openSettings');
@@ -598,6 +594,7 @@ async function onLogout(): Promise<void> {
           <MenuItem separator />
         </template>
 
+        <OhippoAccountMenuItem @mouseenter="scheduleSubmenuClose" />
         <MenuItem @click="onOpenSettings" @mouseenter="scheduleSubmenuClose">
           <Icon name="settings" size="sm" />
           <span class="user-menu-item-label">{{ t('settings.title') }}</span>
@@ -645,13 +642,6 @@ async function onLogout(): Promise<void> {
           <MenuItem :disabled="isSwitchingWorkspace" @click="void onLogout()" @mouseenter="scheduleSubmenuClose">
             <Icon name="log-out" size="sm" />
             {{ t('sidebar.signOut') }}
-          </MenuItem>
-        </template>
-        <template v-else-if="!signedIn">
-          <MenuItem separator />
-          <MenuItem class="user-menu-login" @click="onLogin" @mouseenter="scheduleSubmenuClose">
-            <Icon name="plus" size="sm" />
-            <span class="user-menu-item-label user-menu-login-label">{{ t('sidebar.signIn') }}</span>
           </MenuItem>
         </template>
       </Menu>
