@@ -9,12 +9,6 @@ import {
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { capabilitiesForModel } from '@ohippo/kimi-code-account';
-import type {
-  ManagedKimiCodeModelInfo,
-  OpenPlatformDefinition,
-} from '@ohippo/kimi-code-account';
-
 import { ApiKeyInputDialogComponent, type ApiKeyInputResult } from '../components/dialogs/api-key-input-dialog';
 import {
   ChoicePickerComponent,
@@ -23,51 +17,9 @@ import {
 } from '../components/dialogs/choice-picker';
 import { FeedbackInputDialogComponent, type FeedbackInputDialogResult } from '../components/dialogs/feedback-input-dialog';
 import { ModelSelectorComponent } from '../components/dialogs/model-selector';
-import { PlatformSelectorComponent } from '../components/dialogs/platform-selector';
 import { DOCK_MODEL_SELECTOR_ROWS, DOCK_PREVIEW_ROWS } from '../constant/rendering';
 import { toTerminalHyperlink } from '#/utils/terminal-hyperlink';
 import type { SlashCommandHost } from './dispatch';
-
-export function promptPlatformSelection(host: SlashCommandHost): Promise<string | undefined> {
-  return new Promise((resolve) => {
-    const selector = new PlatformSelectorComponent({
-      onSelect: (platformId) => {
-        host.restoreEditor();
-        resolve(platformId);
-      },
-      onCancel: () => {
-        host.restoreEditor();
-        resolve(undefined);
-      },
-    });
-    host.mountEditorReplacement(selector, undefined, () => {
-      resolve(undefined);
-    });
-  });
-}
-
-export function promptLogoutProviderSelection(
-  host: SlashCommandHost,
-  options: readonly ChoiceOption[],
-  currentValue: string | undefined,
-): Promise<string | undefined> {
-  return new Promise((resolve) => {
-    const picker = new ChoicePickerComponent({
-      title: 'Select a provider to log out',
-      options,
-      currentValue,
-      onSelect: (value) => {
-        host.restoreEditor();
-        resolve(value);
-      },
-      onCancel: () => {
-        host.restoreEditor();
-        resolve(undefined);
-      },
-    });
-    host.mountEditorReplacement(picker);
-  });
-}
 
 export interface FeedbackPromptResult {
   readonly value: string;
@@ -280,26 +232,6 @@ export function promptCatalogProviderSelection(host: SlashCommandHost, catalog: 
   });
 }
 
-export async function promptModelSelectionForOpenPlatform(
-  host: SlashCommandHost,
-  models: ManagedKimiCodeModelInfo[],
-  platform: OpenPlatformDefinition,
-): Promise<{ model: ManagedKimiCodeModelInfo; thinking: ThinkingEffort } | undefined> {
-  const modelDict: Record<string, ModelAlias> = {};
-  for (const m of models) {
-    modelDict[`${platform.id}/${m.id}`] = {
-      provider: platform.id,
-      model: m.id,
-      maxContextSize: m.contextLength,
-      capabilities: capabilitiesForModel(m),
-      displayName: m.displayName,
-    };
-  }
-  const selection = await runModelSelector(host, modelDict);
-  if (selection === undefined) return undefined;
-  const model = models.find((m) => `${platform.id}/${m.id}` === selection.alias);
-  return model ? { model, thinking: selection.thinking } : undefined;
-}
 
 export async function promptModelSelectionForCatalog(
   host: SlashCommandHost,
