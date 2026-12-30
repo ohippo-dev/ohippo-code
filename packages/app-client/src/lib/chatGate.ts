@@ -1,4 +1,4 @@
-import { isDaemonApiError, MANAGED_KIMI_CODE_PROVIDER_ID } from '@ohippo/app-core/api';
+import { isDaemonApiError } from '@ohippo/app-core/api';
 
 export type ChatGateVerdict = 'ok' | 'login' | 'upgrade' | 'pick-model' | 'configure-model';
 
@@ -34,7 +34,7 @@ export function computeGateVerdict(input: ChatGateInput): ChatGateVerdict {
   }
   if (input.modelsReady) return 'ok';
   if (input.hasModels) return 'pick-model';
-  if (!input.signedIn) return 'login';
+  if (!input.signedIn) return 'configure-model';
   if (input.isFree) return 'upgrade';
   return 'configure-model';
 }
@@ -52,16 +52,10 @@ export function mapDaemonAuthError(
   switch (err.code) {
     case AUTH_PROVISIONING_REQUIRED_CODE:
       return 'configure-model';
-    case AUTH_TOKEN_MISSING_CODE: {
-      const details: unknown = err.details;
-      const providerId =
-        details !== null && typeof details === 'object'
-          ? (details as { provider_id?: unknown }).provider_id
-          : undefined;
-      return providerId === MANAGED_KIMI_CODE_PROVIDER_ID ? 'login' : 'configure-model';
-    }
+    case AUTH_TOKEN_MISSING_CODE:
+      return 'configure-model';
     case AUTH_TOKEN_UNAUTHORIZED_CODE:
-      return 'login';
+      return 'configure-model';
     case AUTH_MODEL_NOT_RESOLVED_CODE:
       return opts.hasModels ? 'pick-model' : 'configure-model';
     default:
