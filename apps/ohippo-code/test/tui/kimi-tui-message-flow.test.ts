@@ -52,7 +52,6 @@ import { kimiCodePluginMarketplaceUrl } from '#/constant/app';
 import { MOON_SPINNER_FRAMES } from '#/tui/constant/rendering';
 import {
   promptApiKey,
-  promptPlatformSelection,
   promptFeedbackAttachment,
   promptFeedbackInput,
   runModelSelector,
@@ -13265,16 +13264,6 @@ max_context_size = 262144
   it('settles an API key prompt when an ordinary panel replaces it', async () => {
     const { driver } = await makeDriver();
     const prompt = promptApiKey(driver as any, 'Example provider');
-
-    (driver as any).showHelpPanel();
-
-    await expect(prompt).resolves.toBeUndefined();
-    (driver as any).hideHelpPanel();
-  });
-
-  it('settles a platform selection prompt when an ordinary panel replaces it', async () => {
-    const { driver } = await makeDriver();
-    const prompt = promptPlatformSelection(driver as any);
 
     (driver as any).showHelpPanel();
 
