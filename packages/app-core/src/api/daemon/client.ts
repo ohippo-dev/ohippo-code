@@ -2111,6 +2111,18 @@ export class DaemonKimiWebApi implements KimiWebApi {
     };
   }
 
+  async getOhippoAccount(): Promise<{ userId: string | null }> {
+    return this.http.get<{ userId: string | null }>('/ohippo/account');
+  }
+
+  async startOhippoLogin(): Promise<{ url: string; userCode: string }> {
+    return this.http.post<{ url: string; userCode: string }>('/ohippo/account', {});
+  }
+
+  async logoutOhippoAccount(): Promise<{ userId: string | null }> {
+    return this.http.delete<{ userId: string | null }>('/ohippo/account');
+  }
+
   async startOAuthLogin(region?: OAuthRegion): Promise<OAuthLoginStartResult> {
     let data: WireOAuthLoginStartResult;
     try {
