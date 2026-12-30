@@ -26,6 +26,7 @@ import { registerMcpRoutes } from './mcp';
 import { registerMcpEntriesRoutes } from './mcpEntries';
 import { registerModelCatalogRoutes } from './modelCatalog';
 import { registerOAuthRoutes } from './oauth';
+import { registerOhippoAccountRoutes } from './ohippoAccount';
 import { registerPluginsRoutes } from './plugins';
 import { registerPromptsRoutes } from './prompts';
 import { registerRemoteControlRoutes, type RemoteControlRouteOptions } from './remoteControl';
@@ -146,6 +147,9 @@ export async function registerApiV1Routes(
       });
 
       registerAuthRoute(apiV1 as unknown as Parameters<typeof registerAuthRoute>[0], core);
+      registerOhippoAccountRoutes(
+        apiV1 as unknown as Parameters<typeof registerOhippoAccountRoutes>[0],
+      );
       registerOAuthRoutes(
         apiV1 as unknown as Parameters<typeof registerOAuthRoutes>[0],
         core,
