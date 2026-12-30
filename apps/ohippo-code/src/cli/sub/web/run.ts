@@ -141,14 +141,6 @@ export function buildWebCommand(
     );
   withServerOptions.addOption(new Option('--socket <path>').hideHelp());
   withServerOptions.addOption(new Option('--managed-by <owner>').hideHelp());
-  if (!forceRemoteControl) {
-    withServerOptions.addOption(
-      new Option(
-        '--rc, --remote-control',
-        'Expose the web UI through Kimi Remote Control.',
-      ).default(false),
-    );
-  }
   if (defaultOpen) {
     withServerOptions.option('--no-open', 'Do not open the web UI in the default browser.', true);
   } else {
