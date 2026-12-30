@@ -221,7 +221,7 @@ export interface PluginInstallTrustConfirmOptions {
 }
 
 const THIRD_PARTY_PLUGIN_TRUST_NOTICE =
-  '⚠️ This is a third-party plugin that Kimi has not reviewed. It can bundle MCP servers, ' +
+  '⚠️ This is a third-party plugin that Ohippo has not reviewed. It can bundle MCP servers, ' +
   'skills, or files that run code and access your workspace. Install it only if you ' +
   'trust the source.';
 
