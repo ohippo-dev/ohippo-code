@@ -6,6 +6,7 @@ import { Command, InvalidArgumentError, Option } from 'commander';
 import { EXEC_SERVER_COMMAND } from './exec-server';
 import type { CLIOptions } from './options';
 import type { InstallIntent, UpdateChannel } from './update/types';
+import { registerAccountCommand } from './sub/account';
 import { registerAcpCommand } from './sub/acp';
 import { registerDoctorCommand } from './sub/doctor';
 import { registerExportCommand } from './sub/export';
@@ -149,6 +150,7 @@ export function createProgram(
     )
     .option('--plan', 'Start in plan mode.', false);
 
+  registerAccountCommand(program);
   registerExportCommand(program);
   registerForkCommand(program);
   registerProviderCommand(program);
