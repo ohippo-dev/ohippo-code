@@ -1677,6 +1677,9 @@ export interface KimiWebApi {
   writeHostTextFile(path: string, content: string, revision: string | null): Promise<{ revision: string }>;
 
   getAuth(): Promise<AuthResult>;
+  getOhippoAccount(): Promise<{ userId: string | null }>;
+  startOhippoLogin(): Promise<{ url: string; userCode: string }>;
+  logoutOhippoAccount(): Promise<{ userId: string | null }>;
   startOAuthLogin(region?: OAuthRegion): Promise<OAuthLoginStartResult>;
   pollOAuthLogin(): Promise<{
     flowId: string;
