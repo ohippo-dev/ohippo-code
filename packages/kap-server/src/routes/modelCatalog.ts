@@ -895,7 +895,8 @@ export function registerModelCatalogRoutes(app: ModelCatalogRouteHost, core: Sco
     async (req, reply) => {
       try {
         const items = await core.accessor.get(IModelsDevImportService).listModelsDevProviders();
-        reply.send(okEnvelope({ items }, req.id));
+        const visible = items.filter((item) => !/^(moonshot|kimi)/i.test(item.id));
+        reply.send(okEnvelope({ items: visible }, req.id));
       } catch (error) {
         if (sendModelsDevImportError(reply, req.id, error)) return;
         throw error;
