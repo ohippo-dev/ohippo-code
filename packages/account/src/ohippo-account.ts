@@ -2,8 +2,8 @@ import { chmod, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const ISSUER = 'https://concise-bullfrog-2023.clerk.accounts.dev';
-const CLIENT_ID = 'fuJQuYrCXJQznfMb';
+const ISSUER = 'https://clerk.loophole-ai.com';
+const CLIENT_ID = 'Za7rMEhhZF5lkFP2';
 const API_URL = 'https://auth-api.garvagnihotri22.workers.dev';
 
 const dir = join(homedir(), '.ohippo');
