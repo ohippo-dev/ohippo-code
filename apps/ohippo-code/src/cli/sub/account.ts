@@ -22,7 +22,7 @@ export function registerAccountCommand(parent: Command): void {
     .description('Show the signed-in Ohippo account.')
     .action(async () => {
       const user = await getOhippoAccount();
-      process.stdout.write(user ? `${user.userId}\n` : 'Not signed in.\n');
+      process.stdout.write(user ? `${user.name ?? user.userId}\n` : 'Not signed in.\n');
     });
 
   account

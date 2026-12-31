@@ -14,6 +14,7 @@ interface Saved {
   refreshToken?: string;
   expiresAt: number;
   userId: string;
+  name?: string;
 }
 
 export interface OhippoDeviceLogin {
@@ -34,7 +35,18 @@ async function save(token: Record<string, any>, previous?: Saved): Promise<strin
   });
   if (!res.ok) throw new Error(`Account server rejected the login (${res.status})`);
   const { userId } = (await res.json()) as { userId: string };
+  let name = previous?.name;
+  try {
+    const info = await fetch(`${ISSUER}/oauth/userinfo`, {
+      headers: { Authorization: `Bearer ${token['access_token']}` },
+    });
+    if (info.ok) {
+      const user = (await info.json()) as Record<string, string | undefined>;
+      name = user['name']?.trim() || user['preferred_username'] || user['given_name'] || name;
+    }
+  } catch {}
   const saved: Saved = {
+    name,
     accessToken: token['access_token'],
     refreshToken: token['refresh_token'] ?? previous?.refreshToken,
     expiresAt: Date.now() + Number(token['expires_in'] ?? 3600) * 1000,
@@ -89,7 +101,7 @@ async function load(): Promise<Saved | undefined> {
   }
 }
 
-export async function getOhippoAccount(): Promise<{ userId: string; accessToken: string } | null> {
+export async function getOhippoAccount(): Promise<{ userId: string; name?: string; accessToken: string } | null> {
   const saved = await load();
   if (saved === undefined) return null;
   if (saved.expiresAt > Date.now() + 60_000) return saved;

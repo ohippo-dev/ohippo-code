@@ -17,7 +17,7 @@ interface RouteHost {
 export function registerOhippoAccountRoutes(app: RouteHost): void {
   app.get('/ohippo/account', async (req, reply) => {
     const user = await getOhippoAccount();
-    reply.send(okEnvelope({ userId: user?.userId ?? null }, req.id));
+    reply.send(okEnvelope({ userId: user?.userId ?? null, name: user?.name ?? null }, req.id));
   });
 
   app.post('/ohippo/account', async (req, reply) => {

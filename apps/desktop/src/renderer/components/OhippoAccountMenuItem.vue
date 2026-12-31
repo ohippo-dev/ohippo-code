@@ -5,11 +5,14 @@ import { Icon, MenuItem } from '@ohippo/app-ui';
 import { getKimiWebApi } from '../api';
 
 const userId = ref<string | null>(null);
+const name = ref<string | null>(null);
 const busy = ref(false);
 
 onMounted(async () => {
   try {
-    userId.value = (await getKimiWebApi().getOhippoAccount()).userId;
+    const account = await getKimiWebApi().getOhippoAccount();
+    userId.value = account.userId;
+    name.value = account.name ?? null;
   } catch {
     // Leave it as signed out; clicking will report any real error.
   }
@@ -48,7 +51,7 @@ async function onClick(): Promise<void> {
   <MenuItem @click="void onClick()">
     <Icon name="user" size="sm" />
     <span class="user-menu-item-label">
-      {{ userId ? 'Sign out of Ohippo' : 'Sign in to Ohippo' }}
+      {{ !userId ? 'Sign in to Ohippo' : name ? `Sign out (${name})` : 'Sign out of Ohippo' }}
     </span>
   </MenuItem>
 </template>
