@@ -126,7 +126,7 @@ import { OpenInServiceKey, type OpenInService } from '@ohippo/app-client/contrac
 import { resolveOpenInTarget, useDefaultOpenInTarget } from '@ohippo/app-components';
 import { track } from './lib/track';
 import { watchStartupMilestones } from './lib/startupMilestones';
-import { openUpgrade, resolveUpgradeRegion, setUpgradeRegionProbe } from '@ohippo/app-core/lib';
+import { resolveUpgradeRegion, setUpgradeRegionProbe } from '@ohippo/app-core/lib';
 import { setSessionIntent } from './lib/session-intent';
 import type { SessionCreatedSource } from '../shared/track-events';
 import { isAppActionId, type AppActionId } from '../shared/action-ids';
@@ -2011,8 +2011,6 @@ async function actOnGateVerdict(verdict: ChatGateVerdict, restore?: () => void, 
   const copy =
     verdict === 'login'
       ? { title: t('login.requiredTitle'), message: t('login.requiredMessage'), confirmLabel: t('login.goToLogin') }
-      : verdict === 'upgrade'
-        ? { title: t('login.upgradeRequiredTitle'), message: t('login.upgradeRequiredMessage'), confirmLabel: t('login.upgradeNow') }
         : verdict === 'pick-model'
           ? { title: t('login.pickModelTitle'), message: t('login.pickModelMessage'), confirmLabel: t('login.pickModelAction') }
           : {
@@ -2024,7 +2022,6 @@ async function actOnGateVerdict(verdict: ChatGateVerdict, restore?: () => void, 
   restore?.();
   if (!confirmed) return;
   if (verdict === 'login') openLogin();
-  else if (verdict === 'upgrade') openUpgrade();
   else if (verdict === 'pick-model') void openModelPicker(targetSid);
   else openProviderSettings();
 }
