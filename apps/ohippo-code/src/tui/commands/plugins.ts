@@ -54,7 +54,6 @@ import {
 } from '#/utils/plugin-marketplace';
 import {
   isMembershipCreditPluginEntry,
-  pluginMembershipUpgradeUrl,
   probePluginInstallMembership,
 } from '#/utils/plugin-membership';
 import { toTerminalHyperlink } from '#/utils/terminal-hyperlink';
@@ -436,10 +435,9 @@ async function confirmMembershipPluginInstall(
     return 'blocked';
   }
   if (!membership.codeMember) {
-    const url = pluginMembershipUpgradeUrl();
     host.restoreEditor();
     host.showStatus(
-      `Ohippo membership required. Upgrade: ${toTerminalHyperlink(url, url)}`,
+      'This plugin needs a membership, which OHippo does not offer yet.',
       'warning',
     );
     return 'blocked';
