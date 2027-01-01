@@ -117,7 +117,7 @@ describe("ActionMenu and BusinessMembershipRevokedDialog", () => {
     expect(screen.getByText("Sign out")).toBeTruthy();
   });
 
-  it("keeps the settings menu open for signed-out users and signs in from it", async () => {
+  it("keeps the settings menu open for signed-out users without a sign-in item", async () => {
     useSettingsStore.setState({ isLoggedIn: false });
 
     render(<ActionMenu />);
@@ -127,13 +127,11 @@ describe("ActionMenu and BusinessMembershipRevokedDialog", () => {
     expect(screen.getByText("MCP Servers")).toBeTruthy();
     expect(screen.getByText("General Config")).toBeTruthy();
     expect(screen.getByText("Show Logs")).toBeTruthy();
-    expect(screen.getByText("Reset Kimi")).toBeTruthy();
+    expect(screen.getByText("Reset OHippo")).toBeTruthy();
     expect(screen.queryByText("Workspace")).toBeNull();
     expect(bridgeMock.getAccountProfile).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByText("Sign in"));
-
-    await waitFor(() => expect(bridgeMock.login).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText("Sign in")).toBeNull();
   });
 
   it("closes the settings menu when the membership revoked dialog opens", async () => {
