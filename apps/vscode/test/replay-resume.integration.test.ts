@@ -44,7 +44,7 @@ afterEach(async () => {
 });
 
 async function createReplayRig(): Promise<ReplayRig> {
-  const rootDir = await mkdtemp(join(tmpdir(), "kimi-vscode-replay-"));
+  const rootDir = await mkdtemp(join(tmpdir(), "ohippo-vscode-replay-"));
   const homeDir = join(rootDir, "home");
   const workDir = join(rootDir, "workspace");
   await Promise.all([mkdir(homeDir), mkdir(workDir)]);
@@ -52,7 +52,7 @@ async function createReplayRig(): Promise<ReplayRig> {
   const replies = provider.route("replay", () => true);
   const harness = createKimiHarness({
     homeDir,
-    identity: { productName: "kimi-code-vscode", version: "test", platform: "kimi_code_vscode" },
+    identity: { productName: "ohippo-vscode", version: "test", platform: "ohippo_vscode" },
   });
   await harness.setConfig({
     providers: {
