@@ -57,7 +57,7 @@ export function getModelThinkingMode(model: ModelConfig): ThinkingMode {
 
 export function providerDisplayName(provider: string, providerName?: string): string {
   if (providerName !== undefined && providerName !== "") return providerName;
-  if (provider === MANAGED_KIMI_CODE_PROVIDER) return "Kimi Code";
+  if (provider === MANAGED_KIMI_CODE_PROVIDER) return "OHippo";
   if (provider.startsWith("managed:")) return provider.slice("managed:".length);
   return provider;
 }
