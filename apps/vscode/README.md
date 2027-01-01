@@ -1,43 +1,22 @@
-# Kimi Code
+# OHippo for VS Code
 
-AI coding assistant for VS Code, built for long-context workflows and complex coding tasks.
+The open source AI coding agent, inside your editor. OHippo explores your codebase, edits files and runs terminal commands with your permission.
 
 ## Features
 
-- **Works alongside you**: Kimi autonomously explores your codebase, reads and writes code, and runs terminal commands with your permission
-- **Thinking controls**: Toggle reasoning or choose a model-supported thinking effort
-- **Provider-aware models**: Distinguish and select same-named models across configured providers
-- **Native editor integration**: Review AI-proposed changes directly in VS Code's diff viewer
-- **MCP support**: Extend capabilities with Model Context Protocol servers
-- **Slash commands**: Quick actions like `/init` to analyze your project and `/compact` to manage context
+- Review proposed changes in the editor's diff viewer
+- Choose your own provider, model and thinking effort
+- Connect Model Context Protocol (MCP) servers
+- Use slash commands such as `/init` and `/compact`
 
-## Install
+## Setup
 
-Kimi Code requires VS Code 1.100.0 or later.
+1. Install the extension and open a folder.
+2. Add your API key: run `ohippo` in a terminal and type `/provider`.
+3. Click the OHippo icon in the Activity Bar and start asking.
 
-1. Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=moonshot-ai.kimi-code)
-2. Open a folder in VS Code
-3. Click the Kimi icon in the Activity Bar
-4. Sign in with a [kimi.com/code](https://www.kimi.com/code) subscription, or use a provider already configured in the shared `config.toml`
+The extension and the OHippo terminal app share configuration and sessions. Do not run the same session in both at once.
 
-The extension runs the Kimi Code Node SDK in the VS Code Extension Host. When
-the extension and the Kimi Code terminal app resolve to the same
-`KIMI_CODE_HOME`, they share `config.toml`, MCP configuration, login state, and
-sessions. The system-level `KIMI_CODE_HOME` environment variable is supported;
-there is no separate VS Code setting for it. Do not run the same session from
-both applications at the same time, because cross-process session locking is
-not guaranteed.
+## Credits and license
 
-After upgrading from version 0.5.x, the extension prompts before migrating any
-legacy data it finds. Migration copies or merges data into the current Kimi Code
-home and does not delete the legacy source. Legacy Kimi Code OAuth and MCP OAuth
-credentials are not copied, so those connections must be authorized again.
-See [the changelog](CHANGELOG.md) for the full compatibility notes.
-
-## Docs
-
-Official doc for Kimi Code can be found at [www.kimi.com/code/docs](https://www.kimi.com/code/docs/en/kimi-code-for-vscode/guides/getting-started.html)
-
-## License
-
-[Apache-2.0](LICENSE)
+OHippo for VS Code is based on [Kimi Code](https://github.com/MoonshotAI/kimi-code) by Moonshot AI. It is distributed under [Apache-2.0](LICENSE).
