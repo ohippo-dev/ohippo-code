@@ -78,7 +78,10 @@ export async function handleMainCommand(
   const updateOptions = validated.uiMode === 'print'
     ? { track, isTTY: false }
     : { track, configuredChannel: configuredChannel ?? undefined };
-  const shouldCheckUpdates = validated.uiMode !== 'print' && configuredChannel !== null;
+  const shouldCheckUpdates =
+    Boolean(process.env['OHIPPO_UPDATES_URL']?.trim()) &&
+    validated.uiMode !== 'print' &&
+    configuredChannel !== null;
   const forcedResult = shouldCheckUpdates
     ? await runForcedUpgradePreflight(version, updateOptions)
     : 'continue';
@@ -127,6 +130,10 @@ async function handleMigrateCommand(
 }
 
 export async function handleUpgradeCommand(version: string, yes: boolean): Promise<void> {
+  if (!process.env['OHIPPO_UPDATES_URL']?.trim()) {
+    process.stdout.write('Updates are not available yet.\n');
+    return;
+  }
   const telemetryBootstrap = createCliTelemetryBootstrap();
   const telemetryClient: TelemetryClient = {
     track,
