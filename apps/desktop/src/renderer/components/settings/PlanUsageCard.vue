@@ -12,7 +12,6 @@ import {
   usageSeverity,
 } from '@ohippo/app-core/lib';
 import { track } from '../../lib/track';
-import { PlanUpgradeCard } from '@ohippo/app-components';
 import { Button, Spinner, Tooltip } from '@ohippo/app-ui';
 
 const props = defineProps<{
@@ -90,7 +89,6 @@ function resetHint(resetAt: string | undefined): string {
 </script>
 
 <template>
-  <PlanUpgradeCard v-if="isFreeAccountError" />
   <template v-else>
   <section class="sec">
     <h3 class="sec-title">{{ t('settings.planUsage.title') }}</h3>
@@ -111,7 +109,7 @@ function resetHint(resetAt: string | undefined): string {
           <span class="pu-label">{{ formatQuotaLabel(row.key, t) }}</span>
           <span v-if="resetHint(row.entry.resetAt)" class="pu-hint">{{ resetHint(row.entry.resetAt) }}</span>
           <span v-if="row.key === 'monthTotal' && breakdown !== null" class="pu-legend">
-            <span class="pu-legend-item"><i class="pu-swatch pu-swatch-text" />Kimi</span>
+            <span class="pu-legend-item"><i class="pu-swatch pu-swatch-text" />OHippo</span>
             <span class="pu-legend-item"><i class="pu-swatch pu-swatch-blue" />Code</span>
           </span>
         </span>
@@ -125,7 +123,7 @@ function resetHint(resetAt: string | undefined): string {
           :aria-valuenow="usagePercent(row.entry.usedRatio)"
           aria-valuemax="100"
         >
-          <Tooltip :text="t('settings.planUsage.segmentUsage', { name: 'Kimi', pct: usagePercent(breakdown.kimiRatio) })">
+          <Tooltip :text="t('settings.planUsage.segmentUsage', { name: 'OHippo', pct: usagePercent(breakdown.kimiRatio) })">
             <i class="seg-kimi" :class="{ 'seg-tip': breakdown.codeRatio <= 0 }" :style="{ width: `${usagePercent(breakdown.kimiRatio)}%` }" />
           </Tooltip>
           <Tooltip :text="t('settings.planUsage.segmentUsage', { name: 'Code', pct: usagePercent(breakdown.codeRatio) })">
