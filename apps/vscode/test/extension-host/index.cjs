@@ -4,22 +4,22 @@ const os = require("node:os");
 const path = require("node:path");
 const vscode = require("vscode");
 
-const EXTENSION_ID = "moonshot-ai.kimi-code";
+const EXTENSION_ID = "ohippo.ohippo-code";
 const EXPECTED_COMMANDS = [
-  "kimi.clearAllState",
-  "kimi.focusInput",
-  "kimi.insertMention",
-  "kimi.logout",
-  "kimi.migrateLegacyData",
-  "kimi.newConversation",
-  "kimi.openInSideBar",
-  "kimi.openInTab",
-  "kimi.resetKimi",
-  "kimi.showLogs",
+  "ohippo.clearAllState",
+  "ohippo.focusInput",
+  "ohippo.insertMention",
+  "ohippo.logout",
+  "ohippo.migrateLegacyData",
+  "ohippo.newConversation",
+  "ohippo.openInSideBar",
+  "ohippo.openInTab",
+  "ohippo.reset",
+  "ohippo.showLogs",
 ];
 
 exports.run = async function run() {
-  const isolatedHome = process.env.KIMI_VSCODE_SMOKE_OS_HOME;
+  const isolatedHome = process.env.OHIPPO_VSCODE_SMOKE_OS_HOME;
   assert.ok(isolatedHome, "isolated OS home must be provided");
   process.env.HOME = isolatedHome;
   process.env.USERPROFILE = isolatedHome;
@@ -49,20 +49,20 @@ exports.run = async function run() {
     assert.ok(commands.has(command), `missing registered command: ${command}`);
   }
 
-  const config = vscode.workspace.getConfiguration("kimi");
+  const config = vscode.workspace.getConfiguration("ohippo");
   assert.equal(config.get("autosave"), true);
   assert.equal(config.get("executablePath"), undefined, "removed Python CLI setting is still contributed");
   assert.equal(config.get("environmentVariables"), undefined, "removed global CLI env setting is still contributed");
 
-  await vscode.commands.executeCommand("kimi.openInTab");
+  await vscode.commands.executeCommand("ohippo.openInTab");
   await waitFor(() => {
     return vscode.window.tabGroups.all.some((group) =>
       group.tabs.some((tab) =>
-        tab.input instanceof vscode.TabInputWebview && isKimiPanelViewType(tab.input.viewType)));
+        tab.input instanceof vscode.TabInputWebview && isOhippoPanelViewType(tab.input.viewType)));
   }, 5_000, () => `Kimi Webview tab did not open; tabs=${describeTabs()}`);
 
-  await vscode.commands.executeCommand("kimi.showLogs");
-  await vscode.commands.executeCommand("kimi.resetKimi");
+  await vscode.commands.executeCommand("ohippo.showLogs");
+  await vscode.commands.executeCommand("ohippo.reset");
   await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
 
   console.log(
@@ -75,9 +75,9 @@ exports.run = async function run() {
       webview: "opened",
     }),
   );
-  assert.ok(process.env.KIMI_VSCODE_SMOKE_REPORT, "Extension Host report path must be provided");
+  assert.ok(process.env.OHIPPO_VSCODE_SMOKE_REPORT, "Extension Host report path must be provided");
   await writeFile(
-    process.env.KIMI_VSCODE_SMOKE_REPORT,
+    process.env.OHIPPO_VSCODE_SMOKE_REPORT,
     JSON.stringify({ vscode: vscode.version }),
     "utf8",
   );
@@ -102,6 +102,6 @@ function describeTabs() {
     }))));
 }
 
-function isKimiPanelViewType(viewType) {
-  return viewType === "kimiPanel" || viewType.endsWith("-kimiPanel");
+function isOhippoPanelViewType(viewType) {
+  return viewType === "ohippoPanel" || viewType.endsWith("-ohippoPanel");
 }
