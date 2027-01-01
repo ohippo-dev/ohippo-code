@@ -23,6 +23,7 @@ import {
   type PluginMarketplace,
   type PluginMarketplaceEntry,
 } from './marketplace';
+import { OHIPPO_PLUGIN_MARKETPLACE_URL } from './marketplace';
 import { resolveInstallSource } from './source';
 import type { PluginOrigin } from './types';
 import { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
@@ -174,31 +175,7 @@ export class PluginMarketplaceService implements IPluginMarketplaceService {
   private async context(): Promise<MarketplaceContext> {
     const configuredSource = this.bootstrap.getEnv(KIMI_CODE_PLUGIN_MARKETPLACE_URL_ENV);
     if (configuredSource !== undefined) return { source: configuredSource, managed: false };
-    await this.providers.ready;
-    const provider = this.providers.getProviderConfig(KIMI_CODE_PROVIDER_NAME);
-    const regionBaseUrl = kimiRegionProfile(this.regions.current().region).baseUrl;
-    const envBaseUrl = this.bootstrap.getEnv('KIMI_CODE_BASE_URL');
-    const envOAuthHost =
-      this.bootstrap.getEnv('KIMI_CODE_OAUTH_HOST') ?? this.bootstrap.getEnv('KIMI_OAUTH_HOST');
-    const auth = resolveKimiCodeRuntimeAuth({
-      configuredBaseUrl: provider?.baseUrl ?? regionBaseUrl,
-      configuredOAuthRef: provider?.oauth,
-      env: {
-        KIMI_CODE_BASE_URL: envBaseUrl,
-        KIMI_CODE_OAUTH_HOST: envOAuthHost,
-      },
-    });
-    const baseUrl = (auth.baseUrl ?? kimiCodeBaseUrl()).trim().replace(/\/+$/, '');
-    const tokenProvider = new KimiOAuthToolkit({ homeDir: this.bootstrap.homeDir }).tokenProvider(
-      KIMI_CODE_PROVIDER_NAME,
-      auth.oauthRef,
-    );
-    return {
-      source: pluginMarketplaceUrl(baseUrl),
-      managed: true,
-      tokenProvider,
-      tokenOrigin: new URL(baseUrl).origin,
-    };
+    return { source: OHIPPO_PLUGIN_MARKETPLACE_URL, managed: false };
   }
 
   private async catalogFetch(
