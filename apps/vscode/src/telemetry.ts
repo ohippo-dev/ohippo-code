@@ -48,7 +48,7 @@ export function activateExtensionTelemetry(options: ExtensionTelemetryOptions): 
     deviceId,
     enabled: config.telemetry !== false,
     initiallyEnabled: vscode.env.isTelemetryEnabled,
-    appName: "kimi-code-vscode",
+    appName: "ohippo-vscode",
     version: options.version,
     uiMode: "vscode",
     model: config.defaultModel,
