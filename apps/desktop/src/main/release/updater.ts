@@ -563,6 +563,7 @@ export function initAutoUpdater(restart: UpdateRestartDeps): void {
     const expectedVersionChannel = channel === 'canary' ? 'canary' : 'latest';
     return updateChannelFromVersion(info.version) === expectedVersionChannel && isSupported(info);
   };
+  if (!process.env['OHIPPO_UPDATES_URL']?.trim()) return;
   controller = startAutoUpdater({
     updater: autoUpdater,
     send: (status) => sendToRenderer(IPC.updateStatus, status),
