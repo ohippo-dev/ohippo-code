@@ -47,7 +47,6 @@ import type {
 } from '../../api/types';
 import PlanUsageCard from './PlanUsageCard.vue';
 import { SecondaryModelSettings } from '@ohippo/app-components';
-import { PlanUpgradeCard } from '@ohippo/app-components';
 import { Avatar, Badge, Button, Dialog, Icon, IconButton, SegmentedControl, Select, Switch, Tooltip } from '@ohippo/app-ui';
 import type { BrowserSettingsSection } from '../../../shared/browser-data';
 import {
@@ -1114,9 +1113,8 @@ defineExpose({ confirmDiscard });
             </div>
             </div>
           </section>
-          <PlanUpgradeCard v-if="showPlanUpgrade" />
           <PlanUsageCard
-            v-else-if="signedIn"
+            v-if="signedIn && !showPlanUpgrade"
             :on-fetch-usage="props.onFetchUsage"
             :active="activeTab === 'account'"
           />
