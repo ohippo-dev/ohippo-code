@@ -280,7 +280,7 @@ jobs:
         run: pnpm --filter ohippo-desktop run typecheck
       - name: Typecheck VS Code extension
         if: ${{ !cancelled() }}
-        run: pnpm --filter kimi-code run typecheck
+        run: pnpm --filter ohippo-code run typecheck
       - name: Typecheck vis-server
         if: ${{ !cancelled() }}
         run: pnpm --filter @ohippo/vis-server run typecheck
