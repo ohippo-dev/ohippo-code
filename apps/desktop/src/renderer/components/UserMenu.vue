@@ -17,11 +17,9 @@ import {
   managedWorkspaceDisplayName,
   quotaUsageRows,
   resolveSubmenuPlacement,
-  shouldShowUpgrade,
   usagePercent,
 } from '@ohippo/app-core/lib';
 import { track } from '@ohippo/app-client/contracts';
-import { openUpgrade } from '@ohippo/app-core/lib';
 import {
   Avatar,
   Badge,
@@ -62,7 +60,6 @@ const switchingKey = client.switchingWorkspaceKey;
 const isSwitchingWorkspace = computed(() => switchingKey.value !== null);
 
 const nickname = computed(() => userInfo.value?.nickname || t('sidebar.defaultUserName'));
-const showUpgrade = computed(() => membership.value === 'free' || shouldShowUpgrade(userInfo.value?.userLevel));
 const showUsageRow = computed(() => membership.value !== 'free');
 const accountLevel = computed(() => userInfo.value?.userLevelName?.trim() ?? '');
 
@@ -468,12 +465,6 @@ function resetHint(resetAt: string | undefined): string {
   return resetAt === undefined ? '' : formatResetAt(resetAt, t, locale.value);
 }
 
-function onUpgrade(): void {
-  closeMenu();
-  openUpgrade();
-  track('upgrade_clicked', {});
-}
-
 function onOpenSettings(): void {
   closeMenu();
   emit('openSettings');
@@ -585,11 +576,6 @@ async function onLogout(): Promise<void> {
             <Icon name="histogram" size="sm" />
             <span class="user-menu-item-label">{{ t('settings.planUsage.title') }}</span>
             <Icon name="chevron-right" size="sm" />
-          </MenuItem>
-          <MenuItem v-if="showUpgrade" @click="onUpgrade" @mouseenter="scheduleSubmenuClose">
-            <Icon name="music" size="sm" />
-            <span class="user-menu-item-label">{{ t('sidebar.upgradeMembership') }}</span>
-            <Icon name="external-link" size="sm" />
           </MenuItem>
           <MenuItem separator />
         </template>
