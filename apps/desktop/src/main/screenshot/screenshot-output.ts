@@ -33,7 +33,7 @@ function rendererPageUrl(page: string, params: URLSearchParams): string {
 export async function saveScreenshot(png: Buffer, parent?: BaseWindow): Promise<'saved' | 'cancelled'> {
   const defaultPath = join(
     app.getPath('pictures'),
-    `Kimi-Screenshot-${new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15)}.png`,
+    `OHippo-Screenshot-${new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15)}.png`,
   );
   const options: Electron.SaveDialogOptions = {
     defaultPath,
