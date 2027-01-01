@@ -96,9 +96,7 @@ export {
   KIMI_CODE_PLUGIN_MARKETPLACE_URL_ENV,
 } from '@ohippo/kimi-code-sdk/lite';
 export function kimiCodePluginMarketplaceUrl(): string {
-  const auth = currentKimiManagedRuntimeAuth();
-  const baseUrl = (auth.baseUrl ?? currentKimiProfile().baseUrl).trim().replace(/\/+$/, '');
-  return `${baseUrl}/plugins/marketplace`;
+  return 'https://raw.githubusercontent.com/ohippo-dev/ohippo-code/main/plugins/marketplace.json';
 }
 export const MARKETPLACE_VERSION_LOOKUP_TIMEOUT_MS = 5000;
 export const INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS = 10_000;
@@ -110,7 +108,7 @@ export function kimiCodeInstallPs1Url(): string {
   return `${kimiCodeCdnBase()}/install.ps1`;
 }
 export function kimiCodeOfficialInstallUrl(): string {
-  return `${currentKimiProfile().siteBase}/code`;
+  return 'https://ohippo.dev';
 }
 
 export function nativeInstallCommandUnix(): string {
