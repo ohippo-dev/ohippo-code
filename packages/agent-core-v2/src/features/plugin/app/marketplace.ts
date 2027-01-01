@@ -128,9 +128,10 @@ export function pluginMarketplaceUrl(baseUrl: string): string {
   return `${normalized}/plugins/marketplace`;
 }
 
-const TRUSTED_PLUGIN_MARKETPLACE_URLS = new Set(
-  Object.values(KIMI_REGION_PROFILES).map((profile) => pluginMarketplaceUrl(profile.baseUrl)),
-);
+export const OHIPPO_PLUGIN_MARKETPLACE_URL =
+  'https://raw.githubusercontent.com/ohippo-dev/ohippo-code/main/plugins/marketplace.json';
+
+const TRUSTED_PLUGIN_MARKETPLACE_URLS = new Set([OHIPPO_PLUGIN_MARKETPLACE_URL]);
 
 export function isTrustedPluginMarketplaceUrl(source: string): boolean {
   return TRUSTED_PLUGIN_MARKETPLACE_URLS.has(source.trim().replace(/\/+$/, ''));
