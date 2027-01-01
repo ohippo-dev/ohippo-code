@@ -59,7 +59,7 @@ describe('file baselines (capture, compare, keep, and undo)', () => {
     );
   });
 
-  it('isolates the same session id between different Kimi homes', async () => {
+  it('isolates the same session id between different OHippo homes', async () => {
     const session = createSession();
     const filePath = join(workDir, 'app.ts');
     const firstHome = new BaselineManager(storageRoot, join(root, 'home-a'));
