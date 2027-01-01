@@ -10,6 +10,9 @@ import { formatStartupError } from '#/cli/startup-error';
 import { runUpdatePreflight } from '#/cli/update/preflight';
 import { handleMainCommand, handleUpgradeCommand, main } from '#/cli/main';
 
+// Updates are off unless an update server is configured.
+process.env['OHIPPO_UPDATES_URL'] = 'https://updates.example.test';
+
 const mocks = vi.hoisted(() => {
   const parse = vi.fn();
   return {

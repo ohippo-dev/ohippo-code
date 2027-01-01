@@ -18,6 +18,9 @@ import {
   serializeBinding,
 } from '../../../src/renderer/lib/keymap';
 
+// Updates are off unless an update server is configured.
+process.env['OHIPPO_UPDATES_URL'] = 'https://updates.example.test';
+
 const mocks = vi.hoisted(() => ({
   origin: 'http://127.0.0.1:12345',
   region: 'global' as ServerRegion,

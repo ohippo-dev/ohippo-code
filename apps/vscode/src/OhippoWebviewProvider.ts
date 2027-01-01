@@ -13,7 +13,7 @@ function getNonce(): string {
   return nonce;
 }
 
-export class KimiWebviewProvider implements vscode.WebviewViewProvider {
+export class OhippoWebviewProvider implements vscode.WebviewViewProvider {
   private webviews = new Map<string, vscode.Webview>();
   private bridgeHandler: BridgeHandler;
 
@@ -58,7 +58,7 @@ export class KimiWebviewProvider implements vscode.WebviewViewProvider {
   createPanel(): vscode.WebviewPanel {
     const webviewId = `panel_${randomUUID()}`;
 
-    const panel = vscode.window.createWebviewPanel("kimiPanel", "Kimi Code", vscode.ViewColumn.One, {
+    const panel = vscode.window.createWebviewPanel("ohippoPanel", "OHippo", vscode.ViewColumn.One, {
       enableScripts: true,
       retainContextWhenHidden: true,
       localResourceRoots: [this.extensionUri],
@@ -168,7 +168,7 @@ export class KimiWebviewProvider implements vscode.WebviewViewProvider {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="${csp}">
-  <title>Kimi Code</title>
+  <title>OHippo</title>
 </head>
 <body data-baseuri="${baseUri}" data-webviewid="${webviewId}">
   <div id="root"></div>

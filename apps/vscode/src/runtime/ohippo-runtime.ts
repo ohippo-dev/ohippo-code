@@ -30,7 +30,7 @@ import { areSameFsPath } from "../utils/fs-path";
 
 const VSCODE_CLIENT_KIND = "vscode" satisfies ClientKind;
 
-export interface KimiRuntimeOptions {
+export interface OhippoRuntimeOptions {
   readonly version: string;
   readonly broadcast: RuntimeBroadcast;
   readonly captureBaseline: (
@@ -59,13 +59,13 @@ export interface BusinessMembershipRevocationOptions {
   readonly expectedGeneration?: number;
 }
 
-export class KimiRuntime {
+export class OhippoRuntime {
   readonly harness: KimiHarness;
 
   private readonly broadcast: RuntimeBroadcast;
-  private readonly captureBaseline: KimiRuntimeOptions["captureBaseline"];
-  private readonly log: KimiRuntimeOptions["log"];
-  private readonly onAuthChanged: KimiRuntimeOptions["onAuthChanged"];
+  private readonly captureBaseline: OhippoRuntimeOptions["captureBaseline"];
+  private readonly log: OhippoRuntimeOptions["log"];
+  private readonly onAuthChanged: OhippoRuntimeOptions["onAuthChanged"];
   private readonly disposeModelCatalogRefresh: () => void;
   private readonly sessions = new Map<string, SessionRuntime>();
   private readonly sessionByView = new Map<string, string>();
@@ -81,7 +81,7 @@ export class KimiRuntime {
   private _authGeneration = 0;
   private closed = false;
 
-  constructor(options: KimiRuntimeOptions) {
+  constructor(options: OhippoRuntimeOptions) {
     this.broadcast = options.broadcast;
     this.captureBaseline = options.captureBaseline;
     this.log = options.log;
@@ -91,9 +91,9 @@ export class KimiRuntime {
       createKimiHarness({
         homeDir: options.homeDir,
         identity: {
-          productName: "kimi-code-vscode",
+          productName: "ohippo-vscode",
           version: options.version,
-          platform: "kimi_code_vscode",
+          platform: "ohippo_vscode",
         },
         uiMode: "vscode",
         clientKind: VSCODE_CLIENT_KIND,
@@ -587,7 +587,7 @@ export class KimiRuntime {
   }
 
   private ensureOpen(): void {
-    if (this.closed) throw new Error("Kimi runtime is closed.");
+    if (this.closed) throw new Error("OHippo runtime is closed.");
   }
 }
 

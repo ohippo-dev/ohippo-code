@@ -18,7 +18,7 @@ import { setTelemetryContext, track, withTelemetryContext } from "@ohippo/kimi-t
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Events } from "../shared/bridge";
-import { KimiRuntime, type OpenSessionOptions } from "../src/runtime/kimi-runtime";
+import { OhippoRuntime, type OpenSessionOptions } from "../src/runtime/ohippo-runtime";
 import { startModelCatalogRefresh } from "../src/runtime/model-catalog-refresh";
 
 const sdkFactories = vi.hoisted(() => {
@@ -267,7 +267,7 @@ function createRuntime(
   normalizeCreatedWorkDir?: (workDir: string) => string,
 ) {
   const sdk = createFakeHarness(normalizeCreatedWorkDir);
-  const runtime = new KimiRuntime({
+  const runtime = new OhippoRuntime({
     version: "0.6.0",
     harness: sdk.harness,
     broadcast: () => undefined,
@@ -284,7 +284,7 @@ const EMPTY_REFRESH_RESULT: RefreshProviderModelsResponse = {
 };
 
 const CHANGED_REFRESH_RESULT: RefreshProviderModelsResponse = {
-  changed: [{ provider_id: "managed:kimi-code", provider_name: "Kimi Code", added: 1, removed: 0 }],
+  changed: [{ provider_id: "managed:kimi-code", provider_name: "OHippo", added: 1, removed: 0 }],
   unchanged: [],
   failed: [],
 };
@@ -305,7 +305,7 @@ describe("Model catalog refresh", () => {
     sdk.getConfig.mockResolvedValue({ providers: {} });
     sdk.refreshProviderModels.mockResolvedValue(CHANGED_REFRESH_RESULT);
     const broadcast = vi.fn();
-    const runtime = new KimiRuntime({
+    const runtime = new OhippoRuntime({
       version: "test",
       harness: sdk.harness,
       broadcast,
@@ -500,9 +500,9 @@ describe("Model catalog refresh", () => {
   });
 });
 
-describe("Kimi runtime (owns shared SDK sessions for Webviews)", () => {
+describe("OHippo runtime (owns shared SDK sessions for Webviews)", () => {
   it("creates the harness through the SDK factory when none is injected", async () => {
-    const runtime = new KimiRuntime({
+    const runtime = new OhippoRuntime({
       version: "0.6.0",
       broadcast: () => undefined,
       captureBaseline: () => undefined,
@@ -512,9 +512,9 @@ describe("Kimi runtime (owns shared SDK sessions for Webviews)", () => {
     expect(sdkFactories.createKimiHarness).toHaveBeenCalledWith({
       homeDir: undefined,
       identity: {
-        productName: "kimi-code-vscode",
+        productName: "ohippo-vscode",
         version: "0.6.0",
-        platform: "kimi_code_vscode",
+        platform: "ohippo_vscode",
       },
       uiMode: "vscode",
       clientKind: "vscode",
@@ -630,7 +630,7 @@ describe("Kimi runtime (owns shared SDK sessions for Webviews)", () => {
   it("does not double-wrap the SDK session when two opens race for it", async () => {
     const sdk = createFakeHarness();
     const broadcasts: { event: string; data: unknown; webviewId?: string }[] = [];
-    const runtime = new KimiRuntime({
+    const runtime = new OhippoRuntime({
       version: "0.6.0",
       harness: sdk.harness,
       broadcast: (event, data, webviewId) => {
@@ -679,7 +679,7 @@ describe("Kimi runtime (owns shared SDK sessions for Webviews)", () => {
   it("does not double-wrap the SDK session when two attaches race for it", async () => {
     const sdk = createFakeHarness();
     const broadcasts: { event: string; data: unknown; webviewId?: string }[] = [];
-    const runtime = new KimiRuntime({
+    const runtime = new OhippoRuntime({
       version: "0.6.0",
       harness: sdk.harness,
       broadcast: (event, data, webviewId) => {
@@ -735,7 +735,7 @@ describe("Kimi runtime (owns shared SDK sessions for Webviews)", () => {
   it("announces the session's actual status to the attaching view so the display matches it", async () => {
     const sdk = createFakeHarness();
     const broadcasts: { event: string; data: unknown; webviewId?: string }[] = [];
-    const runtime = new KimiRuntime({
+    const runtime = new OhippoRuntime({
       version: "0.6.0",
       harness: sdk.harness,
       broadcast: (event, data, webviewId) => {
@@ -941,7 +941,7 @@ describe("Kimi runtime (owns shared SDK sessions for Webviews)", () => {
   function createRecordingRuntime() {
     const sdk = createFakeHarness();
     const broadcasts: Array<{ event: string; data: unknown }> = [];
-    const runtime = new KimiRuntime({
+    const runtime = new OhippoRuntime({
       version: "test",
       harness: sdk.harness,
       broadcast: (event, data) => {

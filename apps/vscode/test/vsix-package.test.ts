@@ -24,12 +24,12 @@ describe('VSIX package CLI (target planning and validation)', () => {
 
     expect(result.status).toBe(0);
     expect(result.stdout.match(/Would package /g)).toHaveLength(6);
-    expect(result.stdout).toContain('kimi-code-darwin-x64.vsix');
-    expect(result.stdout).toContain('kimi-code-darwin-arm64.vsix');
-    expect(result.stdout).toContain('kimi-code-linux-x64.vsix');
-    expect(result.stdout).toContain('kimi-code-linux-arm64.vsix');
-    expect(result.stdout).toContain('kimi-code-win32-x64.vsix');
-    expect(result.stdout).toContain('kimi-code-win32-arm64.vsix');
+    expect(result.stdout).toContain('ohippo-code-darwin-x64.vsix');
+    expect(result.stdout).toContain('ohippo-code-darwin-arm64.vsix');
+    expect(result.stdout).toContain('ohippo-code-linux-x64.vsix');
+    expect(result.stdout).toContain('ohippo-code-linux-arm64.vsix');
+    expect(result.stdout).toContain('ohippo-code-win32-x64.vsix');
+    expect(result.stdout).toContain('ohippo-code-win32-arm64.vsix');
   });
 
   it('accepts a Windows ARM target when the output path contains spaces', async () => {
@@ -47,7 +47,7 @@ describe('VSIX package CLI (target planning and validation)', () => {
 
     expect(result.status).toBe(0);
     expect(result.stdout.match(/Would package /g)).toHaveLength(1);
-    expect(result.stdout).toContain('kimi-code-win32-arm64.vsix');
+    expect(result.stdout).toContain('ohippo-code-win32-arm64.vsix');
   });
 
   it('rejects an unknown target before a build starts', () => {
@@ -203,7 +203,7 @@ describe('Extension Development Host setup (isolated local state)', () => {
 
     expect(result.status).toBe(0);
     await expect(readFile(join(baseDir, 'workspace', 'README.md'), 'utf8')).resolves.toContain(
-      'Isolated Kimi Code extension development workspace',
+      'Isolated OHippo extension development workspace',
     );
     await expect(directoryExists(join(baseDir, 'user-data'))).resolves.toBe(true);
     await expect(directoryExists(join(baseDir, 'extensions'))).resolves.toBe(true);
@@ -253,11 +253,11 @@ async function makeVsixFixture(target: string): Promise<string> {
       "/** @type {import('../types/index').Extension} */\nimport * as vscode from 'vscode';\nexport function activate() { return vscode; }\n",
     ),
     writeFile(join(distDir, 'webview.js'), 'globalThis.__kimiWebview = true;\n'),
-    writeFile(join(distDir, 'kimi-banner-dark.svg'), '<svg />'),
-    writeFile(join(distDir, 'kimi-banner-light.svg'), '<svg />'),
-    writeFile(join(distDir, 'kimi-logo.png'), 'fixture'),
-    writeFile(join(resourcesDir, 'kimi-icon-storefront.png'), 'fixture'),
-    writeFile(join(resourcesDir, 'kimi-icon.svg'), '<svg />'),
+    writeFile(join(distDir, 'ohippo-banner-dark.svg'), '<svg />'),
+    writeFile(join(distDir, 'ohippo-banner-light.svg'), '<svg />'),
+    writeFile(join(distDir, 'ohippo-logo.png'), 'fixture'),
+    writeFile(join(resourcesDir, 'ohippo-icon.png'), 'fixture'),
+    writeFile(join(resourcesDir, 'ohippo-icon.svg'), '<svg />'),
   ]);
   return root;
 }

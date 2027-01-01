@@ -1,15 +1,15 @@
 {
-  "name": "kimi-code",
-  "publisher": "moonshot-ai",
-  "displayName": "Kimi Code",
-  "description": "Official Kimi Code plugin for VS Code",
-  "version": "0.11.2",
+  "name": "ohippo-code",
+  "publisher": "ohippo",
+  "displayName": "OHippo",
+  "description": "OHippo, the open source AI coding agent, in your editor",
+  "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MoonshotAI/kimi-code.git",
+    "url": "git+https://github.com/ohippo-dev/ohippo-code.git",
     "directory": "apps/vscode"
   },
   "engines": {
@@ -37,51 +37,47 @@
     "agent",
     "mcp",
     "skills",
-    "json",
-    "autocomplete",
-    "moonshot",
-    "kimi",
-    "moonshot-ai"
+    "ohippo"
   ],
   "pricing": "Free",
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "icon": "resources/kimi-icon-storefront.png",
+  "icon": "resources/ohippo-icon.png",
   "contributes": {
     "configuration": {
-      "title": "Kimi Code",
+      "title": "OHippo",
       "properties": {
-        "kimi.yoloMode": {
+        "ohippo.yoloMode": {
           "type": "boolean",
           "default": false,
           "description": "Auto-approve regular tool calls; the agent may still ask questions"
         },
-        "kimi.autosave": {
+        "ohippo.autosave": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically save files before Kimi reads or writes them"
+          "description": "Automatically save files before OHippo reads or writes them"
         },
-        "kimi.enableNewConversationShortcut": {
+        "ohippo.enableNewConversationShortcut": {
           "type": "boolean",
           "default": false,
-          "description": "Use Cmd/Ctrl+N to start a new conversation when Kimi is focused"
+          "description": "Use Cmd/Ctrl+N to start a new conversation when OHippo is focused"
         },
-        "kimi.useCtrlEnterToSend": {
+        "ohippo.useCtrlEnterToSend": {
           "type": "boolean",
           "default": false,
           "description": "Use Ctrl/Cmd+Enter to send prompts instead of Enter"
         },
-        "kimi.showThinkingContent": {
+        "ohippo.showThinkingContent": {
           "type": "boolean",
           "default": true,
           "description": "Show thinking/reasoning content in the chat UI"
         },
-        "kimi.showThinkingExpanded": {
+        "ohippo.showThinkingExpanded": {
           "type": "boolean",
           "default": false,
           "description": "Auto-expand thinking/reasoning sections when shown (requires 'Show Thinking Content' to be enabled)"
         },
-        "kimi.editorContext": {
+        "ohippo.editorContext": {
           "type": "string",
           "default": "never",
           "enum": [
@@ -94,68 +90,68 @@
             "Share once when conversation starts",
             "Share when active file changes"
           ],
-          "description": "Control when to share the active editor's file and cursor position with Kimi"
+          "description": "Control when to share the active editor's file and cursor position with OHippo"
         }
       }
     },
     "commands": [
       {
-        "command": "kimi.clearAllState",
-        "title": "Kimi Code: [DEBUG] Clear All State"
+        "command": "ohippo.clearAllState",
+        "title": "OHippo: [DEBUG] Clear All State"
       },
       {
-        "command": "kimi.openInTab",
-        "title": "Kimi Code: Open in New Tab",
+        "command": "ohippo.openInTab",
+        "title": "OHippo: Open in New Tab",
         "icon": "$(link-external)"
       },
       {
-        "command": "kimi.openInSideBar",
-        "title": "Kimi Code: Open in Side Panel",
+        "command": "ohippo.openInSideBar",
+        "title": "OHippo: Open in Side Panel",
         "icon": "$(layout-sidebar-left)"
       },
       {
-        "command": "kimi.focusInput",
-        "title": "Kimi Code: Focus Input",
+        "command": "ohippo.focusInput",
+        "title": "OHippo: Focus Input",
         "icon": "$(edit)"
       },
       {
-        "command": "kimi.insertMention",
-        "title": "Kimi Code: Insert Current File",
+        "command": "ohippo.insertMention",
+        "title": "OHippo: Insert Current File",
         "icon": "$(mention)"
       },
       {
-        "command": "kimi.newConversation",
-        "title": "Kimi Code: New Conversation",
+        "command": "ohippo.newConversation",
+        "title": "OHippo: New Conversation",
         "icon": "$(add)"
       },
       {
-        "command": "kimi.showLogs",
-        "title": "Kimi Code: Show Logs",
+        "command": "ohippo.showLogs",
+        "title": "OHippo: Show Logs",
         "icon": "$(output)"
       },
       {
-        "command": "kimi.resetKimi",
-        "title": "Kimi Code: Reset Kimi (in case of any issues/no response)",
+        "command": "ohippo.reset",
+        "title": "OHippo: Reset OHippo (in case of any issues/no response)",
         "icon": "$(refresh)"
       },
       {
-        "command": "kimi.logout",
-        "title": "Kimi Code: Logout",
+        "command": "ohippo.logout",
+        "title": "OHippo: Logout",
         "icon": "$(sign-out)"
       },
       {
-        "command": "kimi.migrateLegacyData",
-        "title": "Kimi Code: Migrate Legacy Data"
+        "command": "ohippo.migrateLegacyData",
+        "title": "OHippo: Migrate Legacy Data"
       }
     ],
     "keybindings": [
       {
-        "command": "kimi.focusInput",
+        "command": "ohippo.focusInput",
         "key": "ctrl+shift+k",
         "mac": "cmd+shift+k"
       },
       {
-        "command": "kimi.insertMention",
+        "command": "ohippo.insertMention",
         "key": "alt+k",
         "mac": "alt+k",
         "when": "editorTextFocus"
@@ -164,80 +160,80 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "kimi-sidebar",
-          "title": "Kimi Code",
-          "icon": "resources/kimi-icon.svg"
+          "id": "ohippo-sidebar",
+          "title": "OHippo",
+          "icon": "resources/ohippo-icon.svg"
         }
       ]
     },
     "views": {
-      "kimi-sidebar": [
+      "ohippo-sidebar": [
         {
           "type": "webview",
-          "id": "kimi.webview",
-          "name": "Kimi Code"
+          "id": "ohippo.webview",
+          "name": "OHippo"
         }
       ]
     },
     "menus": {
       "view/title": [
         {
-          "command": "kimi.openInTab",
-          "when": "view == kimi.webview",
+          "command": "ohippo.openInTab",
+          "when": "view == ohippo.webview",
           "group": "navigation"
         },
         {
-          "command": "kimi.newConversation",
-          "when": "view == kimi.webview",
+          "command": "ohippo.newConversation",
+          "when": "view == ohippo.webview",
           "group": "navigation"
         }
       ],
       "commandPalette": [
         {
-          "command": "kimi.clearAllState",
+          "command": "ohippo.clearAllState",
           "when": "isDevelopment"
         },
         {
-          "command": "kimi.openInTab",
+          "command": "ohippo.openInTab",
           "when": "true"
         },
         {
-          "command": "kimi.openInSideBar",
+          "command": "ohippo.openInSideBar",
           "when": "true"
         },
         {
-          "command": "kimi.focusInput",
+          "command": "ohippo.focusInput",
           "when": "true"
         },
         {
-          "command": "kimi.insertMention",
+          "command": "ohippo.insertMention",
           "when": "true"
         },
         {
-          "command": "kimi.newConversation",
+          "command": "ohippo.newConversation",
           "when": "true"
         },
         {
-          "command": "kimi.showLogs",
+          "command": "ohippo.showLogs",
           "when": "true"
         },
         {
-          "command": "kimi.resetKimi",
+          "command": "ohippo.reset",
           "when": "true"
         },
         {
-          "command": "kimi.logout",
-          "when": "kimi.isLoggedIn"
+          "command": "ohippo.logout",
+          "when": "ohippo.isLoggedIn"
         },
         {
-          "command": "kimi.migrateLegacyData",
+          "command": "ohippo.migrateLegacyData",
           "when": "true"
         }
       ],
       "editor/context": [
         {
-          "command": "kimi.insertMention",
-          "group": "moonshot-ai",
+          "command": "ohippo.insertMention",
+          "group": "ohippo",
           "when": "editorTextFocus"
         }
       ]

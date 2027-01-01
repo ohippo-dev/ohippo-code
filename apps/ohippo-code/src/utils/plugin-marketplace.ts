@@ -57,12 +57,15 @@ export async function loadPluginMarketplace(
 ): Promise<PluginMarketplace> {
   const configuredSource = options.source ?? process.env[KIMI_CODE_PLUGIN_MARKETPLACE_URL_ENV];
   const source = configuredSource ?? kimiCodePluginMarketplaceUrl();
+
   const fetchImpl = options.fetchImpl ?? fetch;
   const read = await readPluginMarketplace({
     source,
     workDir: options.workDir,
     fetchImpl: async (input, init) => {
-      if (configuredSource !== undefined) return fetchImpl(input, init);
+      if (configuredSource !== undefined || options.getAccessToken === undefined) {
+        return fetchImpl(input, init);
+      }
       const getAccessToken = options.getAccessToken ?? defaultManagedAccessToken;
       const headers = new Headers(init?.headers);
       let token: string | undefined;

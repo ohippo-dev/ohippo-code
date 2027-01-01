@@ -117,7 +117,7 @@ let writeLog: Mock<(message: string) => void>;
 let workspaceState: { get: ReturnType<typeof vi.fn>; update: ReturnType<typeof vi.fn> };
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "kimi-vscode-bridge-"));
+  root = await mkdtemp(join(tmpdir(), "ohippo-vscode-bridge-"));
   host.workspaceFolders.splice(0, host.workspaceFolders.length, { uri: new host.Uri(root) });
   broadcast = vi.fn();
   showLogs = vi.fn();
@@ -172,7 +172,7 @@ describe("Engine startup", () => {
       throw new Error("engine boom");
     });
 
-    expect(constructBridge).toThrow(/^Failed to start the Kimi engine: engine boom\.$/);
+    expect(constructBridge).toThrow(/^Failed to start the OHippo engine: engine boom\.$/);
   });
 });
 

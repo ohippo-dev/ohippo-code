@@ -42,7 +42,6 @@ import {
   FEEDBACK_TELEMETRY_EVENT,
   feedbackIdLine,
   feedbackSessionLine,
-  kimiCodeSignupUrl,
   withFeedbackVersionPrefix,
 } from '../constant/feedback';
 import { detectInstallSource } from '#/cli/update/source';
@@ -74,7 +73,6 @@ export async function handleFeedbackCommand(host: SlashCommandHost): Promise<voi
   }
   if (availability.kind === 'needs-login') {
     host.showStatus(FEEDBACK_STATUS_NOT_SIGNED_IN);
-    host.showStatus(kimiCodeSignupUrl());
     host.showStatus(FEEDBACK_ISSUE_URL);
     return;
   }
@@ -129,7 +127,6 @@ export async function handleFeedbackCommand(host: SlashCommandHost): Promise<voi
 
     if (res.kind === 'needs-login') {
       stopSpinner({ ok: false, label: FEEDBACK_STATUS_NOT_SIGNED_IN });
-      host.showStatus(kimiCodeSignupUrl());
       host.showStatus(FEEDBACK_ISSUE_URL);
       return;
     }

@@ -48,3 +48,6 @@ artifacts/**
 
 # Prevent parent directory traversal via symlinks
 ../**
+
+# Internal notes
+docs/**

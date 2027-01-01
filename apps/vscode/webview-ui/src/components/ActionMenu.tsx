@@ -6,7 +6,6 @@ import {
   IconFileText,
   IconFolder,
   IconLoader2,
-  IconLogin,
   IconLogout,
   IconRefresh,
   IconServer,
@@ -323,17 +322,8 @@ export function ActionMenu({ className, onAuthAction }: ActionMenuProps) {
   const handleAuthAction = async () => {
     setLoading(true);
     try {
-      if (isLoggedIn) {
-        await bridge.logout();
-        setIsLoggedIn(false);
-      } else {
-        const result = await bridge.login();
-        if (result.success) {
-          setIsLoggedIn(true);
-        } else {
-          toast.error(result.error ?? "Sign-in failed. Check the logs for details.");
-        }
-      }
+      await bridge.logout();
+      setIsLoggedIn(false);
     } finally {
       setLoading(false);
       setOpen(false);
@@ -459,7 +449,7 @@ export function ActionMenu({ className, onAuthAction }: ActionMenuProps) {
               </MenuItem>
               <MenuItem onClick={handleReset}>
                 <IconRefresh className="size-4 text-muted-foreground" />
-                <span className="flex-1">Reset Kimi</span>
+                <span className="flex-1">Reset OHippo</span>
               </MenuItem>
             </MenuSection>
 
@@ -487,11 +477,11 @@ export function ActionMenu({ className, onAuthAction }: ActionMenuProps) {
                 >
                   <IdentityAvatar
                     src={accountProfile.avatar}
-                    name={accountProfile.nickname || "Kimi User"}
+                    name={accountProfile.nickname || "OHippo User"}
                     shape="circle"
                   />
                   <span className="flex-1 min-w-0 truncate text-xs text-foreground">
-                    {accountProfile.nickname || "Kimi User"}
+                    {accountProfile.nickname || "OHippo User"}
                   </span>
                   {accountProfile.userLevelName && (
                     <Badge variant="secondary" className="h-5 px-2 text-[11px] font-medium">
@@ -500,24 +490,22 @@ export function ActionMenu({ className, onAuthAction }: ActionMenuProps) {
                   )}
                 </div>
               )}
-              <MenuItem
-                onClick={() => {
-                  void handleAuthAction();
-                }}
-                disabled={loading || isSwitchingWorkspace}
-                danger={isLoggedIn}
-              >
-                {loading ? (
-                  <IconLoader2 className="size-4 animate-spin" />
-                ) : isLoggedIn ? (
-                  <IconLogout className="size-4" />
-                ) : (
-                  <IconLogin className="size-4 text-muted-foreground" />
-                )}
-                <span className="flex-1">
-                  {loading ? "Processing…" : isLoggedIn ? "Sign out" : "Sign in"}
-                </span>
-              </MenuItem>
+              {isLoggedIn && (
+                <MenuItem
+                  onClick={() => {
+                    void handleAuthAction();
+                  }}
+                  disabled={loading || isSwitchingWorkspace}
+                  danger
+                >
+                  {loading ? (
+                    <IconLoader2 className="size-4 animate-spin" />
+                  ) : (
+                    <IconLogout className="size-4" />
+                  )}
+                  <span className="flex-1">{loading ? "Processing…" : "Sign out"}</span>
+                </MenuItem>
+              )}
             </MenuSection>
           </>
         )}

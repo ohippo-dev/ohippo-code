@@ -79,10 +79,10 @@ export function buildPluginsInfoLines(input: PluginsInfoPanelInput): readonly st
       return `${muted('Trust:')}  ${primary(MANAGED_BADGE)} ${muted('(organization-managed, read-only)')}`;
     }
     if (label === 'official') {
-      return `${muted('Trust:')}  ${success(OFFICIAL_BADGE)} ${muted('(Kimi-built and -maintained)')}`;
+      return `${muted('Trust:')}  ${success(OFFICIAL_BADGE)} ${muted('(OHippo-built and -maintained)')}`;
     }
     if (label === 'curated') {
-      return `${muted('Trust:')}  ${primary(CURATED_BADGE)} ${muted('(Kimi-reviewed, upstream-maintained)')}`;
+      return `${muted('Trust:')}  ${primary(CURATED_BADGE)} ${muted('(OHippo-reviewed, upstream-maintained)')}`;
     }
     return `${muted('Trust:')}  ${muted(THIRD_PARTY_BADGE)}`;
   })();

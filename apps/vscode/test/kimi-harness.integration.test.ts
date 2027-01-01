@@ -40,7 +40,7 @@ import { chatHandlers } from "../src/handlers/chat.handler";
 import { mcpHandlers } from "../src/handlers/mcp.handler";
 import { parseHostSlashCommand, runHostSlashCommand } from "../src/handlers/slash-command";
 import type { HandlerContext } from "../src/handlers/types";
-import { KimiRuntime } from "../src/runtime/kimi-runtime";
+import { OhippoRuntime } from "../src/runtime/ohippo-runtime";
 import type { SessionRuntime } from "../src/runtime/session-runtime";
 
 const MODEL_ALIAS = "vscode-test";
@@ -62,7 +62,7 @@ interface RuntimeRig {
   readonly workDir: string;
   readonly provider: FakeModel;
   readonly replies: Lane;
-  readonly runtime: KimiRuntime;
+  readonly runtime: OhippoRuntime;
   readonly broadcasts: BroadcastRecord[];
   readonly logs: LogRecord[];
   readonly version: string;
@@ -85,7 +85,7 @@ afterEach(async () => {
 });
 
 async function createRuntimeRig(extraAliases: readonly string[] = []): Promise<RuntimeRig> {
-  const rootDir = await mkdtemp(join(tmpdir(), "kimi-vscode-harness-"));
+  const rootDir = await mkdtemp(join(tmpdir(), "ohippo-vscode-harness-"));
   const homeDir = join(rootDir, "home");
   const workDir = join(rootDir, "workspace");
   await Promise.all([mkdir(homeDir), mkdir(workDir)]);
@@ -103,7 +103,7 @@ async function createRuntimeRig(extraAliases: readonly string[] = []): Promise<R
   const version = await readExtensionVersion();
   const broadcasts: BroadcastRecord[] = [];
   const logs: LogRecord[] = [];
-  const runtime = new KimiRuntime({
+  const runtime = new OhippoRuntime({
     version,
     homeDir,
     broadcast: (event: string, data: unknown, webviewId?: string) => {
@@ -154,7 +154,7 @@ async function createPlainHarness(homeDir: string): Promise<KimiHarness> {
 }
 
 async function createMcpHandlerRig(): Promise<McpHandlerRig> {
-  const homeDir = await mkdtemp(join(tmpdir(), "kimi-vscode-mcp-handler-"));
+  const homeDir = await mkdtemp(join(tmpdir(), "ohippo-vscode-mcp-handler-"));
   cleanups.push(() => removeDirectory(homeDir));
   const harness = await createPlainHarness(homeDir);
   const broadcasts: BroadcastRecord[] = [];
@@ -395,7 +395,7 @@ describe("VS Code Kimi harness integration (shares one in-process SDK home)", ()
     await expect(session.prompt("hello")).resolves.toEqual({ status: "finished" });
 
     expect(rig.provider.requests()[0]?.headers["user-agent"]).toBe(
-      `kimi-code-vscode/${rig.version}`,
+      `ohippo-vscode/${rig.version}`,
     );
   });
 
@@ -486,7 +486,7 @@ describe("VS Code Kimi harness integration (shares one in-process SDK home)", ()
 
   it("keeps project-layer servers in the list refreshed after every mutation", async () => {
     const rig = await createMcpHandlerRig();
-    const project = await mkdtemp(join(tmpdir(), "kimi-vscode-mcp-project-"));
+    const project = await mkdtemp(join(tmpdir(), "ohippo-vscode-mcp-project-"));
     cleanups.push(() => removeDirectory(project));
     await mkdir(join(project, ".git"), { recursive: true });
     await writeFile(
@@ -1292,7 +1292,7 @@ describe("VS Code Kimi harness integration (shares one in-process SDK home)", ()
     await expect(runSlash(runtime, "/export exported.md")).resolves.toBe(true);
 
     const markdown = await readFile(join(rig.workDir, "exported.md"), "utf8");
-    expect(markdown).toContain("# Kimi Session Export");
+    expect(markdown).toContain("# OHippo Session Export");
     expect(markdown).toContain("Prior context.");
   });
 

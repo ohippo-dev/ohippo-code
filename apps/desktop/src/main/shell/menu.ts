@@ -386,13 +386,16 @@ export function menuTemplate(
           sendToRenderer(IPC.menuAction, 'open-settings');
         },
       },
-      {
-        id: 'check-for-updates',
-        label: strings.checkForUpdates,
-        click: () => {
-          void runMenuUpdateCheck();
-        },
-      },
+      ...(process.env['OHIPPO_UPDATES_URL']?.trim()
+        ? [
+          {
+            id: 'check-for-updates',
+            label: strings.checkForUpdates,
+            click: () => {
+              void runMenuUpdateCheck();
+            },
+          }]
+        : []),
       { type: 'separator' },
       {
         id: 'retry-connection',

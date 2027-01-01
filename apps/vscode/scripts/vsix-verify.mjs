@@ -28,9 +28,9 @@ import {
 
 const REQUIRED_WEBVIEW_FILES = [
   'dist/webview.js',
-  'dist/kimi-banner-dark.svg',
-  'dist/kimi-banner-light.svg',
-  'dist/kimi-logo.png',
+  'dist/ohippo-banner-dark.svg',
+  'dist/ohippo-banner-light.svg',
+  'dist/ohippo-logo.png',
 ];
 const FORBIDDEN_PATH_SEGMENTS = new Set([
   '.kimi',

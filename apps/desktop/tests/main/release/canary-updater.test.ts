@@ -50,6 +50,9 @@ vi.mock('electron-updater', async () => {
 import { autoUpdater } from 'electron-updater';
 import { initAutoUpdater, getUpdateStatus, requestUpdateCheck, requestUpdateDownload, requestUpdateInstall } from '../../../src/main/release/updater';
 
+// Updates are off unless an update server is configured.
+process.env['OHIPPO_UPDATES_URL'] = 'https://updates.example.test';
+
 const updater = autoUpdater as typeof autoUpdater & EventEmitter;
 const supported = updater.isUpdateSupported;
 

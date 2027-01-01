@@ -84,12 +84,6 @@ export default function App() {
   const [skippedLogin, setSkippedLogin] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
 
-  const handleLoginSuccess = useCallback(() => {
-    setShowLogin(false);
-    setSkippedLogin(false);
-    refresh();
-  }, [refresh]);
-
   const handleSkip = useCallback(() => {
     setShowLogin(false);
     setSkippedLogin(true);
@@ -112,7 +106,7 @@ export default function App() {
     return (
       <div className="flex flex-col h-screen text-foreground overflow-hidden">
         <Header />
-        <LoginScreen onLoginSuccess={handleLoginSuccess} onSkip={handleSkip} />
+        <LoginScreen onSkip={handleSkip} />
         <BusinessMembershipRevokedDialog onConfirm={handleShowLogin} />
         <Toaster position="top-center" />
       </div>

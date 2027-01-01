@@ -122,7 +122,7 @@ describe("extension telemetry composition root", () => {
       deviceId: "device-1",
       enabled: true,
       initiallyEnabled: true,
-      appName: "kimi-code-vscode",
+      appName: "ohippo-vscode",
       version: "1.2.3",
       uiMode: "vscode",
       model: "kimi-k2",

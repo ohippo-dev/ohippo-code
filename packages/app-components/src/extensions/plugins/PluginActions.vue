@@ -19,7 +19,6 @@ import {
   type PluginRowAction,
   type PluginViewModel,
 } from '@ohippo/app-client/composables';
-import { openUpgrade } from '@ohippo/app-core/lib';
 import { useAnchoredMenu } from '../../composables/useAnchoredMenu';
 import ConfirmDialog from '../../dialogs/ConfirmDialog.vue';
 import PluginIcon from './PluginIcon.vue';
@@ -123,7 +122,6 @@ async function confirmCreditAction(): Promise<void> {
     return;
   }
   if (!hasCodeMembership.value) {
-    openUpgrade('pricing');
     return;
   }
   if (installBusy.value) return;

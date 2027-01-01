@@ -96,7 +96,7 @@ const openFileDiff: Handler<FilePathParams, { ok: boolean }> = async ({ filePath
   if (!sessionId || resolved === undefined) return { ok: false };
 
   const baselineUri = vscode.Uri.from({
-    scheme: "kimi-baseline",
+    scheme: "ohippo-baseline",
     path: `/${resolved.relativePath}`,
     query: new URLSearchParams({ sessionId }).toString(),
   });
@@ -104,7 +104,7 @@ const openFileDiff: Handler<FilePathParams, { ok: boolean }> = async ({ filePath
     "vscode.diff",
     baselineUri,
     resolved.uri,
-    `${path.basename(resolved.relativePath)} (changes from Kimi)`,
+    `${path.basename(resolved.relativePath)} (changes from OHippo)`,
   );
   return { ok: true };
 };

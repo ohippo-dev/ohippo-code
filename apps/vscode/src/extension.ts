@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 
 import { Events } from "../shared/bridge";
-import { KimiWebviewProvider } from "./KimiWebviewProvider";
+import { OhippoWebviewProvider } from "./OhippoWebviewProvider";
 import { onSettingsChange, VSCodeSettings } from "./config/vscode-settings";
 import {
   LegacyMigrationManager,
@@ -12,19 +12,19 @@ import { updateLoginContext } from "./utils/context";
 import { activateExtensionTelemetry, deactivateExtensionTelemetry } from "./telemetry";
 
 let outputChannel: vscode.OutputChannel | undefined;
-let provider: KimiWebviewProvider | undefined;
+let provider: OhippoWebviewProvider | undefined;
 
-const LEGACY_REAUTH_NOTICE_KEY = "kimi.legacyMigration.reauthNotice.v1";
-const LEGACY_WARNING_NOTICE_KEY = "kimi.legacyMigration.warningNotice.v1";
+const LEGACY_REAUTH_NOTICE_KEY = "ohippo.legacyMigration.reauthNotice.v1";
+const LEGACY_WARNING_NOTICE_KEY = "ohippo.legacyMigration.warningNotice.v1";
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-  outputChannel = vscode.window.createOutputChannel("Kimi Code");
+  outputChannel = vscode.window.createOutputChannel("OHippo");
   const remoteInfo = vscode.env.remoteName ? ` (remote: ${vscode.env.remoteName})` : "";
   const version = VSCodeSettings.getExtensionConfig().version;
-  log(`Kimi Code ${version} activating${remoteInfo}`);
+  log(`OHippo ${version} activating${remoteInfo}`);
   context.subscriptions.push(activateExtensionTelemetry({ version, log }));
 
-  provider = new KimiWebviewProvider(
+  provider = new OhippoWebviewProvider(
     context.extensionUri,
     context,
     () => outputChannel?.show(),
@@ -40,7 +40,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   }
 
   context.subscriptions.push(
-    vscode.workspace.registerTextDocumentContentProvider("kimi-baseline", {
+    vscode.workspace.registerTextDocumentContentProvider("ohippo-baseline", {
       provideTextDocumentContent: async (uri) => {
         const sessionId = new URLSearchParams(uri.query).get("sessionId");
         if (!sessionId || !provider) return "";
@@ -67,7 +67,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           .catch((error) => logError("Unable to update session permission", error));
       }
     }),
-    vscode.window.registerWebviewViewProvider("kimi.webview", provider, {
+    vscode.window.registerWebviewViewProvider("ohippo.webview", provider, {
       webviewOptions: { retainContextWhenHidden: true },
     }),
   );
@@ -76,7 +76,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     targetHome: provider.harness.homeDir,
     workspaceRoot: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
     legacyEnvironmentVariables: vscode.workspace
-      .getConfiguration("kimi")
+      .getConfiguration("ohippo")
       .get<unknown>("environmentVariables"),
   });
   let migrationInFlight: Promise<void> | undefined;
@@ -89,44 +89,44 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   };
 
   const commands: Record<string, () => void | Promise<void>> = {
-    "kimi.clearAllState": async () => {
-      await context.globalState.update("kimi.config", undefined);
-      await context.globalState.update("kimi.mcpServers", undefined);
-      await context.workspaceState.update("kimi.mcpEnabled", undefined);
-      await vscode.window.showInformationMessage("Kimi: Extension UI state cleared.");
+    "ohippo.clearAllState": async () => {
+      await context.globalState.update("ohippo.config", undefined);
+      await context.globalState.update("ohippo.mcpServers", undefined);
+      await context.workspaceState.update("ohippo.mcpEnabled", undefined);
+      await vscode.window.showInformationMessage("OHippo: Extension UI state cleared.");
     },
-    "kimi.openInTab": () => {
+    "ohippo.openInTab": () => {
       provider?.createPanel();
     },
-    "kimi.openInSideBar": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "ohippo.openInSideBar": async () => {
+      await vscode.commands.executeCommand("ohippo.webview.focus");
     },
-    "kimi.focusInput": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "ohippo.focusInput": async () => {
+      await vscode.commands.executeCommand("ohippo.webview.focus");
       provider?.broadcast(Events.FocusInput, {});
     },
-    "kimi.insertMention": async () => {
+    "ohippo.insertMention": async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
         await vscode.window.showWarningMessage("No active editor");
         return;
       }
-      await vscode.commands.executeCommand("kimi.webview.focus");
+      await vscode.commands.executeCommand("ohippo.webview.focus");
       if (!(await provider?.insertEditorMention(editor.document.uri, editor.selection))) {
         await vscode.window.showWarningMessage("The active file is outside the selected working directory.");
       }
     },
-    "kimi.newConversation": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "ohippo.newConversation": async () => {
+      await vscode.commands.executeCommand("ohippo.webview.focus");
       provider?.broadcast(Events.NewConversation, {});
     },
-    "kimi.showLogs": () => outputChannel?.show(),
-    "kimi.resetKimi": () => provider?.resetAllWebviews(),
-    "kimi.logout": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
-      await vscode.window.showInformationMessage("Use the logout button in Kimi settings.");
+    "ohippo.showLogs": () => outputChannel?.show(),
+    "ohippo.reset": () => provider?.resetAllWebviews(),
+    "ohippo.logout": async () => {
+      await vscode.commands.executeCommand("ohippo.webview.focus");
+      await vscode.window.showInformationMessage("Use the logout button in OHippo settings.");
     },
-    "kimi.migrateLegacyData": () => runMigration(true),
+    "ohippo.migrateLegacyData": () => runMigration(true),
   };
 
   for (const [id, handler] of Object.entries(commands)) {
@@ -141,11 +141,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   ).catch((error) => {
     logError("Unable to check for legacy Kimi data", error);
   });
-  log("Kimi Code activated");
+  log("OHippo activated");
 }
 
 export async function deactivate(): Promise<void> {
-  log("Kimi Code deactivating");
+  log("OHippo deactivating");
   try {
     await provider?.shutdown();
   } finally {
@@ -175,7 +175,7 @@ async function offerLegacyMigration(
   const warningNotice =
     discovery.warnings.length === 0
       ? null
-      : "Some legacy Kimi data could not be inspected. Use “Kimi Code: Migrate Legacy Data” to retry.";
+      : "Some legacy Kimi data could not be inspected. Use “OHippo: Migrate Legacy Data” to retry.";
   if (discovery.prompt === null) {
     if (reauthNotice !== null && !globalState.get<boolean>(LEGACY_REAUTH_NOTICE_KEY, false)) {
       await vscode.window.showWarningMessage(reauthNotice);
@@ -214,10 +214,10 @@ function legacyReauthNotice(
   const mcpLogins = discovery.notices.mcpOauthServersRequiringReauth.length;
   if (kimiLogins === 0 && mcpLogins === 0) return null;
   if (kimiLogins > 0 && mcpLogins > 0) {
-    return "Legacy OAuth credentials are not copied. Sign in to Kimi Code and authorize your MCP servers again.";
+    return "Legacy OAuth credentials are not copied. Sign in to OHippo and authorize your MCP servers again.";
   }
   return kimiLogins > 0
-    ? "Legacy OAuth credentials are not copied. Sign in to Kimi Code again."
+    ? "Legacy OAuth credentials are not copied. Sign in to OHippo again."
     : "Legacy MCP OAuth credentials are not copied. Authorize those MCP servers again.";
 }
 
