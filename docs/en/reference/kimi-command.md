@@ -1,6 +1,6 @@
 # `kimi` Command
 
-`kimi` is the main command for Kimi Code CLI, used to start an interactive session in the terminal. Running it without any arguments opens a new session in the current working directory; combined with different flags, you can resume a previous session, skip approvals, start in Plan mode, or load Skills from a custom directory.
+`kimi` is the main command for Ohippo Code CLI, used to start an interactive session in the terminal. Running it without any arguments opens a new session in the current working directory; combined with different flags, you can resume a previous session, skip approvals, start in Plan mode, or load Skills from a custom directory.
 
 ```sh
 kimi [options]
@@ -200,7 +200,7 @@ kimi -S "$SID" -p "Run the unit tests and fix any failures"
 
 ### `kimi login`
 
-Log in to Kimi Code OAuth via the RFC 8628 device-code flow, without entering the TUI. The command issues a device authorization request, prints the verification URL and user code to stderr, then polls until the browser-side authorization is complete. The generated token is written to the same local location as TUI `/login` and is loaded automatically the next time `kimi` starts.
+Log in to Ohippo Code OAuth via the RFC 8628 device-code flow, without entering the TUI. The command issues a device authorization request, prints the verification URL and user code to stderr, then polls until the browser-side authorization is complete. The generated token is written to the same local location as TUI `/login` and is loaded automatically the next time `kimi` starts.
 
 ```sh
 kimi login
@@ -210,7 +210,7 @@ This subcommand has no flags. Press `Ctrl-C` at any time during polling to cance
 
 ### `kimi acp`
 
-Switch Kimi Code CLI to ACP (Agent Client Protocol) mode, communicating with an IDE via JSON-RPC over stdin/stdout so the editor can directly drive kimi's sessions and tool calls. You typically do not need to run this manually — the IDE starts it as a subprocess entry point. For configuration, see [Using in IDEs](../customization/ides.md); for technical details, see the [kimi acp reference](./kimi-acp.md).
+Switch Ohippo Code CLI to ACP (Agent Client Protocol) mode, communicating with an IDE via JSON-RPC over stdin/stdout so the editor can directly drive kimi's sessions and tool calls. You typically do not need to run this manually — the IDE starts it as a subprocess entry point. For configuration, see [Using in IDEs](../customization/ides.md); for technical details, see the [kimi acp reference](./kimi-acp.md).
 
 ```sh
 kimi acp
@@ -257,7 +257,7 @@ Generate a new persistent bearer token (written to `~/.ohippo/server.token`); th
 
 ### `kimi app`
 
-Open Kimi Code desktop and start a new chat in the current directory or a specified directory:
+Open Ohippo Code desktop and start a new chat in the current directory or a specified directory:
 
 ```sh
 kimi app
@@ -270,7 +270,7 @@ If the system reports that it cannot open the app, the command suggests `kimi in
 
 ### `kimi install-desktop`
 
-Print the Kimi Code desktop app page and open it in the default browser, so you can download and install the desktop app without leaving the terminal. The URL follows the active region: `https://www.kimi.com/code` on the mainland region, `https://www.kimi.ai/code` on the global region.
+Print the Ohippo Code desktop app page and open it in the default browser, so you can download and install the desktop app without leaving the terminal. The URL follows the active region: `https://www.kimi.com/code` on the mainland region, `https://www.kimi.ai/code` on the global region.
 
 ```sh
 kimi install-desktop
@@ -345,7 +345,7 @@ For full migration instructions, see [Migrating from kimi-cli](../guides/migrati
 
 ### `kimi import-sessions`
 
-Import recent Claude Code and Codex sessions as regular Kimi Code sessions. The command opens an interactive page: choose the last 15 days (the default) or the last 30 days, then follow the progress and the summary. Inside the TUI, `/import-sessions` opens the same page.
+Import recent Claude Code and Codex sessions as regular Ohippo Code sessions. The command opens an interactive page: choose the last 15 days (the default) or the last 30 days, then follow the progress and the summary. Inside the TUI, `/import-sessions` opens the same page.
 
 ```sh
 kimi import-sessions
