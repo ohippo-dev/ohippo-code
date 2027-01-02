@@ -1,6 +1,6 @@
 # Agent Skills
 
-Agent Skills are a lightweight mechanism for extending model capabilities in Kimi Code CLI. A Skill is a Markdown document with YAML frontmatter that describes a specialized area of knowledge or a workflow: a project's code style guidelines, a PR review process, or a commit message format.
+Agent Skills are a lightweight mechanism for extending model capabilities in Ohippo Code CLI. A Skill is a Markdown document with YAML frontmatter that describes a specialized area of knowledge or a workflow: a project's code style guidelines, a PR review process, or a commit message format.
 
 Compared to pasting the same instructions into a prompt every time, Skills offer the advantage of keeping content in a file, enabling reuse across projects and teams, allowing instant loading via a slash command, and letting the model invoke them automatically when needed.
 
@@ -84,7 +84,7 @@ Positional arguments support single and double quoting, so in `/skill:commit "fi
 
 ## Skill Locations
 
-Kimi Code CLI scans four tiers by scope; more specific scopes take higher priority: **Project > User > Extra > Built-in**
+Ohippo Code CLI scans four tiers by scope; more specific scopes take higher priority: **Project > User > Extra > Built-in**
 
 **User level** (applies to all projects):
 - `$KIMI_CODE_HOME/skills/` (default: `~/.ohippo/skills/`)
@@ -96,7 +96,7 @@ The Kimi-specific user Skill directory moves with `KIMI_CODE_HOME`, so isolated 
 - `.ohippo/skills/`
 - `.agents/skills/`
 
-For a workspace with multiple configured source directories, Kimi Code CLI discovers project-level Skills for every source directory using the project-root rules above and merges them into one Skill catalog. A source directory inside a Git repository also resolves to that repository's root, so the subdirectory's own `.ohippo/skills/` or `.agents/skills/` is not read. Same-name Skills remain available as separate variants. An unqualified Skill name still resolves to the primary directory first, then to additional directories in workspace order; menus label each project Skill with only the final path segment of its source directory, even when the workspace has a single source directory, so you can select a specific variant. Skills without a workspace directory show a global source label, while built-in Skills show a built-in label at the right edge. In slash completion, ordinary commands appear first, followed by all Skills under a single "Skills" heading. Before you type a name, the Skills are grouped by source (project, then global, plugin, and built-in) and sorted alphabetically within each group; project Skills from several source directories list the directory containing the current working directory first, then the other directories by name. Once you type, results are ranked by match instead. Skill changes in any source directory automatically reload the catalog. Session-only additional directories are excluded; remember a directory in the workspace to include its Skills.
+For a workspace with multiple configured source directories, Ohippo Code CLI discovers project-level Skills for every source directory using the project-root rules above and merges them into one Skill catalog. A source directory inside a Git repository also resolves to that repository's root, so the subdirectory's own `.ohippo/skills/` or `.agents/skills/` is not read. Same-name Skills remain available as separate variants. An unqualified Skill name still resolves to the primary directory first, then to additional directories in workspace order; menus label each project Skill with only the final path segment of its source directory, even when the workspace has a single source directory, so you can select a specific variant. Skills without a workspace directory show a global source label, while built-in Skills show a built-in label at the right edge. In slash completion, ordinary commands appear first, followed by all Skills under a single "Skills" heading. Before you type a name, the Skills are grouped by source (project, then global, plugin, and built-in) and sorted alphabetically within each group; project Skills from several source directories list the directory containing the current working directory first, then the other directories by name. Once you type, results are ranked by match instead. Skill changes in any source directory automatically reload the catalog. Session-only additional directories are excluded; remember a directory in the workspace to include its Skills.
 
 **Extra directories**: Declared via `extra_skill_dirs` at the top level of `config.toml`:
 
@@ -106,7 +106,7 @@ extra_skill_dirs = ["~/team-skills", ".agents/team-skills"]
 
 Paths starting with `~` or `~/` and absolute paths point to a single directory; relative paths resolve against the project root. In a workspace with multiple source directories, a relative path is resolved against the project root of the primary directory, the working directory, and each source directory, and the primary directory wins same-name Skills.
 
-**Built-in Skills** are distributed with the CLI and have the lowest priority. They provide out-of-the-box workflows for common tasks: configuring MCP servers, customizing the TUI theme, and editing config files. See [Built-in skill commands](../reference/slash-commands.md#built-in-skill-commands) for the full list. Those describing Kimi Code itself can be turned off with the top-level [`builtin_product_skills`](../configuration/config-files.md#top-level-fields) field.
+**Built-in Skills** are distributed with the CLI and have the lowest priority. They provide out-of-the-box workflows for common tasks: configuring MCP servers, customizing the TUI theme, and editing config files. See [Built-in skill commands](../reference/slash-commands.md#built-in-skill-commands) for the full list. Those describing Ohippo Code itself can be turned off with the top-level [`builtin_product_skills`](../configuration/config-files.md#top-level-fields) field.
 
 ## Invoking a Skill
 
