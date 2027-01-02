@@ -44,12 +44,6 @@ const errorMessage = computed(() =>
   result.value?.kind === 'error' ? result.value.message : t('settings.planUsage.loadFailed'),
 );
 
-const isFreeAccountError = computed(
-  () =>
-    result.value?.kind === 'error' &&
-    (result.value.status === 402 || result.value.status === 403),
-);
-
 const hasMonthlyLimit = computed(
   () => wallet.value !== null && wallet.value.monthlyChargeLimitEnabled && wallet.value.monthlyChargeLimitCents > 0,
 );
@@ -89,7 +83,6 @@ function resetHint(resetAt: string | undefined): string {
 </script>
 
 <template>
-  <template v-else>
   <section class="sec">
     <h3 class="sec-title">{{ t('settings.planUsage.title') }}</h3>
     <div class="settings-group settings-group-divided">
@@ -172,7 +165,6 @@ function resetHint(resetAt: string | undefined): string {
       </div>
     </div>
   </section>
-  </template>
 </template>
 
 <style scoped src="@ohippo/app-components/settings-common.css"></style>
