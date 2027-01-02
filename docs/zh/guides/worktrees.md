@@ -8,7 +8,7 @@ Git worktree（Git 工作树，指同一个 Git 仓库额外检出的独立工�
 
 ## 在 CLI 中用 `kimi -w` 启动
 
-在本地 Git 仓库中运行 `kimi -w`（或 `kimi --worktree`），Kimi Code CLI 会在 `$KIMI_CODE_HOME/worktrees/` 下新建一个独立工作树并直接进入工作。工作树存放在 Kimi 数据目录下，不会在项目仓库里留下未跟踪目录，无需修改 `.gitignore`。
+在本地 Git 仓库中运行 `kimi -w`（或 `kimi --worktree`），Ohippo Code CLI 会在 `$KIMI_CODE_HOME/worktrees/` 下新建一个独立工作树并直接进入工作。工作树存放在 Kimi 数据目录下，不会在项目仓库里留下未跟踪目录，无需修改 `.gitignore`。
 
 ```sh
 # 从当前 HEAD 创建，自动生成名称（如 1202-kimi）
