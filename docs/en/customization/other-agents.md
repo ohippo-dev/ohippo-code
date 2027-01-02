@@ -1,18 +1,18 @@
 # Working with Other Agents
 
-Kimi Code CLI and the Kimi Code desktop app include a built-in **Kimi Agent Protocol (KAP)** local server, allowing other AI agents — such as Claude Code, Codex, and Cursor — to interact directly with your local Kimi Code: handing off sessions in either direction, organizing session history across workspaces, or assembling an Agent Team for multi-round plan discussions.
+Ohippo Code CLI and the Ohippo Code desktop app include a built-in **Kimi Agent Protocol (KAP)** local server, allowing other AI agents — such as Claude Code, Codex, and Cursor — to interact directly with your local Ohippo Code: handing off sessions in either direction, organizing session history across workspaces, or assembling an Agent Team for multi-round plan discussions.
 
 ## Choosing an integration method
 
 | What you want to do | Protocol & usage | Characteristics |
 | --- | --- | --- |
 | Run one-shot tasks such as benchmarks or fire-and-collect prompts | `kimi -p` — see [Print mode](../reference/kimi-command.md#print-mode) | Executes a single unattended prompt and exits once finished. |
-| Embed Kimi Code into another client such as an IDE or custom client | ACP via `kimi acp` — see [Kimi Code ACP](../reference/kimi-acp.md) | Connects to ACP-capable editors (Zed, JetBrains, etc.), bound to the host window with editor-delegated file and terminal operations. |
-| Collaborate across agents or manage sessions | Kimi Agent Protocol (this guide) | Connects to your local Kimi Code for richer multi-turn workflows: bidirectional session handoff, cross-workspace session cleanup, and Agent-to-Agent discussions. |
+| Embed Ohippo Code into another client such as an IDE or custom client | ACP via `kimi acp` — see [Ohippo Code ACP](../reference/kimi-acp.md) | Connects to ACP-capable editors (Zed, JetBrains, etc.), bound to the host window with editor-delegated file and terminal operations. |
+| Collaborate across agents or manage sessions | Kimi Agent Protocol (this guide) | Connects to your local Ohippo Code for richer multi-turn workflows: bidirectional session handoff, cross-workspace session cleanup, and Agent-to-Agent discussions. |
 
 ## Prerequisites
 
-- **Version requirements**: Kimi Code CLI >= v2.7.0; Kimi Code Desktop >= v1.4.0;
+- **Version requirements**: Ohippo Code CLI >= v2.7.0; Ohippo Code Desktop >= v1.4.0;
 - **Logged in or model configured**: Complete login (`kimi login`) or configure a model provider beforehand — see [Getting Started](../guides/getting-started.md).
 
 ## Usage scenarios
@@ -33,19 +33,19 @@ Install via your agent:
 
 ### Example 1: Session Handoff
 
-Hand off to Kimi Code:
+Hand off to Ohippo Code:
 
-> Organize our current goal, modified files, and next steps into a HandOff brief, hand it off to a new session in my local Kimi Code to continue, and give me the Session ID.
+> Organize our current goal, modified files, and next steps into a HandOff brief, hand it off to a new session in my local Ohippo Code to continue, and give me the Session ID.
 
-Pick up from Kimi Code:
+Pick up from Ohippo Code:
 
-> Read the session about `[topic or session ID]` in my local Kimi Code, understand its current progress and blockers, and wait for my next instructions.
+> Read the session about `[topic or session ID]` in my local Ohippo Code, understand its current progress and blockers, and wait for my next instructions.
 
 ### Example 2: Organize local session history
 
 Review recent sessions across workspaces, replace vague titles, and batch-archive completed sessions:
 
-> Organize my local Kimi Code session history across workspaces: rename vague titles with clear ones, archive completed sessions, and summarize the work still in progress.
+> Organize my local Ohippo Code session history across workspaces: rename vague titles with clear ones, archive completed sessions, and summarize the work still in progress.
 
 ### Example 3: Assemble an Agent Team to discuss a plan
 
