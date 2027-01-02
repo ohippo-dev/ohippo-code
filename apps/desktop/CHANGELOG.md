@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 (2027-01-02)
+
+### Features
+
+- Added Ohippo account login, so you can now sign in.
+
 ## 1.0.5 (2026-12-29)
 
 - The add provider page now offers Anthropic, OpenAI, OpenRouter, Google, xAI, Mistral and Groq as one-click presets.
