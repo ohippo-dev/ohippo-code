@@ -1,6 +1,6 @@
 # Model Context Protocol
 
-[Model Context Protocol（MCP）](https://modelcontextprotocol.io/) 是一个开放协议，让模型可以安全地调用外部工具，例如读取 GitHub issues、查询数据库或操作本地文件。Kimi Code CLI 作为 MCP client 连接这些 server，把外部工具与内置工具一起交给 Agent 使用。
+[Model Context Protocol（MCP）](https://modelcontextprotocol.io/) 是一个开放协议，让模型可以安全地调用外部工具，例如读取 GitHub issues、查询数据库或操作本地文件。Ohippo Code CLI 作为 MCP client 连接这些 server，把外部工具与内置工具一起交给 Agent 使用。
 
 接入一个 MCP server 只需选择连接方式并写入 `mcp.json`，或在 TUI 中运行 `/mcp-config` 交互式添加。工具默认按需加载以节省上下文；会话启动最多等待首轮工具发现 2 秒，慢启动的 server 会在后台继续连接。
 
