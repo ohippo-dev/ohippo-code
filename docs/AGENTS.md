@@ -3,7 +3,7 @@
 编写、翻译和评审页面时，沿用现有页面的格式、页面结构和示例写法。
 
 - 导航栏和侧边栏定义在 `docs/.vitepress/config.ts` 里。新增或重命名的页面，必须在这里为两个语言版本都配置好。
-- 外部 agent 接入 Kimi Code 的中英文用户指南放在 `docs/{en,zh}/customization/other-agents.md`。`skills/use-kimi-code/SKILL.md` 是跨版本的公开技能，构建时复制到 `/skills/use-kimi-code.md`。`packages/kap-server/docs/kap.md` 是与运行版本匹配的 KAP 协议指南，由服务通过 `GET /api/v1/kap.md` 提供。公开技能里不要写具体端点的载荷，让 agent 从运行中的服务读取 API 用法（`GET /api/v1/kap.md`）和字段定义（`GET /openapi.json`）。
+- 外部 agent 接入 Ohippo Code 的中英文用户指南放在 `docs/{en,zh}/customization/other-agents.md`。`skills/use-kimi-code/SKILL.md` 是跨版本的公开技能，构建时复制到 `/skills/use-kimi-code.md`。`packages/kap-server/docs/kap.md` 是与运行版本匹配的 KAP 协议指南，由服务通过 `GET /api/v1/kap.md` 提供。公开技能里不要写具体端点的载荷，让 agent 从运行中的服务读取 API 用法（`GET /api/v1/kap.md`）和字段定义（`GET /openapi.json`）。
 
 ## 唯一依据
 
@@ -14,7 +14,7 @@
 
 ## 读者
 
-Kimi Code 文档面向两类有重叠的读者。写作时要同时照顾这两类读者。
+Ohippo Code 文档面向两类有重叠的读者。写作时要同时照顾这两类读者。
 
 **技术用户**：熟悉终端、配置文件、API 密钥和环境变量。直接给他们命令和路径，不要解释基础知识。
 
@@ -60,7 +60,7 @@ Kimi Code 文档面向两类有重叠的读者。写作时要同时照顾这两�
 | 完全自动 | Never Ask | yes | yes |
 | Thinking 模式 | Thinking mode | yes | yes (Thinking mode) |
 | MCP | MCP | yes | yes |
-| Kimi Code CLI | Kimi Code CLI | yes | yes |
+| Ohippo Code CLI | Ohippo Code CLI | yes | yes |
 | Agent Skills | Agent Skills | yes | yes |
 | Skill | skill | yes | no |
 | 系统提示词 | system prompt | no | no |
@@ -93,18 +93,18 @@ Kimi Code 文档面向两类有重叠的读者。写作时要同时照顾这两�
 
 有两个不同的平台，绝不能混用：
 
-| | Kimi Code 平台 | Kimi Open Platform |
+| | Ohippo Code 平台 | Kimi Open Platform |
 |---|---|---|
 | 目标用户 | 个人开发者，订阅制 | 企业 / 产品集成，按 token 计费 |
 | OpenAI 兼容的 base URL | `https://api.kimi.com/coding/v1` | `https://api.moonshot.cn/v1` |
 | Anthropic 兼容的 base URL | `https://api.kimi.com/coding/` | 不支持 |
-| API 密钥入口 | [Kimi Code 控制台](https://www.kimi.com/code/console) | [platform.kimi.com](https://platform.kimi.com) |
+| API 密钥入口 | [Ohippo Code 控制台](https://www.kimi.com/code/console) | [platform.kimi.com](https://platform.kimi.com) |
 
 规则：
-- 为 Kimi Code CLI 或 VS Code 写文档时：始终用 `api.kimi.com/coding/…`。在这种语境下，绝不要写 `api.moonshot.cn`。
+- 为 Ohippo Code CLI 或 VS Code 写文档时：始终用 `api.kimi.com/coding/…`。在这种语境下，绝不要写 `api.moonshot.cn`。
 - 为 Open Platform 的接入写文档时：用 `api.moonshot.cn/v1`。
-- 明确区分语境：「in Kimi Code CLI / VS Code」与「in third-party tools / your own product」。
-- 产品全称：**Kimi Code CLI** 和 **Kimi Code for VS Code**。不要缩写成「Kimi CLI」。
+- 明确区分语境：「in Ohippo Code CLI / VS Code」与「in third-party tools / your own product」。
+- 产品全称：**Ohippo Code CLI** 和 **Ohippo Code for VS Code**。不要缩写成「Kimi CLI」。
 
 ## 格式选择
 
