@@ -1,6 +1,6 @@
 # `kimi acp` 子命令
 
-`kimi acp` 把 Kimi Code CLI 切换到 **ACP (Agent Client Protocol)** 模式：在标准输入/输出上以 JSON-RPC 形式与 ACP 客户端（如 Zed、JetBrains AI Chat 等）对话，让 IDE 直接驱动 kimi 的会话、prompt 与工具调用。
+`kimi acp` 把 Ohippo Code CLI 切换到 **ACP (Agent Client Protocol)** 模式：在标准输入/输出上以 JSON-RPC 形式与 ACP 客户端（如 Zed、JetBrains AI Chat 等）对话，让 IDE 直接驱动 kimi 的会话、prompt 与工具调用。
 
 ```sh
 kimi acp
@@ -46,7 +46,7 @@ Kimi 自己发起回合时（汇报已完成的后台任务、`Stop` hook 拦截
 
 | 方法 | 状态 | 说明 |
 | --- | --- | --- |
-| `initialize` | 是 | 版本协商；返回 `agentInfo: { name: 'Kimi Code CLI', version }`、能力矩阵、顶层 `_meta.steering.supported: true`、空的 `authMethods` 列表（请用自己的 API key 配置 provider） |
+| `initialize` | 是 | 版本协商；返回 `agentInfo: { name: 'Ohippo Code CLI', version }`、能力矩阵、顶层 `_meta.steering.supported: true`、空的 `authMethods` 列表（请用自己的 API key 配置 provider） |
 | `authenticate` | 是 | 校验 `method_id='login'`；token 缺失返回 `authRequired (-32000)`，未知 id 返回 `invalidParams (-32602)` |
 | `logout` | 是 | 丢弃托管供应商的 token；后续受限调用会再次返回 `auth_required` |
 
