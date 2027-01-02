@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 (2027-01-02)
+
+### Features
+
+- Added Ohippo account login, so you can now sign in.
+
 ## 1.0.4 (2026-12-26)
 
 - Let `-p` runs finish and save when they edit files or lose their output reader.
