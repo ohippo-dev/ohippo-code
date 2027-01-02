@@ -45,7 +45,7 @@ Only Git-ignored files are copied, and existing files in the new worktree are ne
 
 ## Cleanup when exiting
 
-When exiting the TUI from a managed worktree that is not open in another window, Kimi Code CLI prompts you to keep or delete it (defaulting to keep).
+When exiting the TUI from a managed worktree that is not open in another window, Ohippo Code CLI prompts you to keep or delete it (defaulting to keep).
 
 ## Next steps
 
