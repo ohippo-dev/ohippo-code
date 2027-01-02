@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: Kimi Code CLI
+  name: Ohippo Code CLI
   text: ' '
   actions:
     - theme: brand
