@@ -1,6 +1,6 @@
 # Organization-Managed Policy
 
-Organization-managed policy lets IT administrators enforce configuration, system prompt instructions, lifecycle hooks, MCP servers, managed plugins, and allow/deny constraints on employee machines through an OS-level administrator directory. A common setup deploys these files with MDM (mobile device management, a tool that pushes files and configuration to enrolled devices). Kimi Code only reads from this directory and never writes to it.
+Organization-managed policy lets IT administrators enforce configuration, system prompt instructions, lifecycle hooks, MCP servers, managed plugins, and allow/deny constraints on employee machines through an OS-level administrator directory. A common setup deploys these files with MDM (mobile device management, a tool that pushes files and configuration to enrolled devices). Ohippo Code only reads from this directory and never writes to it.
 
 This page lists every managed file, configurable field, matching rule, trust check, and runtime enforcement behavior supported in the current version.
 
@@ -14,9 +14,9 @@ The managed root directory is a local system directory that holds all organizati
 | Linux | `/etc/kimi/code/` |
 | Windows | `C:\Program Files\Kimi\Code\` |
 
-The managed root path is fixed per operating system and cannot be changed through environment variables or user configuration, preventing regular users from redirecting lookups to an empty directory to bypass enforcement. On Windows, `C:\Program Files` is writable only by Administrators by default, so regular users cannot pre-create or modify the managed directory, and no environment-variable lookup or subprocess ACL check is needed. Managed directories and files must still pass [trust checks](#trust-checks-and-failure-semantics). Even when a session binds to a [remote environment](../guides/remote-environment.md), the managed directory is always read from the **local** filesystem running the Kimi Code engine.
+The managed root path is fixed per operating system and cannot be changed through environment variables or user configuration, preventing regular users from redirecting lookups to an empty directory to bypass enforcement. On Windows, `C:\Program Files` is writable only by Administrators by default, so regular users cannot pre-create or modify the managed directory, and no environment-variable lookup or subprocess ACL check is needed. Managed directories and files must still pass [trust checks](#trust-checks-and-failure-semantics). Even when a session binds to a [remote environment](../guides/remote-environment.md), the managed directory is always read from the **local** filesystem running the Ohippo Code engine.
 
-When the managed root directory does not exist, the managed layer stays inactive and Kimi Code behaves exactly as an unmanaged installation.
+When the managed root directory does not exist, the managed layer stays inactive and Ohippo Code behaves exactly as an unmanaged installation.
 
 ## Directory layout and load order
 
@@ -38,7 +38,7 @@ Loading follows these rules:
 - **Non-recursive scan**: `config.d/` reads only direct `.toml` children and `rules/` reads only direct `.md` children; files in nested subdirectories are ignored.
 - **Lexicographic merge**: file names are sorted lexicographically (`A`–`Z`, `a`–`z`, digits). Use numeric prefixes such as `10-*.toml` and `20-*.toml` to control override order.
 - **Encoding**: all text files are read as UTF-8, and a leading UTF-8 BOM (byte order mark) is stripped automatically.
-- **Read-only**: Kimi Code never creates, modifies, or deletes files in the managed directory, and a missing individual file is not an error.
+- **Read-only**: Ohippo Code never creates, modifies, or deletes files in the managed directory, and a missing individual file is not an error.
 
 ## Configuration values: `config.toml` and `config.d/*.toml`
 
@@ -304,7 +304,7 @@ Setting an entry to `{ "enabled": false }` in managed `mcp.json` **globally veto
 
 ## Managed plugins: `plugins/`
 
-Administrators can place standard [plugin packages](../customization/plugins.md) directly under `<osManagedRoot>/plugins/<dir>/`, where each direct subdirectory is a plugin root containing a `kimi.plugin.json` or `.kimi-plugin/plugin.json` manifest. Kimi Code loads these plugins read-only in place: it never copies them into `~/.ohippo` and never writes them to the user's `plugins/installed.json`.
+Administrators can place standard [plugin packages](../customization/plugins.md) directly under `<osManagedRoot>/plugins/<dir>/`, where each direct subdirectory is a plugin root containing a `kimi.plugin.json` or `.kimi-plugin/plugin.json` manifest. Ohippo Code loads these plugins read-only in place: it never copies them into `~/.ohippo` and never writes them to the user's `plugins/installed.json`.
 
 ### Conflicts and read-only protection
 
