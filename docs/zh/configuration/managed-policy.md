@@ -1,6 +1,6 @@
 # 组织受管策略
 
-组织受管策略（organization-managed policy）让企业 IT 管理员通过操作系统级的管理员目录，统一管控员工电脑上 Kimi Code 的配置、系统提示词指令、生命周期 hooks、MCP server、受管插件以及允许/拒绝约束。常见做法是通过 MDM（移动设备管理工具，用于向企业设备批量下发文件和配置）把这些文件推送到员工终端。Kimi Code 只读取该目录，永远不会向其中写入内容。
+组织受管策略（organization-managed policy）让企业 IT 管理员通过操作系统级的管理员目录，统一管控员工电脑上 Ohippo Code 的配置、系统提示词指令、生命周期 hooks、MCP server、受管插件以及允许/拒绝约束。常见做法是通过 MDM（移动设备管理工具，用于向企业设备批量下发文件和配置）把这些文件推送到员工终端。Ohippo Code 只读取该目录，永远不会向其中写入内容。
 
 本文完整列出当前版本支持的全部受管文件、可配置字段、匹配规则、信任校验与运行时拦截行为。
 
@@ -14,9 +14,9 @@
 | Linux | `/etc/kimi/code/` |
 | Windows | `C:\Program Files\Kimi\Code\` |
 
-受管根目录路径固定由操作系统决定，不能通过环境变量或用户配置修改，防止普通用户将查找路径重定向到空目录以绕过管控。Windows 下 `C:\Program Files` 默认仅管理员可写，普通用户无法预先创建或篡改受管目录，因此无需读取环境变量或启动子进程做 ACL 校验。受管目录和文件仍须通过[信任校验](#信任校验与失败语义)。即使会话绑定了[远程环境](../guides/remote-environment.md)，受管目录也始终从运行 Kimi Code 引擎的**本机**文件系统读取。
+受管根目录路径固定由操作系统决定，不能通过环境变量或用户配置修改，防止普通用户将查找路径重定向到空目录以绕过管控。Windows 下 `C:\Program Files` 默认仅管理员可写，普通用户无法预先创建或篡改受管目录，因此无需读取环境变量或启动子进程做 ACL 校验。受管目录和文件仍须通过[信任校验](#信任校验与失败语义)。即使会话绑定了[远程环境](../guides/remote-environment.md)，受管目录也始终从运行 Ohippo Code 引擎的**本机**文件系统读取。
 
-受管根目录不存在时，整个受管层不激活，Kimi Code 的行为与未部署策略完全一致。
+受管根目录不存在时，整个受管层不激活，Ohippo Code 的行为与未部署策略完全一致。
 
 ## 目录布局与加载顺序
 
@@ -38,7 +38,7 @@
 - **非递归扫描**：`config.d/` 只读取直属的 `.toml` 文件，`rules/` 只读取直属的 `.md` 文件，子目录中的文件会被忽略。
 - **字典序合并**：文件名按字典序（`A`–`Z`、`a`–`z`、数字）排序；建议使用 `10-*.toml`、`20-*.toml` 这样的数字前缀控制覆盖顺序。
 - **编码处理**：所有文本文件按 UTF-8 读取，开头的 UTF-8 BOM（字节顺序标记）会被自动剥离。
-- **只读约束**：Kimi Code 不会创建、修改或删除受管目录中的任何文件；缺失单个文件不会报错。
+- **只读约束**：Ohippo Code 不会创建、修改或删除受管目录中的任何文件；缺失单个文件不会报错。
 
 ## 配置值层：`config.toml` 与 `config.d/*.toml`
 
@@ -304,7 +304,7 @@ MCP 来源优先级从低到高如下（同名 server 由高优先级来源接�
 
 ## 受管插件：`plugins/`
 
-管理员可以把标准[插件包](../customization/plugins.md)直接放入 `<osManagedRoot>/plugins/<dir>/`，每个直属子目录是一个插件根目录，包含 `kimi.plugin.json` 或 `.kimi-plugin/plugin.json` 清单。Kimi Code 原地只读加载这些插件，不会把它们复制到 `~/.ohippo`，也不会写入用户的 `plugins/installed.json`。
+管理员可以把标准[插件包](../customization/plugins.md)直接放入 `<osManagedRoot>/plugins/<dir>/`，每个直属子目录是一个插件根目录，包含 `kimi.plugin.json` 或 `.kimi-plugin/plugin.json` 清单。Ohippo Code 原地只读加载这些插件，不会把它们复制到 `~/.ohippo`，也不会写入用户的 `plugins/installed.json`。
 
 ### 冲突与只读保护
 
