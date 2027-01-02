@@ -1,6 +1,6 @@
 # Model Context Protocol
 
-[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open protocol that lets models safely call external tools, such as reading GitHub issues, querying databases, or operating the local file system. Kimi Code CLI acts as an MCP client to connect these servers and makes their tools available to the agent alongside built-in tools.
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open protocol that lets models safely call external tools, such as reading GitHub issues, querying databases, or operating the local file system. Ohippo Code CLI acts as an MCP client to connect these servers and makes their tools available to the agent alongside built-in tools.
 
 To connect an MCP server, choose a connection method and add it to `mcp.json`, or run `/mcp-config` in the TUI. Tools load on demand by default to save context; session startup waits at most 2 seconds for initial tool discovery while slower servers keep connecting in the background.
 
@@ -77,9 +77,9 @@ After you approve an MCP authentication tool call in chat, you still need to con
 
 ## Workspace trust
 
-Because a project-level `mcp.json` can run local commands, Kimi Code enables it only in trusted workspaces:
+Because a project-level `mcp.json` can run local commands, Ohippo Code enables it only in trusted workspaces:
 
-- **Interactive sessions**: When Kimi Code finds MCP servers in an untrusted project, the terminal lists each server's transport and launch target. Review the command, arguments, or remote URL and choose `Trust and continue` to enable them, or `Exit` to quit without enabling them.
+- **Interactive sessions**: When Ohippo Code finds MCP servers in an untrusted project, the terminal lists each server's transport and launch target. Review the command, arguments, or remote URL and choose `Trust and continue` to enable them, or `Exit` to quit without enabling them.
 - **Headless runs**: Commands such as `kimi -p` in CI cannot show a prompt, so project-level servers stay disabled in untrusted workspaces. Set [`KIMI_CODE_TRUST_WORKSPACE`](../configuration/env-vars.md#runtime-switches) to `1` to trust the current process, or set [`[workspace] require_trust = false`](../configuration/config-files.md#workspace-trust) in `config.toml` to disable the check globally only when every workspace is trusted.
 
 ## Connection, timeouts, and reconnection
