@@ -1,8 +1,8 @@
 # Getting started
 
-## What is Kimi Code CLI
+## What is Ohippo Code CLI
 
-Kimi Code CLI is an AI agent that runs in the terminal, helping you carry out software development tasks and day-to-day terminal operations — reading and modifying code, running shell commands, searching files, fetching web pages, and autonomously planning and adjusting its next steps based on feedback as it works.
+Ohippo Code CLI is an AI agent that runs in the terminal, helping you carry out software development tasks and day-to-day terminal operations — reading and modifying code, running shell commands, searching files, fetching web pages, and autonomously planning and adjusting its next steps based on feedback as it works.
 
 It fits scenarios such as:
 
@@ -17,7 +17,7 @@ The CLI is written in TypeScript, distributed via npm, and runs on Node.js.
 Two installation options are available: the official install script (recommended, no pre-installed Node.js required) and a global npm install.
 
 ::: tip Before you install
-Kimi Code CLI is a fully interactive TUI application. For the best visual experience, run it in a terminal with true-color and ligature support, such as [Kitty](https://sw.kovidgoyal.net/kitty/) or [Ghostty](https://ghostty.org/).
+Ohippo Code CLI is a fully interactive TUI application. For the best visual experience, run it in a terminal with true-color and ligature support, such as [Kitty](https://sw.kovidgoyal.net/kitty/) or [Ghostty](https://ghostty.org/).
 :::
 
 ### Install script (recommended)
@@ -85,7 +85,7 @@ On first launch you need to configure an API source. In the interactive UI, ente
 
 `/login` opens a platform selector supporting two options:
 
-- **Kimi Code (OAuth)** — device-code flow; open the link on any device, sign in, and enter the code to authorize
+- **Ohippo Code (OAuth)** — device-code flow; open the link on any device, sign in, and enter the code to authorize
 - **Kimi Platform API key** — enter an API key from `platform.kimi.com` or `platform.kimi.ai`
 
 To sign out, enter `/logout` to clear the current credentials.
@@ -96,13 +96,13 @@ If you want to connect Anthropic, OpenAI, Google, or other providers, edit `~/.o
 
 ## Your first conversation
 
-Once logged in, describe a task in natural language. A good starting point is to let Kimi Code CLI familiarize itself with the project:
+Once logged in, describe a task in natural language. A good starting point is to let Ohippo Code CLI familiarize itself with the project:
 
 ```
 Take a look at this project's directory structure and briefly describe what each directory is for.
 ```
 
-Kimi Code CLI automatically calls file-reading, search, and other tools to browse the relevant content before responding. Read-only operations are executed automatically by default without requiring confirmation. For operations that modify files or run shell commands, it asks for your confirmation before proceeding.
+Ohippo Code CLI automatically calls file-reading, search, and other tools to browse the relevant content before responding. Read-only operations are executed automatically by default without requiring confirmation. For operations that modify files or run shell commands, it asks for your confirmation before proceeding.
 
 You can also describe a more concrete task directly:
 
@@ -110,7 +110,7 @@ You can also describe a more concrete task directly:
 Add a function in src/utils that converts any string to kebab-case, and add a unit test for it.
 ```
 
-Kimi Code CLI plans the steps, modifies the code, runs the tests, and tells you what it did at each step.
+Ohippo Code CLI plans the steps, modifies the code, runs the tests, and tells you what it did at each step.
 
 ::: tip Not sure what to do? Type `/help`
 Type `/help` at any time to open the built-in command and keyboard shortcut panel. Use `↑`/`↓` to browse and `Esc` to close. To exit, type `/exit`, press `Ctrl-C` twice, or press `Ctrl-D` with the input box empty.
@@ -144,7 +144,7 @@ For the full list, type `/help` or visit [Slash commands reference](../reference
 
 ## Where data is stored
 
-Kimi Code CLI stores its local data under `~/.ohippo/` by default — config files, session records, logs, and the update cache. To move it elsewhere, point to a new path via the `KIMI_CODE_HOME` environment variable. For the full directory layout, see [Data locations](../configuration/data-locations.md) and [Environment variables](../configuration/env-vars.md).
+Ohippo Code CLI stores its local data under `~/.ohippo/` by default — config files, session records, logs, and the update cache. To move it elsewhere, point to a new path via the `KIMI_CODE_HOME` environment variable. For the full directory layout, see [Data locations](../configuration/data-locations.md) and [Environment variables](../configuration/env-vars.md).
 
 ## Upgrade and uninstall
 
