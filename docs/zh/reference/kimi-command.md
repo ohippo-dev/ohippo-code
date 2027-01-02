@@ -1,6 +1,6 @@
 # kimi 命令
 
-`kimi` 是 Kimi Code CLI 的主命令，用于在终端中启动一次交互式会话。不带任何参数运行时，它会在当前工作目录下开启一个新会话；配合不同的 flag，可以续上历史会话、跳过审批、从 Plan 模式开始，或者指定自定义的 Skills 目录。
+`kimi` 是 Ohippo Code CLI 的主命令，用于在终端中启动一次交互式会话。不带任何参数运行时，它会在当前工作目录下开启一个新会话；配合不同的 flag，可以续上历史会话、跳过审批、从 Plan 模式开始，或者指定自定义的 Skills 目录。
 
 ```sh
 kimi [options]
@@ -200,7 +200,7 @@ kimi -S "$SID" -p "运行单测，如果有失败请一并修掉"
 
 ### `kimi login`
 
-通过 RFC 8628 device-code 流程登录 Kimi Code OAuth，无需进入 TUI。命令会发起一次 device authorization 请求，将验证地址和用户码打印到 stderr，然后轮询直到浏览器侧完成授权。生成的 token 写入与 TUI `/login` 相同的本地位置，下次启动 `kimi` 时会自动加载。
+通过 RFC 8628 device-code 流程登录 Ohippo Code OAuth，无需进入 TUI。命令会发起一次 device authorization 请求，将验证地址和用户码打印到 stderr，然后轮询直到浏览器侧完成授权。生成的 token 写入与 TUI `/login` 相同的本地位置，下次启动 `kimi` 时会自动加载。
 
 ```sh
 kimi login
@@ -210,7 +210,7 @@ kimi login
 
 ### `kimi acp`
 
-把 Kimi Code CLI 切换到 ACP（Agent Client Protocol）模式，在标准输入/输出上以 JSON-RPC 形式与 IDE 对话，让编辑器直接驱动 kimi 的会话和工具调用。通常不需要手动运行——IDE 会把它作为子进程入口启动。配置方式见[在 IDE 中使用](../customization/ides.md)，技术细节见 [kimi acp 参考](./kimi-acp.md)。
+把 Ohippo Code CLI 切换到 ACP（Agent Client Protocol）模式，在标准输入/输出上以 JSON-RPC 形式与 IDE 对话，让编辑器直接驱动 kimi 的会话和工具调用。通常不需要手动运行——IDE 会把它作为子进程入口启动。配置方式见[在 IDE 中使用](../customization/ides.md)，技术细节见 [kimi acp 参考](./kimi-acp.md)。
 
 ```sh
 kimi acp
@@ -249,7 +249,7 @@ kimi web --port 58628    # 指定绑定端口
 
 #### `kimi server kill`
 
-已废弃——仅用于停止 0.28.0 之前的 Kimi Code 版本启动的服务。那些版本可能在后台遗留服务进程，记录在 legacy 单实例锁文件 `~/.ohippo/server/lock` 中；该命令先请求 `POST /api/v1/shutdown` 优雅退出，再对锁中记录的 pid 发 SIGTERM、必要时升级为 SIGKILL，并在确认进程退出后删除锁文件。`kimi web` 启动的服务在前台运行，直接用 `Ctrl+C` 停止即可。
+已废弃——仅用于停止 0.28.0 之前的 Ohippo Code 版本启动的服务。那些版本可能在后台遗留服务进程，记录在 legacy 单实例锁文件 `~/.ohippo/server/lock` 中；该命令先请求 `POST /api/v1/shutdown` 优雅退出，再对锁中记录的 pid 发 SIGTERM、必要时升级为 SIGKILL，并在确认进程退出后删除锁文件。`kimi web` 启动的服务在前台运行，直接用 `Ctrl+C` 停止即可。
 
 #### `kimi web rotate-token`
 
@@ -257,7 +257,7 @@ kimi web --port 58628    # 指定绑定端口
 
 ### `kimi app`
 
-打开 Kimi Code 桌面端，在当前目录或指定目录中开始新会话：
+打开 Ohippo Code 桌面端，在当前目录或指定目录中开始新会话：
 
 ```sh
 kimi app
@@ -270,7 +270,7 @@ kimi app ~/project
 
 ### `kimi install-desktop`
 
-打印 Kimi Code 桌面端页面地址并在默认浏览器中打开，无需离开终端即可下载并安装桌面端应用。页面地址随当前区域而定：国内区域为 `https://www.kimi.com/code`，全球区域为 `https://www.kimi.ai/code`。
+打印 Ohippo Code 桌面端页面地址并在默认浏览器中打开，无需离开终端即可下载并安装桌面端应用。页面地址随当前区域而定：国内区域为 `https://www.kimi.com/code`，全球区域为 `https://www.kimi.ai/code`。
 
 ```sh
 kimi install-desktop
@@ -345,7 +345,7 @@ kimi migrate
 
 ### `kimi import-sessions`
 
-把最近的 Claude Code 和 Codex 会话导入为普通的 Kimi Code 会话。命令会打开一个交互式页面：选择最近 15 天（默认）或最近 30 天，然后查看进度和汇总。在 TUI 中用 `/import-sessions` 打开的是同一个页面。
+把最近的 Claude Code 和 Codex 会话导入为普通的 Ohippo Code 会话。命令会打开一个交互式页面：选择最近 15 天（默认）或最近 30 天，然后查看进度和汇总。在 TUI 中用 `/import-sessions` 打开的是同一个页面。
 
 ```sh
 kimi import-sessions
